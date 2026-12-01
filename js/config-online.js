@@ -1,0 +1,11 @@
+/* Configuração do modo online (login, coleção, loja Pix, PvP e Hall da Fama).
+   Preencha com os dados do SEU projeto Supabase: painel do Supabase > Project Settings > API.
+   - url:   "Project URL"            (ex.: https://abcdefghijkl.supabase.co)
+   - chave: "anon public" / "publishable key"  (é pública por natureza; a segurança fica nas regras do banco)
+   NUNCA coloque aqui a "service_role" / "secret key" nem o token do Mercado Pago.
+   Com url vazia, o site funciona normalmente e as páginas online mostram "em breve". */
+window.ONLINE = {
+  url: '',
+  chave: '',
+  contato: '', // opcional: e-mail ou página oficial de atendimento, mostrado nos Termos e na Privacidade
+};

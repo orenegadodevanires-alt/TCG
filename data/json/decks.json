@@ -1,0 +1,3123 @@
+[
+ {
+  "id": "zero",
+  "nome": "Zero Fozag — Origami Frenesi",
+  "personagem": "zero-fozag",
+  "cla": "fozag",
+  "estilo": "Estilo Assalto Sombrio",
+  "estrategia": "Estilo agressivo, com cartas rápidas, armadilhas e ataques múltiplos (Mimetismo + Origami + Frenesi).",
+  "fonte": "BIB",
+  "ranking": "7º (1.00) — excelente narrativamente, depende de raridades",
+  "total_declarado": "32 + 4 exclusivas",
+  "titulo_checklist": "CHECKLIST — DECK 1: ZERO FOZAG – ORIGAMI FRENESI (Total: 32 Cartas + 4 Exclusivas)",
+  "lista": [
+   {
+    "codigo": "ZR-001",
+    "nome_checklist": "Zero Fozag – Origami Frenesi",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "zr-001"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZR-002",
+    "nome_checklist": "Zero Fozag – Forma Inicial",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "zr-002"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZR-003",
+    "nome_checklist": "Zero Fozag – Origami Ativado",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "zr-003"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZR-004",
+    "nome_checklist": "Origami Sombrio",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "zr-004-origami-sombrio",
+     "zr-004-zero-fozag"
+    ],
+    "status": "nome diverge"
+   },
+   {
+    "codigo": "ZR-005",
+    "nome_checklist": "Origami Frenesi",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "zr-005"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZR-006",
+    "nome_checklist": "Mimetismo Copiador",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "zr-006"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZR-007",
+    "nome_checklist": "Lâmina Retalhadora",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "zr-007"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZR-008",
+    "nome_checklist": "Técnica das 10 Sombras",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "zr-008"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZR-009",
+    "nome_checklist": "Grito do Vazio",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "zr-009"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZR-010",
+    "nome_checklist": "Contra-Aura",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "zr-010"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZR-011",
+    "nome_checklist": "Katana Negra",
+    "categoria_checklist": "Item",
+    "cartas": [
+     "zr-011"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZR-012",
+    "nome_checklist": "Grimório Proibido",
+    "categoria_checklist": "Item",
+    "cartas": [
+     "zr-012"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZR-013",
+    "nome_checklist": "Máscara Fozag",
+    "categoria_checklist": "Item",
+    "cartas": [
+     "zr-013"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZR-014",
+    "nome_checklist": "Bracelete da Instabilidade",
+    "categoria_checklist": "Item",
+    "cartas": [
+     "zr-014"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZR-015",
+    "nome_checklist": "Contrato Incompleto",
+    "categoria_checklist": "Item",
+    "cartas": [
+     "zr-015"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZR-016",
+    "nome_checklist": "Legado Fozag",
+    "categoria_checklist": "Clã",
+    "cartas": [
+     "zr-016"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZR-017",
+    "nome_checklist": "DNA Maldito",
+    "categoria_checklist": "Clã",
+    "cartas": [
+     "zr-017"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZR-018",
+    "nome_checklist": "Laboratório do Clã Fozag",
+    "categoria_checklist": "Campo",
+    "cartas": [
+     "zr-018"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZR-019",
+    "nome_checklist": "Ordem dos Sicários",
+    "categoria_checklist": "Campo",
+    "cartas": [
+     "zr-019-ordem-dos"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZR-020",
+    "nome_checklist": "Ruptura do Mimetismo",
+    "categoria_checklist": "Maldição / Interrupção",
+    "cartas": [
+     "zr-020"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZR-021",
+    "nome_checklist": "Selo Fraturado",
+    "categoria_checklist": "Maldição / Interrupção",
+    "cartas": [
+     "zr-021"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZR-022",
+    "nome_checklist": "Prisão Etérea",
+    "categoria_checklist": "Maldição / Interrupção",
+    "cartas": [
+     "zr-022"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZR-023",
+    "nome_checklist": "Armadilha da Sombra",
+    "categoria_checklist": "Maldição / Interrupção",
+    "cartas": [
+     "zr-023"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZR-024",
+    "nome_checklist": "Distorção Inversa",
+    "categoria_checklist": "Maldição / Interrupção",
+    "cartas": [
+     "zr-024"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZR-025",
+    "nome_checklist": "Reflexo Assassino",
+    "categoria_checklist": "Ação / Reação",
+    "cartas": [
+     "zr-025"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZR-026",
+    "nome_checklist": "Teleporte Rápido",
+    "categoria_checklist": "Ação / Reação",
+    "cartas": [
+     "zr-026"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZR-027",
+    "nome_checklist": "Quebra Técnica",
+    "categoria_checklist": "Ação / Reação",
+    "cartas": [
+     "zr-027"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZR-028",
+    "nome_checklist": "Sicário Substituto",
+    "categoria_checklist": "Extra",
+    "cartas": [
+     "zr-028"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZR-029",
+    "nome_checklist": "Chamas Falsas",
+    "categoria_checklist": "Extra",
+    "cartas": [
+     "zr-029"
+    ],
+    "status": "sem arte"
+   },
+   {
+    "codigo": "ZR-030",
+    "nome_checklist": "Aura Negra",
+    "categoria_checklist": "Extra",
+    "cartas": [
+     "zr-030"
+    ],
+    "status": "sem arte"
+   },
+   {
+    "codigo": "ZR-031",
+    "nome_checklist": "Ritual de Despertar",
+    "categoria_checklist": "Extra",
+    "cartas": [
+     "zr-031"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZR-032",
+    "nome_checklist": "Dreno de Sangue",
+    "categoria_checklist": "Extra",
+    "cartas": [
+     "zr-032"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZR-UL01",
+    "nome_checklist": "Zero Minaga",
+    "categoria_checklist": "Ultra Lendária",
+    "cartas": [
+     "zr-ul01"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZR-UL02",
+    "nome_checklist": "Mortharyn",
+    "categoria_checklist": "Ultra Lendária",
+    "cartas": [
+     "zr-ul02"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZR-UL03",
+    "nome_checklist": "Zero Minaga & Mortharyn",
+    "categoria_checklist": "Ultra Lendária",
+    "cartas": [
+     "zr-ul03"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZR-LEG01",
+    "nome_checklist": "Zero Fozag Criança",
+    "categoria_checklist": "Exclusiva Raríssima (Edição Limitada)",
+    "cartas": [
+     "zr-leg01"
+    ],
+    "status": "sem arte"
+   }
+  ],
+  "extras": [],
+  "total_cartas": 37,
+  "com_arte": 34,
+  "curva": {
+   "R": 15,
+   "SR": 12,
+   "C": 1,
+   "UR": 4,
+   "pendente": 2,
+   "U": 1,
+   "UL": 2
+  },
+  "categorias": {
+   "personagem": 8,
+   "habilidade": 7,
+   "item": 5,
+   "cla": 2,
+   "campo": 2,
+   "maldicao": 5,
+   "acao": 3,
+   "extra": 5
+  },
+  "caixa": {
+   "img": "assets/caixas/zero.webp",
+   "oficial": true
+  }
+ },
+ {
+  "id": "blade",
+  "nome": "Blade Fozag — Dupla Katana",
+  "personagem": "blade-fozag",
+  "cla": "fozag",
+  "estilo": "Estilo Ágil e Visual",
+  "estrategia": "Dano em Área + Clones de Água + Dupla Katana — controle de campo e efeitos visuais poderosos.",
+  "fonte": "BIB",
+  "ranking": "5º (2.50)",
+  "total_declarado": "32",
+  "titulo_checklist": "Checklist Oficial — Deck Blade Fozag [ZB] — Clã: Fozag — Total de Cartas: 32",
+  "lista": [
+   {
+    "codigo": "ZB-001",
+    "nome_checklist": "Filho Leal",
+    "categoria_checklist": "Personagem e Evolução",
+    "cartas": [
+     "zb-001"
+    ],
+    "status": "nome diverge"
+   },
+   {
+    "codigo": "ZB-002",
+    "nome_checklist": "Clones em Batalha",
+    "categoria_checklist": "Personagem e Evolução",
+    "cartas": [
+     "zb-002"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZB-003",
+    "nome_checklist": "Espiral do Desespero",
+    "categoria_checklist": "Personagem e Evolução",
+    "cartas": [
+     "zb-003"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZB-020",
+    "nome_checklist": "Origami Final: Dilaceração Fantasma",
+    "categoria_checklist": "Personagem e Evolução",
+    "cartas": [
+     "zb-020"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZB-004",
+    "nome_checklist": "Dança da Lâmina",
+    "categoria_checklist": "Habilidades e Técnicas Especiais",
+    "cartas": [
+     "zb-004"
+    ],
+    "status": "nome diverge"
+   },
+   {
+    "codigo": "ZB-007",
+    "nome_checklist": "Deslocamento Sombrio",
+    "categoria_checklist": "Habilidades e Técnicas Especiais",
+    "cartas": [
+     "zb-007"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZB-010",
+    "nome_checklist": "Marca do Clã Fozag",
+    "categoria_checklist": "Habilidades e Técnicas Especiais",
+    "cartas": [
+     "zb-010"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZB-013",
+    "nome_checklist": "Execução Fantasma",
+    "categoria_checklist": "Habilidades e Técnicas Especiais",
+    "cartas": [
+     "zb-013-execucao",
+     "zb-013-sussurros-na"
+    ],
+    "status": "nome diverge"
+   },
+   {
+    "codigo": "ZB-015",
+    "nome_checklist": "Sentença Silenciosa",
+    "categoria_checklist": "Habilidades e Técnicas Especiais",
+    "cartas": [
+     "zb-015"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZB-027",
+    "nome_checklist": "Juramento do Vazio",
+    "categoria_checklist": "Habilidades e Técnicas Especiais",
+    "cartas": [
+     "zb-027"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZB-005",
+    "nome_checklist": "Katana de Água",
+    "categoria_checklist": "Equipamentos",
+    "cartas": [
+     "zb-005"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZB-006",
+    "nome_checklist": "Katana de Vento",
+    "categoria_checklist": "Equipamentos",
+    "cartas": [
+     "zb-006"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZB-012",
+    "nome_checklist": "Grimório de Mimetismo",
+    "categoria_checklist": "Equipamentos",
+    "cartas": [
+     "zb-012"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZB-008",
+    "nome_checklist": "Emboscada Silenciosa",
+    "categoria_checklist": "Armadilhas e Respostas",
+    "cartas": [
+     "zb-008"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZB-009",
+    "nome_checklist": "Rastreamento das Sombras",
+    "categoria_checklist": "Armadilhas e Respostas",
+    "cartas": [
+     "zb-009"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZB-014",
+    "nome_checklist": "Sussurros na Névoa",
+    "categoria_checklist": "Armadilhas e Respostas",
+    "cartas": [
+     "zb-014"
+    ],
+    "status": "sem arte"
+   },
+   {
+    "codigo": "ZB-017",
+    "nome_checklist": "Contraataque Preciso",
+    "categoria_checklist": "Armadilhas e Respostas",
+    "cartas": [
+     "zb-017"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZB-021",
+    "nome_checklist": "Olhos nas Sombras",
+    "categoria_checklist": "Armadilhas e Respostas",
+    "cartas": [
+     "zb-021"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZB-025",
+    "nome_checklist": "Mentira Consciente",
+    "categoria_checklist": "Armadilhas e Respostas",
+    "cartas": [
+     "zb-025"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZB-026",
+    "nome_checklist": "Pressão Sombria",
+    "categoria_checklist": "Armadilhas e Respostas",
+    "cartas": [
+     "zb-026"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZB-029",
+    "nome_checklist": "Tática Inversa",
+    "categoria_checklist": "Armadilhas e Respostas",
+    "cartas": [
+     "zb-029"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZB-011",
+    "nome_checklist": "Treinamento em Silêncio",
+    "categoria_checklist": "Rituais, Clã e Campo",
+    "cartas": [
+     "zb-011"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZB-016",
+    "nome_checklist": "Legado Sombrio",
+    "categoria_checklist": "Rituais, Clã e Campo",
+    "cartas": [
+     "zb-016"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZB-018",
+    "nome_checklist": "Memória Esquecida",
+    "categoria_checklist": "Rituais, Clã e Campo",
+    "cartas": [
+     "zb-018"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZB-019",
+    "nome_checklist": "Doutrina Fozag",
+    "categoria_checklist": "Rituais, Clã e Campo",
+    "cartas": [
+     "zb-019"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZB-022",
+    "nome_checklist": "Rito das Sombras Vivas",
+    "categoria_checklist": "Rituais, Clã e Campo",
+    "cartas": [
+     "zb-022"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZB-023",
+    "nome_checklist": "Resquício na Escuridão",
+    "categoria_checklist": "Rituais, Clã e Campo",
+    "cartas": [
+     "zb-023"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZB-024",
+    "nome_checklist": "Silêncio Estratégico",
+    "categoria_checklist": "Rituais, Clã e Campo",
+    "cartas": [
+     "zb-024"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZB-028",
+    "nome_checklist": "Ecos da Presença",
+    "categoria_checklist": "Rituais, Clã e Campo",
+    "cartas": [
+     "zb-028"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZB-031",
+    "nome_checklist": "Chama Sem Voz",
+    "categoria_checklist": "Rituais, Clã e Campo",
+    "cartas": [
+     "zb-031"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZB-032",
+    "nome_checklist": "Luto das Sombras (em produção)",
+    "categoria_checklist": "Rituais, Clã e Campo",
+    "cartas": [
+     "zb-032"
+    ],
+    "status": "confere"
+   }
+  ],
+  "extras": [
+   "zb-030"
+  ],
+  "total_cartas": 33,
+  "com_arte": 32,
+  "curva": {
+   "R": 7,
+   "SR": 14,
+   "pendente": 5,
+   "UR": 4,
+   "UL": 3
+  },
+  "categorias": {
+   "habilidade": 9,
+   "personagem": 2,
+   "item": 3,
+   "armadilha": 5,
+   "maldicao": 2,
+   "cla": 3,
+   "interrupcao": 2,
+   "ritual": 2,
+   "acao": 2,
+   "campo": 3
+  },
+  "caixa": {
+   "img": "assets/caixas/blade.webp",
+   "oficial": true
+  }
+ },
+ {
+  "id": "aryk",
+  "nome": "Aryk Onsep — Katar Verde",
+  "personagem": "aryk-onsep",
+  "cla": "onsep",
+  "estilo": "Estilo Ninja Preciso",
+  "estrategia": "Artes marciais + Katar moldada + furtividade: evasão, golpes críticos, estilo ninja.",
+  "fonte": "BIB",
+  "ranking": "4º (3.00)",
+  "total_declarado": "32 (+ expansão Drakar, Lys e Kaisen)",
+  "titulo_checklist": "Deck Oficial do Clã Onsep — TCG O Renegado de Vanires",
+  "lista": [
+   {
+    "codigo": "AO-001",
+    "nome_checklist": "Aryk Onsep: Guardião Esquecido",
+    "categoria_checklist": "",
+    "cartas": [
+     "ao-001"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AO-002",
+    "nome_checklist": "Golpe Katar Verde",
+    "categoria_checklist": "",
+    "cartas": [
+     "ao-002"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AO-003",
+    "nome_checklist": "Sombras Rápidas",
+    "categoria_checklist": "",
+    "cartas": [
+     "ao-003"
+    ],
+    "status": "nome diverge"
+   },
+   {
+    "codigo": "AO-004",
+    "nome_checklist": "Origami Verde",
+    "categoria_checklist": "",
+    "cartas": [
+     "ao-004-origami",
+     "ao-004-origami-verde"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AO-005",
+    "nome_checklist": "Golpe Katar Triplo",
+    "categoria_checklist": "",
+    "cartas": [
+     "ao-005"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AO-006",
+    "nome_checklist": "Runa de Trânsito",
+    "categoria_checklist": "",
+    "cartas": [
+     "ao-006"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AO-007",
+    "nome_checklist": "Reflexo Tático",
+    "categoria_checklist": "",
+    "cartas": [
+     "ao-007"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AO-008",
+    "nome_checklist": "Selo do Espírito",
+    "categoria_checklist": "",
+    "cartas": [
+     "ao-008"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AO-009",
+    "nome_checklist": "Armadilha Verde",
+    "categoria_checklist": "",
+    "cartas": [
+     "ao-009"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AO-010",
+    "nome_checklist": "Portal das Runas",
+    "categoria_checklist": "",
+    "cartas": [
+     "ao-010"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AO-011",
+    "nome_checklist": "Leitura Proibida",
+    "categoria_checklist": "",
+    "cartas": [
+     "ao-011"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AO-012",
+    "nome_checklist": "Invocação das Sombras",
+    "categoria_checklist": "",
+    "cartas": [
+     "ao-012"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AO-013",
+    "nome_checklist": "Névoa dos Esquecidos",
+    "categoria_checklist": "",
+    "cartas": [
+     "ao-013"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AO-014",
+    "nome_checklist": "Selo Rúnico Cruzado",
+    "categoria_checklist": "",
+    "cartas": [
+     "ao-014"
+    ],
+    "status": "nome diverge"
+   },
+   {
+    "codigo": "AO-015",
+    "nome_checklist": "Duplicador de Aura",
+    "categoria_checklist": "",
+    "cartas": [
+     "ao-015"
+    ],
+    "status": "nome diverge"
+   },
+   {
+    "codigo": "AO-016",
+    "nome_checklist": "Elo das Sombras",
+    "categoria_checklist": "",
+    "cartas": [
+     "ao-016"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AO-017",
+    "nome_checklist": "Técnica de Vínculo: Sombra Tripla",
+    "categoria_checklist": "",
+    "cartas": [
+     "ao-017"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AO-018",
+    "nome_checklist": "Armadilha: Eco da Névoa",
+    "categoria_checklist": "",
+    "cartas": [
+     "ao-018"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AO-019",
+    "nome_checklist": "Pergaminho das Sombras Profundas",
+    "categoria_checklist": "",
+    "cartas": [
+     "ao-019"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AO-020",
+    "nome_checklist": "Última Runa de Proteção",
+    "categoria_checklist": "",
+    "cartas": [
+     "ao-020"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AO-021",
+    "nome_checklist": "Fragmento da Origem Onsep",
+    "categoria_checklist": "",
+    "cartas": [
+     "ao-021"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AO-022",
+    "nome_checklist": "Katar da Névoa Crescente",
+    "categoria_checklist": "",
+    "cartas": [
+     "ao-022"
+    ],
+    "status": "sem arte"
+   },
+   {
+    "codigo": "AO-023",
+    "nome_checklist": "Runa de Enlace Espiritual",
+    "categoria_checklist": "",
+    "cartas": [
+     "ao-023"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AO-024",
+    "nome_checklist": "Templo da Névoa Silenciosa",
+    "categoria_checklist": "",
+    "cartas": [
+     "ao-024"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AO-025",
+    "nome_checklist": "Estilhaço das Sombras Antigas",
+    "categoria_checklist": "",
+    "cartas": [
+     "ao-025"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AO-026",
+    "nome_checklist": "Armadilha: Selo Fantasma de Kaisen",
+    "categoria_checklist": "",
+    "cartas": [
+     "ao-026"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AO-027",
+    "nome_checklist": "Ritual: Círculo de Runas Guardiãs",
+    "categoria_checklist": "",
+    "cartas": [
+     "ao-027"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AO-028",
+    "nome_checklist": "Formação Onsep: Técnica Tríplice",
+    "categoria_checklist": "",
+    "cartas": [
+     "ao-028"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AO-029",
+    "nome_checklist": "Relicário dos Ancestrais",
+    "categoria_checklist": "",
+    "cartas": [
+     "ao-029"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AO-030",
+    "nome_checklist": "Doutrina do Olhar Vazio",
+    "categoria_checklist": "",
+    "cartas": [
+     "ao-030"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AO-031",
+    "nome_checklist": "Ordem Silenciosa da Névoa",
+    "categoria_checklist": "",
+    "cartas": [
+     "ao-031"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AO-032",
+    "nome_checklist": "Ritual Supremo: Origem do Véu",
+    "categoria_checklist": "",
+    "cartas": [
+     "ao-032"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EXO-001",
+    "nome_checklist": "Drakar Onsep: Comandante da Névoa Estratégica",
+    "categoria_checklist": "Expansão Onsep",
+    "cartas": [
+     "exo-001"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "LO-001",
+    "nome_checklist": "Lys Onsep: Estouro do Golpe Interior",
+    "categoria_checklist": "Deck de Personagem (Lys)",
+    "cartas": [
+     "lo-001"
+    ],
+    "status": "nome diverge"
+   },
+   {
+    "codigo": "LO-002",
+    "nome_checklist": "Lys Onsep: Caminho do Espírito Rúnico",
+    "categoria_checklist": "Deck de Personagem (Lys)",
+    "cartas": [
+     "lo-002"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "LO-003",
+    "nome_checklist": "Lys Onsep: Herdeira da Conjuração Ancestral",
+    "categoria_checklist": "Deck de Personagem (Lys)",
+    "cartas": [
+     "lo-003"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "KO-001",
+    "nome_checklist": "Kaisen Onsep: Guardião da Névoa Viva",
+    "categoria_checklist": "Deck de Personagem (Kaisen)",
+    "cartas": [
+     "ko-001"
+    ],
+    "status": "nome diverge"
+   },
+   {
+    "codigo": "KO-002",
+    "nome_checklist": "Kaisen Onsep: Caçador de Relíquias Perdidas",
+    "categoria_checklist": "Deck de Personagem (Kaisen)",
+    "cartas": [
+     "ko-002"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "KO-003",
+    "nome_checklist": "Kaisen Onsep: Punho Supremo de Fogo",
+    "categoria_checklist": "Deck de Personagem (Kaisen)",
+    "cartas": [
+     "ko-003"
+    ],
+    "status": "confere"
+   }
+  ],
+  "extras": [
+   "zr-019-juramento"
+  ],
+  "total_cartas": 41,
+  "com_arte": 40,
+  "curva": {
+   "R": 11,
+   "SR": 17,
+   "UL": 9,
+   "pendente": 4
+  },
+  "categorias": {
+   "personagem": 11,
+   "habilidade": 12,
+   "runa": 5,
+   "armadilha": 4,
+   "campo": 2,
+   "ritual": 5,
+   "maldicao": 1,
+   "item": 1
+  },
+  "caixa": {
+   "img": "assets/caixas/aryk.webp",
+   "oficial": true
+  }
+ },
+ {
+  "id": "sariel",
+  "nome": "Sariel Koani — Camuflagem Sombria",
+  "personagem": "sariel-koani",
+  "cla": "koani",
+  "estilo": "Estilo Controle Infiltrado",
+  "estrategia": "Trevas, camuflagem e ilusão; controle do oponente.",
+  "fonte": "BIB; ENC",
+  "ranking": "6º (1.25) — cresce muito com cartas raras",
+  "total_declarado": "34 cartas (Sariel SK-001 a SK-032 + Rokan RK-001 e RK-002)",
+  "titulo_checklist": "CHECKLIST — DECK 04 | SARIEL KOANI + ROKAN KOANI — Clã: Koani | Aura: Trevas",
+  "lista": [
+   {
+    "codigo": "SK-001",
+    "nome_checklist": "Lâmina Sombria",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "sk-001"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "SK-002",
+    "nome_checklist": "Ocultação Total",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "sk-002"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "SK-003",
+    "nome_checklist": "Ilusão da Morte",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "sk-003"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "SK-020",
+    "nome_checklist": "Espectro da Névoa",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "sk-020"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "SK-031",
+    "nome_checklist": "Sussurro Marcado",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "sk-031"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "SK-032",
+    "nome_checklist": "Ocultação nas Trevas Absolutas (UL)",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "sk-032"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "SK-004",
+    "nome_checklist": "Névoa Cega",
+    "categoria_checklist": "Habilidade / Técnica",
+    "cartas": [
+     "sk-004"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "SK-005",
+    "nome_checklist": "Corte Invisível",
+    "categoria_checklist": "Habilidade / Técnica",
+    "cartas": [
+     "sk-005"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "SK-006",
+    "nome_checklist": "Sombra Viscosa",
+    "categoria_checklist": "Habilidade / Técnica",
+    "cartas": [
+     "sk-006"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "SK-007",
+    "nome_checklist": "Passos da Ilusão",
+    "categoria_checklist": "Habilidade / Técnica",
+    "cartas": [
+     "sk-007"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "SK-008",
+    "nome_checklist": "Ilusão Reversa",
+    "categoria_checklist": "Habilidade / Técnica",
+    "cartas": [
+     "sk-008"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "SK-009",
+    "nome_checklist": "Trilha Sombria",
+    "categoria_checklist": "Habilidade / Técnica",
+    "cartas": [
+     "sk-009"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "SK-010",
+    "nome_checklist": "Selo de Invisibilidade",
+    "categoria_checklist": "Habilidade / Técnica",
+    "cartas": [
+     "sk-010"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "SK-011",
+    "nome_checklist": "Névoa da Dúvida",
+    "categoria_checklist": "Habilidade / Técnica",
+    "cartas": [
+     "sk-011"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "SK-012",
+    "nome_checklist": "Toque das Sombras",
+    "categoria_checklist": "Habilidade / Técnica",
+    "cartas": [
+     "sk-012"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "SK-013",
+    "nome_checklist": "Grito Silencioso",
+    "categoria_checklist": "Habilidade / Técnica",
+    "cartas": [
+     "sk-013"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "SK-014",
+    "nome_checklist": "Olhar da Penumbra",
+    "categoria_checklist": "Habilidade / Técnica",
+    "cartas": [
+     "sk-014"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "SK-015",
+    "nome_checklist": "Véu de Trevas",
+    "categoria_checklist": "Habilidade / Técnica",
+    "cartas": [
+     "sk-015"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "SK-016",
+    "nome_checklist": "Corte Silencioso",
+    "categoria_checklist": "Habilidade / Técnica",
+    "cartas": [
+     "sk-016-corte-silencioso",
+     "sk-016-sombras"
+    ],
+    "status": "nome diverge"
+   },
+   {
+    "codigo": "SK-018",
+    "nome_checklist": "Fenda de Silêncio",
+    "categoria_checklist": "Habilidade / Técnica",
+    "cartas": [
+     "sk-018"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "SK-019",
+    "nome_checklist": "Punhal das Sombras",
+    "categoria_checklist": "Habilidade / Técnica",
+    "cartas": [
+     "sk-019"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "SK-021",
+    "nome_checklist": "Armadilha da Penumbra",
+    "categoria_checklist": "Habilidade / Técnica",
+    "cartas": [
+     "sk-021"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "SK-022",
+    "nome_checklist": "Passagem Secreta",
+    "categoria_checklist": "Habilidade / Técnica",
+    "cartas": [
+     "sk-022"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "SK-023",
+    "nome_checklist": "Silêncio Mortal",
+    "categoria_checklist": "Habilidade / Técnica",
+    "cartas": [
+     "sk-023"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "SK-024",
+    "nome_checklist": "Olhar da Morte Invisível",
+    "categoria_checklist": "Habilidade / Técnica",
+    "cartas": [
+     "sk-024"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "SK-025",
+    "nome_checklist": "Véu da Mentira Perfeita",
+    "categoria_checklist": "Habilidade / Técnica",
+    "cartas": [
+     "sk-025"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "SK-026",
+    "nome_checklist": "Lâmina Envenenada",
+    "categoria_checklist": "Habilidade / Técnica",
+    "cartas": [
+     "sk-026"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "SK-027",
+    "nome_checklist": "Perfume das Sombras",
+    "categoria_checklist": "Habilidade / Técnica",
+    "cartas": [
+     "sk-027"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "SK-028",
+    "nome_checklist": "Domínio da Névoa",
+    "categoria_checklist": "Habilidade / Técnica",
+    "cartas": [
+     "sk-028"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "SK-029",
+    "nome_checklist": "Véu Escarlate",
+    "categoria_checklist": "Habilidade / Técnica",
+    "cartas": [
+     "sk-029"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "SK-017",
+    "nome_checklist": "Encobrimento Tático",
+    "categoria_checklist": "Ritual / Campo / Finalização",
+    "cartas": [
+     "sk-017"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "SK-030",
+    "nome_checklist": "Névoa do Último Suspiro (UL)",
+    "categoria_checklist": "Ritual / Campo / Finalização",
+    "cartas": [
+     "sk-030"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "RK-001",
+    "nome_checklist": "O Comandante das Trevas Silenciosas (UL)",
+    "categoria_checklist": "Personagem (Rokan Koani)",
+    "cartas": [
+     "rk-001"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "RK-002",
+    "nome_checklist": "Forma Pura: Executador Silencioso (UL)",
+    "categoria_checklist": "Personagem (Rokan Koani)",
+    "cartas": [
+     "rk-002"
+    ],
+    "status": "confere"
+   }
+  ],
+  "extras": [],
+  "total_cartas": 35,
+  "com_arte": 35,
+  "curva": {
+   "SR": 26,
+   "pendente": 5,
+   "UL": 4
+  },
+  "categorias": {
+   "personagem": 10,
+   "habilidade": 22,
+   "campo": 2,
+   "armadilha": 1
+  },
+  "caixa": {
+   "img": "assets/caixas/sariel.webp",
+   "oficial": true
+  }
+ },
+ {
+  "id": "kael",
+  "nome": "Kael Koani — Capitão Tático",
+  "personagem": "kael-koani",
+  "cla": "koani",
+  "estilo": "Estilo Militar Estratégico",
+  "estrategia": "Capitão tático e controle de campo.",
+  "fonte": "BIB",
+  "ranking": "3º (3.25) — um dos decks mais estáveis",
+  "total_declarado": "32",
+  "titulo_checklist": "Checklist Oficial das Cartas — Deck KK (Kael Koani)",
+  "lista": [
+   {
+    "codigo": "KK-001",
+    "nome_checklist": "Kael Koani – Capitão Tático",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "kk-001"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "KK-002",
+    "nome_checklist": "Kael Koani – Sentinela da Vila",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "kk-002"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "KK-003",
+    "nome_checklist": "Kael Koani – Lâmina das Sombras",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "kk-003"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "KK-004",
+    "nome_checklist": "Técnica do Silêncio Mortal",
+    "categoria_checklist": "Habilidade / Técnica Koani",
+    "cartas": [
+     "kk-004"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "KK-005",
+    "nome_checklist": "Técnica: Zona de Ruptura Sombria",
+    "categoria_checklist": "Habilidade / Técnica Koani",
+    "cartas": [
+     "kk-005"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "KK-006",
+    "nome_checklist": "Técnica: Corte da Névoa Oculta",
+    "categoria_checklist": "Habilidade / Técnica Koani",
+    "cartas": [
+     "kk-006"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "KK-007",
+    "nome_checklist": "Técnica Proibida: Manto da Inversão Sombria",
+    "categoria_checklist": "Habilidade / Técnica Koani",
+    "cartas": [
+     "kk-007"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "KK-008",
+    "nome_checklist": "Técnica de Ruptura: Sombras Afiadas",
+    "categoria_checklist": "Habilidade / Técnica Koani",
+    "cartas": [
+     "kk-008"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "KK-009",
+    "nome_checklist": "Campo Oculto: Véu da Sombra",
+    "categoria_checklist": "Habilidade / Técnica Koani",
+    "cartas": [
+     "kk-009"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "KK-010",
+    "nome_checklist": "Tática Koani: Ordem de Execução Silenciosa",
+    "categoria_checklist": "Habilidade / Técnica Koani",
+    "cartas": [
+     "kk-010"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "KK-011",
+    "nome_checklist": "Armadilha Koani: Selamento da Alma Obscura",
+    "categoria_checklist": "Habilidade / Técnica Koani",
+    "cartas": [
+     "kk-011"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "KK-012",
+    "nome_checklist": "Técnica Oculta: Passo entre Dimensões",
+    "categoria_checklist": "Habilidade / Técnica Koani",
+    "cartas": [
+     "kk-012"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "KK-013",
+    "nome_checklist": "Contramedida Koani: Espelhos das Trevas",
+    "categoria_checklist": "Habilidade / Técnica Koani",
+    "cartas": [
+     "kk-013"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "KK-014",
+    "nome_checklist": "Técnica Secreta: Fio da Meia-Noite",
+    "categoria_checklist": "Habilidade / Técnica Koani",
+    "cartas": [
+     "kk-014"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "KK-015",
+    "nome_checklist": "Técnica Proibida: Encerramento Instantâneo",
+    "categoria_checklist": "Habilidade / Técnica Koani",
+    "cartas": [
+     "kk-015"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "KK-016",
+    "nome_checklist": "Técnica Koani: Sussurro da Lâmina Vazia",
+    "categoria_checklist": "Habilidade / Técnica Koani",
+    "cartas": [
+     "kk-016"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "KK-017",
+    "nome_checklist": "Ritual Koani: Marca da Perdição Silenciosa",
+    "categoria_checklist": "Habilidade / Técnica Koani",
+    "cartas": [
+     "kk-017"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "KK-018",
+    "nome_checklist": "Armadilha de Reflexo: Contra-Golpe Vazio",
+    "categoria_checklist": "Habilidade / Técnica Koani",
+    "cartas": [
+     "kk-018-camuflagem",
+     "kk-018-contra-golpe"
+    ],
+    "status": "nome diverge"
+   },
+   {
+    "codigo": "KK-019",
+    "nome_checklist": "Técnica Koani: Leitura das Sombras",
+    "categoria_checklist": "Habilidade / Técnica Koani",
+    "cartas": [
+     "kk-019"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "KK-020",
+    "nome_checklist": "Técnica Sombria: Refluxo da Alma Vazia",
+    "categoria_checklist": "Habilidade / Técnica Koani",
+    "cartas": [
+     "kk-020"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "KK-021",
+    "nome_checklist": "Técnica de Execução: Corte do Silêncio",
+    "categoria_checklist": "Habilidade / Técnica Koani",
+    "cartas": [
+     "kk-021"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "KK-022",
+    "nome_checklist": "Técnica Koani: Manto da Névoa Sangrenta",
+    "categoria_checklist": "Habilidade / Técnica Koani",
+    "cartas": [
+     "kk-022"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "KK-023",
+    "nome_checklist": "Ritual do Mirraki: Trago da Vigília Sombria",
+    "categoria_checklist": "Tríplice do Marrik Seco",
+    "cartas": [
+     "kk-023"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "KK-024",
+    "nome_checklist": "Técnica do Mirraki: Visão do Destino Cinzento",
+    "categoria_checklist": "Tríplice do Marrik Seco",
+    "cartas": [
+     "kk-024"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "KK-025",
+    "nome_checklist": "Item Exclusivo: Marrik Seco",
+    "categoria_checklist": "Tríplice do Marrik Seco",
+    "cartas": [
+     "kk-025-legado-do",
+     "kk-025-marrik-seco"
+    ],
+    "status": "nome diverge"
+   },
+   {
+    "codigo": "KK-026",
+    "nome_checklist": "Técnica Oculta: Vazio Tático",
+    "categoria_checklist": "Encerramento Tático e Avançado",
+    "cartas": [
+     "kk-026"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "KK-027",
+    "nome_checklist": "Técnica de Resposta: Olho nas Sombras",
+    "categoria_checklist": "Encerramento Tático e Avançado",
+    "cartas": [
+     "kk-027"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "KK-028",
+    "nome_checklist": "Técnica Sombria: Isolamento Total",
+    "categoria_checklist": "Encerramento Tático e Avançado",
+    "cartas": [
+     "kk-028"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "KK-029",
+    "nome_checklist": "Técnica de Presságio: Sentença Invisível",
+    "categoria_checklist": "Encerramento Tático e Avançado",
+    "cartas": [
+     "kk-029"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "KK-030",
+    "nome_checklist": "Técnica Suprema: Último Ciclo de Sombra",
+    "categoria_checklist": "Encerramento Tático e Avançado",
+    "cartas": [
+     "kk-030"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "KK-031",
+    "nome_checklist": "Eco do Clã: Vozes Entre a Névoa",
+    "categoria_checklist": "Encerramento Tático e Avançado",
+    "cartas": [
+     "kk-031"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "KK-032",
+    "nome_checklist": "Ritual Final: Lâmina Sem Sombra",
+    "categoria_checklist": "Encerramento Tático e Avançado",
+    "cartas": [
+     "kk-032"
+    ],
+    "status": "confere"
+   }
+  ],
+  "extras": [],
+  "total_cartas": 34,
+  "com_arte": 34,
+  "curva": {
+   "R": 14,
+   "SR": 15,
+   "pendente": 1,
+   "UR": 3,
+   "UL": 1
+  },
+  "categorias": {
+   "personagem": 3,
+   "habilidade": 21,
+   "campo": 1,
+   "armadilha": 4,
+   "ritual": 3,
+   "item": 1,
+   "acao": 1
+  },
+  "caixa": {
+   "img": "assets/caixas/kael.webp",
+   "oficial": true
+  }
+ },
+ {
+  "id": "liam",
+  "nome": "Liam Vanires — Paladino Real",
+  "personagem": "liam-vanires",
+  "cla": "vanires",
+  "estilo": "Estilo Templário Ofensivo-Defensivo",
+  "estrategia": "Linhagem Real, Benção e Aura Celestial; espada + escudo; resistência absurda.",
+  "fonte": "BIB",
+  "ranking": "2º (3.75) — mantém desempenho mesmo sem raras",
+  "total_declarado": "32 (+ 4 cartas EX da expansão Linhagem Real)",
+  "titulo_checklist": "DECK 06 — LIAM VANIRÉS (Clã Vanires | Aura Celestial) — Código de Cartas: ZL-001 até ZL-032",
+  "lista": [
+   {
+    "codigo": "ZL-001",
+    "nome_checklist": "Liam Vanires, Príncipe do Reino",
+    "categoria_checklist": "",
+    "cartas": [
+     "zl-001"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZL-002",
+    "nome_checklist": "Liam Vanires, Escudo da Esperança",
+    "categoria_checklist": "",
+    "cartas": [
+     "zl-002"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZL-003",
+    "nome_checklist": "Lâmina da Luz Vanires",
+    "categoria_checklist": "",
+    "cartas": [
+     "zl-003"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZL-004",
+    "nome_checklist": "Armadura Sagrada de Vanires",
+    "categoria_checklist": "",
+    "cartas": [
+     "zl-004"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZL-005",
+    "nome_checklist": "Juramento da Coroa",
+    "categoria_checklist": "",
+    "cartas": [
+     "zl-005"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZL-006",
+    "nome_checklist": "Defesa Absoluta de Vanires",
+    "categoria_checklist": "",
+    "cartas": [
+     "zl-006"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZL-007",
+    "nome_checklist": "Último Herdeiro em Pé",
+    "categoria_checklist": "",
+    "cartas": [
+     "zl-007-liam-vanires",
+     "zl-007-okoda-vanires"
+    ],
+    "status": "nome diverge"
+   },
+   {
+    "codigo": "ZL-008",
+    "nome_checklist": "Bênção da Luz Celestial",
+    "categoria_checklist": "",
+    "cartas": [
+     "zl-008"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZL-009",
+    "nome_checklist": "Protetor do Sangue Real",
+    "categoria_checklist": "",
+    "cartas": [
+     "zl-009"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZL-010",
+    "nome_checklist": "Investida da Luz Real",
+    "categoria_checklist": "",
+    "cartas": [
+     "zl-010"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZL-011",
+    "nome_checklist": "Legado dos Protetores",
+    "categoria_checklist": "",
+    "cartas": [
+     "zl-011"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZL-012",
+    "nome_checklist": "Lâmina Juramentada de Vanires",
+    "categoria_checklist": "",
+    "cartas": [
+     "zl-012"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZL-013",
+    "nome_checklist": "Estratégia do Herdeiro",
+    "categoria_checklist": "",
+    "cartas": [
+     "zl-013"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZL-014",
+    "nome_checklist": "Vozes do Salão Real",
+    "categoria_checklist": "",
+    "cartas": [
+     "zl-014"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZL-015",
+    "nome_checklist": "Juramento Popular",
+    "categoria_checklist": "",
+    "cartas": [
+     "zl-015"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZL-016",
+    "nome_checklist": "A Luz Não se Rende",
+    "categoria_checklist": "",
+    "cartas": [
+     "zl-016"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZL-017",
+    "nome_checklist": "Vozes de Valfendra",
+    "categoria_checklist": "",
+    "cartas": [
+     "zl-017"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZL-018",
+    "nome_checklist": "Ninguém Passará por Mim",
+    "categoria_checklist": "",
+    "cartas": [
+     "zl-018"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZL-019",
+    "nome_checklist": "Chamado dos Ancestrais Vanires",
+    "categoria_checklist": "",
+    "cartas": [
+     "zl-019"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZL-020",
+    "nome_checklist": "Última Chama de Vanires",
+    "categoria_checklist": "",
+    "cartas": [
+     "zl-020"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZL-021",
+    "nome_checklist": "Escudo Celestial de Vanires",
+    "categoria_checklist": "",
+    "cartas": [
+     "zl-021"
+    ],
+    "status": "sem arte"
+   },
+   {
+    "codigo": "ZL-022",
+    "nome_checklist": "Véu da Coroa Dourada",
+    "categoria_checklist": "",
+    "cartas": [
+     "zl-022"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZL-023",
+    "nome_checklist": "Promessa de Sangue Real",
+    "categoria_checklist": "",
+    "cartas": [
+     "zl-023"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZL-024",
+    "nome_checklist": "Reerguer do Estandarte Real",
+    "categoria_checklist": "",
+    "cartas": [
+     "zl-024"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZL-025",
+    "nome_checklist": "Eco das Muralhas de Vanires",
+    "categoria_checklist": "",
+    "cartas": [
+     "zl-025"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZL-026",
+    "nome_checklist": "O Trono Não Cai",
+    "categoria_checklist": "",
+    "cartas": [
+     "zl-026"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZL-027",
+    "nome_checklist": "Juramento de Vanires",
+    "categoria_checklist": "",
+    "cartas": [
+     "zl-027"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZL-028",
+    "nome_checklist": "Decreto da Coroa Celestial",
+    "categoria_checklist": "",
+    "cartas": [
+     "zl-028"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZL-029",
+    "nome_checklist": "O Herdeiro Nunca Está Sozinho",
+    "categoria_checklist": "",
+    "cartas": [
+     "zl-029"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZL-030",
+    "nome_checklist": "Olhar do Trono Esquecido",
+    "categoria_checklist": "",
+    "cartas": [
+     "zl-030"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZL-031",
+    "nome_checklist": "O Reino se Levanta com Ele",
+    "categoria_checklist": "",
+    "cartas": [
+     "zl-031"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZL-032",
+    "nome_checklist": "Coroação do Herdeiro da Luz (UL)",
+    "categoria_checklist": "",
+    "cartas": [
+     "zl-032"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZL-EX001",
+    "nome_checklist": "Okoda Vanires, o Monarca de Ferro",
+    "categoria_checklist": "Expansão Linhagem Real",
+    "cartas": [
+     "zl-ex001"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZL-EX002",
+    "nome_checklist": "Jade Vanires, Guardiã do Véu Dourado",
+    "categoria_checklist": "Expansão Linhagem Real",
+    "cartas": [
+     "zl-ex002"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZL-EX003",
+    "nome_checklist": "Okoda Vanires, Rei de Vanires (2ª versão)",
+    "categoria_checklist": "Expansão Linhagem Real",
+    "cartas": [
+     "zl-ex003"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "ZL-EX004",
+    "nome_checklist": "Jade Vanires, Guerreira Real (2ª versão)",
+    "categoria_checklist": "Expansão Linhagem Real",
+    "cartas": [
+     "zl-ex004"
+    ],
+    "status": "sem arte"
+   }
+  ],
+  "extras": [],
+  "total_cartas": 37,
+  "com_arte": 35,
+  "curva": {
+   "R": 1,
+   "SR": 14,
+   "pendente": 7,
+   "UR": 14,
+   "UL": 1
+  },
+  "categorias": {
+   "personagem": 9,
+   "habilidade": 10,
+   "item": 2,
+   "ritual": 4,
+   "armadilha": 8,
+   "campo": 4
+  },
+  "caixa": {
+   "img": "assets/caixas/liam.webp",
+   "oficial": true
+  }
+ },
+ {
+  "id": "john",
+  "nome": "John Vanberk — Guardião Celestial",
+  "personagem": "john-vanberk",
+  "cla": "vanberk",
+  "estilo": "Estilo Sagrado Defensivo",
+  "estrategia": "Espiritual Celestial / Aura de Cura; rituais, runas e exorcismo.",
+  "fonte": "BIB; ENC",
+  "ranking": "1º (4.25) — invicto com as piores cartas",
+  "total_declarado": "32",
+  "titulo_checklist": "Checklist Oficial — Deck 07: John Vanberk (TCG O Renegado de Vanires)",
+  "lista": [
+   {
+    "codigo": "JV-001",
+    "nome_checklist": "John Vanberk, O Guardião da Luz Negra",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "jv-001"
+    ],
+    "status": "sem arte"
+   },
+   {
+    "codigo": "JV-002",
+    "nome_checklist": "John Vanberk, O Guardião da Fé",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "jv-002"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "JV-003",
+    "nome_checklist": "John Vanberk, O Punho da Santidade",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "jv-003"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "JV-004",
+    "nome_checklist": "Santuário da Luz Negra",
+    "categoria_checklist": "Campo",
+    "cartas": [
+     "jv-004"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "JV-005",
+    "nome_checklist": "Grimório das Sete Runas",
+    "categoria_checklist": "Artefato / Equipamento",
+    "cartas": [
+     "jv-005"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "JV-006",
+    "nome_checklist": "Rito de Expurgo",
+    "categoria_checklist": "Runa / Ritual",
+    "cartas": [
+     "jv-006"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "JV-007",
+    "nome_checklist": "Voto Sagrado de Bento Vanberk",
+    "categoria_checklist": "Ritual Supremo",
+    "cartas": [
+     "jv-007"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "JV-008",
+    "nome_checklist": "Proteção Serena",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "jv-008"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "JV-009",
+    "nome_checklist": "Cântico da Fé Ardente",
+    "categoria_checklist": "Técnica",
+    "cartas": [
+     "jv-009"
+    ],
+    "status": "nome diverge"
+   },
+   {
+    "codigo": "JV-010",
+    "nome_checklist": "Rito do Juramento Eterno",
+    "categoria_checklist": "Ritual",
+    "cartas": [
+     "jv-010"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "JV-011",
+    "nome_checklist": "Bento Vanberk, O Patriarca Sagrado",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "jv-011"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "JV-012",
+    "nome_checklist": "Ritual de Exorcismo",
+    "categoria_checklist": "Ritual / Interrupção",
+    "cartas": [
+     "jv-012"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "JV-013",
+    "nome_checklist": "Ritutarica da Interdição Sagrada",
+    "categoria_checklist": "Ritutarica / Interrupção",
+    "cartas": [
+     "jv-013"
+    ],
+    "status": "nome diverge"
+   },
+   {
+    "codigo": "JV-014",
+    "nome_checklist": "Amuleto Ritutarica",
+    "categoria_checklist": "Artefato / Equipamento",
+    "cartas": [
+     "jv-014"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "JV-015",
+    "nome_checklist": "Estaca Sagrada de Bento Vanberk",
+    "categoria_checklist": "Artefato / Arma Sagrada",
+    "cartas": [
+     "jv-015"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "JV-016",
+    "nome_checklist": "John Vanberk, O Guardião da Névoa",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "jv-016"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "JV-017",
+    "nome_checklist": "Proteção de Aurélia",
+    "categoria_checklist": "Ritual de Suporte",
+    "cartas": [
+     "jv-017"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "JV-018",
+    "nome_checklist": "Runa do Véu Celestial",
+    "categoria_checklist": "Campo / Runa",
+    "cartas": [
+     "jv-018"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "JV-019",
+    "nome_checklist": "Hino do Exorcista Supremo",
+    "categoria_checklist": "Técnica de Suporte",
+    "cartas": [
+     "jv-019"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "JV-020",
+    "nome_checklist": "Selo da Fé Imaculada",
+    "categoria_checklist": "Armadilha / Runa",
+    "cartas": [
+     "jv-020"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "JV-021",
+    "nome_checklist": "Juramento dos Mártires Vanberk",
+    "categoria_checklist": "Ritual de Suporte",
+    "cartas": [
+     "jv-021"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "JV-022",
+    "nome_checklist": "Estaca da Luz Negra",
+    "categoria_checklist": "Artefato / Arma",
+    "cartas": [
+     "jv-022"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "JV-023",
+    "nome_checklist": "Benção dos Protetores Eternos",
+    "categoria_checklist": "Ritual / Suporte",
+    "cartas": [
+     "jv-023"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "JV-024",
+    "nome_checklist": "Armadura Sagrada de Aurélia",
+    "categoria_checklist": "Artefato / Equipamento",
+    "cartas": [
+     "jv-024"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "JV-025",
+    "nome_checklist": "Orbe da Fé Absoluta",
+    "categoria_checklist": "Artefato / Equipamento",
+    "cartas": [
+     "jv-025"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "JV-026",
+    "nome_checklist": "Runa da Redenção Celestial",
+    "categoria_checklist": "Runa / Campo",
+    "cartas": [
+     "jv-026"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "JV-027",
+    "nome_checklist": "Coroa dos Mártires Eternos",
+    "categoria_checklist": "Artefato / Equipamento",
+    "cartas": [
+     "jv-027"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "JV-028",
+    "nome_checklist": "Estandarte dos Guardiões de Aurélia",
+    "categoria_checklist": "Campo / Ritual",
+    "cartas": [
+     "jv-028"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "JV-029",
+    "nome_checklist": "Escudo dos Mártires Consagrados",
+    "categoria_checklist": "Artefato / Equipamento",
+    "cartas": [
+     "jv-029"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "JV-030",
+    "nome_checklist": "Grimório das Sete Runas",
+    "categoria_checklist": "Artefato / Equipamento Mágico",
+    "cartas": [
+     "jv-030"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "JV-031",
+    "nome_checklist": "Runa do Sacrifício Celestial",
+    "categoria_checklist": "Runa / Ritual Defensivo",
+    "cartas": [
+     "jv-031"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "JV-032",
+    "nome_checklist": "Ritutarica da Luz Negra",
+    "categoria_checklist": "Ritual Supremo",
+    "cartas": [
+     "jv-032"
+    ],
+    "status": "confere"
+   }
+  ],
+  "extras": [],
+  "total_cartas": 32,
+  "com_arte": 31,
+  "curva": {
+   "pendente": 11,
+   "UR": 6,
+   "SR": 7,
+   "R": 5,
+   "UL": 3
+  },
+  "categorias": {
+   "personagem": 5,
+   "campo": 4,
+   "item": 9,
+   "ritual": 11,
+   "habilidade": 2,
+   "armadilha": 1
+  },
+  "caixa": {
+   "img": "assets/caixas/john.webp",
+   "oficial": true
+  }
+ },
+ {
+  "id": "minaga",
+  "nome": "Clã Minaga — Frenesi e Selamento Celestial",
+  "personagem": "asura-minaga",
+  "cla": "minaga",
+  "estilo": "Estilo Herança Dracônica",
+  "estrategia": "Personagens Sagrados (Asura, Tessy, Minaga) sustentam o clã com resistência; o Frenesi transforma a defesa em explosão, e o Selo do Destino abre uma vitória alternativa.",
+  "fonte": "BIB Fases §10 (Fase 2 — Decks por Clã); ANX §6; proposta aprovada pelo criador",
+  "ranking": "Deck novo (Fase 2) — ainda sem testes no Dossiê",
+  "total_declarado": "34",
+  "titulo_checklist": "CHECKLIST — DECK DO CLÃ MINAGA – FRENESI E SELAMENTO CELESTIAL (34 cartas · proposta aprovada)",
+  "lista": [
+   {
+    "codigo": "MN-001",
+    "nome_checklist": "Asura Minaga — O Domador de Dragões",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "mn-001"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "MN-002",
+    "nome_checklist": "Asura Minaga — Portador da Lança do Destino",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "mn-002"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "MN-003",
+    "nome_checklist": "Tessy Minaga — Herdeira do Tigre Dourado",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "mn-003"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "MN-004",
+    "nome_checklist": "Tessy Minaga — A Luz que Foi Tomada",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "mn-004"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "MN-005",
+    "nome_checklist": "Zero — O Garoto Minaga",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "mn-005"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "MN-006",
+    "nome_checklist": "Minaga — O Guerreiro Sagrado",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "mn-006"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "MN-007",
+    "nome_checklist": "Abyssol — Dragão Sagrado de Val'Zaruun",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "mn-007"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "MN-008",
+    "nome_checklist": "Abyssol — O Dragão Petrificado",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "mn-008"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "MN-009",
+    "nome_checklist": "Guerreiro da Legião Minaga",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "mn-009"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "MN-010",
+    "nome_checklist": "Sentinela do Portão do Sul",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "mn-010"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "MN-011",
+    "nome_checklist": "Frenesi — Despertar Centenário",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "mn-011"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "MN-012",
+    "nome_checklist": "Olhos de Ouro",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "mn-012"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "MN-013",
+    "nome_checklist": "Rugido do Dragão",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "mn-013"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "MN-014",
+    "nome_checklist": "Tigre Dourado — Herança de Tessy",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "mn-014"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "MN-015",
+    "nome_checklist": "Fúria da Legião Minaga",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "mn-015"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "MN-016",
+    "nome_checklist": "Frenesi Ascendente",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "mn-016"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "MN-017",
+    "nome_checklist": "Frenesi Absoluto — Tigre Dourado + Rugido do Dragão",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "mn-017"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "MN-018",
+    "nome_checklist": "Fendas Celestes",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "mn-018"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "MN-019",
+    "nome_checklist": "Lança do Destino — Forjada pelos Aron",
+    "categoria_checklist": "Item",
+    "cartas": [
+     "mn-019"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "MN-020",
+    "nome_checklist": "Coroa da Herdeira Dourada",
+    "categoria_checklist": "Item",
+    "cartas": [
+     "mn-020"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "MN-021",
+    "nome_checklist": "Símbolo Dourado Quebrado",
+    "categoria_checklist": "Item",
+    "cartas": [
+     "mn-021"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "MN-022",
+    "nome_checklist": "Soro do Frenesi — Contrato de Risco",
+    "categoria_checklist": "Item",
+    "cartas": [
+     "mn-022"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "MN-023",
+    "nome_checklist": "Ruínas do Clã Minaga",
+    "categoria_checklist": "Campo",
+    "cartas": [
+     "mn-023"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "MN-024",
+    "nome_checklist": "Quartel Sagrado",
+    "categoria_checklist": "Campo",
+    "cartas": [
+     "mn-024"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "MN-025",
+    "nome_checklist": "Val'Zaruun — Domínio dos Dragões",
+    "categoria_checklist": "Campo",
+    "cartas": [
+     "mn-025"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "MN-026",
+    "nome_checklist": "Legado Minaga — O Selo das Eras",
+    "categoria_checklist": "Cla",
+    "cartas": [
+     "mn-026"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "MN-027",
+    "nome_checklist": "Linhagem dos Olhos de Ouro",
+    "categoria_checklist": "Cla",
+    "cartas": [
+     "mn-027"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "MN-028",
+    "nome_checklist": "Ruína do Tempo",
+    "categoria_checklist": "Interrupcao",
+    "cartas": [
+     "mn-028"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "MN-029",
+    "nome_checklist": "Contrato de Sangue",
+    "categoria_checklist": "Maldicao",
+    "cartas": [
+     "mn-029"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "MN-030",
+    "nome_checklist": "Selamento Celestial",
+    "categoria_checklist": "Runa",
+    "cartas": [
+     "mn-030"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "MN-031",
+    "nome_checklist": "Ecos Minaga",
+    "categoria_checklist": "Armadilha",
+    "cartas": [
+     "mn-031"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "MN-032",
+    "nome_checklist": "Selo do Véu — Ritual de Asmerya",
+    "categoria_checklist": "Ritual",
+    "cartas": [
+     "mn-032"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "MN-033",
+    "nome_checklist": "Chamado de Val'Zaruun",
+    "categoria_checklist": "Ritual",
+    "cartas": [
+     "mn-033"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "MN-034",
+    "nome_checklist": "Aliança dos Ancestrais Minaga-Vanires",
+    "categoria_checklist": "Extra",
+    "cartas": [
+     "mn-034"
+    ],
+    "status": "confere"
+   }
+  ],
+  "extras": [],
+  "total_cartas": 34,
+  "com_arte": 34,
+  "curva": {
+   "UR": 5,
+   "UL": 7,
+   "SR": 10,
+   "R": 9,
+   "C": 3
+  },
+  "categorias": {
+   "personagem": 10,
+   "habilidade": 8,
+   "item": 4,
+   "campo": 3,
+   "cla": 2,
+   "interrupcao": 1,
+   "maldicao": 1,
+   "runa": 1,
+   "armadilha": 1,
+   "ritual": 2,
+   "extra": 1
+  },
+  "caixa": {
+   "img": "assets/caixas/minaga.webp",
+   "oficial": false
+  }
+ },
+ {
+  "id": "aron",
+  "nome": "Clã Aron — Armamentos Sobrenaturais / Forja",
+  "personagem": "gareth-aron",
+  "cla": "aron",
+  "estilo": "Estilo Forja Herege",
+  "estrategia": "O deck dos Itens: forjar, equipar e tirar dos equipamentos mais do que qualquer outro clã. Rua das Forjas barateia, Catacumbas dobram o efeito, Roger e Ignazion fortalecem quem está equipado.",
+  "fonte": "BIB Fases §12 (Fase 2 — Decks por Clã); ANX §6; proposta aprovada pelo criador",
+  "ranking": "Deck novo (Fase 2) — ainda sem testes no Dossiê",
+  "total_declarado": "34",
+  "titulo_checklist": "CHECKLIST — DECK DO CLÃ ARON – ARMAMENTOS SOBRENATURAIS / FORJA (34 cartas · proposta aprovada)",
+  "lista": [
+   {
+    "codigo": "AR-001",
+    "nome_checklist": "Gareth Aron — O Machado de Raio",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "ar-001"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AR-002",
+    "nome_checklist": "Gareth Aron — Olhar do Aron",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "ar-002"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AR-003",
+    "nome_checklist": "Gareth Aron — Forja Rápida",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "ar-003"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AR-004",
+    "nome_checklist": "Roger Aron — Mestre do Olho de Ferro",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "ar-004"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AR-005",
+    "nome_checklist": "Roger Aron — O Ferreiro da Guilda",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "ar-005"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AR-006",
+    "nome_checklist": "Sylvia Aron — A Forja Silenciosa",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "ar-006"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AR-007",
+    "nome_checklist": "Elena Aron",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "ar-007"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AR-008",
+    "nome_checklist": "Ignazion Aron — O Fundador",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "ar-008"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AR-009",
+    "nome_checklist": "Aprendiz da Fornalha",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "ar-009"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AR-010",
+    "nome_checklist": "Guardião das Catacumbas",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "ar-010"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AR-011",
+    "nome_checklist": "Forja Rápida",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "ar-011"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AR-012",
+    "nome_checklist": "Machado Trovejante",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "ar-012"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AR-013",
+    "nome_checklist": "Núcleo de Propulsão — Mecânica Cinética",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "ar-013"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AR-014",
+    "nome_checklist": "Trovão Duplo",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "ar-014"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AR-015",
+    "nome_checklist": "Pólvora Alquímica",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "ar-015"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AR-016",
+    "nome_checklist": "Olhar do Aron",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "ar-016"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AR-017",
+    "nome_checklist": "Armas Vivas",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "ar-017"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AR-018",
+    "nome_checklist": "Alquimia Proibida",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "ar-018"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AR-019",
+    "nome_checklist": "Machado de Raio",
+    "categoria_checklist": "Item",
+    "cartas": [
+     "ar-019"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AR-020",
+    "nome_checklist": "Lança de Raio do Olho de Ferro",
+    "categoria_checklist": "Item",
+    "cartas": [
+     "ar-020"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AR-021",
+    "nome_checklist": "Wakizashi Coração de Brasa",
+    "categoria_checklist": "Item",
+    "cartas": [
+     "ar-021"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AR-022",
+    "nome_checklist": "Punhal de Sangue — Forjado com o sangue de Tessy Minaga",
+    "categoria_checklist": "Item",
+    "cartas": [
+     "ar-022"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AR-023",
+    "nome_checklist": "Ferro de Âncora",
+    "categoria_checklist": "Item",
+    "cartas": [
+     "ar-023"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AR-024",
+    "nome_checklist": "Armadura do Arsenal",
+    "categoria_checklist": "Item",
+    "cartas": [
+     "ar-024"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AR-025",
+    "nome_checklist": "Adaga de Treino Aron",
+    "categoria_checklist": "Item",
+    "cartas": [
+     "ar-025"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AR-026",
+    "nome_checklist": "Rua das Forjas",
+    "categoria_checklist": "Campo",
+    "cartas": [
+     "ar-026"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AR-027",
+    "nome_checklist": "Catacumbas do Clã Aron",
+    "categoria_checklist": "Campo",
+    "cartas": [
+     "ar-027"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AR-028",
+    "nome_checklist": "Montanhas Forjadas",
+    "categoria_checklist": "Campo",
+    "cartas": [
+     "ar-028"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AR-029",
+    "nome_checklist": "Os Ferreiros Hereges",
+    "categoria_checklist": "Cla",
+    "cartas": [
+     "ar-029"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AR-030",
+    "nome_checklist": "O Olho de Ferro — Guilda Aron",
+    "categoria_checklist": "Cla",
+    "cartas": [
+     "ar-030"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AR-031",
+    "nome_checklist": "Armadilha Brutal",
+    "categoria_checklist": "Armadilha",
+    "cartas": [
+     "ar-031"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AR-032",
+    "nome_checklist": "Veneno Absoluto",
+    "categoria_checklist": "Maldicao",
+    "cartas": [
+     "ar-032"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AR-033",
+    "nome_checklist": "Fornalha Fria",
+    "categoria_checklist": "Interrupcao",
+    "cartas": [
+     "ar-033"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "AR-034",
+    "nome_checklist": "Âncora de Contenção",
+    "categoria_checklist": "Ritual",
+    "cartas": [
+     "ar-034"
+    ],
+    "status": "confere"
+   }
+  ],
+  "extras": [],
+  "total_cartas": 34,
+  "com_arte": 34,
+  "curva": {
+   "UR": 6,
+   "SR": 11,
+   "R": 12,
+   "UL": 2,
+   "C": 3
+  },
+  "categorias": {
+   "personagem": 10,
+   "habilidade": 8,
+   "item": 7,
+   "campo": 3,
+   "cla": 2,
+   "armadilha": 1,
+   "maldicao": 1,
+   "interrupcao": 1,
+   "ritual": 1
+  },
+  "caixa": {
+   "img": "assets/caixas/aron.webp",
+   "oficial": false
+  }
+ }
+]

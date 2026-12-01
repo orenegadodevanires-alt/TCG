@@ -1,0 +1,58 @@
+[
+ {
+  "id": "C",
+  "sigla": "C",
+  "nome_biblia": "Comum",
+  "estrelas": 1,
+  "status": "Confirmada (C = Comum; Névoa dos Esquecidos cita 'raridade comum (C)')",
+  "fonte": "BIB §3; PROTO AO-013"
+ },
+ {
+  "id": "I",
+  "sigla": "—",
+  "nome_biblia": "Incomum",
+  "estrelas": null,
+  "status": "Documentada na Bíblia; nenhuma carta impressa com sigla própria",
+  "fonte": "BIB §3"
+ },
+ {
+  "id": "R",
+  "sigla": "R",
+  "nome_biblia": "Rara",
+  "estrelas": 2,
+  "status": "Confirmada (Névoa dos Esquecidos cita 'cartas raras (R)')",
+  "fonte": "BIB §3; PROTO AO-013"
+ },
+ {
+  "id": "SR",
+  "sigla": "SR",
+  "nome_biblia": "Pendente (provável Raríssima)",
+  "estrelas": 3,
+  "status": "Sigla impressa nas cartas; correspondência com a nomenclatura da Bíblia não documentada",
+  "fonte": "PROTO"
+ },
+ {
+  "id": "UR",
+  "sigla": "UR",
+  "nome_biblia": "Pendente (provável Lendária)",
+  "estrelas": 4,
+  "status": "Sigla impressa nas cartas; correspondência não documentada",
+  "fonte": "PROTO"
+ },
+ {
+  "id": "UL",
+  "sigla": "UL",
+  "nome_biblia": "Ultra Lendária",
+  "estrelas": 5,
+  "status": "Confirmada (ANX §3: 'Ultra Lendária (UL)')",
+  "fonte": "ANX §3; ENC §5"
+ },
+ {
+  "id": "U",
+  "sigla": "—",
+  "nome_biblia": "Única (NFT / Exclusiva)",
+  "estrelas": 5,
+  "status": "Documentada; única carta prevista: ZR-LEG01 (sem arte)",
+  "fonte": "ANX §3; BIB checklist Zero"
+ }
+]

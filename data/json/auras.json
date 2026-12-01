@@ -1,0 +1,221 @@
+[
+ {
+  "id": "origami",
+  "nome": "Origami",
+  "desc": "Aura/técnica dos Fozag. Pré-requisito do Origami Frenesi (\"Origami Ativado\" em campo).",
+  "fonte": "BIB §2, §5; Guia HQ x TCG",
+  "chaves": [
+   "origami"
+  ],
+  "cartas": [
+   "zr-001",
+   "zr-003",
+   "zr-004-origami-sombrio",
+   "zr-004-zero-fozag",
+   "zr-005",
+   "zr-008",
+   "zr-013",
+   "zr-022",
+   "zb-020",
+   "ao-002",
+   "ao-004-origami",
+   "ao-006",
+   "lo-001",
+   "lo-002",
+   "ko-002",
+   "jv-007",
+   "jv-011"
+  ]
+ },
+ {
+  "id": "frenesi",
+  "nome": "Frenesi",
+  "desc": "Elemento energético de fúria; base do Frenesi Absoluto e de efeitos de clã Minaga.",
+  "fonte": "BIB §2; Tipos de Carta §5",
+  "chaves": [
+   "frenesi",
+   "frenezi"
+  ],
+  "cartas": [
+   "zr-001",
+   "zr-002",
+   "zr-005",
+   "zr-007",
+   "zr-024",
+   "zr-ul02",
+   "jv-007",
+   "jv-011",
+   "jv-012",
+   "jv-013",
+   "jv-015",
+   "mn-001",
+   "mn-002",
+   "mn-003",
+   "mn-004",
+   "mn-005",
+   "mn-006",
+   "mn-007",
+   "mn-011",
+   "mn-013",
+   "mn-014",
+   "mn-015",
+   "mn-016",
+   "mn-017",
+   "mn-022",
+   "ar-022"
+  ]
+ },
+ {
+  "id": "trevas",
+  "nome": "Trevas",
+  "desc": "Aura dominante do Clã Koani; campo Reino das Sombras ativa efeitos de cartas do tipo Trevas.",
+  "fonte": "BIB §2; Tipos de Carta §5",
+  "chaves": [
+   "trevas",
+   "treva",
+   "trevosa",
+   "trevosas",
+   "sombria"
+  ],
+  "cartas": [
+   "zr-009",
+   "zb-026",
+   "ao-015",
+   "sk-001",
+   "sk-002",
+   "sk-003",
+   "sk-004",
+   "sk-006",
+   "sk-007",
+   "sk-008",
+   "sk-009",
+   "sk-010",
+   "sk-011",
+   "sk-013",
+   "sk-014",
+   "sk-015",
+   "sk-020",
+   "sk-021",
+   "sk-022",
+   "sk-023",
+   "sk-024",
+   "sk-025",
+   "sk-030",
+   "sk-032",
+   "rk-001",
+   "rk-002",
+   "kk-005",
+   "kk-006",
+   "kk-007",
+   "kk-013",
+   "kk-020",
+   "kk-023",
+   "kk-028",
+   "kk-032",
+   "jv-002",
+   "jv-005",
+   "jv-012",
+   "jv-014",
+   "jv-015",
+   "jv-018",
+   "jv-022",
+   "jv-032"
+  ]
+ },
+ {
+  "id": "celestial",
+  "nome": "Celestial",
+  "desc": "Aura sagrada da linhagem Vanires e do Clero Vanberk.",
+  "fonte": "BIB §2; Deck Liam",
+  "chaves": [
+   "celestial"
+  ],
+  "cartas": [
+   "rk-001",
+   "zl-003",
+   "zl-004",
+   "zl-007-liam-vanires",
+   "zl-007-okoda-vanires",
+   "zl-008",
+   "zl-028",
+   "jv-004",
+   "jv-017",
+   "jv-018",
+   "jv-019",
+   "jv-026",
+   "jv-031"
+  ]
+ },
+ {
+  "id": "aura-sombria",
+  "nome": "Aura Sombria",
+  "desc": "Variante impressa nas cartas Fozag (Grito do Vazio).",
+  "fonte": "PROTO ZR-009",
+  "chaves": [
+   "aura sombria"
+  ],
+  "cartas": [
+   "zr-009"
+  ]
+ },
+ {
+  "id": "origami-verde",
+  "nome": "Origami Verde",
+  "desc": "Aura verde dos Onsep (Katar de Origami, Kaisen, Lys).",
+  "fonte": "PROTO Deck Aryk; Guia HQ x TCG",
+  "chaves": [
+   "origami verde"
+  ],
+  "cartas": [
+   "ao-001",
+   "ao-002",
+   "ao-003",
+   "ao-004-origami-verde",
+   "ao-007",
+   "ao-015",
+   "lo-003",
+   "ko-003"
+  ]
+ },
+ {
+  "id": "luz-negra",
+  "nome": "Luz Negra / Aura Negra",
+  "desc": "Aura citada nas cartas Vanberk (Santuário da Luz Negra, Proteção de Aurélia).",
+  "fonte": "PROTO Deck John",
+  "chaves": [
+   "luz negra",
+   "aura negra",
+   "negra"
+  ],
+  "cartas": [
+   "zr-011",
+   "jv-004",
+   "jv-017",
+   "jv-018",
+   "jv-022",
+   "jv-032"
+  ]
+ },
+ {
+  "id": "ordem",
+  "nome": "Ordem",
+  "desc": "Aura citada no playtest para Kael Koani – Capitão Tático.",
+  "fonte": "BIB Playtest",
+  "chaves": [],
+  "cartas": []
+ },
+ {
+  "id": "luz",
+  "nome": "Luz",
+  "desc": "Aura citada em efeitos que punem personagens de \"aura Luz\".",
+  "fonte": "PROTO SK-009",
+  "chaves": [
+   "aura luz",
+   "aura de luz"
+  ],
+  "cartas": [
+   "sk-009",
+   "rk-001"
+  ]
+ }
+]

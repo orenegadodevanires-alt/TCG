@@ -1,0 +1,623 @@
+[
+ {
+  "id": "fozag",
+  "nome": "Fozag",
+  "emblema": "assets/ui/emblemas/fozag.webp",
+  "cor": "#c8792a",
+  "identidade": [
+   [
+    "Clã Fozag – Legado do Mimetismo (deck temático da Fase 2). Tema: Mimetismo e Sombra.",
+    "BIB Fases; ENC §10"
+   ],
+   [
+    "Estilo do Deck Zero: Mimetismo + Origami + Frenesi — agressivo, com cartas rápidas, armadilhas e ataques múltiplos.",
+    "BIB Etapas do Primeiro Deck"
+   ],
+   [
+    "\"Os Fozag sempre estudaram os outros. É assim que um clã pequeno sobrevive entre clãs grandes.\" — Ludo Fozag",
+    "JOGO dossie_fendas.js"
+   ],
+   [
+    "O General Ludo Fozag fundou a Ordem dos Sicários com licença assinada pelo Rei Okoda.",
+    "JOGO fortalezas_clas.js"
+   ]
+  ],
+  "especialidades": [
+   "Mimetismo (cópia de técnicas)",
+   "Origami",
+   "Frenesi",
+   "Clones de Água (Blade)",
+   "Sicários"
+  ],
+  "auras": [
+   "origami",
+   "frenesi",
+   "aura-sombria"
+  ],
+  "historia": null,
+  "cartas": [
+   "zr-001",
+   "zr-002",
+   "zr-003",
+   "zr-004-origami-sombrio",
+   "zr-004-zero-fozag",
+   "zr-005",
+   "zr-006",
+   "zr-007",
+   "zr-008",
+   "zr-009",
+   "zr-010",
+   "zr-011",
+   "zr-012",
+   "zr-013",
+   "zr-014",
+   "zr-015",
+   "zr-016",
+   "zr-017",
+   "zr-018",
+   "zr-019-ordem-dos",
+   "zr-020",
+   "zr-021",
+   "zr-022",
+   "zr-023",
+   "zr-024",
+   "zr-025",
+   "zr-026",
+   "zr-027",
+   "zr-028",
+   "zr-029",
+   "zr-030",
+   "zr-031",
+   "zr-032",
+   "zr-leg01",
+   "zr-ul02",
+   "zb-001",
+   "zb-002",
+   "zb-003",
+   "zb-004",
+   "zb-005",
+   "zb-006",
+   "zb-007",
+   "zb-008",
+   "zb-009",
+   "zb-010",
+   "zb-011",
+   "zb-012",
+   "zb-013-execucao",
+   "zb-013-sussurros-na",
+   "zb-014",
+   "zb-015",
+   "zb-016",
+   "zb-017",
+   "zb-018",
+   "zb-019",
+   "zb-020",
+   "zb-021",
+   "zb-022",
+   "zb-023",
+   "zb-024",
+   "zb-025",
+   "zb-026",
+   "zb-027",
+   "zb-028",
+   "zb-029",
+   "zb-030",
+   "zb-031",
+   "zb-032"
+  ],
+  "personagens": [
+   "zero-fozag",
+   "blade-fozag"
+  ],
+  "decks": [
+   "zero",
+   "blade"
+  ]
+ },
+ {
+  "id": "koani",
+  "nome": "Koani",
+  "emblema": "assets/ui/emblemas/koani.webp",
+  "cor": "#7b4fb0",
+  "identidade": [
+   [
+    "Clã Koani — Artes Proibidas e Trevas (Fase 2). Tema: Trevas e Camuflagem.",
+    "BIB Fases; ENC §10"
+   ],
+   [
+    "Inteligência do reino, selo em espiral; fortaleza no Bairro Alto.",
+    "JOGO fortalezas_clas.js"
+   ],
+   [
+    "\"Os Koani são um clã muito antigo. Estavam aqui antes de muitos clãs terem nome. Viram os Minaga de perto.\"",
+    "JOGO fortalezas_clas.js"
+   ],
+   [
+    "\"Os Koani rasgam o véu e se escondem nas trevas.\"",
+    "JOGO bestiario_lendas.js"
+   ]
+  ],
+  "especialidades": [
+   "Trevas",
+   "Camuflagem e ocultação",
+   "Controle tático",
+   "Anulação"
+  ],
+  "auras": [
+   "trevas"
+  ],
+  "historia": null,
+  "cartas": [
+   "sk-001",
+   "sk-002",
+   "sk-003",
+   "sk-004",
+   "sk-005",
+   "sk-006",
+   "sk-007",
+   "sk-008",
+   "sk-009",
+   "sk-010",
+   "sk-011",
+   "sk-012",
+   "sk-013",
+   "sk-014",
+   "sk-015",
+   "sk-016-corte-silencioso",
+   "sk-016-sombras",
+   "sk-017",
+   "sk-018",
+   "sk-019",
+   "sk-020",
+   "sk-021",
+   "sk-022",
+   "sk-023",
+   "sk-024",
+   "sk-025",
+   "sk-026",
+   "sk-027",
+   "sk-028",
+   "sk-029",
+   "sk-030",
+   "sk-031",
+   "sk-032",
+   "rk-001",
+   "rk-002",
+   "kk-001",
+   "kk-002",
+   "kk-003",
+   "kk-004",
+   "kk-005",
+   "kk-006",
+   "kk-007",
+   "kk-008",
+   "kk-009",
+   "kk-010",
+   "kk-011",
+   "kk-012",
+   "kk-013",
+   "kk-014",
+   "kk-015",
+   "kk-016",
+   "kk-017",
+   "kk-018-camuflagem",
+   "kk-018-contra-golpe",
+   "kk-019",
+   "kk-020",
+   "kk-021",
+   "kk-022",
+   "kk-023",
+   "kk-024",
+   "kk-025-legado-do",
+   "kk-025-marrik-seco",
+   "kk-026",
+   "kk-027",
+   "kk-028",
+   "kk-029",
+   "kk-030",
+   "kk-031",
+   "kk-032"
+  ],
+  "personagens": [
+   "sariel-koani",
+   "rokan-koani",
+   "kael-koani"
+  ],
+  "decks": [
+   "sariel",
+   "kael"
+  ]
+ },
+ {
+  "id": "onsep",
+  "nome": "Onsep",
+  "emblema": "assets/ui/emblemas/onsep.webp",
+  "cor": "#4f9a3a",
+  "identidade": [
+   [
+    "Clã Onsep — Espiões, Runas e Portais (Fase 2). Tema: Runas, Portais e Ilusão.",
+    "BIB Fases; ENC §10"
+   ],
+   [
+    "Exemplo de carta de clã: Herança Onsep — permite ver a carta do topo do baralho inimigo a cada turno.",
+    "BIB Tipos de Carta §4"
+   ],
+   [
+    "Seladores, runas, Drakar \"o Gai de Vanires\", o Silêncio; fortaleza no bosque do Oeste.",
+    "JOGO fortalezas_clas.js"
+   ]
+  ],
+  "especialidades": [
+   "Runas",
+   "Portais",
+   "Katar Moldada",
+   "Furtividade e assassinato tático"
+  ],
+  "auras": [
+   "origami-verde"
+  ],
+  "historia": null,
+  "cartas": [
+   "ao-001",
+   "ao-002",
+   "ao-003",
+   "ao-004-origami",
+   "ao-004-origami-verde",
+   "ao-005",
+   "ao-006",
+   "ao-007",
+   "ao-008",
+   "ao-009",
+   "ao-010",
+   "ao-011",
+   "ao-012",
+   "ao-013",
+   "ao-014",
+   "ao-015",
+   "ao-016",
+   "ao-017",
+   "ao-018",
+   "ao-019",
+   "ao-020",
+   "ao-021",
+   "ao-022",
+   "ao-023",
+   "ao-024",
+   "ao-025",
+   "ao-026",
+   "ao-027",
+   "ao-028",
+   "ao-029",
+   "ao-030",
+   "ao-031",
+   "ao-032",
+   "exo-001",
+   "lo-001",
+   "lo-002",
+   "lo-003",
+   "ko-001",
+   "ko-002",
+   "ko-003",
+   "zr-019-juramento"
+  ],
+  "personagens": [
+   "aryk-onsep",
+   "kaisen-onsep",
+   "lys-onsep",
+   "drakar-onsep"
+  ],
+  "decks": [
+   "aryk"
+  ]
+ },
+ {
+  "id": "minaga",
+  "nome": "Minaga",
+  "emblema": "assets/ui/emblemas/minaga.webp",
+  "cor": "#b33a2a",
+  "identidade": [
+   [
+    "Clã Minaga — Frenesi e Selamento Celestial (Fase 2). Tema: Frenesi e Selos.",
+    "BIB Fases; ENC §10"
+   ],
+   [
+    "Campo de exemplo: Ruínas do Clã Minaga — personagens com Frenesi ganham +2 de resistência.",
+    "BIB Tipos de Carta §5"
+   ],
+   [
+    "\"...os Minaga guardaram o portão do Sul enquanto o selo fechava.\"",
+    "JOGO dossie_fendas.js"
+   ]
+  ],
+  "especialidades": [
+   "Frenesi",
+   "Selamento Celestial"
+  ],
+  "auras": [
+   "frenesi"
+  ],
+  "historia": null,
+  "cartas": [
+   "zr-ul01",
+   "zr-ul03",
+   "mn-001",
+   "mn-002",
+   "mn-003",
+   "mn-004",
+   "mn-005",
+   "mn-006",
+   "mn-007",
+   "mn-008",
+   "mn-009",
+   "mn-010",
+   "mn-011",
+   "mn-012",
+   "mn-013",
+   "mn-014",
+   "mn-015",
+   "mn-016",
+   "mn-017",
+   "mn-018",
+   "mn-019",
+   "mn-020",
+   "mn-021",
+   "mn-022",
+   "mn-023",
+   "mn-024",
+   "mn-025",
+   "mn-026",
+   "mn-027",
+   "mn-028",
+   "mn-029",
+   "mn-030",
+   "mn-031",
+   "mn-032",
+   "mn-033",
+   "mn-034"
+  ],
+  "personagens": [
+   "zero-minaga",
+   "asura-minaga",
+   "tessy-minaga",
+   "minaga-fundador",
+   "abyssol"
+  ],
+  "decks": [
+   "minaga"
+  ]
+ },
+ {
+  "id": "vanberk",
+  "nome": "Vanberk",
+  "emblema": "assets/ui/emblemas/vanberk.webp",
+  "cor": "#d8c27a",
+  "identidade": [
+   [
+    "Clã Vanberk — Clero, Selo e Magia Divina (Fase 2). Tema: Luz e Sagrado.",
+    "BIB Fases; ENC §10"
+   ],
+   [
+    "Adro de Aurea-Thal, uma catedral gigante. Véu Branco, Véu Cinzento.",
+    "JOGO fortalezas_clas.js"
+   ],
+   [
+    "Vocabulário Vanberkiano: Ritutarica (Ritual Supremo de Contenção), Aurélkar (Luz Sagrada de Aurélia), Verk'dor (Juramento Sagrado), Zar'Velkor (Selo Eterno), Tharmûn (Maldição Demoníaca).",
+    "BIB checklist Deck 07"
+   ]
+  ],
+  "especialidades": [
+   "Exorcismo",
+   "Rituais e Ritutaricas",
+   "Runas de selamento",
+   "Defesa"
+  ],
+  "auras": [
+   "celestial",
+   "luz-negra"
+  ],
+  "historia": null,
+  "cartas": [
+   "jv-001",
+   "jv-002",
+   "jv-003",
+   "jv-004",
+   "jv-005",
+   "jv-006",
+   "jv-007",
+   "jv-008",
+   "jv-009",
+   "jv-010",
+   "jv-011",
+   "jv-012",
+   "jv-013",
+   "jv-014",
+   "jv-015",
+   "jv-016",
+   "jv-017",
+   "jv-018",
+   "jv-019",
+   "jv-020",
+   "jv-021",
+   "jv-022",
+   "jv-023",
+   "jv-024",
+   "jv-025",
+   "jv-026",
+   "jv-027",
+   "jv-028",
+   "jv-029",
+   "jv-030",
+   "jv-031",
+   "jv-032"
+  ],
+  "personagens": [
+   "john-vanberk",
+   "bento-vanberk"
+  ],
+  "decks": [
+   "john"
+  ]
+ },
+ {
+  "id": "vanires",
+  "nome": "Vanires",
+  "emblema": "assets/ui/emblemas/vanires.webp",
+  "cor": "#e0b84a",
+  "identidade": [
+   [
+    "Linhagem Real de Valfendra. Deck Liam: Benção e Aura Celestial, estilo templário (espada + escudo), paladino sem vínculo com o Clero Vanberk, inspiração em Asura Minaga e na linhagem do trono.",
+    "BIB Deck 7 Liam"
+   ],
+   [
+    "Castelo Real: Okoda, Jürkan, Jade e o lobo Wyrd, Liam e o Código de Prata.",
+    "JOGO fortalezas_clas.js"
+   ]
+  ],
+  "especialidades": [
+   "Família Real",
+   "Defesa",
+   "Aura Celestial",
+   "Armadilhas de proteção"
+  ],
+  "auras": [
+   "celestial"
+  ],
+  "historia": null,
+  "cartas": [
+   "zl-001",
+   "zl-002",
+   "zl-003",
+   "zl-004",
+   "zl-005",
+   "zl-006",
+   "zl-007-liam-vanires",
+   "zl-007-okoda-vanires",
+   "zl-008",
+   "zl-009",
+   "zl-010",
+   "zl-011",
+   "zl-012",
+   "zl-013",
+   "zl-014",
+   "zl-015",
+   "zl-016",
+   "zl-017",
+   "zl-018",
+   "zl-019",
+   "zl-020",
+   "zl-021",
+   "zl-022",
+   "zl-023",
+   "zl-024",
+   "zl-025",
+   "zl-026",
+   "zl-027",
+   "zl-028",
+   "zl-029",
+   "zl-030",
+   "zl-031",
+   "zl-032",
+   "zl-ex001",
+   "zl-ex002",
+   "zl-ex003",
+   "zl-ex004"
+  ],
+  "personagens": [
+   "liam-vanires",
+   "okoda-vanires",
+   "jade-vanires"
+  ],
+  "decks": [
+   "liam"
+  ]
+ },
+ {
+  "id": "aron",
+  "nome": "Aron",
+  "emblema": "assets/ui/emblemas/aron.webp",
+  "cor": "#8a8f98",
+  "identidade": [
+   [
+    "Clã Aron — Armamentos Sobrenaturais / Forja (Fase 2). Tema: Forja e Armamento Vivo.",
+    "BIB Fases; ENC §10"
+   ]
+  ],
+  "especialidades": [
+   "Forja",
+   "Armamento Vivo"
+  ],
+  "auras": [],
+  "historia": null,
+  "cartas": [
+   "ar-001",
+   "ar-002",
+   "ar-003",
+   "ar-004",
+   "ar-005",
+   "ar-006",
+   "ar-007",
+   "ar-008",
+   "ar-009",
+   "ar-010",
+   "ar-011",
+   "ar-012",
+   "ar-013",
+   "ar-014",
+   "ar-015",
+   "ar-016",
+   "ar-017",
+   "ar-018",
+   "ar-019",
+   "ar-020",
+   "ar-021",
+   "ar-022",
+   "ar-023",
+   "ar-024",
+   "ar-025",
+   "ar-026",
+   "ar-027",
+   "ar-028",
+   "ar-029",
+   "ar-030",
+   "ar-031",
+   "ar-032",
+   "ar-033",
+   "ar-034"
+  ],
+  "personagens": [
+   "gareth-aron",
+   "roger-aron",
+   "sylvia-aron",
+   "elena-aron",
+   "ignazion-aron"
+  ],
+  "decks": [
+   "aron"
+  ]
+ },
+ {
+  "id": "boamek",
+  "nome": "Boamek",
+  "emblema": "assets/ui/emblemas/boamek.webp",
+  "cor": "#9c5b34",
+  "identidade": [
+   [
+    "Deck de vilão previsto: Draven Boamek — Força Bruta + Infantaria Blindada.",
+    "BIB Fases (Fase 3)"
+   ],
+   [
+    "Fortaleza nas Planícies de Forja: Forja Viva, Juramento da Arena, Vex e o Solkar.",
+    "JOGO fortalezas_clas.js"
+   ]
+  ],
+  "especialidades": [
+   "Força bruta",
+   "Infantaria blindada"
+  ],
+  "auras": [],
+  "historia": null,
+  "cartas": [],
+  "personagens": [],
+  "decks": []
+ }
+]

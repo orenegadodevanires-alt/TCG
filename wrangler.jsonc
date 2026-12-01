@@ -1,0 +1,10 @@
+// Cloudflare Workers: publica a pasta inteira como site estático (sem servidor próprio).
+// O que não deve ir para o ar está listado em .assetsignore.
+{
+  "name": "tcg",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./",
+    "not_found_handling": "single-page-application"
+  }
+}

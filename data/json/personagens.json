@@ -1,0 +1,890 @@
+[
+ {
+  "id": "zero-fozag",
+  "nome": "Zero Fozag",
+  "cla": "fozag",
+  "deck": "zero",
+  "retrato_jogo": "actors/zero10_retrato.jpg",
+  "lore": [
+   [
+    "Na HQ, Zero ativa o Origami em meio ao combate, seus olhos brilham laranja, a aura explode e ele desfere 10 cortes por segundo com a katana em chamas de sombra.",
+    "BIB Guia HQ x TCG"
+   ],
+   [
+    "Zero quase é consumido pelo Frenesi Absoluto.",
+    "BIB Guia HQ x TCG §4"
+   ],
+   [
+    "Ludo Fozag o chama de filho; Blade, na fortaleza, chama Zero de irmão.",
+    "JOGO lideres.js"
+   ]
+  ],
+  "cartas": [
+   "zr-001",
+   "zr-002",
+   "zr-003",
+   "zr-004-zero-fozag",
+   "zr-leg01",
+   "zr-ul01",
+   "zr-ul02",
+   "zb-012",
+   "mn-005"
+  ],
+  "formas": [
+   "zr-001",
+   "zr-002",
+   "zr-003",
+   "zr-004-zero-fozag",
+   "zr-leg01",
+   "mn-005"
+  ],
+  "decks": [
+   "blade",
+   "minaga",
+   "zero"
+  ],
+  "imagem": "assets/personagens/zero-fozag.webp",
+  "imagem_tipo": "retrato oficial do jogo"
+ },
+ {
+  "id": "zero-minaga",
+  "nome": "Zero Minaga",
+  "cla": "minaga",
+  "deck": "zero",
+  "lore": [
+   [
+    "Herdeiro do Frenesi Absoluto. P 10 / R 10; se equipado com Mortharyn, vira 15/15.",
+    "BIB Backup Oficial §4"
+   ]
+  ],
+  "cartas": [
+   "zr-ul01",
+   "zr-ul02",
+   "zr-ul03",
+   "mn-005"
+  ],
+  "formas": [
+   "zr-ul01",
+   "zr-ul03"
+  ],
+  "decks": [
+   "minaga",
+   "zero"
+  ],
+  "imagem": "assets/cartas/cena/zr-ul01.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "mortharyn",
+  "nome": "Mortharyn",
+  "cla": null,
+  "deck": "zero",
+  "lore": [
+   [
+    "Dragão demoníaco de ossos, guardião de Val'Zaruun. Pode ser equipado apenas por Zero Minaga.",
+    "BIB Backup Oficial §4"
+   ]
+  ],
+  "cartas": [
+   "zr-ul01",
+   "zr-ul02",
+   "zr-ul03"
+  ],
+  "formas": [
+   "zr-ul02"
+  ],
+  "decks": [
+   "zero"
+  ],
+  "imagem": "assets/cartas/cena/zr-ul02.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "blade-fozag",
+  "nome": "Blade Fozag",
+  "cla": "fozag",
+  "deck": "blade",
+  "retrato_jogo": "actors/blade_retrato.jpg",
+  "lore": [
+   [
+    "Deck: Dano em Área + Clones de Água + Dupla Katana — controle de campo e efeitos visuais poderosos.",
+    "BIB Etapas do Primeiro Deck"
+   ],
+   [
+    "Oponente da Prova da Lâmina no RPG; duas lâminas curtas. Trata Zero como irmão.",
+    "JOGO enemies.js; lideres.js"
+   ]
+  ],
+  "cartas": [
+   "zb-002",
+   "zb-003",
+   "zb-004",
+   "zb-006",
+   "zb-007",
+   "zb-010",
+   "zb-012",
+   "zb-013-execucao",
+   "zb-015",
+   "zb-016",
+   "zb-017",
+   "zb-018",
+   "zb-020",
+   "zb-030"
+  ],
+  "formas": [
+   "zb-002",
+   "zb-003"
+  ],
+  "decks": [
+   "blade"
+  ],
+  "imagem": "assets/personagens/blade-fozag.webp",
+  "imagem_tipo": "retrato oficial do jogo"
+ },
+ {
+  "id": "aryk-onsep",
+  "nome": "Aryk Onsep",
+  "cla": "onsep",
+  "deck": "aryk",
+  "lore": [
+   [
+    "Na HQ, Aryk invoca as Katars com aura verde flamejante. Cada golpe se divide em três, com velocidade marcial perfeita.",
+    "BIB Guia HQ x TCG"
+   ],
+   [
+    "Deck: Artes marciais + Katar moldada + furtividade — evasão, golpes críticos, estilo ninja.",
+    "BIB Etapas do Primeiro Deck"
+   ]
+  ],
+  "cartas": [
+   "ao-001",
+   "ao-002",
+   "ao-003",
+   "ao-004-origami",
+   "ao-004-origami-verde",
+   "ao-005",
+   "ao-006",
+   "ao-007",
+   "ao-015",
+   "ao-017",
+   "ao-018",
+   "ao-019",
+   "ao-020",
+   "ao-021",
+   "ao-024",
+   "ao-025",
+   "ao-028",
+   "ao-029",
+   "ao-030",
+   "ao-032",
+   "exo-001"
+  ],
+  "formas": [
+   "ao-001",
+   "ao-002",
+   "ao-003",
+   "ao-004-origami"
+  ],
+  "decks": [
+   "aryk"
+  ],
+  "imagem": "assets/cartas/cena/ao-001.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "kaisen-onsep",
+  "nome": "Kaisen Onsep",
+  "cla": "onsep",
+  "deck": "aryk",
+  "lore": [
+   [
+    "\"O capitão Kaisen Onsep passou aqui no inverno. Não falou nada a noite inteira.\"",
+    "JOGO fortalezas_clas.js"
+   ]
+  ],
+  "cartas": [
+   "ao-017",
+   "ao-018",
+   "ao-019",
+   "ao-020",
+   "ao-021",
+   "ao-024",
+   "ao-025",
+   "ao-026",
+   "ao-028",
+   "ao-029",
+   "ao-030",
+   "ao-032",
+   "ko-001",
+   "ko-002",
+   "ko-003"
+  ],
+  "formas": [
+   "ko-001",
+   "ko-002",
+   "ko-003"
+  ],
+  "decks": [
+   "aryk"
+  ],
+  "imagem": "assets/cartas/cena/ko-001.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "lys-onsep",
+  "nome": "Lys Onsep",
+  "cla": "onsep",
+  "deck": "aryk",
+  "lore": [
+   [
+    "Possui deck de personagem próprio (LO-001 a LO-003) no checklist Onsep.",
+    "BIB checklist Onsep"
+   ]
+  ],
+  "cartas": [
+   "ao-017",
+   "ao-018",
+   "ao-019",
+   "ao-020",
+   "ao-021",
+   "ao-023",
+   "ao-024",
+   "ao-025",
+   "ao-027",
+   "ao-028",
+   "ao-029",
+   "ao-030",
+   "ao-032",
+   "lo-001",
+   "lo-002",
+   "lo-003"
+  ],
+  "formas": [
+   "lo-001",
+   "lo-002",
+   "lo-003"
+  ],
+  "decks": [
+   "aryk"
+  ],
+  "imagem": "assets/cartas/cena/lo-001.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "drakar-onsep",
+  "nome": "Drakar Onsep",
+  "cla": "onsep",
+  "deck": "aryk",
+  "sprite_jogo": "npcs/lider_drakar/pose.png",
+  "lore": [
+   [
+    "Expansão Onsep: Comandante da Névoa Estratégica (EXO-001).",
+    "BIB checklist Onsep"
+   ],
+   [
+    "General da Ordem dos Sicários; chamado \"o Gai de Vanires\".",
+    "JOGO lideres.js; fortalezas_clas.js"
+   ]
+  ],
+  "cartas": [
+   "exo-001"
+  ],
+  "formas": [
+   "exo-001"
+  ],
+  "decks": [
+   "aryk"
+  ],
+  "imagem": "assets/cartas/cena/exo-001.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "sariel-koani",
+  "nome": "Sariel Koani",
+  "cla": "koani",
+  "deck": "sariel",
+  "lore": [
+   [
+    "Na HQ, Sariel desaparece nas trevas, surgindo atrás do inimigo. A névoa cega todos, menos ela.",
+    "BIB Guia HQ x TCG"
+   ],
+   [
+    "\"A prima Sariel foi para o Templo das Névoas.\"",
+    "JOGO fortalezas_clas.js"
+   ]
+  ],
+  "cartas": [
+   "sk-001",
+   "sk-002",
+   "sk-003",
+   "sk-004",
+   "sk-005",
+   "sk-006",
+   "sk-007",
+   "sk-008",
+   "sk-009",
+   "sk-010",
+   "sk-011",
+   "sk-012",
+   "sk-013",
+   "sk-014",
+   "sk-015",
+   "sk-016-corte-silencioso",
+   "sk-016-sombras",
+   "sk-017",
+   "sk-018",
+   "sk-019",
+   "sk-020",
+   "sk-021",
+   "sk-022",
+   "sk-023",
+   "sk-024",
+   "sk-025",
+   "sk-026",
+   "sk-027",
+   "sk-028",
+   "sk-029",
+   "sk-030",
+   "sk-031",
+   "sk-032",
+   "rk-001"
+  ],
+  "formas": [
+   "sk-001",
+   "sk-002",
+   "sk-003",
+   "sk-005",
+   "sk-006",
+   "sk-020",
+   "sk-031",
+   "sk-032"
+  ],
+  "decks": [
+   "sariel"
+  ],
+  "imagem": "assets/cartas/cena/sk-001.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "rokan-koani",
+  "nome": "Rokan Koani",
+  "cla": "koani",
+  "deck": "sariel",
+  "sprite_jogo": "npcs/lider_rokan/pose.png",
+  "lore": [
+   [
+    "General da Ordem dos Sicários.",
+    "JOGO lideres.js"
+   ],
+   [
+    "Cartas Ultra Lendárias RK-001 e RK-002 no checklist do Deck 04.",
+    "BIB checklist Deck 04"
+   ]
+  ],
+  "cartas": [
+   "rk-001",
+   "rk-002"
+  ],
+  "formas": [
+   "rk-001",
+   "rk-002"
+  ],
+  "decks": [
+   "sariel"
+  ],
+  "imagem": "assets/cartas/cena/rk-001.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "kael-koani",
+  "nome": "Kael Koani",
+  "cla": "koani",
+  "deck": "kael",
+  "retrato_jogo": "actors/kael_retrato.jpg",
+  "lore": [
+   [
+    "Kael Koani, o estrategista. Parece estar sempre um passo adiante, como se já tivesse visto a luta antes.",
+    "JOGO bestiario_lendas.js"
+   ],
+   [
+    "Katana longa, aura de trevas (roxa com fumaça negra).",
+    "JOGO especiais.js"
+   ]
+  ],
+  "cartas": [
+   "rk-001",
+   "kk-001",
+   "kk-002",
+   "kk-003",
+   "kk-004",
+   "kk-006",
+   "kk-007",
+   "kk-008",
+   "kk-010",
+   "kk-011",
+   "kk-012",
+   "kk-014",
+   "kk-015",
+   "kk-016",
+   "kk-017",
+   "kk-018-contra-golpe",
+   "kk-020",
+   "kk-021",
+   "kk-022",
+   "kk-023",
+   "kk-025-legado-do",
+   "kk-025-marrik-seco",
+   "kk-026",
+   "kk-027",
+   "kk-028",
+   "kk-029",
+   "kk-030",
+   "kk-031"
+  ],
+  "formas": [
+   "kk-001",
+   "kk-002",
+   "kk-003"
+  ],
+  "decks": [
+   "kael",
+   "sariel"
+  ],
+  "imagem": "assets/personagens/kael-koani.webp",
+  "imagem_tipo": "retrato oficial do jogo"
+ },
+ {
+  "id": "liam-vanires",
+  "nome": "Liam Vanires",
+  "cla": "vanires",
+  "deck": "liam",
+  "retrato_jogo": "actors/liam_retrato.jpg",
+  "lore": [
+   [
+    "Príncipe Paladino de Valfendra: Linhagem Real, Benção e Aura Celestial, estilo templário (espada + escudo).",
+    "BIB Deck 7"
+   ],
+   [
+    "Guerreiro sagrado do Código de Prata: \"um golpe só é justo se não falhar\".",
+    "JOGO fortalezas_clas.js"
+   ]
+  ],
+  "cartas": [
+   "zl-001",
+   "zl-002",
+   "zl-004",
+   "zl-005",
+   "zl-006",
+   "zl-007-liam-vanires",
+   "zl-008",
+   "zl-009",
+   "zl-010",
+   "zl-011",
+   "zl-012",
+   "zl-013",
+   "zl-014",
+   "zl-015",
+   "zl-016",
+   "zl-017",
+   "zl-018",
+   "zl-019",
+   "zl-020",
+   "zl-022",
+   "zl-023",
+   "zl-024",
+   "zl-026",
+   "zl-027",
+   "zl-028",
+   "zl-029",
+   "zl-030",
+   "zl-031",
+   "zl-032",
+   "zl-ex002"
+  ],
+  "formas": [
+   "zl-001",
+   "zl-002",
+   "zl-007-liam-vanires"
+  ],
+  "decks": [
+   "liam"
+  ],
+  "imagem": "assets/personagens/liam-vanires.webp",
+  "imagem_tipo": "retrato oficial do jogo"
+ },
+ {
+  "id": "okoda-vanires",
+  "nome": "Okoda Vanires",
+  "cla": "vanires",
+  "deck": "liam",
+  "sprite_jogo": "npcs/lider_okoda/pose.png",
+  "lore": [
+   [
+    "O Rei, Controlador da Ordem dos Sicários.",
+    "JOGO lideres.js"
+   ]
+  ],
+  "cartas": [
+   "zl-007-okoda-vanires",
+   "zl-011",
+   "zl-ex001",
+   "zl-ex003"
+  ],
+  "formas": [
+   "zl-007-okoda-vanires",
+   "zl-ex001",
+   "zl-ex003"
+  ],
+  "decks": [
+   "liam"
+  ],
+  "imagem": "assets/cartas/cena/zl-007-okoda-vanires.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "jade-vanires",
+  "nome": "Jade Vanires",
+  "cla": "vanires",
+  "deck": "liam",
+  "lore": [
+   [
+    "Princesa e herdeira; anda com o lobo Wyrd.",
+    "JOGO fortalezas_clas.js"
+   ],
+   [
+    "Carta impressa: \"Uma mãe não protege com a lâmina...\" (ZL-EX002).",
+    "PROTO"
+   ]
+  ],
+  "cartas": [
+   "zl-011",
+   "zl-ex002",
+   "zl-ex004"
+  ],
+  "formas": [
+   "zl-ex002",
+   "zl-ex004"
+  ],
+  "decks": [
+   "liam"
+  ],
+  "imagem": "assets/cartas/cena/zl-ex002.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "john-vanberk",
+  "nome": "John Vanberk",
+  "cla": "vanberk",
+  "deck": "john",
+  "sprite_jogo": "soldados/lamina (filtro cinza, como no jogo)",
+  "lore": [
+   [
+    "Executor do Véu Branco. \"Três sempre: um que fala, um que olha, um que age.\"",
+    "JOGO dossie_fendas.js"
+   ],
+   [
+    "Exorcista de combate a serviço do Clero, incansável na missão de purgar as forças demoníacas.",
+    "PROTO JV-016"
+   ]
+  ],
+  "cartas": [
+   "jv-001",
+   "jv-002",
+   "jv-003",
+   "jv-005",
+   "jv-007",
+   "jv-010",
+   "jv-016"
+  ],
+  "formas": [
+   "jv-001",
+   "jv-002",
+   "jv-003",
+   "jv-016"
+  ],
+  "decks": [
+   "john"
+  ],
+  "imagem": "assets/cartas/cena/jv-001.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "bento-vanberk",
+  "nome": "Bento Vanberk",
+  "cla": "vanberk",
+  "deck": "john",
+  "sprite_jogo": "npcs/lider_bento/pose.png",
+  "lore": [
+   [
+    "Grão-Liturgista, cuida do selo com o clero.",
+    "JOGO lideres.js"
+   ]
+  ],
+  "cartas": [
+   "jv-007",
+   "jv-011",
+   "jv-015"
+  ],
+  "formas": [
+   "jv-011"
+  ],
+  "decks": [
+   "john"
+  ],
+  "imagem": "assets/cartas/cena/jv-011.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "asura-minaga",
+  "nome": "Asura Minaga",
+  "cla": "minaga",
+  "deck": "minaga",
+  "lore": [
+   [
+    "O Domador de Dragões. Último grande guerreiro da linhagem; usou a Lança do Destino, forjada pelos Aron.",
+    "Lorebook Ultra Completo; História dos Clãs"
+   ],
+   [
+    "Seu dragão, Abyssol, foi petrificado junto com ele.",
+    "Mitologia Oficial do Reino de Vanires"
+   ],
+   [
+    "Pai de Zero; o Rugido do Dragão é a sua metade do Frenesi Absoluto.",
+    "Enciclopédia Canônica §4.4, §5.1"
+   ]
+  ],
+  "cartas": [
+   "mn-001",
+   "mn-002",
+   "mn-005"
+  ],
+  "formas": [
+   "mn-001",
+   "mn-002"
+  ],
+  "decks": [
+   "minaga"
+  ],
+  "imagem": "assets/cartas/cena/mn-001.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "tessy-minaga",
+  "nome": "Tessy Minaga",
+  "cla": "minaga",
+  "deck": "minaga",
+  "lore": [
+   [
+    "A Luz que Foi Tomada. Herdeira do Tigre Dourado, mãe de Zero.",
+    "Lorebook Ultra Completo; Expansões Canônicas"
+   ],
+   [
+    "Capturada grávida pelo Clã Fozag; seu sangue gerou o soro do Frenesi e o Mimetismo Absoluto.",
+    "História dos Clãs; Enciclopédia Canônica; Roteiro 2"
+   ],
+   [
+    "\"Ela perguntou, todos os dias, onde estava a criança.\"",
+    "JOGO items.js (Ficha de Material — Tessy Minaga)"
+   ]
+  ],
+  "cartas": [
+   "mn-003",
+   "mn-004",
+   "mn-005"
+  ],
+  "formas": [
+   "mn-003",
+   "mn-004"
+  ],
+  "decks": [
+   "minaga"
+  ],
+  "imagem": "assets/cartas/cena/mn-003.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "minaga-fundador",
+  "nome": "Minaga",
+  "cla": "minaga",
+  "deck": "minaga",
+  "lore": [
+   [
+    "Guerreiro humano que herdou a força da luz das Valquírias e ajudou Asmerya a criar o Selo das Eras; dessa união nasceram a linhagem Minaga e o Frenesi.",
+    "Enciclopédia Canônica; Mitologia Oficial"
+   ]
+  ],
+  "cartas": [
+   "mn-006"
+  ],
+  "formas": [
+   "mn-006"
+  ],
+  "decks": [
+   "minaga"
+  ],
+  "imagem": "assets/cartas/cena/mn-006.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "abyssol",
+  "nome": "Abyssol",
+  "cla": "minaga",
+  "deck": "minaga",
+  "lore": [
+   [
+    "Dragão sagrado de Val'Zaruun, guardião do clã Minaga. Petrificado com Asura; reconhece os herdeiros Minaga e guia Zero.",
+    "Mitologia Oficial; Lorebook; Pacote Oficial Completo"
+   ],
+   [
+    "Rival de Skaryon na Guerra do Milênio.",
+    "Roteiro 2"
+   ]
+  ],
+  "cartas": [
+   "mn-007",
+   "mn-008"
+  ],
+  "formas": [
+   "mn-007",
+   "mn-008"
+  ],
+  "decks": [
+   "minaga"
+  ],
+  "imagem": "assets/cartas/cena/mn-007.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "gareth-aron",
+  "nome": "Gareth Aron",
+  "cla": "aron",
+  "deck": "aron",
+  "lore": [
+   [
+    "\"O machado de raio\": faz as próprias armas e diz que um machado de raio só obedece a quem o forjou.",
+    "JOGO bestiario_lendas.js"
+   ],
+   [
+    "Filho de Roger Aron; na HQ ativa o \"Olhar do Aron\", que mostra as fraquezas dos inimigos em tempo real.",
+    "JOGO expansao_valfendra_vida.js; Roteiro 2"
+   ],
+   [
+    "Na Guerra, defende a Frente Norte ao lado de Vex e Drakar; bloqueia um feixe sombrio e é perfurado.",
+    "Roteiro 3"
+   ]
+  ],
+  "cartas": [
+   "ar-001",
+   "ar-002",
+   "ar-003"
+  ],
+  "formas": [
+   "ar-001",
+   "ar-002",
+   "ar-003"
+  ],
+  "decks": [
+   "aron"
+  ],
+  "imagem": "assets/cartas/cena/ar-001.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "roger-aron",
+  "nome": "Roger Aron",
+  "cla": "aron",
+  "deck": "aron",
+  "lore": [
+   [
+    "Pai de Gareth; mestre do Olho de Ferro, a guilda Aron da Rua das Forjas.",
+    "JOGO expansao_valfendra_vida.js; missoes_coliseu.js"
+   ]
+  ],
+  "cartas": [
+   "ar-004",
+   "ar-005"
+  ],
+  "formas": [
+   "ar-004",
+   "ar-005"
+  ],
+  "decks": [
+   "aron"
+  ],
+  "imagem": "assets/cartas/cena/ar-004.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "sylvia-aron",
+  "nome": "Sylvia Aron",
+  "cla": "aron",
+  "deck": "aron",
+  "lore": [
+   [
+    "A Forja Silenciosa: alquimista do Clã Aron, de pólvoras e punhais sagrados.",
+    "Lorebook Ultra Completo"
+   ],
+   [
+    "Companheira de Aryk Onsep e mãe de Aelric Onsep.",
+    "Lorebook; Roteiro 3"
+   ]
+  ],
+  "cartas": [
+   "ar-006"
+  ],
+  "formas": [
+   "ar-006"
+  ],
+  "decks": [
+   "aron"
+  ],
+  "imagem": "assets/cartas/cena/ar-006.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "elena-aron",
+  "nome": "Elena Aron",
+  "cla": "aron",
+  "deck": "aron",
+  "lore": [
+   [
+    "Personagem com arte de conceito oficial; papel na lore ainda não documentado (pendente de definição do criador).",
+    "Arte de conceito oficial"
+   ]
+  ],
+  "cartas": [
+   "ar-007"
+  ],
+  "formas": [
+   "ar-007"
+  ],
+  "decks": [
+   "aron"
+  ],
+  "imagem": "assets/cartas/cena/ar-007.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "ignazion-aron",
+  "nome": "Ignazion Aron",
+  "cla": "aron",
+  "deck": "aron",
+  "lore": [
+   [
+    "Fundador do Clã Aron, nas Montanhas Forjadas.",
+    "Enciclopédia Canônica §4.6"
+   ]
+  ],
+  "cartas": [
+   "ar-008"
+  ],
+  "formas": [
+   "ar-008"
+  ],
+  "decks": [
+   "aron"
+  ],
+  "imagem": "assets/cartas/cena/ar-008.webp",
+  "imagem_tipo": "cena da carta oficial"
+ }
+]

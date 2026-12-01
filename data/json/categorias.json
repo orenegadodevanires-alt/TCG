@@ -1,0 +1,111 @@
+[
+ {
+  "id": "personagem",
+  "nome": "Personagem",
+  "desc": "Representa guerreiros e entidades jogáveis no campo. Possui Poder (P), Resistência (R), Aura, Clã e Trait Passiva.",
+  "fonte": "BIB Tipos de Carta §1",
+  "borda_biblia": "Dourado ou Prateado (varia pela raridade)",
+  "moldura": "dourada",
+  "icone": "elmo"
+ },
+ {
+  "id": "habilidade",
+  "nome": "Habilidade / Técnica",
+  "desc": "Técnicas especiais, golpes ou ativações de poderes. Subtipos: Comum, Ativação (exige custo) e Ritual (exige tempo ou campo). 1 por turno por personagem.",
+  "fonte": "BIB Tipos de Carta §2",
+  "borda_biblia": "Vermelha",
+  "moldura": "vermelha",
+  "icone": "chama"
+ },
+ {
+  "id": "item",
+  "nome": "Item Especial / Artefato",
+  "desc": "Equipamentos, armas, grimórios ou relíquias. Cada personagem pode ter apenas 1 item equipado; trocar item consome 1 ação.",
+  "fonte": "BIB Tipos de Carta §3",
+  "borda_biblia": "Cinza",
+  "moldura": "laranja",
+  "icone": "espada",
+  "obs_moldura": "Não existe moldura cinza entre os assets oficiais; usada a laranja (pendente de validação)."
+ },
+ {
+  "id": "cla",
+  "nome": "Clã",
+  "desc": "Dá buffs permanentes ou temporários aos membros do clã correspondente. Apenas 1 carta de Clã ativa por jogador.",
+  "fonte": "BIB Tipos de Carta §4",
+  "borda_biblia": "Roxa",
+  "moldura": "roxa",
+  "icone": "emblema"
+ },
+ {
+  "id": "campo",
+  "nome": "Campo",
+  "desc": "Altera o ambiente da batalha e afeta todos os personagens. Somente 1 campo ativo por vez; um novo campo destrói o anterior.",
+  "fonte": "BIB Tipos de Carta §5",
+  "borda_biblia": "Verde",
+  "moldura": "verde",
+  "icone": "castelo"
+ },
+ {
+  "id": "maldicao",
+  "nome": "Maldição",
+  "desc": "Cartas ocultas que reagem ao movimento inimigo (estilo armadilha). Ativadas no turno do oponente se posicionadas viradas para baixo.",
+  "fonte": "BIB Tipos de Carta §6",
+  "borda_biblia": "Preta ou Azul Escura",
+  "moldura": "azul",
+  "icone": "coroa_espinhos"
+ },
+ {
+  "id": "armadilha",
+  "nome": "Armadilha",
+  "desc": "Subtipo impresso nas cartas; regras equivalentes a Maldição/Runa/Interrupção (posicionada virada para baixo).",
+  "fonte": "BIB §6; PROTO",
+  "borda_biblia": "Preta ou Azul Escura",
+  "moldura": "azul",
+  "icone": "coroa_espinhos"
+ },
+ {
+  "id": "runa",
+  "nome": "Runa",
+  "desc": "Cartas de efeito especial, selamento ou proteção. Agrupada pela Bíblia com Maldição/Interrupção.",
+  "fonte": "BIB §1 e §6; MAN §16.1",
+  "borda_biblia": "Preta ou Azul Escura",
+  "moldura": "azul",
+  "icone": "pocao_azul"
+ },
+ {
+  "id": "interrupcao",
+  "nome": "Interrupção",
+  "desc": "Anula ou responde a uma ação do oponente no momento em que ela é declarada.",
+  "fonte": "BIB §6",
+  "borda_biblia": "Preta ou Azul Escura",
+  "moldura": "azul",
+  "icone": "coroa_espinhos"
+ },
+ {
+  "id": "ritual",
+  "nome": "Ritual",
+  "desc": "Habilidade que exige tempo, sacrifício ou campo específico. Rituais e Ritutaricas podem gerar efeitos de alto impacto.",
+  "fonte": "BIB §2 (Ritual); MAN §17.3",
+  "borda_biblia": "Não definida (Bíblia trata Ritual como subtipo de Habilidade)",
+  "moldura": "carmesim",
+  "icone": "pocao_vermelha"
+ },
+ {
+  "id": "acao",
+  "nome": "Ação / Reação",
+  "desc": "Cartas de resposta rápida: contra-ataques, defesas e trocas de posição.",
+  "fonte": "ANX §2; BIB Estruturas dos Decks",
+  "borda_biblia": "Não definida",
+  "moldura": "ciano",
+  "icone": "escudo_espadas"
+ },
+ {
+  "id": "extra",
+  "nome": "Extra",
+  "desc": "Cartas extras da estrutura padrão do deck (suporte, substitutos, eventos).",
+  "fonte": "BIB Estrutura padrão; ANX §7",
+  "borda_biblia": "Não definida",
+  "moldura": "amarela",
+  "icone": "lobo"
+ }
+]

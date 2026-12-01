@@ -1,0 +1,5 @@
+# arquivos intermediários do build (regeneráveis)
+tools/_modelo.json
+tools/_arte.json
+tools/_render.log
+tools/__pycache__/

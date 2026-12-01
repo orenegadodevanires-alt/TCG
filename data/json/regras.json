@@ -1,0 +1,223 @@
+[
+ {
+  "id": "objetivo",
+  "titulo": "Objetivo",
+  "blocos": [
+   {
+    "fonte": "BIB Manual de Regras §1",
+    "texto": "Derrotar o oponente reduzindo seus Pontos de Espírito (PE) a zero, selando sua conexão com Vanires. Alternativamente, vencer por condições especiais, como o Selo do Destino ou a exaustão do grimório (deck)."
+   },
+   {
+    "fonte": "MAN §1",
+    "texto": "Reduzir os Pontos de Vida (PV) do oponente a zero usando estratégias de personagens, habilidades, runas, armadilhas e equipamentos."
+   }
+  ],
+  "divergencia": "pv"
+ },
+ {
+  "id": "preparacao",
+  "titulo": "Preparação",
+  "blocos": [
+   {
+    "fonte": "MAN §6",
+    "texto": "Organize Campo Principal (personagens), Campo de Magias/Runas/Armadilhas, Deck (embaralhado, virado para baixo) e Cemitério. Cada jogador compra 5 cartas. Decide-se quem começa por par ou ímpar, dado ou carta mais alta. O jogador que começa não pode atacar no primeiro turno."
+   },
+   {
+    "fonte": "BIB Manual de Regras §4",
+    "texto": "Cada jogador começa com 20 Pontos de Espírito e 5 cartas na mão. Decide-se no par ou ímpar quem joga primeiro."
+   }
+  ],
+  "divergencia": "pv"
+ },
+ {
+  "id": "deck",
+  "titulo": "Construção do deck (Grimório)",
+  "blocos": [
+   {
+    "fonte": "BIB §4 e Manual §2",
+    "texto": "Grimório com 30 a 40 cartas. No máximo 3 cópias de uma mesma carta comum e apenas 1 cópia de cartas Lendárias ou Únicas."
+   },
+   {
+    "fonte": "MAN §4",
+    "texto": "Cada deck deve ter entre 32 e 40 cartas."
+   },
+   {
+    "fonte": "ANX §7",
+    "texto": "Estrutura padrão (exemplo Zero Fozag): 3 Personagens, 7 Habilidades, 5 Itens, 2 Clãs, 2 Campos, 5 Maldições/Interrupções, 3 Reações e 5 Extras."
+   }
+  ],
+  "divergencia": "tamanho-deck"
+ },
+ {
+  "id": "energia",
+  "titulo": "Energia",
+  "blocos": [
+   {
+    "fonte": "BIB §4",
+    "texto": "A cada turno, ganha-se 1 ponto de energia para invocar habilidades ou cartas poderosas."
+   },
+   {
+    "fonte": "BIB Manual §4 (Fase de Preparação)",
+    "texto": "Na Fase de Preparação: compra 1 carta do grimório e ganha 1 ponto de energia."
+   }
+  ],
+  "pendente": "O Manual Oficial de Combate não menciona energia; algumas cartas usam 'PE' como custo (ex.: JV-002). Acúmulo e limite de energia não documentados."
+ },
+ {
+  "id": "invocacao",
+  "titulo": "Invocação e limites de campo",
+  "blocos": [
+   {
+    "fonte": "BIB §4",
+    "texto": "Cada jogador pode invocar 1 personagem por turno; pode usar 1 habilidade, 1 item e ativar até 1 campo por turno."
+   },
+   {
+    "fonte": "BIB Tipos de Carta §1",
+    "texto": "Só pode haver 3 personagens simultâneos em campo por jogador. Personagens lendários exigem sacrifícios (descartar outra carta ou item)."
+   },
+   {
+    "fonte": "MAN §12.2",
+    "texto": "Na Fase de Preparação o jogador pode colocar quantas cartas quiser, respeitando o máximo de 5 personagens ativos e 5 magias/armadilhas ativas, salvo efeitos especiais."
+   }
+  ],
+  "divergencia": "limite-campo"
+ },
+ {
+  "id": "fases",
+  "titulo": "Fases do turno",
+  "blocos": [
+   {
+    "fonte": "MAN §12; ENC §7",
+    "texto": "1. Compra (comprar 1 carta; sem carta para comprar = derrota). 2. Preparação (invocar personagens, equipar, ativar runas/campos/rituais, posicionar armadilhas). 3. Batalha (declarar ataques; comparar P x R). 4. Encerramento (efeitos de fim de turno; passa a vez)."
+   },
+   {
+    "fonte": "BIB Manual §4",
+    "texto": "1. Preparação (compra 1 carta, ganha 1 energia). 2. Invocação (1 personagem, 1 item). 3. Ação (habilidades, ataques, clã ou campo). 4. Reação (o oponente pode ativar maldições/runas/interrupções viradas para baixo). 5. Final (descartar até 6 cartas na mão; passa a vez)."
+   }
+  ],
+  "divergencia": "fases"
+ },
+ {
+  "id": "batalha",
+  "titulo": "Batalha e dano",
+  "blocos": [
+   {
+    "fonte": "MAN §8 e §11",
+    "texto": "P do atacante > R do defensor: o defensor é destruído e o oponente sofre a diferença (P − R) como dano. P < R: ataque bloqueado, sem dano. P = R: ambos são destruídos. Sem defensores: dano direto igual ao P total do atacante. Com personagens no campo inimigo, deve-se atacar os personagens antes do ataque direto."
+   },
+   {
+    "fonte": "BIB Manual §5",
+    "texto": "Se o Poder ≥ Resistência do inimigo, ele é destruído. PE só é reduzido com ataques diretos (quando o oponente não tem personagem ativo). Dano direto = Poder total do atacante."
+   }
+  ],
+  "divergencia": "dano"
+ },
+ {
+  "id": "efeitos",
+  "titulo": "Efeitos e habilidades",
+  "blocos": [
+   {
+    "fonte": "MAN §14",
+    "texto": "Efeito Ativado (o jogador escolhe quando ativar e paga o custo), Efeito Contínuo (ativo enquanto a carta estiver em campo) e Efeito de Resposta (ativado em reação, inclusive no turno do oponente). Equipamentos fortalecem personagens; se destruídos, os bônus desaparecem. Campos afetam todos ou só personagens de certa Aura."
+   },
+   {
+    "fonte": "BIB Tipos de Carta",
+    "texto": "1 habilidade por turno por personagem; cada personagem pode ter 1 item; apenas 1 carta de Clã ativa por jogador; somente 1 Campo ativo por vez para todos; Maldições/Runas/Interrupções devem estar viradas para baixo para serem ativadas no turno do oponente."
+   }
+  ]
+ },
+ {
+  "id": "evolucoes",
+  "titulo": "Evoluções e pré-requisitos",
+  "blocos": [
+   {
+    "fonte": "BIB §5",
+    "texto": "Alguns personagens só podem ser jogados se outros já estiverem em campo (ex.: Zero só pode usar Origami Frenesi se já ativou Origami antes). Personagens com formas evoluídas exigem pré-condições."
+   },
+   {
+    "fonte": "ENC §13",
+    "texto": "Sacrifício de Personagem para Evolução; combo entre Origami + Aura para desbloquear técnicas."
+   },
+   {
+    "fonte": "BIB Playtest",
+    "texto": "Exemplo: Zero sacrifica a Forma Inicial para invocar Zero – Origami Ativado; depois sacrifica para invocar Zero – Origami Frenesi."
+   }
+  ]
+ },
+ {
+  "id": "sacrificios",
+  "titulo": "Sacrifícios",
+  "blocos": [
+   {
+    "fonte": "BIB §5",
+    "texto": "Habilidades únicas precisam ser ativadas com sacrifício (ex.: destruir uma carta para liberar a energia). Personagens lendários exigem sacrifícios (descartar outra carta ou item)."
+   },
+   {
+    "fonte": "BIB Guia HQ x TCG §4",
+    "texto": "Usar uma habilidade de categoria \"Proibida\" exige que você perca PE ou destrua cartas suas."
+   }
+  ]
+ },
+ {
+  "id": "vitoria",
+  "titulo": "Condições de vitória",
+  "blocos": [
+   {
+    "fonte": "BIB Condições de Vitória",
+    "texto": "1. Quebra da Alma: começa com 20 PE; chegar a 0 PE perde. 2. Selo do Destino: carta de clã lendário ativa + personagem Sagrado em campo por 3 turnos consecutivos = vitória instantânea. 3. Exaustão do Grimório. 4. Quebra de Contrato: quebrar condição obrigatória de uma carta = derrota por autoaniquilação."
+   },
+   {
+    "fonte": "MAN §17",
+    "texto": "Reduzir os PV a 0; oponente sem cartas na Fase de Compra; condição especial de carta rara (ex.: Ritutarica da Luz Negra: controlar 3 rituais sagrados Vanberk e ativar sem interrupções sela o campo e vence após 2 turnos sem sofrer dano); desistência."
+   }
+  ],
+  "divergencia": "ritutarica"
+ },
+ {
+  "id": "modos",
+  "titulo": "Modos de jogo",
+  "blocos": [
+   {
+    "fonte": "MAN §18; ENC §8; ANX §5",
+    "texto": "Clássico: 8000 pontos, 5 cartas iniciais. Rápido: 4000 pontos, 4 cartas, deck até 30, sem Fase de Encerramento obrigatória, Rituais/Runas da mão 1 vez por partida. Duelo Épico: 10000 pontos, 7 cartas, deck até 50, dois campos diferentes por partida, UL com custo reduzido, efeitos épicos após 15 turnos. Arena de Clãs: apenas um clã; campos do clã +1 turno; invocar carta de outro clã = −2000 pontos."
+   },
+   {
+    "fonte": "DOS §6",
+    "texto": "Modo alternativo testado: Tormenta dos Clãs (decks híbridos)."
+   }
+  ],
+  "divergencia": "pv"
+ },
+ {
+  "id": "campeonato",
+  "titulo": "Campeonatos",
+  "blocos": [
+   {
+    "fonte": "MAN Resumo Final",
+    "texto": "Decks registrados conforme a Bíblia Oficial; partidas 1x1, melhor de 3 nas finais; tempo máximo de 30 minutos no modo clássico; NFTs e troféus conforme regulamento de cada evento."
+   },
+   {
+    "fonte": "BIB Condições",
+    "texto": "Duração média: 20 a 35 minutos, 2 a 4 rodadas completas. Partidas competitivas podem usar melhor de 3."
+   }
+  ]
+ },
+ {
+  "id": "exemplos",
+  "titulo": "Exemplos de partidas",
+  "blocos": [
+   {
+    "fonte": "MAN §15",
+    "texto": "Sariel Koani — Lâmina Sombria (P3/R3) x Kael Koani — Capitão Tático (P4/R4): Sariel ataca e falha (3 < 4); Kael ataca e destrói Sariel, causando 1 ponto de dano (8000 → 7999)."
+   },
+   {
+    "fonte": "BIB Playtest Narrativo",
+    "texto": "Zero Fozag x Kael Koani na antiga Ordem dos Sicários: Zero evolui de Forma Inicial para Origami Ativado e Origami Frenesi, usa Lâmina Retalhadora e finaliza com Contrato Incompleto. Vencedor: Zero Fozag. (O placar final registrado — Zero 14 PE — não fecha com a contagem do próprio texto: pendente de revisão.)"
+   },
+   {
+    "fonte": "BIB Manual §8",
+    "texto": "Turno resumido: compra uma carta; invoca Aryk Onsep; usa \"Sombras Rápidas\"; equipa a Katar Moldada; ataca personagem inimigo; passa o turno."
+   }
+  ]
+ }
+]

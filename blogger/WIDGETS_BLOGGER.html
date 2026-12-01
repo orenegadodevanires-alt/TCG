@@ -1,0 +1,45 @@
+<!--
+  WIDGETS PARA O BLOGGER — Databook Confronto dos Clãs
+  =====================================================
+  Antes de usar, troque SEU-USUARIO pelo seu usuário do GitHub (e o nome do repositório,
+  se não for "databook-tcg"). O endereço final fica:
+      https://SEU-USUARIO.github.io/databook-tcg/
+
+  Como colar no Blogger:
+    • Numa POSTAGEM ou PÁGINA: Editar > ícone "<>" (Visualização HTML) > cole o bloco > Atualizar.
+    • Na barra lateral: Layout > Adicionar um gadget > "HTML/JavaScript" > cole o bloco > Salvar.
+  O conteúdo roda dentro de um iframe: o tema do Blogger não quebra o visual do Databook
+  e o Databook não interfere no blog.
+-->
+
+
+<!-- ============ 1) DATABOOK COMPLETO (para uma Página do Blogger) ============ -->
+<div style="position:relative;width:100%;max-width:1320px;margin:0 auto;">
+  <iframe src="https://SEU-USUARIO.github.io/databook-tcg/?embed=1"
+          title="Databook Confronto dos Clãs — TCG O Renegado de Vanires"
+          style="width:100%;height:1400px;border:0;border-radius:12px;background:#0d0a07;"
+          loading="lazy" allow="fullscreen"></iframe>
+  <p style="text-align:center;font-size:13px;margin:6px 0;">
+    <a href="https://SEU-USUARIO.github.io/databook-tcg/" target="_blank" rel="noopener">Abrir o Databook em tela cheia</a>
+  </p>
+</div>
+
+
+<!-- ============ 2) CARTA EM DESTAQUE (barra lateral ou dentro de postagens) ============ -->
+<!-- Mostra uma carta viva (anima e gira com o mouse). Sem parâmetros: carta rara aleatória.
+     Parâmetros opcionais no endereço:
+       ?carta=zr-001       carta específica (ID mostrado na URL da ficha da carta)
+       ?raridade=UL        sorteia entre Ultra Lendárias
+       ?deck=kael          sorteia de um deck (zero, blade, aryk, sariel, kael, liam, john)
+       &fundo=1            fundo escuro (use se o tema do blog for claro)            -->
+<iframe src="https://SEU-USUARIO.github.io/databook-tcg/widget.html?fundo=1"
+        title="Carta em destaque — Confronto dos Clãs"
+        style="width:100%;max-width:360px;height:640px;border:0;display:block;margin:0 auto;"
+        loading="lazy"></iframe>
+
+
+<!-- ============ 3) UMA CARTA ESPECÍFICA DENTRO DE UMA POSTAGEM ============ -->
+<iframe src="https://SEU-USUARIO.github.io/databook-tcg/widget.html?carta=zr-ul01&fundo=1"
+        title="Zero Minaga — Carta Ultra Lendária"
+        style="width:100%;max-width:360px;height:640px;border:0;display:block;margin:0 auto;"
+        loading="lazy"></iframe>

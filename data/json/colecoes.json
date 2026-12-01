@@ -1,0 +1,94 @@
+[
+ {
+  "id": "fase1",
+  "nome": "Fase 1 — Decks dos Protagonistas",
+  "status": "Em desenvolvimento — artes-protótipo existentes; cartas oficiais geradas neste Databook",
+  "fonte": "BIB Fases; ANX §6",
+  "itens": [
+   "Zero Fozag — Origami Frenesi",
+   "Blade Fozag — Dupla Katana",
+   "Aryk Onsep — Katar Verde",
+   "Sariel Koani — Camuflagem Sombria",
+   "Kael Koani — Capitão Tático",
+   "John Vanberk — Guardião Celestial",
+   "Liam Vanires — Paladino Real"
+  ],
+  "media": "32 cartas por deck (estimativa da Bíblia)",
+  "obs": "A Bíblia lista 6 decks na Fase 1 (sem John Vanberk); o Anexo Técnico e a Enciclopédia listam 7."
+ },
+ {
+  "id": "fase2",
+  "nome": "Fase 2 — Decks dos Clãs",
+  "status": "Em desenvolvimento — decks criados por proposta aprovada pelo criador: Clã Minaga, Clã Aron; demais clãs planejados",
+  "fonte": "BIB Fases; ENC §10",
+  "itens": [
+   "Clã Fozag – Legado do Mimetismo",
+   "Clã Koani – Artes Proibidas e Trevas",
+   "Clã Onsep – Espiões, Runas e Portais",
+   "Clã Minaga – Frenesi e Selamento Celestial",
+   "Clã Vanberk – Clero, Selo e Magia Divina",
+   "Clã Aron – Armamentos Sobrenaturais / Forja"
+  ],
+  "media": "35 cartas por deck (estimativa)"
+ },
+ {
+  "id": "fase3",
+  "nome": "Fase 3 — Decks de Vilões e Bosses",
+  "status": "Planejado — não lançado",
+  "fonte": "BIB Fases; ENC §11",
+  "itens": [
+   "Necromante – Contrato de Almas / Reanimação",
+   "Sicário Goraka – Caos / Espadas Condenadas",
+   "Draven Boamek – Força Bruta + Infantaria Blindada",
+   "Caelthas – Corrupção Espiritual / O Olho do Caos",
+   "Lord das Trevas – Fim do Mundo / Destruição de Reinos"
+  ],
+  "media": "34 cartas por deck (estimativa)"
+ },
+ {
+  "id": "fase4",
+  "nome": "Fase 4 — Expansões Temáticas",
+  "status": "Futuro — não lançado",
+  "fonte": "BIB Fases; ANX §6",
+  "itens": [
+   "Missão das Ruínas Minaga (Expansão do Portal Dracônico)",
+   "Vanires em Guerra (PvP e batalhas 2v2)",
+   "A Lenda da Lança do Destino (Deck Lendário)"
+  ],
+  "media": "40 cartas por expansão (estimativa)"
+ },
+ {
+  "id": "exp-onsep",
+  "nome": "Expansão Onsep — Drakar, Lys e Kaisen",
+  "status": "Cartas com arte-protótipo",
+  "fonte": "BIB checklist Onsep",
+  "itens": [
+   "EXO-001 Drakar Onsep",
+   "LO-001 a LO-003 Lys Onsep",
+   "KO-001 a KO-003 Kaisen Onsep"
+  ]
+ },
+ {
+  "id": "exp-linhagem",
+  "nome": "Expansão Linhagem Real (Cartas EX)",
+  "status": "Parcial — EX001, EX002 e EX003 com arte-protótipo; EX004 sem arte",
+  "fonte": "BIB checklist Deck 06",
+  "itens": [
+   "ZL-EX001 a ZL-EX004"
+  ]
+ },
+ {
+  "id": "ul",
+  "nome": "Ultra Lendárias e Exclusivas",
+  "status": "Documentadas",
+  "fonte": "BIB; ANX §9",
+  "itens": [
+   "ZR-UL01 Zero Minaga",
+   "ZR-UL02 Mortharyn",
+   "ZR-UL03 Zero Minaga & Mortharyn (sem arte)",
+   "SK-032 Sariel – Trevas Absolutas",
+   "RK-001 Rokan Koani",
+   "ZR-LEG01 Zero Fozag Criança (sem arte)"
+  ]
+ }
+]
