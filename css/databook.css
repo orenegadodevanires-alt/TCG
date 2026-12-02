@@ -453,3 +453,16 @@ body:not(.dl-jogando) .dl-toast.on-toast { display: block; }
 .on-legal { max-width: 820px; margin: 0 auto; }
 .on-legal h2 { font-size: 1.15rem; margin-top: 1.2em; }
 .on-stats { margin: 10px 0; }
+.on-abas { margin: 12px 0; }
+.on-filtros { margin: 8px 0; }
+.on-avulsas { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 12px 0; }
+.on-av { display: flex; flex-direction: column; gap: 6px; padding: 8px; background: var(--painel); border: 1px solid var(--linha); border-radius: var(--raio); }
+.on-av-img { position: relative; display: block; }
+.on-av-img img { width: 100%; border-radius: 8px; display: block; }
+.on-av-txt { display: grid; gap: 4px; font-size: .9rem; line-height: 1.2; }
+.on-av-txt .chip { justify-self: start; font-size: .72rem; }
+.on-av .on-preco { font-size: 1.15rem; margin: 0; }
+.on-av .btn { margin-top: auto; }
+.on-ficha-loja { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; justify-content: center; margin-top: 10px; }
+.on-ficha-loja span { color: var(--texto2); }
+.on-ficha-loja .on-preco { margin: 0; }

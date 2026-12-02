@@ -244,28 +244,83 @@
   }, { login: 'Entre para ver as cartas da sua conta.' }));
 
   // ------------------------------------------------------------------ LOJA
-  U.rota(/^\/loja$/, pagina(async (main) => {
+  U.rota(/^\/loja$/, pagina(async (main, _p, query) => {
     const { data: prods, error } = await sb.from('produtos').select('*').eq('ativo', true).order('ordem');
     if (error) throw error;
     let pedidos = [];
     if (sessao) { const r = await sb.from('pedidos').select('id, produto_id, valor_centavos, status, criado_em').order('criado_em', { ascending: false }).limit(10); pedidos = r.data || []; }
     const STATUS = { pendente: 'Aguardando pagamento', pago: 'Pago', cancelado: 'Cancelado', expirado: 'Expirado' };
-    main.innerHTML = `${cabecalho('Loja', 'Pagamento por Pix. As cartas entram na sua conta assim que o pagamento é confirmado. Conteúdo fixo: você sabe exatamente o que recebe.')}
-      ${(prods || []).length ? `<div class="on-loja">${prods.map((p) => `<article class="painel on-prod">
+    const decks = prods.filter((p) => p.tipo !== 'carta');
+    const avulsas = prods.filter((p) => p.tipo === 'carta' && (p.cartas || []).length === 1).map((p) => ({ p, id: p.cartas[0], c: carta(p.cartas[0]) }));
+    const RAR = { UL: 'Ultra Lendária', U: 'Única', UR: 'Ultra Rara', SR: 'Super Rara', R: 'Rara', C: 'Comum' };
+    const f = { aba: query.aba === 'decks' ? 'decks' : (query.aba === 'cartas' || !decks.length ? 'cartas' : 'decks'), q: query.q || '', rar: query.rar || '', cla: query.cla || '', ord: query.ord || 'preco-desc', n: 60 };
+    const col = sessao ? await minhaColecao().catch(() => ({})) : {};
+    const filtrar = () => {
+      const lista = avulsas.filter(({ c, p }) => {
+        if (f.rar && (c.raridade || '-') !== f.rar) return false;
+        if (f.cla && c.cla !== f.cla) return false;
+        if (f.q && !U.norm(p.nome + ' ' + (c.codigo || '')).includes(U.norm(f.q))) return false;
+        return true;
+      });
+      const ord = { 'preco-desc': (a, b) => b.p.preco_centavos - a.p.preco_centavos, 'preco-asc': (a, b) => a.p.preco_centavos - b.p.preco_centavos, nome: (a, b) => a.p.nome.localeCompare(b.p.nome, 'pt-BR') }[f.ord];
+      return ord ? lista.sort(ord) : lista;
+    };
+    const desenhar = () => {
+      U.setQuery({ aba: f.aba, q: f.q, rar: f.rar, cla: f.cla, ord: f.ord === 'preco-desc' ? '' : f.ord });
+      const lista = f.aba === 'cartas' ? filtrar() : [];
+      main.innerHTML = `${cabecalho('Loja', 'Pagamento por Pix. As cartas entram na sua conta assim que o pagamento é confirmado. Conteúdo fixo: você sabe exatamente o que recebe.')}
+      <div class="chips on-abas" role="tablist">
+        <button type="button" class="btn ${f.aba === 'cartas' ? '' : 'sec'}" data-aba="cartas">🂠 Cartas avulsas (${avulsas.length})</button>
+        ${decks.length ? `<button type="button" class="btn ${f.aba === 'decks' ? '' : 'sec'}" data-aba="decks">📦 Decks (${decks.length})</button>` : ''}
+      </div>
+      ${f.aba === 'decks' ? `<div class="on-loja">${decks.map((p) => `<article class="painel on-prod">
         ${p.imagem ? `<img src="${esc(p.imagem)}" alt="" loading="lazy">` : ''}
         <h3>${esc(p.nome)}</h3><p>${esc(p.descricao || '')}</p>
         <details><summary>Ver as ${(p.cartas || []).length} cartas</summary><ul class="dl-lista">${Object.entries((p.cartas || []).reduce((a, id) => { a[id] = (a[id] || 0) + 1; return a; }, {})).map(([id, n]) => `<li><span>${n}×</span> ${U.L.carta(id)}</li>`).join('')}</ul></details>
         <p class="on-preco">${reais(p.preco_centavos)}</p>
-        <button class="btn dl-grande" type="button" data-comprar="${esc(p.id)}">Comprar com Pix</button></article>`).join('')}</div>`
-        : '<section class="painel"><p>Nenhum produto à venda no momento.</p></section>'}
+        <button class="btn dl-grande" type="button" data-comprar="${esc(p.id)}">Comprar com Pix</button></article>`).join('')}</div>` : `
+      <div class="filtros dl-filtros on-filtros">
+        <input type="search" id="lq" placeholder="Buscar carta…" value="${esc(f.q)}">
+        <select id="lrar"><option value="">Todas as raridades</option>${Object.entries(RAR).map(([k, v]) => `<option value="${k}" ${f.rar === k ? 'selected' : ''}>${v}</option>`).join('')}<option value="-" ${f.rar === '-' ? 'selected' : ''}>Sem raridade</option></select>
+        <select id="lcla"><option value="">Todos os clãs</option>${DB.D.clas.map((c) => `<option value="${c.id}" ${f.cla === c.id ? 'selected' : ''}>${esc(c.nome)}</option>`).join('')}</select>
+        <select id="lord"><option value="preco-desc" ${f.ord === 'preco-desc' ? 'selected' : ''}>Maior preço</option><option value="preco-asc" ${f.ord === 'preco-asc' ? 'selected' : ''}>Menor preço</option><option value="nome" ${f.ord === 'nome' ? 'selected' : ''}>Nome</option></select>
+      </div>
+      <p class="mini">${lista.length} cartas. O preço segue a raridade e a força da carta no jogo.</p>
+      <div class="on-avulsas">${lista.slice(0, f.n).map(({ p, id, c }) => `<article class="on-av">
+        <a href="#/carta/${esc(id)}" class="on-av-img"><img src="${esc(p.imagem || thumb(id))}" alt="" loading="lazy">${col[id] ? `<span class="dl-qtd" title="Você tem">${col[id]}</span>` : ''}</a>
+        <div class="on-av-txt"><b>${esc(p.nome)}</b><span class="chip">${esc(RAR[c.raridade] || 'Sem raridade')}</span></div>
+        <p class="on-preco">${reais(p.preco_centavos)}</p>
+        <button class="btn" type="button" data-comprar="${esc(p.id)}">Comprar</button></article>`).join('') || '<p class="muted">Nenhuma carta com esses filtros.</p>'}</div>
+      ${lista.length > f.n ? `<p style="text-align:center"><button class="btn sec" type="button" id="lmais">Mostrar mais (${lista.length - f.n})</button></p>` : ''}`}
       ${pedidos.length ? `<section class="painel"><h2>Meus pedidos</h2><table class="tabela"><thead><tr><th>Data</th><th>Produto</th><th>Valor</th><th>Situação</th></tr></thead><tbody>
-        ${pedidos.map((x) => `<tr><td>${new Date(x.criado_em).toLocaleString('pt-BR')}</td><td>${esc(((prods || []).find((p) => p.id === x.produto_id) || {}).nome || x.produto_id)}</td><td>${reais(x.valor_centavos)}</td><td>${x.status === 'pago' ? '<span class="chip ok">Pago</span>' : esc(STATUS[x.status] || x.status)}</td></tr>`).join('')}</tbody></table></section>` : ''}
+        ${pedidos.map((x) => `<tr><td>${new Date(x.criado_em).toLocaleString('pt-BR')}</td><td>${esc((prods.find((p) => p.id === x.produto_id) || {}).nome || x.produto_id)}</td><td>${reais(x.valor_centavos)}</td><td>${x.status === 'pago' ? '<span class="chip ok">Pago</span>' : esc(STATUS[x.status] || x.status)}</td></tr>`).join('')}</tbody></table></section>` : ''}
       <p class="mini">Compras por menores de 18 anos precisam da autorização do responsável. Direito de arrependimento: veja os <a href="#/termos">Termos de Uso</a>.</p>`;
-    $$('[data-comprar]', main).forEach((b) => b.addEventListener('click', () => {
-      if (!sessao) { location.hash = '#/conta?volta=' + encodeURIComponent('/loja'); return; }
-      comprar(prods.find((p) => p.id === b.dataset.comprar), b);
-    }));
+      $$('[data-aba]', main).forEach((b) => b.addEventListener('click', () => { f.aba = b.dataset.aba; f.n = 60; desenhar(); }));
+      const mudar = (sel, k, foco) => { const el = $(sel, main); el && el.addEventListener('input', () => { f[k] = el.value; f.n = 60; desenhar(); if (foco) { const n = $(sel, main); n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }); };
+      mudar('#lq', 'q', true); mudar('#lrar', 'rar'); mudar('#lcla', 'cla'); mudar('#lord', 'ord');
+      const mais = $('#lmais', main); mais && mais.addEventListener('click', () => { f.n += 60; desenhar(); });
+      $$('[data-comprar]', main).forEach((b) => b.addEventListener('click', () => {
+        if (!sessao) { location.hash = '#/conta?volta=' + encodeURIComponent('/loja'); return; }
+        comprar(prods.find((p) => p.id === b.dataset.comprar), b);
+      }));
+    };
+    desenhar();
   }));
+
+  // preço e botão de compra na ficha de cada carta (#/carta/<id>)
+  async function precoNaFicha(slot, id) {
+    if (!CONFIGURADO || !slot) return;
+    try {
+      await cliente();
+      const { data: p } = await sb.from('produtos').select('*').eq('id', 'carta-' + id).eq('ativo', true).maybeSingle();
+      if (!p || !slot.isConnected) return;
+      slot.innerHTML = `<div class="painel on-ficha-loja"><span>Na loja oficial</span><b class="on-preco">${reais(p.preco_centavos)}</b><button class="btn" type="button" id="fichaComprar">Comprar com Pix</button></div>`;
+      $('#fichaComprar', slot).addEventListener('click', (e) => {
+        if (!sessao) { location.hash = '#/conta?volta=' + encodeURIComponent('/carta/' + id); return; }
+        comprar(p, e.currentTarget);
+      });
+    } catch (e) { /* loja indisponível: a ficha continua normal */ }
+  }
 
   async function comprar(prod, botao) {
     botao.disabled = true; const txt = botao.textContent; botao.textContent = 'Gerando Pix…';
@@ -501,5 +556,5 @@
       <p><a href="#/termos">Termos de Uso</a></p></section>`;
   });
 
-  window.Online = { CONFIGURADO, cliente, chamar, sessao: () => sessao };
+  window.Online = { CONFIGURADO, cliente, chamar, sessao: () => sessao, precoNaFicha };
 })();

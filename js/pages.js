@@ -187,6 +187,7 @@
         <label class="btn sec">Tenho <input class="check" id="qtd" type="number" min="0" max="99" value="${Store.qtd(c.id)}" style="width:52px;background:transparent;border:0"></label>
         ${pos < lista.length - 1 ? `<a class="btn sec" href="#/carta/${lista[pos + 1].id}">${esc(lista[pos + 1].codigo)} ›</a>` : ''}</p>
         ${ar.full ? `<p class="c3-ctrl"><a class="btn sec" href="${esc(ar.full)}" target="_blank" rel="noopener">Imagem estática (tamanho completo)</a></p>` : ''}
+        <div id="lojaCarta"></div>
       </div><div>
         <div class="painel">${resumoCarta(c)}</div>
         <div class="painel"><h3>Dados de catálogo</h3><dl class="atributos">
@@ -213,6 +214,7 @@
     $('#slot').append(el, window.Card3D.controles(el));
     $('#fav').addEventListener('click', (e) => { Store.toggleFav(c.id); e.target.textContent = Store.temFav(c.id) ? '★ Favorita' : '☆ Favoritar'; });
     $('#qtd').addEventListener('change', (e) => Store.setQtd(c.id, +e.target.value));
+    if (window.Online && window.Online.precoNaFicha) window.Online.precoNaFicha($('#lojaCarta'), c.id);
   });
 
   // ======================= PERSONAGENS =======================
