@@ -5,7 +5,7 @@
    NUNCA coloque aqui a "service_role" / "secret key" nem o token do Mercado Pago.
    Com url vazia, o site funciona normalmente e as páginas online mostram "em breve". */
 window.ONLINE = {
-  url: '',
-  chave: '',
+  url: 'https://wntwyslxbosokhrhblgt.supabase.co',
+  chave: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndudHd5c2x4Ym9zb2tocmhibGd0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxNjYzMjUsImV4cCI6MjExMTc0MjMyNX0.AZk-1YLKExZTGTJSoZ47lTTbv_UKyeYBoo38WJy-a9Q',
   contato: '', // opcional: e-mail ou página oficial de atendimento, mostrado nos Termos e na Privacidade
 };
