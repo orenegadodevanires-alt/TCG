@@ -334,12 +334,12 @@
     "cartas": [
      "zr-leg01"
     ],
-    "status": "sem arte"
+    "status": "confere"
    }
   ],
   "extras": [],
   "total_cartas": 37,
-  "com_arte": 34,
+  "com_arte": 35,
   "curva": {
    "R": 15,
    "SR": 12,

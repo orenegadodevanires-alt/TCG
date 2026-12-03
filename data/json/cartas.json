@@ -2918,13 +2918,12 @@
    "categoria": "Exclusiva Raríssima (Edição Limitada)",
    "similaridade": 1.0
   },
-  "status": [
-   "sem-arte"
-  ],
-  "pendente": true,
+  "status": [],
+  "pendente": false,
   "ordem": 33,
   "obs": [
-   "Carta sem arte-protótipo; dados retirados de BIB — checklist Deck 1."
+   "Carta sem arte-protótipo; dados retirados de BIB — checklist Deck 1.",
+   "Arte oficial enviada pelo criador."
   ],
   "efeito_fonte": "BIB — checklist Deck 1",
   "conflito_codigo": [],
@@ -2934,11 +2933,27 @@
    "moldura": "dourada",
    "icone": "elmo",
    "anim": null,
-   "fx": null,
+   "fx": {
+    "arquivo": "assets/cartas/anim/nuvem-negra.webp",
+    "n": 3,
+    "cw": 258,
+    "ch": 69,
+    "fps": 0.0,
+    "box": [
+     29.265,
+     89.565,
+     41.469,
+     14.871
+    ],
+    "pixel": true,
+    "filtro": null,
+    "blend": "screen"
+   },
    "full": "assets/cartas/full/zr-leg01.webp",
    "thumb": "assets/cartas/thumb/zr-leg01.webp",
    "tipo": [
-    "ilustração oficial do jogo (cutscene)"
+    "arte oficial enviada pelo criador",
+    "efeito animado oficial do jogo"
    ],
    "aura": "#ff7a1a"
   }

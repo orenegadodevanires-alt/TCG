@@ -117,7 +117,7 @@
     const cards = [
       ['#/pvp', '⚔', 'Jogar PvP', 'Enfrente outros jogadores no Free ou no Rankeado.'],
       ['#/minhas-cartas', '🂠', 'Minhas cartas', 'Sua coleção oficial, usada no PvP Rankeado.'],
-      ['#/loja', '🛒', 'Loja', 'Decks e cartas com pagamento por Pix.'],
+      ['#/loja', '🛒', 'Loja', 'Boosters, decks e cartas com pagamento por Pix.'],
       ['#/hall-da-fama', '👑', 'Hall da Fama', 'Ranking da temporada e campeões.'],
       ['#/conta', '👤', 'Minha conta', 'Entrar, criar conta, apelido e estatísticas.'],
     ];
@@ -248,12 +248,14 @@
     const { data: prods, error } = await sb.from('produtos').select('*').eq('ativo', true).order('ordem');
     if (error) throw error;
     let pedidos = [];
-    if (sessao) { const r = await sb.from('pedidos').select('id, produto_id, valor_centavos, status, criado_em').order('criado_em', { ascending: false }).limit(10); pedidos = r.data || []; }
+    if (sessao) { const r = await sb.from('pedidos').select('id, produto_id, valor_centavos, status, criado_em, cartas_recebidas').order('criado_em', { ascending: false }).limit(10); pedidos = r.data || []; }
     const STATUS = { pendente: 'Aguardando pagamento', pago: 'Pago', cancelado: 'Cancelado', expirado: 'Expirado' };
-    const decks = prods.filter((p) => p.tipo !== 'carta');
+    const boosters = prods.filter((p) => p.tipo === 'booster');
+    const decks = prods.filter((p) => p.tipo !== 'carta' && p.tipo !== 'booster');
     const avulsas = prods.filter((p) => p.tipo === 'carta' && (p.cartas || []).length === 1).map((p) => ({ p, id: p.cartas[0], c: carta(p.cartas[0]) }));
     const RAR = { UL: 'Ultra Lendária', U: 'Única', UR: 'Ultra Rara', SR: 'Super Rara', R: 'Rara', C: 'Comum' };
-    const f = { aba: query.aba === 'decks' ? 'decks' : (query.aba === 'cartas' || !decks.length ? 'cartas' : 'decks'), q: query.q || '', rar: query.rar || '', cla: query.cla || '', ord: query.ord || 'preco-desc', n: 60 };
+    const ABAS = ['boosters', 'decks', 'cartas'].filter((a) => a === 'cartas' || (a === 'boosters' ? boosters : decks).length);
+    const f = { aba: ABAS.includes(query.aba) ? query.aba : ABAS[0], q: query.q || '', rar: query.rar || '', cla: query.cla || '', ord: query.ord || 'preco-desc', n: 60 };
     const col = sessao ? await minhaColecao().catch(() => ({})) : {};
     const filtrar = () => {
       const lista = avulsas.filter(({ c, p }) => {
@@ -268,12 +270,20 @@
     const desenhar = () => {
       U.setQuery({ aba: f.aba, q: f.q, rar: f.rar, cla: f.cla, ord: f.ord === 'preco-desc' ? '' : f.ord });
       const lista = f.aba === 'cartas' ? filtrar() : [];
-      main.innerHTML = `${cabecalho('Loja', 'Pagamento por Pix. As cartas entram na sua conta assim que o pagamento é confirmado. Conteúdo fixo: você sabe exatamente o que recebe.')}
+      main.innerHTML = `${cabecalho('Loja', 'Pagamento por Pix. As cartas entram na sua conta assim que o pagamento é confirmado. Decks e cartas avulsas têm conteúdo fixo; os Boosters são sorteados, com as chances informadas antes da compra.')}
       <div class="chips on-abas" role="tablist">
-        <button type="button" class="btn ${f.aba === 'cartas' ? '' : 'sec'}" data-aba="cartas">🂠 Cartas avulsas (${avulsas.length})</button>
+        ${boosters.length ? `<button type="button" class="btn ${f.aba === 'boosters' ? '' : 'sec'}" data-aba="boosters">✨ Boosters (${boosters.length})</button>` : ''}
         ${decks.length ? `<button type="button" class="btn ${f.aba === 'decks' ? '' : 'sec'}" data-aba="decks">📦 Decks (${decks.length})</button>` : ''}
+        <button type="button" class="btn ${f.aba === 'cartas' ? '' : 'sec'}" data-aba="cartas">🂠 Cartas avulsas (${avulsas.length})</button>
       </div>
-      ${f.aba === 'decks' ? `<div class="on-loja">${decks.map((p) => `<article class="painel on-prod">
+      ${f.aba === 'boosters' ? `<div class="on-boosters">${boosters.map((p) => `<article class="painel on-booster ${p.id.includes('gold') ? 'gold' : ''}">
+        <img src="${esc(p.imagem)}" alt="Pacote ${esc(p.nome)}" loading="lazy">
+        <div class="on-booster-txt"><h3>${esc(p.nome)}</h3><p>${esc(p.descricao || '')}</p>
+        <p class="on-preco">${reais(p.preco_centavos)} <small>· 6 cartas</small></p>
+        <button class="btn dl-grande" type="button" data-comprar="${esc(p.id)}">Comprar com Pix</button>
+        ${tabelaChances(p, RAR)}</div></article>`).join('')}</div>
+        <p class="mini">Cada pacote é sorteado no servidor no momento em que o Pix é confirmado. Cartas que você já tem somam cópias na sua coleção.</p>`
+      : f.aba === 'decks' ? `<div class="on-loja">${decks.map((p) => `<article class="painel on-prod">
         ${p.imagem ? `<img src="${esc(p.imagem)}" alt="" loading="lazy">` : ''}
         <h3>${esc(p.nome)}</h3><p>${esc(p.descricao || '')}</p>
         <details><summary>Ver as ${(p.cartas || []).length} cartas</summary><ul class="dl-lista">${Object.entries((p.cartas || []).reduce((a, id) => { a[id] = (a[id] || 0) + 1; return a; }, {})).map(([id, n]) => `<li><span>${n}×</span> ${U.L.carta(id)}</li>`).join('')}</ul></details>
@@ -293,19 +303,92 @@
         <button class="btn" type="button" data-comprar="${esc(p.id)}">Comprar</button></article>`).join('') || '<p class="muted">Nenhuma carta com esses filtros.</p>'}</div>
       ${lista.length > f.n ? `<p style="text-align:center"><button class="btn sec" type="button" id="lmais">Mostrar mais (${lista.length - f.n})</button></p>` : ''}`}
       ${pedidos.length ? `<section class="painel"><h2>Meus pedidos</h2><table class="tabela"><thead><tr><th>Data</th><th>Produto</th><th>Valor</th><th>Situação</th></tr></thead><tbody>
-        ${pedidos.map((x) => `<tr><td>${new Date(x.criado_em).toLocaleString('pt-BR')}</td><td>${esc((prods.find((p) => p.id === x.produto_id) || {}).nome || x.produto_id)}</td><td>${reais(x.valor_centavos)}</td><td>${x.status === 'pago' ? '<span class="chip ok">Pago</span>' : esc(STATUS[x.status] || x.status)}</td></tr>`).join('')}</tbody></table></section>` : ''}
+        ${pedidos.map((x) => `<tr><td>${new Date(x.criado_em).toLocaleString('pt-BR')}</td><td>${esc((prods.find((p) => p.id === x.produto_id) || {}).nome || x.produto_id)}</td><td>${reais(x.valor_centavos)}</td><td>${x.status === 'pago' ? '<span class="chip ok">Pago</span>' : esc(STATUS[x.status] || x.status)}${x.status === 'pago' && (x.cartas_recebidas || []).length ? ` <button class="btn mini-btn" type="button" data-abrir="${esc(x.id)}">${abertos().includes(x.id) ? 'Ver cartas' : '✨ Abrir pacote'}</button>` : ''}</td></tr>`).join('')}</tbody></table></section>` : ''}
       <p class="mini">Compras por menores de 18 anos precisam da autorização do responsável. Direito de arrependimento: veja os <a href="#/termos">Termos de Uso</a>.</p>`;
       $$('[data-aba]', main).forEach((b) => b.addEventListener('click', () => { f.aba = b.dataset.aba; f.n = 60; desenhar(); }));
       const mudar = (sel, k, foco) => { const el = $(sel, main); el && el.addEventListener('input', () => { f[k] = el.value; f.n = 60; desenhar(); if (foco) { const n = $(sel, main); n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }); };
       mudar('#lq', 'q', true); mudar('#lrar', 'rar'); mudar('#lcla', 'cla'); mudar('#lord', 'ord');
       const mais = $('#lmais', main); mais && mais.addEventListener('click', () => { f.n += 60; desenhar(); });
       $$('[data-comprar]', main).forEach((b) => b.addEventListener('click', () => {
-        if (!sessao) { location.hash = '#/conta?volta=' + encodeURIComponent('/loja'); return; }
+        if (!sessao) { location.hash = '#/conta?volta=' + encodeURIComponent('/loja?aba=' + f.aba); return; }
         comprar(prods.find((p) => p.id === b.dataset.comprar), b);
+      }));
+      $$('[data-abrir]', main).forEach((b) => b.addEventListener('click', () => {
+        const x = pedidos.find((p) => p.id === b.dataset.abrir);
+        abrirBooster(prods.find((p) => p.id === x.produto_id) || { id: x.produto_id, nome: 'Booster' }, x.cartas_recebidas, x.id);
       }));
     };
     desenhar();
   }));
+
+  // ------------------------------------------------------------------ BOOSTERS
+  const ORDEM_RAR = { C: 0, R: 1, SR: 2, UR: 3, UL: 4, U: 5 };
+  const rarDe = (id) => (carta(id).raridade || 'C');
+  const KEY_ABERTOS = 'databook-tcg-boosters-abertos-v1';
+  const abertos = () => ler(KEY_ABERTOS, []);
+  const pct = (pb) => { const v = pb / 100; return (v >= 1 ? v.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) : v.toLocaleString('pt-BR', { maximumFractionDigits: 2 })) + '%'; };
+
+  // tabela de chances publicada para o jogador (vem das mesmas regras que o servidor usa no sorteio)
+  function tabelaChances(p, RAR) {
+    const slots = (p.regras && p.regras.slots) || [];
+    if (!slots.length) return '';
+    const rars = ['C', 'R', 'SR', 'UR', 'UL'].filter((r) => slots.some((s) => s[r]));
+    const grupos = [];
+    slots.forEach((s, i) => { const k = JSON.stringify(s); const g = grupos.find((x) => x.k === k); if (g) g.ate = i + 1; else grupos.push({ k, s, de: i + 1, ate: i + 1 }); });
+    let semUL = 1; slots.forEach((s) => { semUL *= 1 - (s.UL || 0) / 10000; });
+    const ul = 1 - semUL;
+    return `<details class="on-chances"><summary>Ver chances do pacote</summary>
+      <table class="tabela"><thead><tr><th>Carta</th>${rars.map((r) => `<th><span class="rar rar-${r}">${r}</span></th>`).join('')}</tr></thead><tbody>
+      ${grupos.map((g) => `<tr><td>${g.de === g.ate ? g.de + 'ª' : g.de + 'ª a ' + g.ate + 'ª'}</td>${rars.map((r) => `<td>${g.s[r] ? pct(g.s[r]) : '—'}</td>`).join('')}</tr>`).join('')}
+      </tbody></table>
+      <p class="mini">${rars.map((r) => `<b>${r}</b> ${esc(RAR[r] === 'Comum' ? 'Comum ou sem raridade' : RAR[r])}`).join(' · ')}.<br>
+      Chance de pelo menos 1 Ultra Lendária por pacote: <b>${pct(ul * 10000)}</b> (cerca de 1 a cada ${Math.round(1 / ul)} pacotes).</p></details>`;
+  }
+
+  // animação de abertura: pacote fechado → rasgando → aberto → cartas viradas, reveladas uma a uma
+  function abrirBooster(prod, cartas, pedidoId) {
+    const gold = /gold/.test(prod.id);
+    const pre = gold ? 'gold' : 'booster';
+    const quadros = gold ? ['fechado', 'rasgando', 'aberto'] : ['fechado', 'rasgando', 'aberto', 'cartas'];
+    quadros.forEach((q) => { const i = new Image(); i.src = `assets/boosters/${pre}-${q}.webp`; });
+    const lista = [...cartas].sort((a, b) => ORDEM_RAR[rarDe(a)] - ORDEM_RAR[rarDe(b)]); // a melhor por último
+    const jaAberto = abertos().includes(pedidoId);
+    U.abrirModal(`<div class="modal-caixa on-abrir ${gold ? 'gold' : ''}" role="dialog" aria-modal="true" aria-label="Abrir ${esc(prod.nome)}">
+      <button class="modal-fechar" type="button" aria-label="Fechar">×</button>
+      <h2>${esc(prod.nome)}</h2>
+      <div class="on-pacote" id="obPacote"><img id="obImg" src="assets/boosters/${pre}-fechado.webp" alt="Pacote fechado"><p class="on-dica">Toque no pacote para abrir</p></div>
+      <div class="on-revelar" id="obCartas" hidden>${lista.map((id, i) => `<button type="button" class="on-rv rar-${esc(rarDe(id))}" data-i="${i}" aria-label="Revelar carta ${i + 1}">
+        <span class="on-rv-in"><img class="on-rv-verso" src="assets/ui/verso.webp" alt=""><img class="on-rv-frente" src="${esc(thumb(id))}" alt="${esc(nome(id))}"></span>
+        <small><span class="rar rar-${esc(rarDe(id))}">${esc(rarDe(id))}</span> ${esc(nome(id))}</small></button>`).join('')}</div>
+      <p class="on-abrir-acoes" id="obAcoes" hidden><button class="btn sec" type="button" id="obTodas">Revelar todas</button> <a class="btn" href="#/minhas-cartas" id="obColecao" hidden>Ver minhas cartas</a></p>
+    </div>`, () => { U.navegar(); });
+    const pac = $('#obPacote'), img = $('#obImg'), box = $('#obCartas'), acoes = $('#obAcoes');
+    const marcar = () => { const a = abertos(); if (!a.includes(pedidoId)) gravar(KEY_ABERTOS, [pedidoId, ...a].slice(0, 200)); };
+    const revelar = (b) => {
+      if (b.classList.contains('virada')) return;
+      b.classList.add('virada');
+      const r = [...b.classList].find((c) => c.startsWith('rar-'));
+      if (r === 'rar-UL' || r === 'rar-UR') box.classList.add('brilho-' + r.slice(4));
+      if (!$$('.on-rv:not(.virada)', box).length) { $('#obTodas').hidden = true; $('#obColecao').hidden = false; marcar(); }
+    };
+    const mostrarCartas = () => {
+      pac.hidden = true; box.hidden = false; acoes.hidden = false;
+      $$('.on-rv', box).forEach((b, i) => { b.style.animationDelay = (i * 0.12) + 's'; b.addEventListener('click', () => revelar(b)); });
+      $('#obTodas').addEventListener('click', () => $$('.on-rv', box).forEach((b, i) => setTimeout(() => revelar(b), i * 260)));
+      if (jaAberto) $$('.on-rv', box).forEach(revelar);
+    };
+    if (jaAberto) { mostrarCartas(); return; }
+    const reduzir = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let aberto = false;
+    pac.addEventListener('click', async () => {
+      if (aberto) return; aberto = true;
+      $('.on-dica', pac).textContent = '';
+      const passo = (ms) => new Promise((ok) => setTimeout(ok, reduzir ? 0 : ms));
+      pac.classList.add('tremer'); await passo(550); pac.classList.remove('tremer');
+      for (const q of quadros.slice(1)) { img.src = `assets/boosters/${pre}-${q}.webp`; pac.classList.add('flash'); await passo(q === 'rasgando' ? 520 : 750); pac.classList.remove('flash'); }
+      mostrarCartas();
+    });
+  }
 
   // preço e botão de compra na ficha de cada carta (#/carta/<id>)
   async function precoNaFicha(slot, id) {
@@ -352,6 +435,14 @@
       try { st = (await chamar('pix', { acao: 'verificar', pedido: r.pedido })).status; } catch (e) { continue; }
       if (st === 'pago') {
         const c = $('#pixCorpo');
+        if (prod.tipo === 'booster') {
+          const { data: ped } = await sb.from('pedidos').select('cartas_recebidas').eq('id', r.pedido).maybeSingle();
+          if (c) c.innerHTML = `<p class="on-ok">✔ Pagamento confirmado!</p><p>Seu <b>${esc(prod.nome)}</b> chegou. As cartas já estão na sua conta.</p><p><button class="btn dl-grande" type="button" id="pixAbrir">✨ Abrir pacote</button></p>`;
+          const b = $('#pixAbrir');
+          if (b && ped && (ped.cartas_recebidas || []).length) b.addEventListener('click', () => { vivo = false; abrirBooster(prod, ped.cartas_recebidas, r.pedido); });
+          else if (b) b.outerHTML = '<a class="btn" href="#/loja?aba=boosters">Abrir em Meus pedidos</a>';
+          break;
+        }
         if (c) c.innerHTML = `<p class="on-ok">✔ Pagamento confirmado!</p><p>As cartas de <b>${esc(prod.nome)}</b> já estão na sua conta.</p><p><a class="btn" href="#/minhas-cartas">Ver minhas cartas</a></p>`;
         break;
       }
@@ -533,10 +624,10 @@
   // ------------------------------------------------------------------ TERMOS E PRIVACIDADE
   const contato = () => (CFG.contato ? `pelo contato oficial: <b>${esc(CFG.contato)}</b>` : 'pelos canais oficiais da Alien Gang Comics');
   U.rota(/^\/termos$/, (main) => {
-    main.innerHTML = `<section class="painel on-legal"><h1>Termos de Uso — Confronto dos Clãs Online</h1><p class="mini">Versão 1 · dezembro de 2026</p>
+    main.innerHTML = `<section class="painel on-legal"><h1>Termos de Uso — Confronto dos Clãs Online</h1><p class="mini">Versão 2 · dezembro de 2026 (inclui os Boosters)</p>
       <h2>1. O serviço</h2><p>O modo online do Confronto dos Clãs (TCG O Renegado de Vanires), da Alien Gang Comics, oferece conta de jogador, coleção digital de cartas, loja, partidas entre jogadores (PvP) e ranking. O Databook e o Duelo contra a IA continuam gratuitos e não exigem conta.</p>
       <h2>2. Conta</h2><p>Você precisa de um e-mail válido e é responsável pela sua senha. Menores de 18 anos só podem usar a loja com autorização e acompanhamento do responsável legal. Uma pessoa pode ter uma conta; contas usadas para trapaça podem ser suspensas.</p>
-      <h2>3. Cartas digitais</h2><p>As cartas da coleção online são uma licença de uso dentro do jogo, sem valor monetário, não transferível e não conversível em dinheiro. Elas não são as cartas físicas. Os produtos da loja têm conteúdo fixo, informado antes da compra (não há sorteio).</p>
+      <h2>3. Cartas digitais</h2><p>As cartas da coleção online são uma licença de uso dentro do jogo, sem valor monetário, não transferível e não conversível em dinheiro. Elas não são as cartas físicas. Decks e cartas avulsas têm conteúdo fixo, informado antes da compra. Os <b>Boosters</b> trazem 6 cartas sorteadas pelo servidor no momento da confirmação do pagamento; as chances de cada raridade, por posição da carta no pacote, ficam publicadas na loja antes da compra e são as mesmas usadas no sorteio. Cartas repetidas somam cópias na coleção.</p>
       <h2>4. Pagamentos</h2><p>Os pagamentos são feitos por Pix, processados pelo Mercado Pago. As cartas são liberadas após a confirmação do pagamento. Você pode desistir da compra em até 7 dias (art. 49 do Código de Defesa do Consumidor); nesse caso o valor é devolvido e as cartas compradas são retiradas da coleção. Pedidos de reembolso ou problemas com pagamento: ${contato()}.</p>
       <h2>5. PvP, ranking e recompensas</h2><p>O servidor confere todas as jogadas. É proibido usar programas, bugs ou combinação de resultados para ganhar vantagem; o resultado de partidas assim pode ser anulado e a conta, suspensa. O PvP Free não conta para o ranking. No fim de cada temporada, o ranking é registrado no Hall da Fama e as recompensas anunciadas são entregues na coleção dos jogadores premiados.</p>
       <h2>6. Conduta</h2><p>Apelidos ofensivos, discriminatórios ou que imitem outras pessoas podem ser trocados ou removidos.</p>
@@ -556,5 +647,5 @@
       <p><a href="#/termos">Termos de Uso</a></p></section>`;
   });
 
-  window.Online = { CONFIGURADO, cliente, chamar, sessao: () => sessao, precoNaFicha };
+  window.Online = { CONFIGURADO, cliente, chamar, sessao: () => sessao, precoNaFicha, abrirBooster };
 })();
