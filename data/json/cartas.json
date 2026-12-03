@@ -152,28 +152,12 @@
    "cena": "assets/cartas/cena/zr-002.webp",
    "moldura": "dourada",
    "icone": "elmo",
-   "anim": {
-    "arquivo": "assets/cartas/anim/z-idle.webp",
-    "n": 25,
-    "cw": 56,
-    "ch": 132,
-    "fps": 10.0,
-    "box": [
-     36.01,
-     16.395,
-     25.273,
-     79.876
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": null
-   },
+   "anim": null,
    "fx": null,
    "full": "assets/cartas/full/zr-002.webp",
    "thumb": "assets/cartas/thumb/zr-002.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "sprite animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ff7a1a"
   }
@@ -8324,28 +8308,12 @@
    "cena": "assets/cartas/cena/exo-001.webp",
    "moldura": "dourada",
    "icone": "elmo",
-   "anim": {
-    "arquivo": "assets/cartas/anim/drakar-idle.webp",
-    "n": 25,
-    "cw": 45,
-    "ch": 132,
-    "fps": 10.72,
-    "box": [
-     39.976,
-     16.4,
-     20.137,
-     79.2
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": null
-   },
+   "anim": null,
    "fx": null,
    "full": "assets/cartas/full/exo-001.webp",
    "thumb": "assets/cartas/thumb/exo-001.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "sprite animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#5dff5d"
   }
@@ -9415,7 +9383,7 @@
    "full": "assets/cartas/full/sk-006.webp",
    "thumb": "assets/cartas/thumb/sk-006.webp",
    "tipo": [
-    "arte do protótipo (reaproveitada, autorizada pelo criador)"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#b06bff"
   }
@@ -10689,7 +10657,7 @@
    "full": "assets/cartas/full/sk-020.webp",
    "thumb": "assets/cartas/thumb/sk-020.webp",
    "tipo": [
-    "arte do protótipo (reaproveitada, autorizada pelo criador)"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#b06bff"
   }
@@ -11657,7 +11625,7 @@
    "full": "assets/cartas/full/sk-032.webp",
    "thumb": "assets/cartas/thumb/sk-032.webp",
    "tipo": [
-    "arte do protótipo (reaproveitada, autorizada pelo criador)"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#b06bff"
   }
@@ -11897,28 +11865,12 @@
    "cena": "assets/cartas/cena/kk-001.webp",
    "moldura": "dourada",
    "icone": "elmo",
-   "anim": {
-    "arquivo": "assets/cartas/anim/kael-idle.webp",
-    "n": 25,
-    "cw": 55,
-    "ch": 124,
-    "fps": 10.72,
-    "box": [
-     37.507,
-     16.361,
-     26.225,
-     79.279
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": null
-   },
+   "anim": null,
    "fx": null,
    "full": "assets/cartas/full/kk-001.webp",
    "thumb": "assets/cartas/thumb/kk-001.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "sprite animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#9b5cff"
   }
@@ -11990,28 +11942,12 @@
    "cena": "assets/cartas/cena/kk-002.webp",
    "moldura": "dourada",
    "icone": "elmo",
-   "anim": {
-    "arquivo": "assets/cartas/anim/kael-block.webp",
-    "n": 25,
-    "cw": 72,
-    "ch": 125,
-    "fps": 10.72,
-    "box": [
-     32.214,
-     16.361,
-     34.331,
-     79.918
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": null
-   },
+   "anim": null,
    "fx": null,
    "full": "assets/cartas/full/kk-002.webp",
    "thumb": "assets/cartas/thumb/kk-002.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "sprite animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#9b5cff"
   }
@@ -14671,28 +14607,12 @@
    "cena": "assets/cartas/cena/zl-001.webp",
    "moldura": "dourada",
    "icone": "elmo",
-   "anim": {
-    "arquivo": "assets/cartas/anim/liam-idle.webp",
-    "n": 25,
-    "cw": 71,
-    "ch": 124,
-    "fps": 10.72,
-    "box": [
-     29.067,
-     16.361,
-     33.855,
-     79.279
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": null
-   },
+   "anim": null,
    "fx": null,
    "full": "assets/cartas/full/zl-001.webp",
    "thumb": "assets/cartas/thumb/zl-001.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "sprite animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ffd76a"
   }
@@ -17923,28 +17843,12 @@
    "cena": "assets/cartas/cena/jv-003.webp",
    "moldura": "dourada",
    "icone": "elmo",
-   "anim": {
-    "arquivo": "assets/cartas/anim/lamina-espada-tripla.webp",
-    "n": 25,
-    "cw": 224,
-    "ch": 200,
-    "fps": 10.72,
-    "box": [
-     24.544,
-     8.554,
-     74.441,
-     89.119
-    ],
-    "pixel": true,
-    "filtro": "grayscale(0.75) brightness(1.1)",
-    "blend": null
-   },
+   "anim": null,
    "fx": null,
    "full": "assets/cartas/full/jv-003.webp",
    "thumb": "assets/cartas/thumb/jv-003.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "sprite animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#fff0b0"
   }
@@ -18609,28 +18513,12 @@
    "cena": "assets/cartas/cena/jv-011.webp",
    "moldura": "dourada",
    "icone": "elmo",
-   "anim": {
-    "arquivo": "assets/cartas/anim/bento-idle.webp",
-    "n": 25,
-    "cw": 67,
-    "ch": 132,
-    "fps": 10.72,
-    "box": [
-     34.338,
-     16.4,
-     29.981,
-     79.2
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": null
-   },
+   "anim": null,
    "fx": null,
    "full": "assets/cartas/full/jv-011.webp",
    "thumb": "assets/cartas/thumb/jv-011.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "sprite animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#fff0b0"
   }
@@ -20834,28 +20722,12 @@
    "cena": "assets/cartas/cena/mn-009.webp",
    "moldura": "dourada",
    "icone": "elmo",
-   "anim": {
-    "arquivo": "assets/cartas/anim/recruta-lanca-estocada.webp",
-    "n": 25,
-    "cw": 318,
-    "ch": 143,
-    "fps": 10.72,
-    "box": [
-     8.014,
-     8.338,
-     156.894,
-     94.6
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": null
-   },
+   "anim": null,
    "fx": null,
    "full": "assets/cartas/full/mn-009.webp",
    "thumb": "assets/cartas/thumb/mn-009.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "sprite animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ffc23a"
   }
@@ -20904,28 +20776,12 @@
    "cena": "assets/cartas/cena/mn-010.webp",
    "moldura": "dourada",
    "icone": "elmo",
-   "anim": {
-    "arquivo": "assets/cartas/anim/escudeiro-block.webp",
-    "n": 25,
-    "cw": 65,
-    "ch": 133,
-    "fps": 10.72,
-    "box": [
-     41.99,
-     16.4,
-     29.086,
-     79.8
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": null
-   },
+   "anim": null,
    "fx": null,
    "full": "assets/cartas/full/mn-010.webp",
    "thumb": "assets/cartas/thumb/mn-010.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "sprite animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ffc23a"
   }
@@ -22821,28 +22677,12 @@
    "cena": "assets/cartas/cena/ar-009.webp",
    "moldura": "dourada",
    "icone": "elmo",
-   "anim": {
-    "arquivo": "assets/cartas/anim/bruto-machado-rapido.webp",
-    "n": 22,
-    "cw": 162,
-    "ch": 199,
-    "fps": 23.99,
-    "box": [
-     33.539,
-     8.56,
-     53.121,
-     87.495
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": null
-   },
+   "anim": null,
    "fx": null,
    "full": "assets/cartas/full/ar-009.webp",
    "thumb": "assets/cartas/thumb/ar-009.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "sprite animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ff8a2a"
   }
@@ -22891,28 +22731,12 @@
    "cena": "assets/cartas/cena/ar-010.webp",
    "moldura": "dourada",
    "icone": "elmo",
-   "anim": {
-    "arquivo": "assets/cartas/anim/cavaleiro-block.webp",
-    "n": 25,
-    "cw": 87,
-    "ch": 139,
-    "fps": 10.72,
-    "box": [
-     31.351,
-     16.426,
-     37.213,
-     79.721
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": null
-   },
+   "anim": null,
    "fx": null,
    "full": "assets/cartas/full/ar-010.webp",
    "thumb": "assets/cartas/thumb/ar-010.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "sprite animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ff8a2a"
   }
