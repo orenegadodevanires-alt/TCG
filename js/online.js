@@ -322,8 +322,6 @@
   }));
 
   // ------------------------------------------------------------------ BOOSTERS
-  const ORDEM_RAR = { C: 0, R: 1, SR: 2, UR: 3, UL: 4, U: 5 };
-  const rarDe = (id) => (carta(id).raridade || 'C');
   const KEY_ABERTOS = 'databook-tcg-boosters-abertos-v1';
   const abertos = () => ler(KEY_ABERTOS, []);
   const pct = (pb) => { const v = pb / 100; return (v >= 1 ? v.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) : v.toLocaleString('pt-BR', { maximumFractionDigits: 2 })) + '%'; };
@@ -345,51 +343,22 @@
       Chance de pelo menos 1 Ultra Lendária por pacote: <b>${pct(ul * 10000)}</b> (cerca de 1 a cada ${Math.round(1 / ul)} pacotes).</p></details>`;
   }
 
-  // animação de abertura: pacote fechado → rasgando → aberto → cartas viradas, reveladas uma a uma
-  function abrirBooster(prod, cartas, pedidoId) {
-    const gold = /gold/.test(prod.id);
-    const pre = gold ? 'gold' : 'booster';
-    const quadros = gold ? ['fechado', 'rasgando', 'aberto'] : ['fechado', 'rasgando', 'aberto', 'cartas'];
-    quadros.forEach((q) => { const i = new Image(); i.src = `assets/boosters/${pre}-${q}.webp`; });
-    const lista = [...cartas].sort((a, b) => ORDEM_RAR[rarDe(a)] - ORDEM_RAR[rarDe(b)]); // a melhor por último
+  // abertura animada (js/booster-abrir.js). "Nova" = a cópia deste pacote é a primeira dessa carta na coleção.
+  async function abrirBooster(prod, cartas, pedidoId) {
     const jaAberto = abertos().includes(pedidoId);
-    U.abrirModal(`<div class="modal-caixa on-abrir ${gold ? 'gold' : ''}" role="dialog" aria-modal="true" aria-label="Abrir ${esc(prod.nome)}">
-      <button class="modal-fechar" type="button" aria-label="Fechar">×</button>
-      <h2>${esc(prod.nome)}</h2>
-      <div class="on-pacote" id="obPacote"><img id="obImg" src="assets/boosters/${pre}-fechado.webp" alt="Pacote fechado"><p class="on-dica">Toque no pacote para abrir</p></div>
-      <div class="on-revelar" id="obCartas" hidden>${lista.map((id, i) => `<button type="button" class="on-rv rar-${esc(rarDe(id))}" data-i="${i}" aria-label="Revelar carta ${i + 1}">
-        <span class="on-rv-in"><img class="on-rv-verso" src="assets/ui/verso.webp" alt=""><img class="on-rv-frente" src="${esc(thumb(id))}" alt="${esc(nome(id))}"></span>
-        <small><span class="rar rar-${esc(rarDe(id))}">${esc(rarDe(id))}</span> ${esc(nome(id))}</small></button>`).join('')}</div>
-      <p class="on-abrir-acoes" id="obAcoes" hidden><button class="btn sec" type="button" id="obTodas">Revelar todas</button> <a class="btn" href="#/minhas-cartas" id="obColecao" hidden>Ver minhas cartas</a></p>
-    </div>`, () => { U.navegar(); });
-    const pac = $('#obPacote'), img = $('#obImg'), box = $('#obCartas'), acoes = $('#obAcoes');
-    const marcar = () => { const a = abertos(); if (!a.includes(pedidoId)) gravar(KEY_ABERTOS, [pedidoId, ...a].slice(0, 200)); };
-    const revelar = (b) => {
-      if (b.classList.contains('virada')) return;
-      b.classList.add('virada');
-      const r = [...b.classList].find((c) => c.startsWith('rar-'));
-      if (r === 'rar-UL' || r === 'rar-UR') box.classList.add('brilho-' + r.slice(4));
-      if (!$$('.on-rv:not(.virada)', box).length) { $('#obTodas').hidden = true; $('#obColecao').hidden = false; marcar(); }
-    };
-    const mostrarCartas = () => {
-      pac.hidden = true; box.hidden = false; acoes.hidden = false;
-      $$('.on-rv', box).forEach((b, i) => { b.style.animationDelay = (i * 0.12) + 's'; b.addEventListener('click', () => revelar(b)); });
-      $('#obTodas').addEventListener('click', () => $$('.on-rv', box).forEach((b, i) => setTimeout(() => revelar(b), i * 260)));
-      if (jaAberto) $$('.on-rv', box).forEach(revelar);
-    };
-    if (jaAberto) { mostrarCartas(); return; }
-    const reduzir = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let aberto = false;
-    pac.addEventListener('click', async () => {
-      if (aberto) return; aberto = true;
-      $('.on-dica', pac).textContent = '';
-      const passo = (ms) => new Promise((ok) => setTimeout(ok, reduzir ? 0 : ms));
-      pac.classList.add('tremer'); await passo(550); pac.classList.remove('tremer');
-      for (const q of quadros.slice(1)) { img.src = `assets/boosters/${pre}-${q}.webp`; pac.classList.add('flash'); await passo(q === 'rasgando' ? 520 : 750); pac.classList.remove('flash'); }
-      mostrarCartas();
-    });
+    let novas = [];
+    if (!jaAberto && sessao) {
+      try {
+        const col = await minhaColecao();
+        const vezes = cartas.reduce((a, id) => { a[id] = (a[id] || 0) + 1; return a; }, {});
+        novas = Object.keys(vezes).filter((id) => (col[id] || 0) <= vezes[id]);
+      } catch (e) { /* sem coleção: só não marca as novas */ }
+    }
+    const a = abertos(); if (!a.includes(pedidoId)) gravar(KEY_ABERTOS, [pedidoId, ...a].slice(0, 200));
+    const sair = () => { if (!$('#modal').hidden) U.fecharModal(); else U.navegar(); };
+    if (!window.BoosterFX) { aviso('Não foi possível carregar a abertura do pacote. As cartas já estão em Minhas cartas.', 'erro'); return; }
+    window.BoosterFX.abrir({ produto: prod, cartas, novas, jaAberto, onFechar: sair });
   }
-
   // preço e botão de compra na ficha de cada carta (#/carta/<id>)
   async function precoNaFicha(slot, id) {
     if (!CONFIGURADO || !slot) return;
