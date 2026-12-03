@@ -15010,28 +15010,12 @@
    "cena": "assets/cartas/cena/kk-027.webp",
    "moldura": "ciano",
    "icone": "escudo_espadas",
-   "anim": {
-    "arquivo": "assets/cartas/anim/kael-maos-abismo.webp",
-    "n": 25,
-    "cw": 200,
-    "ch": 177,
-    "fps": 10.72,
-    "box": [
-     3.992,
-     12.416,
-     87.055,
-     103.302
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": null
-   },
+   "anim": null,
    "fx": null,
    "full": "assets/cartas/full/kk-027.webp",
    "thumb": "assets/cartas/thumb/kk-027.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "sprite animado oficial do jogo (golpe)"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#9b5cff"
   }
@@ -15399,27 +15383,11 @@
    "moldura": "azul",
    "icone": "coroa_espinhos",
    "anim": null,
-   "fx": {
-    "arquivo": "assets/cartas/anim/nuvem-negra.webp",
-    "n": 3,
-    "cw": 258,
-    "ch": 69,
-    "fps": 0.0,
-    "box": [
-     27.192,
-     41.821,
-     45.616,
-     16.358
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": "screen"
-   },
+   "fx": null,
    "full": "assets/cartas/full/kk-031.webp",
    "thumb": "assets/cartas/thumb/kk-031.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "efeito animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#9b5cff"
   }
@@ -16796,27 +16764,11 @@
    "moldura": "azul",
    "icone": "coroa_espinhos",
    "anim": null,
-   "fx": {
-    "arquivo": "assets/cartas/anim/arcano-orbe.webp",
-    "n": 3,
-    "cw": 70,
-    "ch": 52,
-    "fps": 10.0,
-    "box": [
-     28.887,
-     28.971,
-     42.226,
-     42.059
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": "screen"
-   },
+   "fx": null,
    "full": "assets/cartas/full/zl-013.webp",
    "thumb": "assets/cartas/thumb/zl-013.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "efeito animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ffd76a"
   }
@@ -20619,27 +20571,11 @@
    "moldura": "azul",
    "icone": "coroa_espinhos",
    "anim": null,
-   "fx": {
-    "arquivo": "assets/cartas/anim/arcano-orbe.webp",
-    "n": 3,
-    "cw": 70,
-    "ch": 52,
-    "fps": 10.0,
-    "box": [
-     28.887,
-     28.971,
-     42.226,
-     42.059
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": "screen"
-   },
+   "fx": null,
    "full": "assets/cartas/full/jv-020.webp",
    "thumb": "assets/cartas/thumb/jv-020.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "efeito animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#fff0b0"
   }
