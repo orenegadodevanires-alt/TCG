@@ -5564,7 +5564,7 @@
    "full": "assets/cartas/full/ao-001.webp",
    "thumb": "assets/cartas/thumb/ao-001.webp",
    "tipo": [
-    "arte do protótipo (reaproveitada, autorizada pelo criador)"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#5dff5d"
   }
@@ -22500,28 +22500,12 @@
    "cena": "assets/cartas/cena/ar-012.webp",
    "moldura": "vermelha",
    "icone": "chama",
-   "anim": {
-    "arquivo": "assets/cartas/anim/gareth-machado-critico.webp",
-    "n": 25,
-    "cw": 285,
-    "ch": 295,
-    "fps": 10.72,
-    "box": [
-     22.933,
-     12.714,
-     60.836,
-     84.433
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": null
-   },
+   "anim": null,
    "fx": null,
    "full": "assets/cartas/full/ar-012.webp",
    "thumb": "assets/cartas/thumb/ar-012.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "sprite animado oficial do jogo (golpe)"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ff8a2a"
   }
@@ -22568,28 +22552,12 @@
    "cena": "assets/cartas/cena/ar-013.webp",
    "moldura": "vermelha",
    "icone": "chama",
-   "anim": {
-    "arquivo": "assets/cartas/anim/gareth-investida-furia.webp",
-    "n": 25,
-    "cw": 231,
-    "ch": 208,
-    "fps": 10.72,
-    "box": [
-     20.807,
-     12.601,
-     68.812,
-     83.078
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": null
-   },
+   "anim": null,
    "fx": null,
    "full": "assets/cartas/full/ar-013.webp",
    "thumb": "assets/cartas/thumb/ar-013.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "sprite animado oficial do jogo (golpe)"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ff8a2a"
   }
@@ -22636,28 +22604,12 @@
    "cena": "assets/cartas/cena/ar-014.webp",
    "moldura": "vermelha",
    "icone": "chama",
-   "anim": {
-    "arquivo": "assets/cartas/anim/gareth-machado-explosivo.webp",
-    "n": 25,
-    "cw": 212,
-    "ch": 211,
-    "fps": 10.72,
-    "box": [
-     13.058,
-     12.523,
-     75.378,
-     100.593
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": null
-   },
+   "anim": null,
    "fx": null,
    "full": "assets/cartas/full/ar-014.webp",
    "thumb": "assets/cartas/thumb/ar-014.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "sprite animado oficial do jogo (golpe)"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ff8a2a"
   }
@@ -22705,28 +22657,11 @@
    "moldura": "vermelha",
    "icone": "chama",
    "anim": null,
-   "fx": {
-    "arquivo": "assets/cartas/anim/explosao-fogo.webp",
-    "n": 6,
-    "cw": 106,
-    "ch": 110,
-    "fps": 12.0,
-    "box": [
-     24.141,
-     19.019,
-     51.718,
-     71.963
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": "screen"
-   },
+   "fx": null,
    "full": "assets/cartas/full/ar-015.webp",
    "thumb": "assets/cartas/thumb/ar-015.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "arte de conceito oficial (recortada)",
-    "efeito animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ff8a2a"
   }
@@ -22774,28 +22709,11 @@
    "moldura": "vermelha",
    "icone": "chama",
    "anim": null,
-   "fx": {
-    "arquivo": "assets/cartas/anim/raio-orbe.webp",
-    "n": 1,
-    "cw": 36,
-    "ch": 37,
-    "fps": 0.0,
-    "box": [
-     30.822,
-     23.571,
-     38.356,
-     52.857
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": "screen"
-   },
+   "fx": null,
    "full": "assets/cartas/full/ar-016.webp",
    "thumb": "assets/cartas/thumb/ar-016.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "arte de conceito oficial (recortada)",
-    "efeito animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ff8a2a"
   }
@@ -22951,8 +22869,7 @@
    "full": "assets/cartas/full/ar-019.webp",
    "thumb": "assets/cartas/thumb/ar-019.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "ícone oficial de equipamento do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ff8a2a"
   }
@@ -23004,8 +22921,7 @@
    "full": "assets/cartas/full/ar-020.webp",
    "thumb": "assets/cartas/thumb/ar-020.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "ícone oficial de equipamento do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ff8a2a"
   }
@@ -23057,8 +22973,7 @@
    "full": "assets/cartas/full/ar-021.webp",
    "thumb": "assets/cartas/thumb/ar-021.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "ícone oficial de equipamento do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ff8a2a"
   }
@@ -23112,8 +23027,7 @@
    "full": "assets/cartas/full/ar-022.webp",
    "thumb": "assets/cartas/thumb/ar-022.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "ícone oficial de equipamento do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ff8a2a"
   }
@@ -23161,27 +23075,11 @@
    "moldura": "laranja",
    "icone": "espada",
    "anim": null,
-   "fx": {
-    "arquivo": "assets/cartas/anim/terra-rochedos.webp",
-    "n": 1,
-    "cw": 140,
-    "ch": 90,
-    "fps": 0.0,
-    "box": [
-     27.302,
-     40.435,
-     45.397,
-     39.13
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": "screen"
-   },
+   "fx": null,
    "full": "assets/cartas/full/ar-023.webp",
    "thumb": "assets/cartas/thumb/ar-023.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "efeito animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ff8a2a"
   }
@@ -23233,8 +23131,7 @@
    "full": "assets/cartas/full/ar-024.webp",
    "thumb": "assets/cartas/thumb/ar-024.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "ícone oficial de equipamento do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ff8a2a"
   }
@@ -23286,8 +23183,7 @@
    "full": "assets/cartas/full/ar-025.webp",
    "thumb": "assets/cartas/thumb/ar-025.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "ícone oficial de equipamento do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ff8a2a"
   }
@@ -23335,27 +23231,11 @@
    "moldura": "verde",
    "icone": "castelo",
    "anim": null,
-   "fx": {
-    "arquivo": "assets/cartas/anim/fogo-chao.webp",
-    "n": 1,
-    "cw": 74,
-    "ch": 70,
-    "fps": 0.0,
-    "box": [
-     34.67,
-     65.556,
-     30.661,
-     38.889
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": "screen"
-   },
+   "fx": null,
    "full": "assets/cartas/full/ar-026.webp",
    "thumb": "assets/cartas/thumb/ar-026.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "efeito animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ff8a2a"
   }
@@ -23455,27 +23335,11 @@
    "moldura": "verde",
    "icone": "castelo",
    "anim": null,
-   "fx": {
-    "arquivo": "assets/cartas/anim/fogo-erupcao.webp",
-    "n": 4,
-    "cw": 105,
-    "ch": 90,
-    "fps": 9.0,
-    "box": [
-     30.993,
-     53.155,
-     38.014,
-     43.689
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": "screen"
-   },
+   "fx": null,
    "full": "assets/cartas/full/ar-028.webp",
    "thumb": "assets/cartas/thumb/ar-028.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "efeito animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ff8a2a"
   }
@@ -23527,8 +23391,7 @@
    "full": "assets/cartas/full/ar-029.webp",
    "thumb": "assets/cartas/thumb/ar-029.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "emblema oficial do clã"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ff8a2a"
   }
@@ -23580,8 +23443,7 @@
    "full": "assets/cartas/full/ar-030.webp",
    "thumb": "assets/cartas/thumb/ar-030.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "emblema oficial do clã"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ff8a2a"
   }
@@ -23629,27 +23491,11 @@
    "moldura": "azul",
    "icone": "coroa_espinhos",
    "anim": null,
-   "fx": {
-    "arquivo": "assets/cartas/anim/terra-estacas-grande.webp",
-    "n": 1,
-    "cw": 166,
-    "ch": 78,
-    "fps": 0.0,
-    "box": [
-     27.353,
-     35.732,
-     45.294,
-     28.537
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": "screen"
-   },
+   "fx": null,
    "full": "assets/cartas/full/ar-031.webp",
    "thumb": "assets/cartas/thumb/ar-031.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "efeito animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ff8a2a"
   }
@@ -23697,27 +23543,11 @@
    "moldura": "azul",
    "icone": "coroa_espinhos",
    "anim": null,
-   "fx": {
-    "arquivo": "assets/cartas/anim/sombra-chamas-chao.webp",
-    "n": 1,
-    "cw": 164,
-    "ch": 49,
-    "fps": 0.0,
-    "box": [
-     27.35,
-     40.926,
-     45.301,
-     18.148
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": "screen"
-   },
+   "fx": null,
    "full": "assets/cartas/full/ar-032.webp",
    "thumb": "assets/cartas/thumb/ar-032.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "efeito animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ff8a2a"
   }
@@ -23765,27 +23595,11 @@
    "moldura": "azul",
    "icone": "coroa_espinhos",
    "anim": null,
-   "fx": {
-    "arquivo": "assets/cartas/anim/gelo-floco.webp",
-    "n": 1,
-    "cw": 41,
-    "ch": 45,
-    "fps": 0.0,
-    "box": [
-     32.222,
-     23.837,
-     35.556,
-     52.326
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": "screen"
-   },
+   "fx": null,
    "full": "assets/cartas/full/ar-033.webp",
    "thumb": "assets/cartas/thumb/ar-033.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "efeito animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ff8a2a"
   }
