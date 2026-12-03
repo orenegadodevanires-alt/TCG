@@ -5091,28 +5091,12 @@
    "cena": "assets/cartas/cena/zb-020.webp",
    "moldura": "vermelha",
    "icone": "chama",
-   "anim": {
-    "arquivo": "assets/cartas/anim/blade-clones-agua.webp",
-    "n": 25,
-    "cw": 204,
-    "ch": 205,
-    "fps": 10.72,
-    "box": [
-     13.902,
-     12.488,
-     77.925,
-     104.997
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": null
-   },
+   "anim": null,
    "fx": null,
    "full": "assets/cartas/full/zb-020.webp",
    "thumb": "assets/cartas/thumb/zb-020.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "sprite animado oficial do jogo (golpe)"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#4fb8ff"
   }
@@ -5310,27 +5294,11 @@
    "moldura": "carmesim",
    "icone": "pocao_vermelha",
    "anim": null,
-   "fx": {
-    "arquivo": "assets/cartas/anim/buraco-negro-ciclo.webp",
-    "n": 5,
-    "cw": 77,
-    "ch": 77,
-    "fps": 6.0,
-    "box": [
-     28.943,
-     21.767,
-     42.113,
-     56.467
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": "screen"
-   },
+   "fx": null,
    "full": "assets/cartas/full/zb-022.webp",
    "thumb": "assets/cartas/thumb/zb-022.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "efeito animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#4fb8ff"
   }
@@ -6056,28 +6024,12 @@
    "cena": "assets/cartas/cena/zb-030.webp",
    "moldura": "vermelha",
    "icone": "chama",
-   "anim": {
-    "arquivo": "assets/cartas/anim/blade-clones-agua.webp",
-    "n": 25,
-    "cw": 204,
-    "ch": 205,
-    "fps": 10.72,
-    "box": [
-     13.902,
-     12.488,
-     77.925,
-     104.997
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": null
-   },
+   "anim": null,
    "fx": null,
    "full": "assets/cartas/full/zb-030.webp",
    "thumb": "assets/cartas/thumb/zb-030.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "sprite animado oficial do jogo (golpe)"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#4fb8ff"
   }
@@ -16396,27 +16348,11 @@
    "moldura": "azul",
    "icone": "coroa_espinhos",
    "anim": null,
-   "fx": {
-    "arquivo": "assets/cartas/anim/void-explosao.webp",
-    "n": 6,
-    "cw": 68,
-    "ch": 52,
-    "fps": 12.0,
-    "box": [
-     28.869,
-     28.333,
-     42.262,
-     43.333
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": "screen"
-   },
+   "fx": null,
    "full": "assets/cartas/full/zl-006.webp",
    "thumb": "assets/cartas/thumb/zl-006.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "efeito animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ffd76a"
   }
@@ -16496,28 +16432,12 @@
    "cena": "assets/cartas/cena/zl-007-liam-vanires.webp",
    "moldura": "dourada",
    "icone": "elmo",
-   "anim": {
-    "arquivo": "assets/cartas/anim/liam-dragao-ascendente.webp",
-    "n": 25,
-    "cw": 316,
-    "ch": 250,
-    "fps": 10.72,
-    "box": [
-     12.113,
-     8.643,
-     84.134,
-     89.249
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": null
-   },
+   "anim": null,
    "fx": null,
    "full": "assets/cartas/full/zl-007-liam-vanires.webp",
    "thumb": "assets/cartas/thumb/zl-007-liam-vanires.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "sprite animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ffd76a"
   }
@@ -17674,27 +17594,11 @@
    "moldura": "azul",
    "icone": "coroa_espinhos",
    "anim": null,
-   "fx": {
-    "arquivo": "assets/cartas/anim/arcano-orbe.webp",
-    "n": 3,
-    "cw": 70,
-    "ch": 52,
-    "fps": 10.0,
-    "box": [
-     28.887,
-     28.971,
-     42.226,
-     42.059
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": "screen"
-   },
+   "fx": null,
    "full": "assets/cartas/full/zl-018.webp",
    "thumb": "assets/cartas/thumb/zl-018.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "efeito animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ffd76a"
   }
@@ -18572,27 +18476,11 @@
    "moldura": "azul",
    "icone": "coroa_espinhos",
    "anim": null,
-   "fx": {
-    "arquivo": "assets/cartas/anim/raio-esfera.webp",
-    "n": 1,
-    "cw": 47,
-    "ch": 42,
-    "fps": 0.0,
-    "box": [
-     28.579,
-     24.333,
-     42.842,
-     51.333
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": "screen"
-   },
+   "fx": null,
    "full": "assets/cartas/full/zl-028.webp",
    "thumb": "assets/cartas/thumb/zl-028.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "efeito animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ffd76a"
   }
@@ -18847,27 +18735,11 @@
    "moldura": "azul",
    "icone": "coroa_espinhos",
    "anim": null,
-   "fx": {
-    "arquivo": "assets/cartas/anim/arcano-orbe.webp",
-    "n": 3,
-    "cw": 70,
-    "ch": 52,
-    "fps": 10.0,
-    "box": [
-     28.887,
-     28.971,
-     42.226,
-     42.059
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": "screen"
-   },
+   "fx": null,
    "full": "assets/cartas/full/zl-031.webp",
    "thumb": "assets/cartas/thumb/zl-031.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "efeito animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ffd76a"
   }
@@ -19209,28 +19081,12 @@
    "cena": "assets/cartas/cena/zl-ex003.webp",
    "moldura": "dourada",
    "icone": "elmo",
-   "anim": {
-    "arquivo": "assets/cartas/anim/okoda-idle.webp",
-    "n": 25,
-    "cw": 81,
-    "ch": 141,
-    "fps": 10.72,
-    "box": [
-     36.446,
-     16.436,
-     34.095,
-     79.58
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": null
-   },
+   "anim": null,
    "fx": null,
    "full": "assets/cartas/full/zl-ex003.webp",
    "thumb": "assets/cartas/thumb/zl-ex003.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "sprite animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ffd76a"
   }
@@ -21435,27 +21291,11 @@
    "moldura": "carmesim",
    "icone": "pocao_vermelha",
    "anim": null,
-   "fx": {
-    "arquivo": "assets/cartas/anim/raio-esfera.webp",
-    "n": 1,
-    "cw": 47,
-    "ch": 42,
-    "fps": 0.0,
-    "box": [
-     28.579,
-     24.333,
-     42.842,
-     51.333
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": "screen"
-   },
+   "fx": null,
    "full": "assets/cartas/full/jv-023.webp",
    "thumb": "assets/cartas/thumb/jv-023.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "efeito animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#fff0b0"
   }
@@ -21834,27 +21674,11 @@
    "moldura": "verde",
    "icone": "castelo",
    "anim": null,
-   "fx": {
-    "arquivo": "assets/cartas/anim/raio-esfera.webp",
-    "n": 1,
-    "cw": 47,
-    "ch": 42,
-    "fps": 0.0,
-    "box": [
-     32.474,
-     17.0,
-     35.053,
-     42.0
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": "screen"
-   },
+   "fx": null,
    "full": "assets/cartas/full/jv-028.webp",
    "thumb": "assets/cartas/thumb/jv-028.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "efeito animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#fff0b0"
   }
@@ -22074,27 +21898,11 @@
    "moldura": "carmesim",
    "icone": "pocao_vermelha",
    "anim": null,
-   "fx": {
-    "arquivo": "assets/cartas/anim/arcano-orbe.webp",
-    "n": 3,
-    "cw": 70,
-    "ch": 52,
-    "fps": 10.0,
-    "box": [
-     28.887,
-     28.971,
-     42.226,
-     42.059
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": "screen"
-   },
+   "fx": null,
    "full": "assets/cartas/full/jv-031.webp",
    "thumb": "assets/cartas/thumb/jv-031.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "efeito animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#fff0b0"
   }
@@ -22167,27 +21975,11 @@
    "moldura": "carmesim",
    "icone": "pocao_vermelha",
    "anim": null,
-   "fx": {
-    "arquivo": "assets/cartas/anim/arcano-orbe.webp",
-    "n": 3,
-    "cw": 70,
-    "ch": 52,
-    "fps": 10.0,
-    "box": [
-     28.887,
-     28.971,
-     42.226,
-     42.059
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": "screen"
-   },
+   "fx": null,
    "full": "assets/cartas/full/jv-032.webp",
    "thumb": "assets/cartas/thumb/jv-032.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "efeito animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#fff0b0"
   }
@@ -24164,27 +23956,11 @@
    "moldura": "carmesim",
    "icone": "pocao_vermelha",
    "anim": null,
-   "fx": {
-    "arquivo": "assets/cartas/anim/raio-esfera.webp",
-    "n": 1,
-    "cw": 47,
-    "ch": 42,
-    "fps": 0.0,
-    "box": [
-     14.947,
-     3.0,
-     70.106,
-     84.0
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": "screen"
-   },
+   "fx": null,
    "full": "assets/cartas/full/mn-032.webp",
    "thumb": "assets/cartas/thumb/mn-032.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "efeito animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ffc23a"
   }
@@ -24369,28 +24145,12 @@
    "cena": "assets/cartas/cena/ar-001.webp",
    "moldura": "dourada",
    "icone": "elmo",
-   "anim": {
-    "arquivo": "assets/cartas/anim/gareth-machado-explosivo.webp",
-    "n": 25,
-    "cw": 212,
-    "ch": 211,
-    "fps": 10.72,
-    "box": [
-     11.256,
-     8.5,
-     79.055,
-     105.5
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": null
-   },
+   "anim": null,
    "fx": null,
    "full": "assets/cartas/full/ar-001.webp",
    "thumb": "assets/cartas/thumb/ar-001.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "sprite animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ff8a2a"
   }
@@ -25450,28 +25210,12 @@
    "cena": "assets/cartas/cena/ar-017.webp",
    "moldura": "vermelha",
    "icone": "chama",
-   "anim": {
-    "arquivo": "assets/cartas/anim/gareth-forja-magica.webp",
-    "n": 25,
-    "cw": 192,
-    "ch": 192,
-    "fps": 10.72,
-    "box": [
-     15.563,
-     12.512,
-     69.892,
-     93.714
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": null
-   },
+   "anim": null,
    "fx": null,
    "full": "assets/cartas/full/ar-017.webp",
    "thumb": "assets/cartas/thumb/ar-017.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "sprite animado oficial do jogo (golpe)"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ff8a2a"
   }
@@ -26489,27 +26233,11 @@
    "moldura": "carmesim",
    "icone": "pocao_vermelha",
    "anim": null,
-   "fx": {
-    "arquivo": "assets/cartas/anim/runas-trilha.webp",
-    "n": 1,
-    "cw": 190,
-    "ch": 49,
-    "fps": 0.0,
-    "box": [
-     27.388,
-     42.181,
-     45.224,
-     15.638
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": "screen"
-   },
+   "fx": null,
    "full": "assets/cartas/full/ar-034.webp",
    "thumb": "assets/cartas/thumb/ar-034.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "efeito animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ff8a2a"
   }
