@@ -3119,5 +3119,350 @@
    "img": "assets/caixas/aron.webp",
    "oficial": false
   }
+ },
+ {
+  "id": "boamek",
+  "nome": "Clã Boamek — Corrupção das Almas e Infantaria Blindada",
+  "personagem": "draven-boamek",
+  "cla": "boamek",
+  "estilo": "Estilo Sombras da Arena",
+  "estrategia": "Corrompe e enfraquece antes de esmagar: Vex e Draven tiram poder dos inimigos para sempre, Lyra e Isis paralisam ataques e anulam técnicas, a Infantaria Blindada segura a linha e a Força Bruta de Draven fecha a partida.",
+  "fonte": "BIB Fases (Fase 3 — Draven Boamek: Força Bruta + Infantaria Blindada); Background e Data Base de Personagens da HQ",
+  "ranking": "Deck novo (último deck pronto da temporada) — ainda sem testes no Dossiê",
+  "total_declarado": "34",
+  "titulo_checklist": "CHECKLIST — DECK DO CLÃ BOAMEK – CORRUPÇÃO DAS ALMAS E INFANTARIA BLINDADA (34 cartas)",
+  "lista": [
+   {
+    "codigo": "BK-001",
+    "nome_checklist": "Draven Boamek — Força Bruta",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "bk-001"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "BK-002",
+    "nome_checklist": "Draven Boamek — Corrupção das Almas",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "bk-002"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "BK-003",
+    "nome_checklist": "Draven Boamek — Mestre do Duelo",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "bk-003"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "BK-004",
+    "nome_checklist": "Vex Boamek — Mestre Sicário",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "bk-004"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "BK-005",
+    "nome_checklist": "Vex Boamek — Lâminas Envenenadas",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "bk-005"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "BK-006",
+    "nome_checklist": "Lyra Boamek — Mestra das Sombras",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "bk-006"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "BK-007",
+    "nome_checklist": "Lyra Boamek — A Renegada",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "bk-007"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "BK-008",
+    "nome_checklist": "Isis Boamek — Chuva de Lâminas",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "bk-008"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "BK-009",
+    "nome_checklist": "Infantaria Blindada Boamek",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "bk-009"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "BK-010",
+    "nome_checklist": "Campeão do Coliseu",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "bk-010"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "BK-011",
+    "nome_checklist": "Corrupção das Almas",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "bk-011"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "BK-012",
+    "nome_checklist": "Manipulação das Trevas",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "bk-012"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "BK-013",
+    "nome_checklist": "Força Bruta",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "bk-013"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "BK-014",
+    "nome_checklist": "Facas de Arremesso",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "bk-014"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "BK-015",
+    "nome_checklist": "Ilusão das Sombras",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "bk-015"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "BK-016",
+    "nome_checklist": "Invocação das Sombras",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "bk-016"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "BK-017",
+    "nome_checklist": "Controle Mental",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "bk-017"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "BK-018",
+    "nome_checklist": "Cura das Sombras",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "bk-018"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "BK-019",
+    "nome_checklist": "Lâmina Envenenada",
+    "categoria_checklist": "Item",
+    "cartas": [
+     "bk-019"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "BK-020",
+    "nome_checklist": "Facas de Isis",
+    "categoria_checklist": "Item",
+    "cartas": [
+     "bk-020"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "BK-021",
+    "nome_checklist": "Armadura da Infantaria Blindada",
+    "categoria_checklist": "Item",
+    "cartas": [
+     "bk-021"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "BK-022",
+    "nome_checklist": "Adaga das Almas",
+    "categoria_checklist": "Item",
+    "cartas": [
+     "bk-022"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "BK-023",
+    "nome_checklist": "Escudo de Ferro Boamek",
+    "categoria_checklist": "Item",
+    "cartas": [
+     "bk-023"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "BK-024",
+    "nome_checklist": "Coliseu Boamek",
+    "categoria_checklist": "Campo",
+    "cartas": [
+     "bk-024"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "BK-025",
+    "nome_checklist": "Planícies de Forja",
+    "categoria_checklist": "Campo",
+    "cartas": [
+     "bk-025"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "BK-026",
+    "nome_checklist": "Forja Viva",
+    "categoria_checklist": "Campo",
+    "cartas": [
+     "bk-026"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "BK-027",
+    "nome_checklist": "Ordem das Sombras Boamek",
+    "categoria_checklist": "Cla",
+    "cartas": [
+     "bk-027"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "BK-028",
+    "nome_checklist": "Juramento da Arena",
+    "categoria_checklist": "Cla",
+    "cartas": [
+     "bk-028"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "BK-029",
+    "nome_checklist": "Muralha de Escudos",
+    "categoria_checklist": "Armadilha",
+    "cartas": [
+     "bk-029"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "BK-030",
+    "nome_checklist": "Marca da Corrupção",
+    "categoria_checklist": "Maldicao",
+    "cartas": [
+     "bk-030"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "BK-031",
+    "nome_checklist": "Mente Subjugada",
+    "categoria_checklist": "Interrupcao",
+    "cartas": [
+     "bk-031"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "BK-032",
+    "nome_checklist": "Véu de Ilusões",
+    "categoria_checklist": "Armadilha",
+    "cartas": [
+     "bk-032"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "BK-033",
+    "nome_checklist": "Ritual das Almas Corrompidas",
+    "categoria_checklist": "Ritual",
+    "cartas": [
+     "bk-033"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "BK-034",
+    "nome_checklist": "Pacto de Sangue Boamek",
+    "categoria_checklist": "Ritual",
+    "cartas": [
+     "bk-034"
+    ],
+    "status": "confere"
+   }
+  ],
+  "extras": [],
+  "total_cartas": 34,
+  "com_arte": 34,
+  "curva": {
+   "UR": 6,
+   "SR": 10,
+   "R": 14,
+   "UL": 1,
+   "C": 3
+  },
+  "categorias": {
+   "personagem": 10,
+   "habilidade": 8,
+   "item": 5,
+   "campo": 3,
+   "cla": 2,
+   "armadilha": 2,
+   "maldicao": 1,
+   "interrupcao": 1,
+   "ritual": 2
+  },
+  "caixa": {
+   "img": "assets/caixas/boamek.webp",
+   "oficial": false
+  }
  }
 ]

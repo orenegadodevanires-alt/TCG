@@ -886,5 +886,129 @@
   ],
   "imagem": "assets/cartas/cena/ar-008.webp",
   "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "vex-boamek",
+  "nome": "Vex Boamek",
+  "cla": "boamek",
+  "deck": "boamek",
+  "lore": [
+   [
+    "Mestre Sicário e líder do Clã Boamek; mestre em artes sombrias e manipulação de almas.",
+    "Background e Detalhes da História (HQ)"
+   ],
+   [
+    "Magia negra, manipulação de sombras, lâminas envenenadas e invocação de criaturas das sombras.",
+    "Data Base de Personagens (HQ)"
+   ],
+   [
+    "Treina a próxima geração de assassinos do clã; questiona os métodos brutais da Ordem.",
+    "Data Base de Personagens (HQ)"
+   ]
+  ],
+  "cartas": [
+   "bk-004",
+   "bk-005"
+  ],
+  "formas": [
+   "bk-004",
+   "bk-005"
+  ],
+  "decks": [
+   "boamek"
+  ],
+  "imagem": "assets/cartas/cena/bk-004.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "lyra-boamek",
+  "nome": "Lyra Boamek",
+  "cla": "boamek",
+  "deck": "boamek",
+  "lore": [
+   [
+    "Mestra das Sombras; influencia e controla eventos nos bastidores.",
+    "Background e Detalhes da História (HQ)"
+   ],
+   [
+    "Renegada do próprio clã em busca de conhecimento proibido: magia elemental, telecinese, ilusionismo avançado e cura.",
+    "Data Base de Personagens (HQ)"
+   ]
+  ],
+  "cartas": [
+   "bk-006",
+   "bk-007"
+  ],
+  "formas": [
+   "bk-006",
+   "bk-007"
+  ],
+  "decks": [
+   "boamek"
+  ],
+  "imagem": "assets/cartas/cena/bk-006.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "draven-boamek",
+  "nome": "Draven Boamek",
+  "cla": "boamek",
+  "deck": "boamek",
+  "lore": [
+   [
+    "Filho mais novo de Vex e Lyra; herdou a Corrupção das Almas do pai.",
+    "Background e Detalhes da História (HQ)"
+   ],
+   [
+    "Mestre espadachim de grande força física e técnica de duelo.",
+    "Data Base de Personagens (HQ)"
+   ],
+   [
+    "Líder do deck de vilão \"Força Bruta + Infantaria Blindada\".",
+    "BIB Fases (Fase 3)"
+   ]
+  ],
+  "cartas": [
+   "bk-001",
+   "bk-002",
+   "bk-003"
+  ],
+  "formas": [
+   "bk-001",
+   "bk-002",
+   "bk-003"
+  ],
+  "decks": [
+   "boamek"
+  ],
+  "imagem": "assets/cartas/cena/bk-001.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "isis-boamek",
+  "nome": "Isis Boamek",
+  "cla": "boamek",
+  "deck": "boamek",
+  "lore": [
+   [
+    "Filha mais velha de Vex e Lyra; herdou a Manipulação das Trevas da mãe.",
+    "Background e Detalhes da História (HQ)"
+   ],
+   [
+    "Facas de arremesso e shurikens, camuflagem, infiltração e conhecimento de venenos e poções.",
+    "Data Base de Personagens (HQ)"
+   ]
+  ],
+  "cartas": [
+   "bk-008"
+  ],
+  "formas": [
+   "bk-008"
+  ],
+  "decks": [
+   "boamek"
+  ],
+  "imagem": "assets/cartas/cena/bk-008.webp",
+  "imagem_tipo": "cena da carta oficial"
  }
 ]

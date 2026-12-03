@@ -24352,5 +24352,1789 @@
    ],
    "aura": "#ff8a2a"
   }
+ },
+ {
+  "id": "bk-001",
+  "codigo": "BK-001",
+  "codigo_impresso": [],
+  "nome": "Draven Boamek",
+  "subtitulo": "Força Bruta",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "boamek",
+  "cla": "boamek",
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "UR",
+  "raridades_versoes": [],
+  "P": 7,
+  "R": 6,
+  "pr_impresso": null,
+  "efeito": "Ao atacar, ganha +2 de poder até o fim do turno.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": "draven-boamek",
+  "personagens": [
+   "draven-boamek"
+  ],
+  "checklist": {
+   "nome": "Draven Boamek — Força Bruta",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 317,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Proposta aprovada pelo criador (01/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/bk-001.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/bk-001.webp",
+   "thumb": "assets/cartas/thumb/bk-001.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#c06bff"
+  }
+ },
+ {
+  "id": "bk-002",
+  "codigo": "BK-002",
+  "codigo_impresso": [],
+  "nome": "Draven Boamek",
+  "subtitulo": "Corrupção das Almas",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "boamek",
+  "cla": "boamek",
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "SR",
+  "raridades_versoes": [],
+  "P": 5,
+  "R": 5,
+  "pr_impresso": null,
+  "efeito": "Ao entrar em campo, 1 personagem inimigo perde 2 de poder permanentemente.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": "draven-boamek",
+  "personagens": [
+   "draven-boamek"
+  ],
+  "checklist": {
+   "nome": "Draven Boamek — Corrupção das Almas",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 318,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Proposta aprovada pelo criador (01/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/bk-002.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/bk-002.webp",
+   "thumb": "assets/cartas/thumb/bk-002.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#c06bff"
+  }
+ },
+ {
+  "id": "bk-003",
+  "codigo": "BK-003",
+  "codigo_impresso": [],
+  "nome": "Draven Boamek",
+  "subtitulo": "Mestre do Duelo",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "boamek",
+  "cla": "boamek",
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": 4,
+  "R": 4,
+  "pr_impresso": null,
+  "efeito": "Ao entrar em campo, cause 1 de dano em 1 personagem inimigo.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": "draven-boamek",
+  "personagens": [
+   "draven-boamek"
+  ],
+  "checklist": {
+   "nome": "Draven Boamek — Mestre do Duelo",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 319,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Proposta aprovada pelo criador (01/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/bk-003.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/bk-003.webp",
+   "thumb": "assets/cartas/thumb/bk-003.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#c06bff"
+  }
+ },
+ {
+  "id": "bk-004",
+  "codigo": "BK-004",
+  "codigo_impresso": [],
+  "nome": "Vex Boamek",
+  "subtitulo": "Mestre Sicário",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "boamek",
+  "cla": "boamek",
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "UL",
+  "raridades_versoes": [],
+  "P": 8,
+  "R": 7,
+  "pr_impresso": null,
+  "efeito": "Exige sacrifício. Ao entrar em campo, invoque 2 Criaturas das Sombras (P: 2 / R: 2).",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": "vex-boamek",
+  "personagens": [
+   "vex-boamek"
+  ],
+  "checklist": {
+   "nome": "Vex Boamek — Mestre Sicário",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 320,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Proposta aprovada pelo criador (01/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/bk-004.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/bk-004.webp",
+   "thumb": "assets/cartas/thumb/bk-004.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#c06bff"
+  }
+ },
+ {
+  "id": "bk-005",
+  "codigo": "BK-005",
+  "codigo_impresso": [],
+  "nome": "Vex Boamek",
+  "subtitulo": "Lâminas Envenenadas",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "boamek",
+  "cla": "boamek",
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "SR",
+  "raridades_versoes": [],
+  "P": 5,
+  "R": 4,
+  "pr_impresso": null,
+  "efeito": "Ao entrar em campo, cause 2 de dano em 1 personagem inimigo.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": "vex-boamek",
+  "personagens": [
+   "vex-boamek"
+  ],
+  "checklist": {
+   "nome": "Vex Boamek — Lâminas Envenenadas",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 321,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Proposta aprovada pelo criador (01/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/bk-005.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/bk-005.webp",
+   "thumb": "assets/cartas/thumb/bk-005.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#c06bff"
+  }
+ },
+ {
+  "id": "bk-006",
+  "codigo": "BK-006",
+  "codigo_impresso": [],
+  "nome": "Lyra Boamek",
+  "subtitulo": "Mestra das Sombras",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "boamek",
+  "cla": "boamek",
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "UR",
+  "raridades_versoes": [],
+  "P": 5,
+  "R": 7,
+  "pr_impresso": null,
+  "efeito": "Enquanto estiver em campo, personagens do Clã Boamek ganham +1 de resistência.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": "lyra-boamek",
+  "personagens": [
+   "lyra-boamek"
+  ],
+  "checklist": {
+   "nome": "Lyra Boamek — Mestra das Sombras",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 322,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Proposta aprovada pelo criador (01/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/bk-006.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/bk-006.webp",
+   "thumb": "assets/cartas/thumb/bk-006.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#c06bff"
+  }
+ },
+ {
+  "id": "bk-007",
+  "codigo": "BK-007",
+  "codigo_impresso": [],
+  "nome": "Lyra Boamek",
+  "subtitulo": "A Renegada",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "boamek",
+  "cla": "boamek",
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": 3,
+  "R": 5,
+  "pr_impresso": null,
+  "efeito": "Ao entrar em campo, cure 2 de dano de todos os personagens aliados.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": "lyra-boamek",
+  "personagens": [
+   "lyra-boamek"
+  ],
+  "checklist": {
+   "nome": "Lyra Boamek — A Renegada",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 323,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Proposta aprovada pelo criador (01/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/bk-007.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/bk-007.webp",
+   "thumb": "assets/cartas/thumb/bk-007.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#c06bff"
+  }
+ },
+ {
+  "id": "bk-008",
+  "codigo": "BK-008",
+  "codigo_impresso": [],
+  "nome": "Isis Boamek",
+  "subtitulo": "Chuva de Lâminas",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "boamek",
+  "cla": "boamek",
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "SR",
+  "raridades_versoes": [],
+  "P": 4,
+  "R": 5,
+  "pr_impresso": null,
+  "efeito": "Ao entrar em campo, cause 1 de dano em todos os personagens inimigos.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": "isis-boamek",
+  "personagens": [
+   "isis-boamek"
+  ],
+  "checklist": {
+   "nome": "Isis Boamek — Chuva de Lâminas",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 324,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Proposta aprovada pelo criador (01/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/bk-008.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/bk-008.webp",
+   "thumb": "assets/cartas/thumb/bk-008.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#c06bff"
+  }
+ },
+ {
+  "id": "bk-009",
+  "codigo": "BK-009",
+  "codigo_impresso": [],
+  "nome": "Infantaria Blindada Boamek",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "boamek",
+  "cla": "boamek",
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": 2,
+  "R": 6,
+  "pr_impresso": null,
+  "efeito": "Não pode ser alvo de efeitos inimigos.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Infantaria Blindada Boamek",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 325,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Proposta aprovada pelo criador (01/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/bk-009.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/bk-009.webp",
+   "thumb": "assets/cartas/thumb/bk-009.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#c06bff"
+  }
+ },
+ {
+  "id": "bk-010",
+  "codigo": "BK-010",
+  "codigo_impresso": [],
+  "nome": "Campeão do Coliseu",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "boamek",
+  "cla": "boamek",
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": 4,
+  "R": 3,
+  "pr_impresso": null,
+  "efeito": "Ao atacar, ganha +1 de poder até o fim do turno.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Campeão do Coliseu",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 326,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Proposta aprovada pelo criador (01/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/bk-010.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/bk-010.webp",
+   "thumb": "assets/cartas/thumb/bk-010.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#c06bff"
+  }
+ },
+ {
+  "id": "bk-011",
+  "codigo": "BK-011",
+  "codigo_impresso": [],
+  "nome": "Corrupção das Almas",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "boamek",
+  "cla": "boamek",
+  "categoria": "habilidade",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "habilidade",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Escolha 1 personagem inimigo: ele perde 1 de poder permanentemente.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Corrupção das Almas",
+   "categoria": "habilidade",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 327,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Proposta aprovada pelo criador (01/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/bk-011.webp",
+   "moldura": "vermelha",
+   "icone": "chama",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/bk-011.webp",
+   "thumb": "assets/cartas/thumb/bk-011.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#c06bff"
+  }
+ },
+ {
+  "id": "bk-012",
+  "codigo": "BK-012",
+  "codigo_impresso": [],
+  "nome": "Manipulação das Trevas",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "boamek",
+  "cla": "boamek",
+  "categoria": "habilidade",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "habilidade",
+  "raridade": "SR",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Escolha 1 personagem inimigo: ele não pode atacar no próximo turno.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Manipulação das Trevas",
+   "categoria": "habilidade",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 328,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Proposta aprovada pelo criador (01/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/bk-012.webp",
+   "moldura": "vermelha",
+   "icone": "chama",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/bk-012.webp",
+   "thumb": "assets/cartas/thumb/bk-012.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#c06bff"
+  }
+ },
+ {
+  "id": "bk-013",
+  "codigo": "BK-013",
+  "codigo_impresso": [],
+  "nome": "Força Bruta",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "boamek",
+  "cla": "boamek",
+  "categoria": "habilidade",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "habilidade",
+  "raridade": "C",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Escolha 1 personagem aliado: ele ganha +2 de poder até o fim do turno.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Força Bruta",
+   "categoria": "habilidade",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 329,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Proposta aprovada pelo criador (01/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/bk-013.webp",
+   "moldura": "vermelha",
+   "icone": "chama",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/bk-013.webp",
+   "thumb": "assets/cartas/thumb/bk-013.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#c06bff"
+  }
+ },
+ {
+  "id": "bk-014",
+  "codigo": "BK-014",
+  "codigo_impresso": [],
+  "nome": "Facas de Arremesso",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "boamek",
+  "cla": "boamek",
+  "categoria": "habilidade",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "habilidade",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Cause 1 de dano em todos os personagens inimigos.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Facas de Arremesso",
+   "categoria": "habilidade",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 330,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Proposta aprovada pelo criador (01/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/bk-014.webp",
+   "moldura": "vermelha",
+   "icone": "chama",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/bk-014.webp",
+   "thumb": "assets/cartas/thumb/bk-014.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#c06bff"
+  }
+ },
+ {
+  "id": "bk-015",
+  "codigo": "BK-015",
+  "codigo_impresso": [],
+  "nome": "Ilusão das Sombras",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "boamek",
+  "cla": "boamek",
+  "categoria": "habilidade",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "habilidade",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Escolha 1 personagem aliado: ele não pode ser alvo de efeitos inimigos neste turno.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Ilusão das Sombras",
+   "categoria": "habilidade",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 331,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Proposta aprovada pelo criador (01/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/bk-015.webp",
+   "moldura": "vermelha",
+   "icone": "chama",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/bk-015.webp",
+   "thumb": "assets/cartas/thumb/bk-015.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#c06bff"
+  }
+ },
+ {
+  "id": "bk-016",
+  "codigo": "BK-016",
+  "codigo_impresso": [],
+  "nome": "Invocação das Sombras",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "boamek",
+  "cla": "boamek",
+  "categoria": "habilidade",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "habilidade",
+  "raridade": "SR",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Invoque 2 Criaturas das Sombras (P: 2 / R: 2).",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Invocação das Sombras",
+   "categoria": "habilidade",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 332,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Proposta aprovada pelo criador (01/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/bk-016.webp",
+   "moldura": "vermelha",
+   "icone": "chama",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/bk-016.webp",
+   "thumb": "assets/cartas/thumb/bk-016.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#c06bff"
+  }
+ },
+ {
+  "id": "bk-017",
+  "codigo": "BK-017",
+  "codigo_impresso": [],
+  "nome": "Controle Mental",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "boamek",
+  "cla": "boamek",
+  "categoria": "habilidade",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "habilidade",
+  "raridade": "UR",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "O oponente descarta 2 cartas aleatórias da mão.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Controle Mental",
+   "categoria": "habilidade",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 333,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Proposta aprovada pelo criador (01/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/bk-017.webp",
+   "moldura": "vermelha",
+   "icone": "chama",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/bk-017.webp",
+   "thumb": "assets/cartas/thumb/bk-017.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#c06bff"
+  }
+ },
+ {
+  "id": "bk-018",
+  "codigo": "BK-018",
+  "codigo_impresso": [],
+  "nome": "Cura das Sombras",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "boamek",
+  "cla": "boamek",
+  "categoria": "habilidade",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "habilidade",
+  "raridade": "C",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Recupere 2 PE.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Cura das Sombras",
+   "categoria": "habilidade",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 334,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Proposta aprovada pelo criador (01/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/bk-018.webp",
+   "moldura": "vermelha",
+   "icone": "chama",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/bk-018.webp",
+   "thumb": "assets/cartas/thumb/bk-018.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#c06bff"
+  }
+ },
+ {
+  "id": "bk-019",
+  "codigo": "BK-019",
+  "codigo_impresso": [],
+  "nome": "Lâmina Envenenada",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "boamek",
+  "cla": "boamek",
+  "categoria": "item",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "item",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "O portador recebe +2 de poder.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Lâmina Envenenada",
+   "categoria": "item",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 335,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Proposta aprovada pelo criador (01/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/bk-019.webp",
+   "moldura": "laranja",
+   "icone": "espada",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/bk-019.webp",
+   "thumb": "assets/cartas/thumb/bk-019.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#c06bff"
+  }
+ },
+ {
+  "id": "bk-020",
+  "codigo": "BK-020",
+  "codigo_impresso": [],
+  "nome": "Facas de Isis",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "boamek",
+  "cla": "boamek",
+  "categoria": "item",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "item",
+  "raridade": "C",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "O portador recebe +1 de poder.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Facas de Isis",
+   "categoria": "item",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 336,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Proposta aprovada pelo criador (01/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/bk-020.webp",
+   "moldura": "laranja",
+   "icone": "espada",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/bk-020.webp",
+   "thumb": "assets/cartas/thumb/bk-020.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#c06bff"
+  }
+ },
+ {
+  "id": "bk-021",
+  "codigo": "BK-021",
+  "codigo_impresso": [],
+  "nome": "Armadura da Infantaria Blindada",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "boamek",
+  "cla": "boamek",
+  "categoria": "item",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "item",
+  "raridade": "SR",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "O portador recebe +3 de resistência.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Armadura da Infantaria Blindada",
+   "categoria": "item",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 337,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Proposta aprovada pelo criador (01/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/bk-021.webp",
+   "moldura": "laranja",
+   "icone": "espada",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/bk-021.webp",
+   "thumb": "assets/cartas/thumb/bk-021.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#c06bff"
+  }
+ },
+ {
+  "id": "bk-022",
+  "codigo": "BK-022",
+  "codigo_impresso": [],
+  "nome": "Adaga das Almas",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "boamek",
+  "cla": "boamek",
+  "categoria": "item",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "item",
+  "raridade": "UR",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "O portador recebe +2 de poder e +1 de resistência.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Adaga das Almas",
+   "categoria": "item",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 338,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Proposta aprovada pelo criador (01/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/bk-022.webp",
+   "moldura": "laranja",
+   "icone": "espada",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/bk-022.webp",
+   "thumb": "assets/cartas/thumb/bk-022.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#c06bff"
+  }
+ },
+ {
+  "id": "bk-023",
+  "codigo": "BK-023",
+  "codigo_impresso": [],
+  "nome": "Escudo de Ferro Boamek",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "boamek",
+  "cla": "boamek",
+  "categoria": "item",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "item",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "O portador recebe +2 de resistência.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Escudo de Ferro Boamek",
+   "categoria": "item",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 339,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Proposta aprovada pelo criador (01/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/bk-023.webp",
+   "moldura": "laranja",
+   "icone": "espada",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/bk-023.webp",
+   "thumb": "assets/cartas/thumb/bk-023.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#c06bff"
+  }
+ },
+ {
+  "id": "bk-024",
+  "codigo": "BK-024",
+  "codigo_impresso": [],
+  "nome": "Coliseu Boamek",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "boamek",
+  "cla": "boamek",
+  "categoria": "campo",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "campo",
+  "raridade": "SR",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Enquanto este campo estiver ativo, personagens do Clã Boamek ganham +1 de poder.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Coliseu Boamek",
+   "categoria": "campo",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 340,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Proposta aprovada pelo criador (01/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/bk-024.webp",
+   "moldura": "verde",
+   "icone": "castelo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/bk-024.webp",
+   "thumb": "assets/cartas/thumb/bk-024.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#c06bff"
+  }
+ },
+ {
+  "id": "bk-025",
+  "codigo": "BK-025",
+  "codigo_impresso": [],
+  "nome": "Planícies de Forja",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "boamek",
+  "cla": "boamek",
+  "categoria": "campo",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "campo",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Enquanto este campo estiver ativo, personagens do Clã Boamek ganham +1 de resistência.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Planícies de Forja",
+   "categoria": "campo",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 341,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Proposta aprovada pelo criador (01/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/bk-025.webp",
+   "moldura": "verde",
+   "icone": "castelo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/bk-025.webp",
+   "thumb": "assets/cartas/thumb/bk-025.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#c06bff"
+  }
+ },
+ {
+  "id": "bk-026",
+  "codigo": "BK-026",
+  "codigo_impresso": [],
+  "nome": "Forja Viva",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "boamek",
+  "cla": "boamek",
+  "categoria": "campo",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "campo",
+  "raridade": "UR",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Enquanto este campo estiver ativo, personagens do Clã Boamek ganham +1 de poder e +1 de resistência.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Forja Viva",
+   "categoria": "campo",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 342,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Proposta aprovada pelo criador (01/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/bk-026.webp",
+   "moldura": "verde",
+   "icone": "castelo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/bk-026.webp",
+   "thumb": "assets/cartas/thumb/bk-026.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#c06bff"
+  }
+ },
+ {
+  "id": "bk-027",
+  "codigo": "BK-027",
+  "codigo_impresso": [],
+  "nome": "Ordem das Sombras Boamek",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "boamek",
+  "cla": "boamek",
+  "categoria": "cla",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "cla",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Todos os personagens do Clã Boamek ganham +1 de resistência.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Ordem das Sombras Boamek",
+   "categoria": "cla",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 343,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Proposta aprovada pelo criador (01/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/bk-027.webp",
+   "moldura": "roxa",
+   "icone": "castelo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/bk-027.webp",
+   "thumb": "assets/cartas/thumb/bk-027.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#c06bff"
+  }
+ },
+ {
+  "id": "bk-028",
+  "codigo": "BK-028",
+  "codigo_impresso": [],
+  "nome": "Juramento da Arena",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "boamek",
+  "cla": "boamek",
+  "categoria": "cla",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "cla",
+  "raridade": "SR",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Todos os personagens do Clã Boamek ganham +1 de poder.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Juramento da Arena",
+   "categoria": "cla",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 344,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Proposta aprovada pelo criador (01/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/bk-028.webp",
+   "moldura": "roxa",
+   "icone": "castelo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/bk-028.webp",
+   "thumb": "assets/cartas/thumb/bk-028.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#c06bff"
+  }
+ },
+ {
+  "id": "bk-029",
+  "codigo": "BK-029",
+  "codigo_impresso": [],
+  "nome": "Muralha de Escudos",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "boamek",
+  "cla": "boamek",
+  "categoria": "armadilha",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "armadilha",
+  "raridade": "SR",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Ative quando o inimigo declarar ataque. Anule o ataque e cause 2 de dano no atacante.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Muralha de Escudos",
+   "categoria": "armadilha",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 345,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Proposta aprovada pelo criador (01/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/bk-029.webp",
+   "moldura": "azul",
+   "icone": "coroa_espinhos",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/bk-029.webp",
+   "thumb": "assets/cartas/thumb/bk-029.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#c06bff"
+  }
+ },
+ {
+  "id": "bk-030",
+  "codigo": "BK-030",
+  "codigo_impresso": [],
+  "nome": "Marca da Corrupção",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "boamek",
+  "cla": "boamek",
+  "categoria": "maldicao",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "maldicao",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Escolha 1 personagem inimigo: ele perde 2 de poder permanentemente.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Marca da Corrupção",
+   "categoria": "maldicao",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 346,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Proposta aprovada pelo criador (01/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/bk-030.webp",
+   "moldura": "azul",
+   "icone": "coroa_espinhos",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/bk-030.webp",
+   "thumb": "assets/cartas/thumb/bk-030.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#c06bff"
+  }
+ },
+ {
+  "id": "bk-031",
+  "codigo": "BK-031",
+  "codigo_impresso": [],
+  "nome": "Mente Subjugada",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "boamek",
+  "cla": "boamek",
+  "categoria": "interrupcao",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "interrupcao",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Ative quando o oponente ativar uma técnica. Anule o efeito.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Mente Subjugada",
+   "categoria": "interrupcao",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 347,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Proposta aprovada pelo criador (01/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/bk-031.webp",
+   "moldura": "azul",
+   "icone": "coroa_espinhos",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/bk-031.webp",
+   "thumb": "assets/cartas/thumb/bk-031.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#c06bff"
+  }
+ },
+ {
+  "id": "bk-032",
+  "codigo": "BK-032",
+  "codigo_impresso": [],
+  "nome": "Véu de Ilusões",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "boamek",
+  "cla": "boamek",
+  "categoria": "armadilha",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "armadilha",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Ative quando o inimigo declarar ataque. Anule o ataque; o atacante não pode atacar no próximo turno.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Véu de Ilusões",
+   "categoria": "armadilha",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 348,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Proposta aprovada pelo criador (01/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/bk-032.webp",
+   "moldura": "azul",
+   "icone": "coroa_espinhos",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/bk-032.webp",
+   "thumb": "assets/cartas/thumb/bk-032.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#c06bff"
+  }
+ },
+ {
+  "id": "bk-033",
+  "codigo": "BK-033",
+  "codigo_impresso": [],
+  "nome": "Ritual das Almas Corrompidas",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "boamek",
+  "cla": "boamek",
+  "categoria": "ritual",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "ritual",
+  "raridade": "UR",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Destrua 1 personagem inimigo com resistência 4 ou menos.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Ritual das Almas Corrompidas",
+   "categoria": "ritual",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 349,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Proposta aprovada pelo criador (01/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/bk-033.webp",
+   "moldura": "carmesim",
+   "icone": "pocao_vermelha",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/bk-033.webp",
+   "thumb": "assets/cartas/thumb/bk-033.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#c06bff"
+  }
+ },
+ {
+  "id": "bk-034",
+  "codigo": "BK-034",
+  "codigo_impresso": [],
+  "nome": "Pacto de Sangue Boamek",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "boamek",
+  "cla": "boamek",
+  "categoria": "ritual",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "ritual",
+  "raridade": "SR",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Escolha 1 personagem aliado: ele ganha +3 de poder e pode atacar duas vezes neste turno. No fim do turno, sofre 2 de dano.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Pacto de Sangue Boamek",
+   "categoria": "ritual",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 350,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Proposta aprovada pelo criador (01/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/bk-034.webp",
+   "moldura": "carmesim",
+   "icone": "pocao_vermelha",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/bk-034.webp",
+   "thumb": "assets/cartas/thumb/bk-034.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#c06bff"
+  }
  }
 ]

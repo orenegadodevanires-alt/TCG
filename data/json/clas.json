@@ -616,8 +616,50 @@
   ],
   "auras": [],
   "historia": null,
-  "cartas": [],
-  "personagens": [],
-  "decks": []
+  "cartas": [
+   "bk-001",
+   "bk-002",
+   "bk-003",
+   "bk-004",
+   "bk-005",
+   "bk-006",
+   "bk-007",
+   "bk-008",
+   "bk-009",
+   "bk-010",
+   "bk-011",
+   "bk-012",
+   "bk-013",
+   "bk-014",
+   "bk-015",
+   "bk-016",
+   "bk-017",
+   "bk-018",
+   "bk-019",
+   "bk-020",
+   "bk-021",
+   "bk-022",
+   "bk-023",
+   "bk-024",
+   "bk-025",
+   "bk-026",
+   "bk-027",
+   "bk-028",
+   "bk-029",
+   "bk-030",
+   "bk-031",
+   "bk-032",
+   "bk-033",
+   "bk-034"
+  ],
+  "personagens": [
+   "vex-boamek",
+   "lyra-boamek",
+   "draven-boamek",
+   "isis-boamek"
+  ],
+  "decks": [
+   "boamek"
+  ]
  }
 ]
