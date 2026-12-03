@@ -265,28 +265,12 @@
    "cena": "assets/cartas/cena/zr-003.webp",
    "moldura": "dourada",
    "icone": "elmo",
-   "anim": {
-    "arquivo": "assets/cartas/anim/z-mimetismo.webp",
-    "n": 25,
-    "cw": 135,
-    "ch": 150,
-    "fps": 16.0,
-    "box": [
-     23.993,
-     8.396,
-     60.849,
-     90.654
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": null
-   },
+   "anim": null,
    "fx": null,
    "full": "assets/cartas/full/zr-003.webp",
    "thumb": "assets/cartas/thumb/zr-003.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "sprite animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ff7a1a"
   }
@@ -3389,28 +3373,12 @@
    "cena": "assets/cartas/cena/zb-002.webp",
    "moldura": "dourada",
    "icone": "elmo",
-   "anim": {
-    "arquivo": "assets/cartas/anim/blade-clones-agua.webp",
-    "n": 25,
-    "cw": 204,
-    "ch": 205,
-    "fps": 10.72,
-    "box": [
-     12.142,
-     8.463,
-     81.726,
-     110.119
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": null
-   },
+   "anim": null,
    "fx": null,
    "full": "assets/cartas/full/zb-002.webp",
    "thumb": "assets/cartas/thumb/zb-002.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "sprite animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#4fb8ff"
   }
@@ -4734,27 +4702,11 @@
    "moldura": "carmesim",
    "icone": "pocao_vermelha",
    "anim": null,
-   "fx": {
-    "arquivo": "assets/cartas/anim/buraco-negro.webp",
-    "n": 1,
-    "cw": 76,
-    "ch": 76,
-    "fps": 0.0,
-    "box": [
-     28.936,
-     21.757,
-     42.128,
-     56.486
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": "screen"
-   },
+   "fx": null,
    "full": "assets/cartas/full/zb-016.webp",
    "thumb": "assets/cartas/thumb/zb-016.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "efeito animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#4fb8ff"
   }
@@ -12790,28 +12742,12 @@
    "cena": "assets/cartas/cena/kk-003.webp",
    "moldura": "dourada",
    "icone": "elmo",
-   "anim": {
-    "arquivo": "assets/cartas/anim/kael-katana-tripla.webp",
-    "n": 25,
-    "cw": 230,
-    "ch": 204,
-    "fps": 10.72,
-    "box": [
-     21.0,
-     8.571,
-     73.539,
-     87.458
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": null
-   },
+   "anim": null,
    "fx": null,
    "full": "assets/cartas/full/kk-003.webp",
    "thumb": "assets/cartas/thumb/kk-003.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "sprite animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#9b5cff"
   }
@@ -15970,28 +15906,12 @@
    "cena": "assets/cartas/cena/zl-002.webp",
    "moldura": "dourada",
    "icone": "elmo",
-   "anim": {
-    "arquivo": "assets/cartas/anim/liam-block.webp",
-    "n": 25,
-    "cw": 81,
-    "ch": 125,
-    "fps": 10.72,
-    "box": [
-     30.212,
-     16.361,
-     38.623,
-     79.918
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": null
-   },
+   "anim": null,
    "fx": null,
    "full": "assets/cartas/full/zl-002.webp",
    "thumb": "assets/cartas/thumb/zl-002.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "sprite animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ffd76a"
   }
@@ -16517,28 +16437,12 @@
    "cena": "assets/cartas/cena/zl-007-okoda-vanires.webp",
    "moldura": "dourada",
    "icone": "elmo",
-   "anim": {
-    "arquivo": "assets/cartas/anim/okoda-idle.webp",
-    "n": 25,
-    "cw": 81,
-    "ch": 141,
-    "fps": 10.72,
-    "box": [
-     36.446,
-     16.436,
-     34.095,
-     79.58
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": null
-   },
+   "anim": null,
    "fx": null,
    "full": "assets/cartas/full/zl-007-okoda-vanires.webp",
    "thumb": "assets/cartas/thumb/zl-007-okoda-vanires.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "sprite animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ffd76a"
   }
@@ -18907,28 +18811,12 @@
    "cena": "assets/cartas/cena/zl-ex001.webp",
    "moldura": "dourada",
    "icone": "elmo",
-   "anim": {
-    "arquivo": "assets/cartas/anim/okoda-idle.webp",
-    "n": 25,
-    "cw": 81,
-    "ch": 141,
-    "fps": 10.72,
-    "box": [
-     36.446,
-     16.436,
-     34.095,
-     79.58
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": null
-   },
+   "anim": null,
    "fx": null,
    "full": "assets/cartas/full/zl-ex001.webp",
    "thumb": "assets/cartas/thumb/zl-ex001.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "sprite animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ffd76a"
   }
