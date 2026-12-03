@@ -653,28 +653,12 @@
    "cena": "assets/cartas/cena/zr-007.webp",
    "moldura": "vermelha",
    "icone": "chama",
-   "anim": {
-    "arquivo": "assets/cartas/anim/z-espada-triplo.webp",
-    "n": 25,
-    "cw": 254,
-    "ch": 193,
-    "fps": 22.0,
-    "box": [
-     23.228,
-     12.556,
-     84.056,
-     85.639
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": null
-   },
+   "anim": null,
    "fx": null,
    "full": "assets/cartas/full/zr-007.webp",
    "thumb": "assets/cartas/thumb/zr-007.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "sprite animado oficial do jogo (golpe)"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ff7a1a"
   }
@@ -985,8 +969,7 @@
    "full": "assets/cartas/full/zr-011.webp",
    "thumb": "assets/cartas/thumb/zr-011.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "ícone oficial de equipamento do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ff7a1a"
   }
@@ -1063,8 +1046,7 @@
    "full": "assets/cartas/full/zr-012.webp",
    "thumb": "assets/cartas/thumb/zr-012.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "ícone oficial de equipamento do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ff7a1a"
   }
@@ -1143,8 +1125,7 @@
    "full": "assets/cartas/full/zr-013.webp",
    "thumb": "assets/cartas/thumb/zr-013.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "ícone oficial de equipamento do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ff7a1a"
   }
@@ -1221,8 +1202,7 @@
    "full": "assets/cartas/full/zr-014.webp",
    "thumb": "assets/cartas/thumb/zr-014.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "ícone oficial de equipamento do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ff7a1a"
   }
@@ -1376,8 +1356,7 @@
    "full": "assets/cartas/full/zr-016.webp",
    "thumb": "assets/cartas/thumb/zr-016.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "emblema oficial do clã"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ff7a1a"
   }
@@ -1452,8 +1431,7 @@
    "full": "assets/cartas/full/zr-017.webp",
    "thumb": "assets/cartas/thumb/zr-017.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "emblema oficial do clã"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ff7a1a"
   }
@@ -1525,7 +1503,7 @@
    "full": "assets/cartas/full/zr-018.webp",
    "thumb": "assets/cartas/thumb/zr-018.webp",
    "tipo": [
-    "cenário oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ff7a1a"
   }
@@ -1624,7 +1602,7 @@
    "full": "assets/cartas/full/zr-019-ordem-dos.webp",
    "thumb": "assets/cartas/thumb/zr-019-ordem-dos.webp",
    "tipo": [
-    "cenário oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ff7a1a"
   }
@@ -2410,28 +2388,12 @@
    "cena": "assets/cartas/cena/zr-030.webp",
    "moldura": "amarela",
    "icone": "lobo",
-   "anim": {
-    "arquivo": "assets/cartas/anim/z-lanca-giro.webp",
-    "n": 25,
-    "cw": 274,
-    "ch": 193,
-    "fps": 20.0,
-    "box": [
-     22.968,
-     12.564,
-     89.131,
-     84.181
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": null
-   },
+   "anim": null,
    "fx": null,
    "full": "assets/cartas/full/zr-030.webp",
    "thumb": "assets/cartas/thumb/zr-030.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "sprite animado oficial do jogo (golpe)"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ff7a1a"
   }
@@ -3274,8 +3236,7 @@
    "full": "assets/cartas/full/zb-005.webp",
    "thumb": "assets/cartas/thumb/zb-005.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "ícone oficial de equipamento do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#4fb8ff"
   }
@@ -3352,8 +3313,7 @@
    "full": "assets/cartas/full/zb-006.webp",
    "thumb": "assets/cartas/thumb/zb-006.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "ícone oficial de equipamento do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#4fb8ff"
   }
@@ -3738,8 +3698,7 @@
    "full": "assets/cartas/full/zb-011.webp",
    "thumb": "assets/cartas/thumb/zb-011.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "emblema oficial do clã"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#4fb8ff"
   }
@@ -3836,8 +3795,7 @@
    "full": "assets/cartas/full/zb-012.webp",
    "thumb": "assets/cartas/thumb/zb-012.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "ícone oficial de equipamento do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#4fb8ff"
   }
@@ -4440,8 +4398,7 @@
    "full": "assets/cartas/full/zb-019.webp",
    "thumb": "assets/cartas/thumb/zb-019.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "emblema oficial do clã"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#4fb8ff"
   }
@@ -4889,27 +4846,11 @@
    "moldura": "azul",
    "icone": "coroa_espinhos",
    "anim": null,
-   "fx": {
-    "arquivo": "assets/cartas/anim/sombra-tentaculos-massa.webp",
-    "n": 1,
-    "cw": 114,
-    "ch": 54,
-    "fps": 0.0,
-    "box": [
-     29.124,
-     36.741,
-     41.752,
-     26.518
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": "screen"
-   },
+   "fx": null,
    "full": "assets/cartas/full/zb-024.webp",
    "thumb": "assets/cartas/thumb/zb-024.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "efeito animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#4fb8ff"
   }
@@ -5061,7 +5002,7 @@
    "full": "assets/cartas/full/zb-026.webp",
    "thumb": "assets/cartas/thumb/zb-026.webp",
    "tipo": [
-    "cenário oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#4fb8ff"
   }
@@ -5225,7 +5166,7 @@
    "full": "assets/cartas/full/zb-028.webp",
    "thumb": "assets/cartas/thumb/zb-028.webp",
    "tipo": [
-    "cenário oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#4fb8ff"
   }
@@ -5522,8 +5463,7 @@
    "full": "assets/cartas/full/zb-032.webp",
    "thumb": "assets/cartas/thumb/zb-032.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "emblema oficial do clã"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#4fb8ff"
   }
@@ -14904,8 +14844,7 @@
    "full": "assets/cartas/full/zl-004.webp",
    "thumb": "assets/cartas/thumb/zl-004.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "ícone oficial de equipamento do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ffd76a"
   }
