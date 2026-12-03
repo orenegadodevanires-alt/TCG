@@ -936,28 +936,12 @@
    "cena": "assets/cartas/cena/zr-009.webp",
    "moldura": "vermelha",
    "icone": "chama",
-   "anim": {
-    "arquivo": "assets/cartas/anim/z-machado-furia.webp",
-    "n": 25,
-    "cw": 216,
-    "ch": 171,
-    "fps": 20.0,
-    "box": [
-     25.35,
-     12.497,
-     81.041,
-     86.025
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": null
-   },
+   "anim": null,
    "fx": null,
    "full": "assets/cartas/full/zr-009.webp",
    "thumb": "assets/cartas/thumb/zr-009.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "sprite animado oficial do jogo (golpe)"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ff7a1a"
   }
@@ -2483,28 +2467,12 @@
    "cena": "assets/cartas/cena/zr-027.webp",
    "moldura": "ciano",
    "icone": "escudo_espadas",
-   "anim": {
-    "arquivo": "assets/cartas/anim/z-espada-rapido.webp",
-    "n": 22,
-    "cw": 195,
-    "ch": 173,
-    "fps": 22.0,
-    "box": [
-     29.507,
-     12.517,
-     70.232,
-     83.545
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": null
-   },
+   "anim": null,
    "fx": null,
    "full": "assets/cartas/full/zr-027.webp",
    "thumb": "assets/cartas/thumb/zr-027.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "sprite animado oficial do jogo (golpe)"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#ff7a1a"
   }
@@ -4594,27 +4562,11 @@
    "moldura": "azul",
    "icone": "coroa_espinhos",
    "anim": null,
-   "fx": {
-    "arquivo": "assets/cartas/anim/sombra-chama-grande.webp",
-    "n": 1,
-    "cw": 39,
-    "ch": 66,
-    "fps": 0.0,
-    "box": [
-     37.502,
-     21.641,
-     24.996,
-     56.719
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": "screen"
-   },
+   "fx": null,
    "full": "assets/cartas/full/zb-015.webp",
    "thumb": "assets/cartas/thumb/zb-015.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "efeito animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#4fb8ff"
   }
@@ -5524,27 +5476,11 @@
    "moldura": "azul",
    "icone": "coroa_espinhos",
    "anim": null,
-   "fx": {
-    "arquivo": "assets/cartas/anim/arcano-orbe.webp",
-    "n": 3,
-    "cw": 70,
-    "ch": 52,
-    "fps": 10.0,
-    "box": [
-     28.887,
-     28.971,
-     42.226,
-     42.059
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": "screen"
-   },
+   "fx": null,
    "full": "assets/cartas/full/zb-025.webp",
    "thumb": "assets/cartas/thumb/zb-025.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "efeito animado oficial do jogo"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#4fb8ff"
   }
@@ -5689,28 +5625,12 @@
    "cena": "assets/cartas/cena/zb-027.webp",
    "moldura": "vermelha",
    "icone": "chama",
-   "anim": {
-    "arquivo": "assets/cartas/anim/blade-clones-agua.webp",
-    "n": 25,
-    "cw": 204,
-    "ch": 205,
-    "fps": 10.72,
-    "box": [
-     13.902,
-     12.488,
-     77.925,
-     104.997
-    ],
-    "pixel": true,
-    "filtro": null,
-    "blend": null
-   },
+   "anim": null,
    "fx": null,
    "full": "assets/cartas/full/zb-027.webp",
    "thumb": "assets/cartas/thumb/zb-027.webp",
    "tipo": [
-    "cenário oficial do jogo",
-    "sprite animado oficial do jogo (golpe)"
+    "ilustração digital gerada para a carta"
    ],
    "aura": "#4fb8ff"
   }
