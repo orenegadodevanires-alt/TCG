@@ -109,13 +109,31 @@
    "ec-003",
    "ec-004",
    "ec-005",
-   "ec-006"
+   "ec-006",
+   "qm-016",
+   "qm-017",
+   "qm-018",
+   "qm-019",
+   "qm-020",
+   "qm-021",
+   "qm-022",
+   "qm-023",
+   "qm-024",
+   "qm-025",
+   "qm-026",
+   "qm-027",
+   "qm-028"
   ],
   "personagens": [
    "zero-fozag",
    "blade-fozag",
    "kenshi-fozag",
-   "nami-fozag"
+   "nami-fozag",
+   "ludo-fozag",
+   "sicario-do-deserto",
+   "sicario-das-dunas",
+   "mestre-harun",
+   "agnes-fozag"
   ],
   "decks": [
    "zero",
@@ -403,7 +421,22 @@
    "ec-009",
    "ec-010",
    "ec-011",
-   "ec-012"
+   "ec-012",
+   "qm-001",
+   "qm-002",
+   "qm-003",
+   "qm-004",
+   "qm-005",
+   "qm-006",
+   "qm-007",
+   "qm-008",
+   "qm-009",
+   "qm-010",
+   "qm-011",
+   "qm-012",
+   "qm-013",
+   "qm-014",
+   "qm-015"
   ],
   "personagens": [
    "zero-minaga",
@@ -412,7 +445,13 @@
    "minaga-fundador",
    "abyssol",
    "ryuuen-minaga",
-   "hana"
+   "hana",
+   "ilyra-minaga",
+   "doran-minaga",
+   "vigia-da-fronteira",
+   "soldado-da-tropa-de-asura",
+   "valquiria-ancestral",
+   "guarda-real-minaga"
   ],
   "decks": [
    "minaga"
@@ -567,7 +606,8 @@
    "ec-027",
    "ec-028",
    "ec-029",
-   "ec-030"
+   "ec-030",
+   "qm-050"
   ],
   "personagens": [
    "liam-vanires",

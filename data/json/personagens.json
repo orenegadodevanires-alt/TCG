@@ -656,14 +656,19 @@
   "cartas": [
    "mn-001",
    "mn-002",
-   "mn-005"
+   "mn-005",
+   "qm-001",
+   "qm-002"
   ],
   "formas": [
    "mn-001",
-   "mn-002"
+   "mn-002",
+   "qm-001",
+   "qm-002"
   ],
   "decks": [
-   "minaga"
+   "minaga",
+   "queda"
   ],
   "imagem": "assets/cartas/cena/mn-001.webp",
   "imagem_tipo": "cena da carta oficial"
@@ -690,14 +695,17 @@
   "cartas": [
    "mn-003",
    "mn-004",
-   "mn-005"
+   "mn-005",
+   "qm-003"
   ],
   "formas": [
    "mn-003",
-   "mn-004"
+   "mn-004",
+   "qm-003"
   ],
   "decks": [
-   "minaga"
+   "minaga",
+   "queda"
   ],
   "imagem": "assets/cartas/cena/mn-003.webp",
   "imagem_tipo": "cena da carta oficial"
@@ -1441,6 +1449,435 @@
    "ecos"
   ],
   "imagem": "assets/cartas/cena/ec-047.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "ilyra-minaga",
+  "nome": "Ilyra Minaga",
+  "cla": "minaga",
+  "deck": "queda",
+  "ecos": true,
+  "colecao": "atualizacao2",
+  "lore": [
+   [
+    "Lenda Minaga: capitã da muralha da fronteira do deserto na noite em que o clã foi dizimado.",
+    "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)"
+   ]
+  ],
+  "cartas": [
+   "qm-004"
+  ],
+  "formas": [
+   "qm-004"
+  ],
+  "decks": [
+   "queda"
+  ],
+  "imagem": "assets/cartas/cena/qm-004.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "doran-minaga",
+  "nome": "Doran Minaga",
+  "cla": "minaga",
+  "deck": "queda",
+  "ecos": true,
+  "colecao": "atualizacao2",
+  "lore": [
+   [
+    "Lenda Minaga: veterano da Guarda Real do Reino de Vanires, da lança dourada.",
+    "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)"
+   ]
+  ],
+  "cartas": [
+   "qm-005"
+  ],
+  "formas": [
+   "qm-005"
+  ],
+  "decks": [
+   "queda"
+  ],
+  "imagem": "assets/cartas/cena/qm-005.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "vigia-da-fronteira",
+  "nome": "Vigia da Fronteira",
+  "cla": "minaga",
+  "deck": "queda",
+  "ecos": true,
+  "colecao": "atualizacao2",
+  "lore": [
+   [
+    "Vigia anônimo da Guarda Real Minaga na fronteira do deserto.",
+    "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)"
+   ]
+  ],
+  "cartas": [
+   "qm-006"
+  ],
+  "formas": [
+   "qm-006"
+  ],
+  "decks": [
+   "queda"
+  ],
+  "imagem": "assets/cartas/cena/qm-006.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "soldado-da-tropa-de-asura",
+  "nome": "Soldado da Tropa de Asura",
+  "cla": "minaga",
+  "deck": "queda",
+  "ecos": true,
+  "colecao": "atualizacao2",
+  "lore": [
+   [
+    "Soldado que entrou com Asura na Ruptura no Véu e caiu no Submundo.",
+    "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)"
+   ]
+  ],
+  "cartas": [
+   "qm-007"
+  ],
+  "formas": [
+   "qm-007"
+  ],
+  "decks": [
+   "queda"
+  ],
+  "imagem": "assets/cartas/cena/qm-007.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "valquiria-ancestral",
+  "nome": "Valquíria Ancestral",
+  "cla": "minaga",
+  "deck": "queda",
+  "ecos": true,
+  "colecao": "atualizacao2",
+  "lore": [
+   [
+    "A linhagem original dos Minaga: as Valquírias de Asmerya.",
+    "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)"
+   ]
+  ],
+  "cartas": [
+   "qm-008"
+  ],
+  "formas": [
+   "qm-008"
+  ],
+  "decks": [
+   "queda"
+  ],
+  "imagem": "assets/cartas/cena/qm-008.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "guarda-real-minaga",
+  "nome": "Guarda Real Minaga",
+  "cla": "minaga",
+  "deck": "queda",
+  "ecos": true,
+  "colecao": "atualizacao2",
+  "lore": [
+   [
+    "Guerreiro anônimo da Guarda Real, a casca grossa dos Minaga.",
+    "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)"
+   ]
+  ],
+  "cartas": [
+   "qm-009"
+  ],
+  "formas": [
+   "qm-009"
+  ],
+  "decks": [
+   "queda"
+  ],
+  "imagem": "assets/cartas/cena/qm-009.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "ludo-fozag",
+  "nome": "Ludo Fozag",
+  "cla": "fozag",
+  "deck": "queda",
+  "ecos": true,
+  "colecao": "atualizacao2",
+  "lore": [
+   [
+    "General do Clã Fozag (58 anos), \"O Pai Monstro\": pai de Blade, responsável pela experiência Zero; aliou-se a Goraka para dizimar o Clã Minaga.",
+    "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)"
+   ]
+  ],
+  "cartas": [
+   "qm-016",
+   "qm-017"
+  ],
+  "formas": [
+   "qm-016",
+   "qm-017"
+  ],
+  "decks": [
+   "queda"
+  ],
+  "imagem": "assets/cartas/cena/qm-016.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "sicario-do-deserto",
+  "nome": "Sicário do Deserto",
+  "cla": "fozag",
+  "deck": "queda",
+  "ecos": true,
+  "colecao": "atualizacao2",
+  "lore": [
+   [
+    "Mercenário treinado pelos Fozag no deserto, o mesmo treinamento de Zero.",
+    "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)"
+   ]
+  ],
+  "cartas": [
+   "qm-018"
+  ],
+  "formas": [
+   "qm-018"
+  ],
+  "decks": [
+   "queda"
+  ],
+  "imagem": "assets/cartas/cena/qm-018.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "sicario-das-dunas",
+  "nome": "Sicário das Dunas",
+  "cla": "fozag",
+  "deck": "queda",
+  "ecos": true,
+  "colecao": "atualizacao2",
+  "lore": [
+   [
+    "Mercenário treinado pelos Fozag no deserto.",
+    "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)"
+   ]
+  ],
+  "cartas": [
+   "qm-019"
+  ],
+  "formas": [
+   "qm-019"
+  ],
+  "decks": [
+   "queda"
+  ],
+  "imagem": "assets/cartas/cena/qm-019.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "mestre-harun",
+  "nome": "Mestre Harun",
+  "cla": "fozag",
+  "deck": "queda",
+  "ecos": true,
+  "colecao": "atualizacao2",
+  "lore": [
+   [
+    "Instrutor do deserto dos Fozag: treinou os sicários do ataque e Zero, dos 6 aos 10 anos.",
+    "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)"
+   ]
+  ],
+  "cartas": [
+   "qm-020"
+  ],
+  "formas": [
+   "qm-020"
+  ],
+  "decks": [
+   "queda"
+  ],
+  "imagem": "assets/cartas/cena/qm-020.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "agnes-fozag",
+  "nome": "Agnes Fozag",
+  "cla": "fozag",
+  "deck": "queda",
+  "ecos": true,
+  "colecao": "atualizacao2",
+  "lore": [
+   [
+    "\"A Mãe Silenciosa\" (50 anos): esposa de Ludo, mãe de Blade, portadora do Mimetismo hereditário; manipulou os genes de Zero.",
+    "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)"
+   ]
+  ],
+  "cartas": [
+   "qm-021"
+  ],
+  "formas": [
+   "qm-021"
+  ],
+  "decks": [
+   "queda"
+  ],
+  "imagem": "assets/cartas/cena/qm-021.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "goraka",
+  "nome": "Goraka",
+  "cla": null,
+  "deck": "queda",
+  "ecos": true,
+  "colecao": "atualizacao2",
+  "lore": [
+   [
+    "O Demônio Sicário, \"Presságio do Fim\" no Submundo; ex-Sicário Rank SS, mestre do Contrato de Almas e da necromancia. Comandou o Exército Fantasma.",
+    "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)"
+   ]
+  ],
+  "cartas": [
+   "qm-029",
+   "qm-030"
+  ],
+  "formas": [
+   "qm-029",
+   "qm-030"
+  ],
+  "decks": [
+   "queda"
+  ],
+  "imagem": "assets/cartas/cena/qm-029.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "soldado-fantasma-minaga",
+  "nome": "Soldado Fantasma Minaga",
+  "cla": null,
+  "deck": "queda",
+  "ecos": true,
+  "colecao": "atualizacao2",
+  "lore": [
+   [
+    "Minaga morto na queda e reerguido pela necromancia de Goraka.",
+    "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)"
+   ]
+  ],
+  "cartas": [
+   "qm-031"
+  ],
+  "formas": [
+   "qm-031"
+  ],
+  "decks": [
+   "queda"
+  ],
+  "imagem": "assets/cartas/cena/qm-031.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "capitao-fantasma",
+  "nome": "Capitão Fantasma",
+  "cla": null,
+  "deck": "queda",
+  "ecos": true,
+  "colecao": "atualizacao2",
+  "lore": [
+   [
+    "Oficial Minaga reerguido no Exército Fantasma de Goraka.",
+    "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)"
+   ]
+  ],
+  "cartas": [
+   "qm-032"
+  ],
+  "formas": [
+   "qm-032"
+  ],
+  "decks": [
+   "queda"
+  ],
+  "imagem": "assets/cartas/cena/qm-032.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "valquiria-fantasma",
+  "nome": "Valquíria Fantasma",
+  "cla": null,
+  "deck": "queda",
+  "ecos": true,
+  "colecao": "atualizacao2",
+  "lore": [
+   [
+    "Guerreira Minaga reerguida no Exército Fantasma.",
+    "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)"
+   ]
+  ],
+  "cartas": [
+   "qm-033"
+  ],
+  "formas": [
+   "qm-033"
+  ],
+  "decks": [
+   "queda"
+  ],
+  "imagem": "assets/cartas/cena/qm-033.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "nokarion",
+  "nome": "Nokarion",
+  "cla": null,
+  "deck": "queda",
+  "ecos": true,
+  "colecao": "atualizacao2",
+  "lore": [
+   [
+    "O Lorde das Trevas, selado pelas Valquírias na Guerra do Milênio e preso ao Selo do Tempo; ainda controla o Submundo. Ancestral demoníaco do Clã Koani. Petrificou Asura como troféu.",
+    "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)"
+   ]
+  ],
+  "cartas": [
+   "qm-040"
+  ],
+  "formas": [
+   "qm-040"
+  ],
+  "decks": [
+   "queda"
+  ],
+  "imagem": "assets/cartas/cena/qm-040.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "carrasco-do-submundo",
+  "nome": "Carrasco do Submundo",
+  "cla": null,
+  "deck": "queda",
+  "ecos": true,
+  "colecao": "atualizacao2",
+  "lore": [
+   [
+    "Demônio da horda que derrubou a tropa de Asura no Submundo.",
+    "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)"
+   ]
+  ],
+  "cartas": [
+   "qm-045"
+  ],
+  "formas": [
+   "qm-045"
+  ],
+  "decks": [
+   "queda"
+  ],
+  "imagem": "assets/cartas/cena/qm-045.webp",
   "imagem_tipo": "cena da carta oficial"
  }
 ]

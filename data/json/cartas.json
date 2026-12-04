@@ -28075,5 +28075,2649 @@
    ],
    "aura": "#e8c46a"
   }
+ },
+ {
+  "id": "qm-001",
+  "codigo": "QM-001",
+  "codigo_impresso": [],
+  "nome": "Asura Minaga",
+  "subtitulo": "Rumo à Ruptura",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": "minaga",
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "SR",
+  "raridades_versoes": [],
+  "P": 7,
+  "R": 6,
+  "pr_impresso": null,
+  "efeito": "Ao atacar, ganha +2 de poder até o fim do turno. Quando for destruído, todos os personagens aliados ganham +1 de poder permanentemente.",
+  "frase": "Volto antes de a criança nascer. Prometo.",
+  "tags": [],
+  "auras": [],
+  "personagem": "asura-minaga",
+  "personagens": [
+   "asura-minaga"
+  ],
+  "checklist": {
+   "nome": "Asura Minaga — Rumo à Ruptura",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 401,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-001.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-001.webp",
+   "thumb": "assets/cartas/thumb/qm-001.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ffc23a"
+  }
+ },
+ {
+  "id": "qm-002",
+  "codigo": "QM-002",
+  "codigo_impresso": [],
+  "nome": "Asura Minaga",
+  "subtitulo": "Troféu de Nokarion",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": "minaga",
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": 0,
+  "R": 10,
+  "pr_impresso": null,
+  "efeito": "Petrificado: não pode atacar. Não pode ser alvo de efeitos inimigos. Enquanto estiver em campo, personagens do Clã Minaga ganham +1 de resistência.",
+  "frase": "No Submundo, até a pedra lembra quem ele era.",
+  "tags": [],
+  "auras": [],
+  "personagem": "asura-minaga",
+  "personagens": [
+   "asura-minaga"
+  ],
+  "checklist": {
+   "nome": "Asura Minaga — Troféu de Nokarion",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 402,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-002.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-002.webp",
+   "thumb": "assets/cartas/thumb/qm-002.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ffc23a"
+  }
+ },
+ {
+  "id": "qm-003",
+  "codigo": "QM-003",
+  "codigo_impresso": [],
+  "nome": "Tessy Minaga",
+  "subtitulo": "A Última Noite da Cidade",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": "minaga",
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "SR",
+  "raridades_versoes": [],
+  "P": 3,
+  "R": 5,
+  "pr_impresso": null,
+  "efeito": "Ao entrar em campo, recupere 2 PE e cure 2 de dano de todos os personagens aliados.",
+  "frase": "Frenesi não é fúria. É justiça herdada.",
+  "tags": [],
+  "auras": [],
+  "personagem": "tessy-minaga",
+  "personagens": [
+   "tessy-minaga"
+  ],
+  "checklist": {
+   "nome": "Tessy Minaga — A Última Noite da Cidade",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 403,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-003.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-003.webp",
+   "thumb": "assets/cartas/thumb/qm-003.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ffc23a"
+  }
+ },
+ {
+  "id": "qm-004",
+  "codigo": "QM-004",
+  "codigo_impresso": [],
+  "nome": "Ilyra Minaga",
+  "subtitulo": "Capitã da Muralha do Deserto",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": "minaga",
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "UR",
+  "raridades_versoes": [],
+  "P": 5,
+  "R": 7,
+  "pr_impresso": null,
+  "efeito": "Enquanto estiver em campo, personagens do Clã Minaga ganham +1 de poder.",
+  "frase": "A muralha cai depois de mim. Nunca antes.",
+  "tags": [],
+  "auras": [],
+  "personagem": "ilyra-minaga",
+  "personagens": [
+   "ilyra-minaga"
+  ],
+  "checklist": {
+   "nome": "Ilyra Minaga — Capitã da Muralha do Deserto",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 404,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-004.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-004.webp",
+   "thumb": "assets/cartas/thumb/qm-004.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ffc23a"
+  }
+ },
+ {
+  "id": "qm-005",
+  "codigo": "QM-005",
+  "codigo_impresso": [],
+  "nome": "Doran Minaga",
+  "subtitulo": "Lança Dourada da Guarda Real",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": "minaga",
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": 4,
+  "R": 4,
+  "pr_impresso": null,
+  "efeito": "Ao atacar, ganha +2 de poder até o fim do turno.",
+  "frase": "A coroa de Vanires dorme porque nós não dormimos.",
+  "tags": [],
+  "auras": [],
+  "personagem": "doran-minaga",
+  "personagens": [
+   "doran-minaga"
+  ],
+  "checklist": {
+   "nome": "Doran Minaga — Lança Dourada da Guarda Real",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 405,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-005.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-005.webp",
+   "thumb": "assets/cartas/thumb/qm-005.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ffc23a"
+  }
+ },
+ {
+  "id": "qm-006",
+  "codigo": "QM-006",
+  "codigo_impresso": [],
+  "nome": "Vigia da Fronteira",
+  "subtitulo": "Guarda Real Minaga",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": "minaga",
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "C",
+  "raridades_versoes": [],
+  "P": 2,
+  "R": 3,
+  "pr_impresso": null,
+  "efeito": "Quando for destruído, compre 1 carta.",
+  "frase": "Vi poeira demais para ser vento.",
+  "tags": [],
+  "auras": [],
+  "personagem": "vigia-da-fronteira",
+  "personagens": [
+   "vigia-da-fronteira"
+  ],
+  "checklist": {
+   "nome": "Vigia da Fronteira — Guarda Real Minaga",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 406,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-006.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-006.webp",
+   "thumb": "assets/cartas/thumb/qm-006.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ffc23a"
+  }
+ },
+ {
+  "id": "qm-007",
+  "codigo": "QM-007",
+  "codigo_impresso": [],
+  "nome": "Soldado da Tropa de Asura",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": "minaga",
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "C",
+  "raridades_versoes": [],
+  "P": 3,
+  "R": 3,
+  "pr_impresso": null,
+  "efeito": "Quando for destruído, cause 1 de dano em 1 personagem inimigo.",
+  "frase": "Caímos um por um. Nenhum caiu de joelhos.",
+  "tags": [],
+  "auras": [],
+  "personagem": "soldado-da-tropa-de-asura",
+  "personagens": [
+   "soldado-da-tropa-de-asura"
+  ],
+  "checklist": {
+   "nome": "Soldado da Tropa de Asura",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 407,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-007.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-007.webp",
+   "thumb": "assets/cartas/thumb/qm-007.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ffc23a"
+  }
+ },
+ {
+  "id": "qm-008",
+  "codigo": "QM-008",
+  "codigo_impresso": [],
+  "nome": "Valquíria Ancestral",
+  "subtitulo": "Sangue Original dos Minaga",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": "minaga",
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "UL",
+  "raridades_versoes": [],
+  "P": 8,
+  "R": 8,
+  "pr_impresso": null,
+  "efeito": "Exige sacrifício. Não pode ser alvo de efeitos inimigos. Enquanto estiver em campo, personagens do Clã Minaga ganham +1 de poder e +1 de resistência.",
+  "frase": "Antes da cidade, antes do clã, havia asas.",
+  "tags": [],
+  "auras": [],
+  "personagem": "valquiria-ancestral",
+  "personagens": [
+   "valquiria-ancestral"
+  ],
+  "checklist": {
+   "nome": "Valquíria Ancestral — Sangue Original dos Minaga",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 408,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-008.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-008.webp",
+   "thumb": "assets/cartas/thumb/qm-008.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ffc23a"
+  }
+ },
+ {
+  "id": "qm-009",
+  "codigo": "QM-009",
+  "codigo_impresso": [],
+  "nome": "Guarda Real Minaga",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": "minaga",
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "C",
+  "raridades_versoes": [],
+  "P": 2,
+  "R": 4,
+  "pr_impresso": null,
+  "efeito": "Sem efeito: só a casca grossa dos Minaga.",
+  "frase": "Casca grossa. Coração dourado.",
+  "tags": [],
+  "auras": [],
+  "personagem": "guarda-real-minaga",
+  "personagens": [
+   "guarda-real-minaga"
+  ],
+  "checklist": {
+   "nome": "Guarda Real Minaga",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 409,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-009.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-009.webp",
+   "thumb": "assets/cartas/thumb/qm-009.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ffc23a"
+  }
+ },
+ {
+  "id": "qm-010",
+  "codigo": "QM-010",
+  "codigo_impresso": [],
+  "nome": "Lança da Guarda Real",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": "minaga",
+  "categoria": "item",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "item",
+  "raridade": "SR",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "O portador recebe +2 de resistência.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Lança da Guarda Real",
+   "categoria": "item",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 410,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-010.webp",
+   "moldura": "laranja",
+   "icone": "espada",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-010.webp",
+   "thumb": "assets/cartas/thumb/qm-010.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ffc23a"
+  }
+ },
+ {
+  "id": "qm-011",
+  "codigo": "QM-011",
+  "codigo_impresso": [],
+  "nome": "Estandarte Rasgado da Guarda Real",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": "minaga",
+  "categoria": "cla",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "cla",
+  "raridade": "SR",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Enquanto estiver em jogo, personagens do Clã Minaga ganham +1 de poder.",
+  "frase": "Rasgado, queimado, ainda de pé.",
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Estandarte Rasgado da Guarda Real",
+   "categoria": "cla",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 411,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-011.webp",
+   "moldura": "roxa",
+   "icone": "castelo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-011.webp",
+   "thumb": "assets/cartas/thumb/qm-011.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ffc23a"
+  }
+ },
+ {
+  "id": "qm-012",
+  "codigo": "QM-012",
+  "codigo_impresso": [],
+  "nome": "Pena de Valquíria",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": "minaga",
+  "categoria": "item",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "item",
+  "raridade": "C",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "O portador recebe +1 de resistência.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Pena de Valquíria",
+   "categoria": "item",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 412,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-012.webp",
+   "moldura": "laranja",
+   "icone": "espada",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-012.webp",
+   "thumb": "assets/cartas/thumb/qm-012.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ffc23a"
+  }
+ },
+ {
+  "id": "qm-013",
+  "codigo": "QM-013",
+  "codigo_impresso": [],
+  "nome": "Cidade Minaga",
+  "subtitulo": "Antes da Queda",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": "minaga",
+  "categoria": "campo",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "campo",
+  "raridade": "UR",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Enquanto este campo estiver ativo, personagens do Clã Minaga ganham +1 de poder e +1 de resistência.",
+  "frase": "Dourada ao sol, cercada de lendas.",
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Cidade Minaga — Antes da Queda",
+   "categoria": "campo",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 413,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-013.webp",
+   "moldura": "verde",
+   "icone": "castelo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-013.webp",
+   "thumb": "assets/cartas/thumb/qm-013.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ffc23a"
+  }
+ },
+ {
+  "id": "qm-014",
+  "codigo": "QM-014",
+  "codigo_impresso": [],
+  "nome": "Juramento à Coroa de Vanires",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": "minaga",
+  "categoria": "habilidade",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "habilidade",
+  "raridade": "C",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Todos os personagens aliados ganham +1 de resistência até o fim do turno.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Juramento à Coroa de Vanires",
+   "categoria": "habilidade",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 414,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-014.webp",
+   "moldura": "vermelha",
+   "icone": "chama",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-014.webp",
+   "thumb": "assets/cartas/thumb/qm-014.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ffc23a"
+  }
+ },
+ {
+  "id": "qm-015",
+  "codigo": "QM-015",
+  "codigo_impresso": [],
+  "nome": "Lembrança de Val'Zaruun",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": "minaga",
+  "categoria": "item",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "item",
+  "raridade": "UR",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "O portador recebe +2 de poder e +2 de resistência. Ao equipar, você perde 1 PE.",
+  "frase": "Lá, um dia dura um ano. Ele treinou muitos anos.",
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Lembrança de Val'Zaruun",
+   "categoria": "item",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 415,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-015.webp",
+   "moldura": "laranja",
+   "icone": "espada",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-015.webp",
+   "thumb": "assets/cartas/thumb/qm-015.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ffc23a"
+  }
+ },
+ {
+  "id": "qm-016",
+  "codigo": "QM-016",
+  "codigo_impresso": [],
+  "nome": "Ludo Fozag",
+  "subtitulo": "Arquiteto da Queda",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": "fozag",
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "UL",
+  "raridades_versoes": [],
+  "P": 7,
+  "R": 7,
+  "pr_impresso": null,
+  "efeito": "Exige sacrifício. Ao entrar em campo, destrua o personagem inimigo de menor resistência e o oponente descarta 1 carta aleatória.",
+  "frase": "Filho não é herança. Filho é ferramenta.",
+  "tags": [],
+  "auras": [],
+  "personagem": "ludo-fozag",
+  "personagens": [
+   "ludo-fozag"
+  ],
+  "checklist": {
+   "nome": "Ludo Fozag — Arquiteto da Queda",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 416,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-016.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-016.webp",
+   "thumb": "assets/cartas/thumb/qm-016.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ff7a1a"
+  }
+ },
+ {
+  "id": "qm-017",
+  "codigo": "QM-017",
+  "codigo_impresso": [],
+  "nome": "Ludo Fozag",
+  "subtitulo": "General da Ordem dos Sicários",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": "fozag",
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "SR",
+  "raridades_versoes": [],
+  "P": 5,
+  "R": 5,
+  "pr_impresso": null,
+  "efeito": "Enquanto estiver em campo, personagens do Clã Fozag ganham +1 de poder.",
+  "frase": "Sentimento não constrói legado. Poder sim.",
+  "tags": [],
+  "auras": [],
+  "personagem": "ludo-fozag",
+  "personagens": [
+   "ludo-fozag"
+  ],
+  "checklist": {
+   "nome": "Ludo Fozag — General da Ordem dos Sicários",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 417,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-017.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-017.webp",
+   "thumb": "assets/cartas/thumb/qm-017.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ff7a1a"
+  }
+ },
+ {
+  "id": "qm-018",
+  "codigo": "QM-018",
+  "codigo_impresso": [],
+  "nome": "Sicário do Deserto",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": "fozag",
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "C",
+  "raridades_versoes": [],
+  "P": 3,
+  "R": 2,
+  "pr_impresso": null,
+  "efeito": "Ao atacar, ganha +1 de poder até o fim do turno.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": "sicario-do-deserto",
+  "personagens": [
+   "sicario-do-deserto"
+  ],
+  "checklist": {
+   "nome": "Sicário do Deserto",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 418,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-018.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-018.webp",
+   "thumb": "assets/cartas/thumb/qm-018.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ff7a1a"
+  }
+ },
+ {
+  "id": "qm-019",
+  "codigo": "QM-019",
+  "codigo_impresso": [],
+  "nome": "Sicário das Dunas",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": "fozag",
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "C",
+  "raridades_versoes": [],
+  "P": 2,
+  "R": 3,
+  "pr_impresso": null,
+  "efeito": "Ao entrar em campo, cause 1 de dano em 1 personagem inimigo.",
+  "frase": "A areia apaga as pegadas. Nós apagamos o resto.",
+  "tags": [],
+  "auras": [],
+  "personagem": "sicario-das-dunas",
+  "personagens": [
+   "sicario-das-dunas"
+  ],
+  "checklist": {
+   "nome": "Sicário das Dunas",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 419,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-019.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-019.webp",
+   "thumb": "assets/cartas/thumb/qm-019.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ff7a1a"
+  }
+ },
+ {
+  "id": "qm-020",
+  "codigo": "QM-020",
+  "codigo_impresso": [],
+  "nome": "Mestre Harun",
+  "subtitulo": "Instrutor do Deserto",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": "fozag",
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "SR",
+  "raridades_versoes": [],
+  "P": 3,
+  "R": 5,
+  "pr_impresso": null,
+  "efeito": "Ao entrar em campo, compre 1 carta e 1 personagem aliado ganha +1 de poder permanentemente.",
+  "frase": "Treinei mercenários. Treinei um menino de seis anos. Só um deles me assusta.",
+  "tags": [],
+  "auras": [],
+  "personagem": "mestre-harun",
+  "personagens": [
+   "mestre-harun"
+  ],
+  "checklist": {
+   "nome": "Mestre Harun — Instrutor do Deserto",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 420,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-020.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-020.webp",
+   "thumb": "assets/cartas/thumb/qm-020.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ff7a1a"
+  }
+ },
+ {
+  "id": "qm-021",
+  "codigo": "QM-021",
+  "codigo_impresso": [],
+  "nome": "Agnes Fozag",
+  "subtitulo": "A Mãe Silenciosa",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": "fozag",
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "SR",
+  "raridades_versoes": [],
+  "P": 4,
+  "R": 5,
+  "pr_impresso": null,
+  "efeito": "Ao entrar em campo, invoque 1 Sombra Refletida (P: 2 / R: 2) e 1 personagem inimigo perde 1 de poder permanentemente.",
+  "frase": "Amor... é fraqueza onde eu venho.",
+  "tags": [],
+  "auras": [],
+  "personagem": "agnes-fozag",
+  "personagens": [
+   "agnes-fozag"
+  ],
+  "checklist": {
+   "nome": "Agnes Fozag — A Mãe Silenciosa",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 421,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-021.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-021.webp",
+   "thumb": "assets/cartas/thumb/qm-021.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ff7a1a"
+  }
+ },
+ {
+  "id": "qm-022",
+  "codigo": "QM-022",
+  "codigo_impresso": [],
+  "nome": "Ataque Silencioso",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": "fozag",
+  "categoria": "habilidade",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "habilidade",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Escolha 1 personagem aliado: ele pode atacar os PE diretamente neste turno.",
+  "frase": "Rápido. Silencioso. Pela fronteira do deserto.",
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Ataque Silencioso",
+   "categoria": "habilidade",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 422,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-022.webp",
+   "moldura": "vermelha",
+   "icone": "chama",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-022.webp",
+   "thumb": "assets/cartas/thumb/qm-022.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ff7a1a"
+  }
+ },
+ {
+  "id": "qm-023",
+  "codigo": "QM-023",
+  "codigo_impresso": [],
+  "nome": "Treinamento do Deserto",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": "fozag",
+  "categoria": "habilidade",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "habilidade",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Escolha 1 personagem aliado: ele ganha +1 de poder e +1 de resistência permanentemente.",
+  "frase": "Dos seis aos dez anos. Areia, sede e lâmina.",
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Treinamento do Deserto",
+   "categoria": "habilidade",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 423,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-023.webp",
+   "moldura": "vermelha",
+   "icone": "chama",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-023.webp",
+   "thumb": "assets/cartas/thumb/qm-023.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ff7a1a"
+  }
+ },
+ {
+  "id": "qm-024",
+  "codigo": "QM-024",
+  "codigo_impresso": [],
+  "nome": "Sem Deixar Rastros",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": "fozag",
+  "categoria": "ritual",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "ritual",
+  "raridade": "SR",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Destrua 1 personagem inimigo com resistência 2 ou menos.",
+  "frase": "A ordem era clara: ninguém para contar.",
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Sem Deixar Rastros",
+   "categoria": "ritual",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 424,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-024.webp",
+   "moldura": "carmesim",
+   "icone": "pocao_vermelha",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-024.webp",
+   "thumb": "assets/cartas/thumb/qm-024.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ff7a1a"
+  }
+ },
+ {
+  "id": "qm-025",
+  "codigo": "QM-025",
+  "codigo_impresso": [],
+  "nome": "Emboscada nas Dunas",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": "fozag",
+  "categoria": "armadilha",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "armadilha",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Ative quando o inimigo declarar ataque. Anule o ataque. Você perde 1 PE.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Emboscada nas Dunas",
+   "categoria": "armadilha",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 425,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-025.webp",
+   "moldura": "azul",
+   "icone": "coroa_espinhos",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-025.webp",
+   "thumb": "assets/cartas/thumb/qm-025.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ff7a1a"
+  }
+ },
+ {
+  "id": "qm-026",
+  "codigo": "QM-026",
+  "codigo_impresso": [],
+  "nome": "Fronteira do Deserto",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": "fozag",
+  "categoria": "campo",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "campo",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Enquanto este campo estiver ativo, personagens do Clã Fozag ganham +1 de resistência.",
+  "frase": "Onde a cidade dourada termina e a areia começa.",
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Fronteira do Deserto",
+   "categoria": "campo",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 426,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-026.webp",
+   "moldura": "verde",
+   "icone": "castelo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-026.webp",
+   "thumb": "assets/cartas/thumb/qm-026.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ff7a1a"
+  }
+ },
+ {
+  "id": "qm-027",
+  "codigo": "QM-027",
+  "codigo_impresso": [],
+  "nome": "Lâmina Curva do Deserto",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": "fozag",
+  "categoria": "item",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "item",
+  "raridade": "C",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "O portador recebe +1 de poder.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Lâmina Curva do Deserto",
+   "categoria": "item",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 427,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-027.webp",
+   "moldura": "laranja",
+   "icone": "espada",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-027.webp",
+   "thumb": "assets/cartas/thumb/qm-027.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ff7a1a"
+  }
+ },
+ {
+  "id": "qm-028",
+  "codigo": "QM-028",
+  "codigo_impresso": [],
+  "nome": "O Único Alvo",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": "fozag",
+  "categoria": "maldicao",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "maldicao",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Escolha 1 personagem inimigo: ele não pode atacar no próximo turno.",
+  "frase": "Tragam a mulher grávida. Viva.",
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "O Único Alvo",
+   "categoria": "maldicao",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 428,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-028.webp",
+   "moldura": "azul",
+   "icone": "coroa_espinhos",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-028.webp",
+   "thumb": "assets/cartas/thumb/qm-028.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ff7a1a"
+  }
+ },
+ {
+  "id": "qm-029",
+  "codigo": "QM-029",
+  "codigo_impresso": [],
+  "nome": "Goraka",
+  "subtitulo": "Presságio do Fim",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": null,
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "UL",
+  "raridades_versoes": [],
+  "P": 8,
+  "R": 7,
+  "pr_impresso": null,
+  "efeito": "Exige sacrifício. Ao entrar em campo, invoque 2 Soldados Fantasmas (P: 3 / R: 3). Ao atacar, ganha +2 de poder até o fim do turno.",
+  "frase": "Não temo fantasmas. Eu os crio.",
+  "tags": [],
+  "auras": [],
+  "personagem": "goraka",
+  "personagens": [
+   "goraka"
+  ],
+  "checklist": {
+   "nome": "Goraka — Presságio do Fim",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 429,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-029.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-029.webp",
+   "thumb": "assets/cartas/thumb/qm-029.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#7fe0c0"
+  }
+ },
+ {
+  "id": "qm-030",
+  "codigo": "QM-030",
+  "codigo_impresso": [],
+  "nome": "Goraka",
+  "subtitulo": "O Sicário do Pacto",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": null,
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "SR",
+  "raridades_versoes": [],
+  "P": 5,
+  "R": 4,
+  "pr_impresso": null,
+  "efeito": "Ao atacar, ganha +2 de poder até o fim do turno. Quando for destruído, invoque 1 Soldado Fantasma (P: 2 / R: 2).",
+  "frase": "O medo dos fracos é a herança dos fortes.",
+  "tags": [],
+  "auras": [],
+  "personagem": "goraka",
+  "personagens": [
+   "goraka"
+  ],
+  "checklist": {
+   "nome": "Goraka — O Sicário do Pacto",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 430,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-030.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-030.webp",
+   "thumb": "assets/cartas/thumb/qm-030.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#7fe0c0"
+  }
+ },
+ {
+  "id": "qm-031",
+  "codigo": "QM-031",
+  "codigo_impresso": [],
+  "nome": "Soldado Fantasma Minaga",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": null,
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "C",
+  "raridades_versoes": [],
+  "P": 1,
+  "R": 2,
+  "pr_impresso": null,
+  "efeito": "Quando for destruído, invoque 1 Soldado Fantasma (P: 1 / R: 1).",
+  "frase": "Ainda usa o brasão da Guarda Real.",
+  "tags": [],
+  "auras": [],
+  "personagem": "soldado-fantasma-minaga",
+  "personagens": [
+   "soldado-fantasma-minaga"
+  ],
+  "checklist": {
+   "nome": "Soldado Fantasma Minaga",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 431,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-031.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-031.webp",
+   "thumb": "assets/cartas/thumb/qm-031.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#7fe0c0"
+  }
+ },
+ {
+  "id": "qm-032",
+  "codigo": "QM-032",
+  "codigo_impresso": [],
+  "nome": "Capitão Fantasma",
+  "subtitulo": "Exército Minaga",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": null,
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "C",
+  "raridades_versoes": [],
+  "P": 4,
+  "R": 3,
+  "pr_impresso": null,
+  "efeito": "Quando for destruído, recupere 1 personagem do seu cemitério para a mão.",
+  "frase": "Morri defendendo a cidade. Acordei atacando-a.",
+  "tags": [],
+  "auras": [],
+  "personagem": "capitao-fantasma",
+  "personagens": [
+   "capitao-fantasma"
+  ],
+  "checklist": {
+   "nome": "Capitão Fantasma — Exército Minaga",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 432,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-032.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-032.webp",
+   "thumb": "assets/cartas/thumb/qm-032.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#7fe0c0"
+  }
+ },
+ {
+  "id": "qm-033",
+  "codigo": "QM-033",
+  "codigo_impresso": [],
+  "nome": "Valquíria Fantasma",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": null,
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": 4,
+  "R": 4,
+  "pr_impresso": null,
+  "efeito": "Não pode ser alvo de efeitos inimigos.",
+  "frase": "As asas viraram névoa. A lança, não.",
+  "tags": [],
+  "auras": [],
+  "personagem": "valquiria-fantasma",
+  "personagens": [
+   "valquiria-fantasma"
+  ],
+  "checklist": {
+   "nome": "Valquíria Fantasma",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 433,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-033.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-033.webp",
+   "thumb": "assets/cartas/thumb/qm-033.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#7fe0c0"
+  }
+ },
+ {
+  "id": "qm-034",
+  "codigo": "QM-034",
+  "codigo_impresso": [],
+  "nome": "Necromancia de Goraka",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": null,
+  "categoria": "habilidade",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "habilidade",
+  "raridade": "UR",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Recupere 1 personagem do seu cemitério para a mão e invoque 1 Soldado Fantasma (P: 2 / R: 2).",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Necromancia de Goraka",
+   "categoria": "habilidade",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 434,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-034.webp",
+   "moldura": "vermelha",
+   "icone": "chama",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-034.webp",
+   "thumb": "assets/cartas/thumb/qm-034.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#7fe0c0"
+  }
+ },
+ {
+  "id": "qm-035",
+  "codigo": "QM-035",
+  "codigo_impresso": [],
+  "nome": "Pacto com o Submundo",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": null,
+  "categoria": "ritual",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "ritual",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Ganhe 2 de energia e compre 1 carta. Você perde 2 PE.",
+  "frase": "Todo pacto cobra. Este cobrou uma alma inteira.",
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Pacto com o Submundo",
+   "categoria": "ritual",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 435,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-035.webp",
+   "moldura": "carmesim",
+   "icone": "pocao_vermelha",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-035.webp",
+   "thumb": "assets/cartas/thumb/qm-035.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#7fe0c0"
+  }
+ },
+ {
+  "id": "qm-036",
+  "codigo": "QM-036",
+  "codigo_impresso": [],
+  "nome": "Marcha do Exército Fantasma",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": null,
+  "categoria": "ritual",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "ritual",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Invoque 2 Soldados Fantasmas (P: 1 / R: 1).",
+  "frase": "Eles marcham sem som.",
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Marcha do Exército Fantasma",
+   "categoria": "ritual",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 436,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-036.webp",
+   "moldura": "carmesim",
+   "icone": "pocao_vermelha",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-036.webp",
+   "thumb": "assets/cartas/thumb/qm-036.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#7fe0c0"
+  }
+ },
+ {
+  "id": "qm-037",
+  "codigo": "QM-037",
+  "codigo_impresso": [],
+  "nome": "Levante dos Caídos",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": null,
+  "categoria": "armadilha",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "armadilha",
+  "raridade": "UR",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Ative quando um personagem aliado for destruído. Invoque 2 Soldados Fantasmas (P: 2 / R: 2).",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Levante dos Caídos",
+   "categoria": "armadilha",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 437,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-037.webp",
+   "moldura": "azul",
+   "icone": "coroa_espinhos",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-037.webp",
+   "thumb": "assets/cartas/thumb/qm-037.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#7fe0c0"
+  }
+ },
+ {
+  "id": "qm-038",
+  "codigo": "QM-038",
+  "codigo_impresso": [],
+  "nome": "Corrente da Necromancia",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": null,
+  "categoria": "item",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "item",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "O portador recebe +1 de poder. Quando o portador for destruído, invoque 1 Soldado Fantasma (P: 1 / R: 1).",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Corrente da Necromancia",
+   "categoria": "item",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 438,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-038.webp",
+   "moldura": "laranja",
+   "icone": "espada",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-038.webp",
+   "thumb": "assets/cartas/thumb/qm-038.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#7fe0c0"
+  }
+ },
+ {
+  "id": "qm-039",
+  "codigo": "QM-039",
+  "codigo_impresso": [],
+  "nome": "Exército Fantasma",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": null,
+  "categoria": "cla",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "cla",
+  "raridade": "SR",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Enquanto estiver em jogo, todos os seus personagens ganham +1 de poder.",
+  "frase": "Goraka mantém suas almas seladas: elas ainda têm vontade própria. Um dia, outro senhor as libertará.",
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Exército Fantasma",
+   "categoria": "cla",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 439,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-039.webp",
+   "moldura": "roxa",
+   "icone": "castelo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-039.webp",
+   "thumb": "assets/cartas/thumb/qm-039.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#7fe0c0"
+  }
+ },
+ {
+  "id": "qm-040",
+  "codigo": "QM-040",
+  "codigo_impresso": [],
+  "nome": "Nokarion",
+  "subtitulo": "O Lorde das Trevas, Preso ao Selo",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": null,
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "UL",
+  "raridades_versoes": [],
+  "P": 10,
+  "R": 10,
+  "pr_impresso": null,
+  "efeito": "Exige sacrifício. Preso ao Selo do Tempo: não pode atacar. Não pode ser alvo de efeitos inimigos. Ao entrar em campo, ganhe 1 de energia. Enquanto estiver em campo, todos os personagens inimigos perdem 1 de poder.",
+  "frase": "As Trevas não nasceram para destruir. Nasceram porque a luz... se esqueceu de ouvir.",
+  "tags": [],
+  "auras": [],
+  "personagem": "nokarion",
+  "personagens": [
+   "nokarion"
+  ],
+  "checklist": {
+   "nome": "Nokarion — O Lorde das Trevas, Preso ao Selo",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 440,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-040.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-040.webp",
+   "thumb": "assets/cartas/thumb/qm-040.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#7fe0c0"
+  }
+ },
+ {
+  "id": "qm-041",
+  "codigo": "QM-041",
+  "codigo_impresso": [],
+  "nome": "Relógio do Tempo",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": null,
+  "categoria": "campo",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "campo",
+  "raridade": "SR",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Enquanto este campo estiver ativo, todos os personagens inimigos perdem 1 de poder.",
+  "frase": "Cada grão que cai é uma ordem no Submundo.",
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Relógio do Tempo",
+   "categoria": "campo",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 441,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-041.webp",
+   "moldura": "verde",
+   "icone": "castelo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-041.webp",
+   "thumb": "assets/cartas/thumb/qm-041.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#7fe0c0"
+  }
+ },
+ {
+  "id": "qm-042",
+  "codigo": "QM-042",
+  "codigo_impresso": [],
+  "nome": "Ruptura no Véu",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": null,
+  "categoria": "campo",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "campo",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Ao entrar, invoque 1 Demônio da Horda (P: 2 / R: 2).",
+  "frase": "Parecia uma rachadura. Era uma boca.",
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Ruptura no Véu",
+   "categoria": "campo",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 442,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-042.webp",
+   "moldura": "verde",
+   "icone": "castelo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-042.webp",
+   "thumb": "assets/cartas/thumb/qm-042.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#7fe0c0"
+  }
+ },
+ {
+  "id": "qm-043",
+  "codigo": "QM-043",
+  "codigo_impresso": [],
+  "nome": "Horda do Submundo",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": null,
+  "categoria": "habilidade",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "habilidade",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Invoque 2 Demônios da Horda (P: 1 / R: 1).",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Horda do Submundo",
+   "categoria": "habilidade",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 443,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-043.webp",
+   "moldura": "vermelha",
+   "icone": "chama",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-043.webp",
+   "thumb": "assets/cartas/thumb/qm-043.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#7fe0c0"
+  }
+ },
+ {
+  "id": "qm-044",
+  "codigo": "QM-044",
+  "codigo_impresso": [],
+  "nome": "Foi Bom Te Ver, Garoto Minaga",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": null,
+  "categoria": "habilidade",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "habilidade",
+  "raridade": "SR",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Escolha 1 personagem inimigo: ele não pode atacar no próximo turno. Compre 1 carta.",
+  "frase": "Goraka venceu Zero, Blade, Aryk e Sariel, riu e foi embora, deixando um rastro.",
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Foi Bom Te Ver, Garoto Minaga",
+   "categoria": "habilidade",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 444,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-044.webp",
+   "moldura": "vermelha",
+   "icone": "chama",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-044.webp",
+   "thumb": "assets/cartas/thumb/qm-044.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#7fe0c0"
+  }
+ },
+ {
+  "id": "qm-045",
+  "codigo": "QM-045",
+  "codigo_impresso": [],
+  "nome": "Carrasco do Submundo",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": null,
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": 3,
+  "R": 4,
+  "pr_impresso": null,
+  "efeito": "Ao entrar em campo, cause 1 de dano em todos os personagens inimigos.",
+  "frase": "Derrubou a tropa de Asura, um por um.",
+  "tags": [],
+  "auras": [],
+  "personagem": "carrasco-do-submundo",
+  "personagens": [
+   "carrasco-do-submundo"
+  ],
+  "checklist": {
+   "nome": "Carrasco do Submundo",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 445,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-045.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-045.webp",
+   "thumb": "assets/cartas/thumb/qm-045.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#7fe0c0"
+  }
+ },
+ {
+  "id": "qm-046",
+  "codigo": "QM-046",
+  "codigo_impresso": [],
+  "nome": "Petrificação",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": null,
+  "categoria": "maldicao",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "maldicao",
+  "raridade": "UR",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Escolha 1 personagem inimigo: ele perde 2 de poder permanentemente e não pode atacar no próximo turno.",
+  "frase": "Um troféu não luta. Só lembra.",
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Petrificação",
+   "categoria": "maldicao",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 446,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-046.webp",
+   "moldura": "azul",
+   "icone": "coroa_espinhos",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-046.webp",
+   "thumb": "assets/cartas/thumb/qm-046.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#7fe0c0"
+  }
+ },
+ {
+  "id": "qm-047",
+  "codigo": "QM-047",
+  "codigo_impresso": [],
+  "nome": "Tempo Distorcido",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": null,
+  "categoria": "interrupcao",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "interrupcao",
+  "raridade": "UR",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Ative quando o oponente ativar uma técnica. Anule o efeito; o oponente perde 1 de energia.",
+  "frase": "No Submundo, o tempo segue outras regras.",
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Tempo Distorcido",
+   "categoria": "interrupcao",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 447,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-047.webp",
+   "moldura": "azul",
+   "icone": "coroa_espinhos",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-047.webp",
+   "thumb": "assets/cartas/thumb/qm-047.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#7fe0c0"
+  }
+ },
+ {
+  "id": "qm-048",
+  "codigo": "QM-048",
+  "codigo_impresso": [],
+  "nome": "A Fenda Que Engole",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": null,
+  "categoria": "armadilha",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "armadilha",
+  "raridade": "SR",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Ative quando o oponente invocar um personagem. Anule a invocação.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "A Fenda Que Engole",
+   "categoria": "armadilha",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 448,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-048.webp",
+   "moldura": "azul",
+   "icone": "coroa_espinhos",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-048.webp",
+   "thumb": "assets/cartas/thumb/qm-048.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#7fe0c0"
+  }
+ },
+ {
+  "id": "qm-049",
+  "codigo": "QM-049",
+  "codigo_impresso": [],
+  "nome": "Selo do Tempo",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": null,
+  "categoria": "runa",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "runa",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Nenhum personagem inimigo pode atacar no próximo turno. Você perde 1 PE.",
+  "frase": "O selo que prende Nokarion. E o que ele usa.",
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Selo do Tempo",
+   "categoria": "runa",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 449,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-049.webp",
+   "moldura": "azul",
+   "icone": "pocao_azul",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-049.webp",
+   "thumb": "assets/cartas/thumb/qm-049.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#7fe0c0"
+  }
+ },
+ {
+  "id": "qm-050",
+  "codigo": "QM-050",
+  "codigo_impresso": [],
+  "nome": "Missão do Reino de Vanires",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "queda",
+  "cla": "vanires",
+  "categoria": "habilidade",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "habilidade",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Compre 2 cartas. Você perde 1 PE.",
+  "frase": "Uma ordem da coroa. A pior ordem da história do reino.",
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Missão do Reino de Vanires",
+   "categoria": "habilidade",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 450,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/qm-050.webp",
+   "moldura": "vermelha",
+   "icone": "chama",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/qm-050.webp",
+   "thumb": "assets/cartas/thumb/qm-050.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ffd76a"
+  }
  }
 ]

@@ -3475,6 +3475,8 @@
   "estrategia": "Primeira atualização do jogo: 50 cartas avulsas de todos os clãs, vendidas uma a uma na loja e sorteadas nos boosters. A raridade de cada carta segue a vantagem que ela dá no duelo.",
   "fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
   "ranking": "Coleção de cartas avulsas (não é um deck pronto)",
+  "colecao": "atualizacao1",
+  "lancada": "04/12/2026",
   "total_declarado": "50",
   "titulo_checklist": "ATUALIZAÇÃO 1 — ECOS DOS CLÃS (50 cartas avulsas)",
   "lista": [
@@ -3953,6 +3955,499 @@
   },
   "caixa": {
    "img": "assets/caixas/ecos.webp",
+   "oficial": false
+  }
+ },
+ {
+  "id": "queda",
+  "nome": "Atualização 2 — A Queda dos Minaga",
+  "personagem": null,
+  "cla": null,
+  "avulsa": true,
+  "colecao": "atualizacao2",
+  "lancada": "04/12/2026",
+  "estilo": "Cartas avulsas: a noite em que o Clã Minaga foi dizimado",
+  "estrategia": "Segunda atualização do jogo: 50 cartas avulsas que contam a queda do Clã Minaga — a Guarda Real, o ataque Fozag pela fronteira do deserto, Goraka e o Exército Fantasma, e Asura no Submundo de Nokarion. A raridade segue a vantagem no duelo.",
+  "fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "ranking": "Coleção de cartas avulsas (não é um deck pronto)",
+  "total_declarado": "50",
+  "titulo_checklist": "ATUALIZAÇÃO 2 — A QUEDA DOS MINAGA (50 cartas avulsas)",
+  "lista": [
+   {
+    "codigo": "QM-001",
+    "nome_checklist": "Asura Minaga — Rumo à Ruptura",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "qm-001"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-002",
+    "nome_checklist": "Asura Minaga — Troféu de Nokarion",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "qm-002"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-003",
+    "nome_checklist": "Tessy Minaga — A Última Noite da Cidade",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "qm-003"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-004",
+    "nome_checklist": "Ilyra Minaga — Capitã da Muralha do Deserto",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "qm-004"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-005",
+    "nome_checklist": "Doran Minaga — Lança Dourada da Guarda Real",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "qm-005"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-006",
+    "nome_checklist": "Vigia da Fronteira — Guarda Real Minaga",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "qm-006"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-007",
+    "nome_checklist": "Soldado da Tropa de Asura",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "qm-007"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-008",
+    "nome_checklist": "Valquíria Ancestral — Sangue Original dos Minaga",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "qm-008"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-009",
+    "nome_checklist": "Guarda Real Minaga",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "qm-009"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-010",
+    "nome_checklist": "Lança da Guarda Real",
+    "categoria_checklist": "Item",
+    "cartas": [
+     "qm-010"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-011",
+    "nome_checklist": "Estandarte Rasgado da Guarda Real",
+    "categoria_checklist": "Cla",
+    "cartas": [
+     "qm-011"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-012",
+    "nome_checklist": "Pena de Valquíria",
+    "categoria_checklist": "Item",
+    "cartas": [
+     "qm-012"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-013",
+    "nome_checklist": "Cidade Minaga — Antes da Queda",
+    "categoria_checklist": "Campo",
+    "cartas": [
+     "qm-013"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-014",
+    "nome_checklist": "Juramento à Coroa de Vanires",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "qm-014"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-015",
+    "nome_checklist": "Lembrança de Val'Zaruun",
+    "categoria_checklist": "Item",
+    "cartas": [
+     "qm-015"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-016",
+    "nome_checklist": "Ludo Fozag — Arquiteto da Queda",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "qm-016"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-017",
+    "nome_checklist": "Ludo Fozag — General da Ordem dos Sicários",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "qm-017"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-018",
+    "nome_checklist": "Sicário do Deserto",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "qm-018"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-019",
+    "nome_checklist": "Sicário das Dunas",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "qm-019"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-020",
+    "nome_checklist": "Mestre Harun — Instrutor do Deserto",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "qm-020"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-021",
+    "nome_checklist": "Agnes Fozag — A Mãe Silenciosa",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "qm-021"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-022",
+    "nome_checklist": "Ataque Silencioso",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "qm-022"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-023",
+    "nome_checklist": "Treinamento do Deserto",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "qm-023"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-024",
+    "nome_checklist": "Sem Deixar Rastros",
+    "categoria_checklist": "Ritual",
+    "cartas": [
+     "qm-024"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-025",
+    "nome_checklist": "Emboscada nas Dunas",
+    "categoria_checklist": "Armadilha",
+    "cartas": [
+     "qm-025"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-026",
+    "nome_checklist": "Fronteira do Deserto",
+    "categoria_checklist": "Campo",
+    "cartas": [
+     "qm-026"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-027",
+    "nome_checklist": "Lâmina Curva do Deserto",
+    "categoria_checklist": "Item",
+    "cartas": [
+     "qm-027"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-028",
+    "nome_checklist": "O Único Alvo",
+    "categoria_checklist": "Maldicao",
+    "cartas": [
+     "qm-028"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-029",
+    "nome_checklist": "Goraka — Presságio do Fim",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "qm-029"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-030",
+    "nome_checklist": "Goraka — O Sicário do Pacto",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "qm-030"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-031",
+    "nome_checklist": "Soldado Fantasma Minaga",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "qm-031"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-032",
+    "nome_checklist": "Capitão Fantasma — Exército Minaga",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "qm-032"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-033",
+    "nome_checklist": "Valquíria Fantasma",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "qm-033"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-034",
+    "nome_checklist": "Necromancia de Goraka",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "qm-034"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-035",
+    "nome_checklist": "Pacto com o Submundo",
+    "categoria_checklist": "Ritual",
+    "cartas": [
+     "qm-035"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-036",
+    "nome_checklist": "Marcha do Exército Fantasma",
+    "categoria_checklist": "Ritual",
+    "cartas": [
+     "qm-036"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-037",
+    "nome_checklist": "Levante dos Caídos",
+    "categoria_checklist": "Armadilha",
+    "cartas": [
+     "qm-037"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-038",
+    "nome_checklist": "Corrente da Necromancia",
+    "categoria_checklist": "Item",
+    "cartas": [
+     "qm-038"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-039",
+    "nome_checklist": "Exército Fantasma",
+    "categoria_checklist": "Cla",
+    "cartas": [
+     "qm-039"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-040",
+    "nome_checklist": "Nokarion — O Lorde das Trevas, Preso ao Selo",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "qm-040"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-041",
+    "nome_checklist": "Relógio do Tempo",
+    "categoria_checklist": "Campo",
+    "cartas": [
+     "qm-041"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-042",
+    "nome_checklist": "Ruptura no Véu",
+    "categoria_checklist": "Campo",
+    "cartas": [
+     "qm-042"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-043",
+    "nome_checklist": "Horda do Submundo",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "qm-043"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-044",
+    "nome_checklist": "Foi Bom Te Ver, Garoto Minaga",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "qm-044"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-045",
+    "nome_checklist": "Carrasco do Submundo",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "qm-045"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-046",
+    "nome_checklist": "Petrificação",
+    "categoria_checklist": "Maldicao",
+    "cartas": [
+     "qm-046"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-047",
+    "nome_checklist": "Tempo Distorcido",
+    "categoria_checklist": "Interrupcao",
+    "cartas": [
+     "qm-047"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-048",
+    "nome_checklist": "A Fenda Que Engole",
+    "categoria_checklist": "Armadilha",
+    "cartas": [
+     "qm-048"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-049",
+    "nome_checklist": "Selo do Tempo",
+    "categoria_checklist": "Runa",
+    "cartas": [
+     "qm-049"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "QM-050",
+    "nome_checklist": "Missão do Reino de Vanires",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "qm-050"
+    ],
+    "status": "confere"
+   }
+  ],
+  "extras": [],
+  "total_cartas": 50,
+  "com_arte": 50,
+  "curva": {
+   "SR": 13,
+   "R": 16,
+   "UR": 7,
+   "C": 10,
+   "UL": 4
+  },
+  "categorias": {
+   "personagem": 22,
+   "item": 5,
+   "cla": 2,
+   "campo": 4,
+   "habilidade": 7,
+   "ritual": 3,
+   "armadilha": 3,
+   "maldicao": 2,
+   "interrupcao": 1,
+   "runa": 1
+  },
+  "caixa": {
+   "img": "assets/caixas/queda.webp",
    "oficial": false
   }
  }

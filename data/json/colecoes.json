@@ -100,6 +100,17 @@
    "Cartas avulsas de todos os clãs: Aron, Boamek, Fozag, Koani, Minaga, Onsep, Vanberk, Vanires e neutras",
    "Raridade definida pela vantagem que a carta dá no duelo"
   ],
-  "media": "50 cartas (meta da coleção: 100)"
+  "media": "50 cartas"
+ },
+ {
+  "id": "atualizacao2",
+  "nome": "Atualização 2 — A Queda dos Minaga",
+  "status": "Lançada em 04/12/2026 — 50 cartas avulsas de todos os clãs, vendidas uma a uma na loja e sorteadas nos boosters. Não pertencem a nenhum deck.",
+  "fonte": "Atualização 2 — A Queda dos Minaga (proposta aprovada pela criadora em 04/12/2026)",
+  "itens": [
+   "Cartas avulsas de todos os clãs: Fozag, Minaga, Vanires e neutras",
+   "Raridade definida pela vantagem que a carta dá no duelo"
+  ],
+  "media": "50 cartas"
  }
 ]
