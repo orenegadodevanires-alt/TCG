@@ -19,7 +19,7 @@
  {
   "id": "fase2",
   "nome": "Fase 2 — Decks dos Clãs",
-  "status": "Em desenvolvimento — decks criados por proposta aprovada pelo criador: Clã Minaga, Clã Aron, Clã Boamek, Atualização 1; demais clãs planejados",
+  "status": "Em desenvolvimento — decks criados por proposta aprovada pelo criador: Clã Minaga, Clã Aron, Clã Boamek; demais clãs planejados",
   "fonte": "BIB Fases; ENC §10",
   "itens": [
    "Clã Fozag – Legado do Mimetismo",
@@ -90,5 +90,16 @@
    "RK-001 Rokan Koani",
    "ZR-LEG01 Zero Fozag Criança (sem arte)"
   ]
+ },
+ {
+  "id": "atualizacao1",
+  "nome": "Atualização 1 — Ecos dos Clãs",
+  "status": "Lançada em 04/12/2026 — 50 cartas avulsas de todos os clãs, vendidas uma a uma na loja e sorteadas nos boosters. Não pertencem a nenhum deck.",
+  "fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "itens": [
+   "Cartas avulsas de todos os clãs: Aron, Boamek, Fozag, Koani, Minaga, Onsep, Vanberk, Vanires e neutras",
+   "Raridade definida pela vantagem que a carta dá no duelo"
+  ],
+  "media": "50 cartas (meta da coleção: 100)"
  }
 ]

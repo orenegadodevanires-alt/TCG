@@ -102,7 +102,7 @@
       <div class="titulo-sec"><h2>Cartas em evidência — Ultra Lendárias</h2><a href="#/galeria?raridade=UL">ver todas</a></div>
       <div data-lista>${grade(D.cartas.filter((c) => c.raridade === 'UL').sort(ordemCod))}</div>
       <div class="titulo-sec"><h2>Decks oficiais</h2><a href="#/decks">ver decks</a></div>
-      <div class="grade g4">${D.decks.map((d) => `<a class="cartao" href="#/deck/${d.id}"><img src="${esc(d.caixa.img)}" alt="" loading="lazy"><div><h3>${esc(d.nome)}</h3><p>${esc(d.estilo)} · ${d.total_cartas} cartas</p></div></a>`).join('')}</div>
+      <div class="grade g4">${D.decks.filter((d) => !d.avulsa).map((d) => `<a class="cartao" href="#/deck/${d.id}"><img src="${esc(d.caixa.img)}" alt="" loading="lazy"><div><h3>${esc(d.nome)}</h3><p>${esc(d.estilo)} · ${d.total_cartas} cartas</p></div></a>`).join('')}</div>
       <div class="titulo-sec"><h2>Coleções e expansões</h2><a href="#/colecoes">ver coleções</a></div>
       <div class="grade g3">${D.colecoes.slice(0, 6).map((c) => `<div class="painel"><h3>${esc(c.nome)}</h3><p class="mini">${esc(c.status)}</p>${fonteTag(c.fonte)}</div>`).join('')}</div>`;
     const h = $('#heroiCartas');
@@ -120,8 +120,8 @@
     ['cla', 'Clã', () => D.clas.filter((cl) => cl.cartas.length).map((cl) => [cl.id, cl.nome])],
     ['raridade', 'Raridade', () => [['C', 'C'], ['R', 'R'], ['SR', 'SR'], ['UR', 'UR'], ['UL', 'UL'], ['U', 'Única'], ['_none', 'Não informada']]],
     ['aura', 'Aura', () => D.auras.filter((a) => a.cartas.length).map((a) => [a.id, a.nome])],
-    ['deck', 'Deck', () => D.decks.map((d) => [d.id, d.nome])],
-    ['colecao', 'Coleção', () => [['fase1', 'Fase 1 — Protagonistas'], ['exp-onsep', 'Expansão Onsep'], ['exp-linhagem', 'Linhagem Real (EX)'], ['ul', 'Ultra Lendárias / Exclusivas']]],
+    ['deck', 'Deck', () => D.decks.filter((d) => !d.avulsa).map((d) => [d.id, d.nome])],
+    ['colecao', 'Coleção', () => [['fase1', 'Fase 1 — Protagonistas'], ['exp-onsep', 'Expansão Onsep'], ['exp-linhagem', 'Linhagem Real (EX)'], ['ul', 'Ultra Lendárias / Exclusivas'], ['atualizacao1', 'Atualização 1 — Ecos dos Clãs (avulsas)']]],
     ['personagem', 'Personagem', () => D.personagens.filter((p) => p.cartas.length).map((p) => [p.id, p.nome])],
     ['status', 'Status', () => [['arte', 'Com arte'], ['pendente', 'Pendente (sem arte)'], ['divergencia', 'Com divergência'], ['obtida', 'Obtidas'], ['faltante', 'Faltantes'], ['favorita', 'Favoritas']]],
   ];
@@ -196,8 +196,8 @@
           <dt>Checklist (Bíblia)</dt><dd>${c.checklist ? esc(c.checklist.nome) + (c.checklist.categoria ? ` <span class="mini">· ${esc(c.checklist.categoria)}</span>` : '') : '<span class="muted">Não consta no checklist</span>'}</dd>
           <dt>Categoria</dt><dd>${L.categoria(c.categoria)} <span class="mini">(${esc(c.categoria_origem)})</span></dd>
           <dt>Tags impressas</dt><dd>${c.tags.length ? c.tags.map(esc).join(' · ') : '<span class="muted">Não informadas</span>'}</dd>
-          <dt>Deck de origem</dt><dd>${L.deck(c.deck)}</dd>
-          <dt>Coleção</dt><dd>${L.categoria ? `<a href="#/galeria?colecao=${c._colecao}">${esc({ fase1: 'Fase 1 — Protagonistas', 'exp-onsep': 'Expansão Onsep', 'exp-linhagem': 'Linhagem Real (EX)', ul: 'Ultra Lendárias / Exclusivas' }[c._colecao])}</a>` : ''}</dd>
+          <dt>Deck de origem</dt><dd>${deck && deck.avulsa ? 'Nenhum — carta avulsa (não faz parte de nenhum deck)' : L.deck(c.deck)}</dd>
+          <dt>Coleção</dt><dd>${L.categoria ? `<a href="#/galeria?colecao=${c._colecao}">${esc({ fase1: 'Fase 1 — Protagonistas', 'exp-onsep': 'Expansão Onsep', 'exp-linhagem': 'Linhagem Real (EX)', ul: 'Ultra Lendárias / Exclusivas', atualizacao1: 'Atualização 1 — Ecos dos Clãs' }[c._colecao])}</a>` : ''}</dd>
           <dt>Status</dt><dd>${c.pendente ? '<span class="chip erro">Pendente</span>' : c.status.length ? '<span class="chip aviso">Confirmado com ressalvas</span>' : '<span class="chip ok">Confirmado</span>'}</dd>
           ${c.efeito_fonte ? `<dt>Fonte do efeito</dt><dd>${esc(c.efeito_fonte)}</dd>` : ''}
         </dl>
@@ -233,7 +233,7 @@
         ${p.imagem && forma ? `<p class="mini" style="text-align:center"><img src="${esc(p.imagem)}" alt="Retrato" style="width:96px;border-radius:8px;vertical-align:middle"> ${esc(p.imagem_tipo)}</p>` : ''}</div>
       <div><h1>${esc(p.nome)}</h1>
         <dl class="atributos"><dt>Clã</dt><dd>${p.cla ? L.cla(p.cla) : '<span class="muted">Não documentado</span>'}</dd>
-        <dt>Decks</dt><dd>${p.decks.map((d) => L.deck(d)).join(', ') || '—'}</dd>
+        <dt>Decks</dt><dd>${p.decks.filter((d) => !(DB.deck[d] || {}).avulsa).map((d) => L.deck(d)).join(', ') || (p.decks.length ? 'Nenhum — aparece em cartas avulsas (Atualização 1)' : '—')}</dd>
         <dt>Sprite no RPG</dt><dd>${esc(p.sprite_jogo || (p.retrato_jogo ? 'retrato + sprites (' + p.retrato_jogo + ')' : 'não existe — arte do protótipo reaproveitada'))}</dd>
         <dt>Auras</dt><dd>${[...new Set(cartas(p.cartas).flatMap((c) => c.auras))].map((a) => L.aura(a)).join(', ') || '<span class="muted">—</span>'}</dd></dl>
         <div class="painel"><h3>História e descrição</h3>${p.lore.map(([t, f]) => `<p>${esc(t)} ${fonteTag(f)}</p>`).join('')}
@@ -309,10 +309,11 @@
   // ======================= DECKS =======================
   rota(/^\/decks$/, (main) => {
     main.innerHTML = `<h1>Decks Oficiais</h1><p class="muted">Decks de protagonistas (Fase 1). Decks de clãs, vilões e expansões temáticas estão em <a href="#/colecoes">Coleções</a>.</p>
-      <div class="grade g2">${D.decks.map((d) => `<a class="cartao" href="#/deck/${d.id}"><img src="${esc(d.caixa.img)}" alt="" style="width:110px;height:160px" loading="lazy"><div><h3>${esc(d.nome)}</h3><p>${esc(d.estilo)}</p><p>${L.cla ? 'Clã ' + esc(CLA_NOME[d.cla]) : ''} · ${d.total_cartas} cartas (${d.com_arte} com arte) · declarado: ${esc(d.total_declarado)}</p><p class="mini">Dossiê de testes: ${esc(d.ranking)}</p></div></a>`).join('')}</div>`;
+      <div class="grade g2">${D.decks.filter((d) => !d.avulsa).map((d) => `<a class="cartao" href="#/deck/${d.id}"><img src="${esc(d.caixa.img)}" alt="" style="width:110px;height:160px" loading="lazy"><div><h3>${esc(d.nome)}</h3><p>${esc(d.estilo)}</p><p>${L.cla ? 'Clã ' + esc(CLA_NOME[d.cla]) : ''} · ${d.total_cartas} cartas (${d.com_arte} com arte) · declarado: ${esc(d.total_declarado)}</p><p class="mini">Dossiê de testes: ${esc(d.ranking)}</p></div></a>`).join('')}</div>`;
   });
   rota(/^\/deck\/(.+)$/, (main, [id]) => {
     const d = DB.deck[id]; if (!d) { main.innerHTML = '<p class="vazio">Deck não encontrado.</p>'; return; }
+    if (d.avulsa) { location.replace('#/galeria?colecao=atualizacao1'); return; } // cartas avulsas não formam deck
     const todas = DB.cartasOrdenadas.filter((c) => c.deck === id);
     const obt = todas.filter((c) => Store.qtd(c.id)).length;
     const exclusivas = todas.filter((c) => c.raridade === 'UL' || /UL|LEG|EX/.test(c.codigo || ''));
@@ -371,7 +372,7 @@
     main.innerHTML = `<h1>Coleções e Expansões</h1><p class="muted">Nenhuma expansão futura é apresentada como lançada: o status segue o que os documentos comprovam.</p>
       <div class="grade g2">${D.colecoes.map((c) => `<div class="painel"><h2>${esc(c.nome)}</h2><p><span class="chip ${/planejado|futuro/i.test(c.status) ? 'aviso' : 'ok'}">${esc(c.status)}</span></p>
         <ul>${c.itens.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>${c.media ? `<p class="mini">Média: ${esc(c.media)}</p>` : ''}${c.obs ? `<p class="mini">${esc(c.obs)}</p>` : ''}${fonteTag(c.fonte)}
-        ${['exp-onsep', 'exp-linhagem', 'ul', 'fase1'].includes(c.id) ? `<p><a href="#/galeria?colecao=${c.id}">ver cartas desta coleção</a></p>` : ''}</div>`).join('')}</div>
+        ${['exp-onsep', 'exp-linhagem', 'ul', 'fase1', 'atualizacao1'].includes(c.id) ? `<p><a href="#/galeria?colecao=${c.id}">ver cartas desta coleção</a></p>` : ''}</div>`).join('')}</div>
       <div class="titulo-sec"><h2>Arenas de batalha (tapetes oficiais)</h2></div>
       <div class="grade g3">${D.arenas.map((a) => `<a href="${esc(a.img)}" target="_blank" rel="noopener"><img src="${esc(a.img)}" alt="Arena de batalha" loading="lazy" style="border-radius:8px;border:1px solid var(--linha)"></a>`).join('')}</div>
       <div class="titulo-sec"><h2>Certificado oficial</h2></div><img src="${esc(D.ui.certificado)}" alt="${esc(D.jogo.certificado)}" style="max-width:420px;border-radius:10px"><p class="mini">${esc(D.jogo.certificado)}</p>`;
@@ -386,16 +387,16 @@
     const render = () => {
       const tot = D.cartas.length, obt = D.cartas.filter((c) => Store.qtd(c.id)).length, fav = D.cartas.filter((c) => Store.temFav(c.id)).length;
       const copias = D.cartas.reduce((s, c) => s + Store.qtd(c.id), 0);
-      const porDeck = D.decks.map((d) => { const l = D.cartas.filter((c) => c.deck === d.id); const o = l.filter((c) => Store.qtd(c.id)).length; return [d, o, l.length]; });
+      const porDeck = D.decks.filter((d) => !d.avulsa).map((d) => { const l = D.cartas.filter((c) => c.deck === d.id); const o = l.filter((c) => Store.qtd(c.id)).length; return [d, o, l.length]; });
       const porRar = ['C', 'R', 'SR', 'UR', 'UL', 'U'].map((r) => { const l = D.cartas.filter((c) => c.raridade === r); return [r, l.filter((c) => Store.qtd(c.id)).length, l.length]; }).filter((x) => x[2]);
       main.innerHTML = `<h1>Colecionador</h1><p class="muted">Seu progresso fica salvo neste navegador (sem login e sem servidor). Exporte um backup para não perder a coleção.</p>
         <div class="numeros"><div class="numero"><b>${obt}/${tot}</b><span>cartas obtidas</span></div><div class="numero"><b>${(obt / tot * 100).toFixed(1)}%</b><span>da coleção</span></div><div class="numero"><b>${copias}</b><span>cópias</span></div><div class="numero"><b>${fav}</b><span>favoritas</span></div><div class="numero"><b>${tot - obt}</b><span>faltantes</span></div></div>
         <div class="painel"><div class="c3-ctrl" style="justify-content:flex-start"><button class="btn" id="expJson">Exportar backup (JSON)</button><label class="btn sec">Importar backup<input type="file" id="impJson" accept="application/json,.json" hidden></label><button class="btn sec" id="expCsv">Exportar checklist (CSV)</button><button class="btn sec" id="zerar">Limpar coleção</button></div><p class="mini" id="msg" role="status"></p></div>
         <div class="grade g2"><div class="painel"><h3>Por deck</h3>${porDeck.map(([d, o, n]) => `<p>${L.deck(d.id)} <span class="mini">${o}/${n}</span></p><div class="barra"><i style="width:${(o / n * 100).toFixed(1)}%"></i></div>`).join('')}</div>
         <div class="painel"><h3>Por raridade</h3>${porRar.map(([r, o, n]) => `<p>${L.raridade(r)} <span class="mini">${o}/${n}</span></p><div class="barra"><i style="width:${(o / n * 100).toFixed(1)}%"></i></div>`).join('')}</div></div>
-        <div class="painel"><form class="filtros" id="fcol"><label>Coleção<select name="colecao"><option value="">Todas</option><option value="fase1">Fase 1</option><option value="exp-onsep">Expansão Onsep</option><option value="exp-linhagem">Linhagem Real</option><option value="ul">Ultra Lendárias</option></select></label>
+        <div class="painel"><form class="filtros" id="fcol"><label>Coleção<select name="colecao"><option value="">Todas</option><option value="fase1">Fase 1</option><option value="exp-onsep">Expansão Onsep</option><option value="exp-linhagem">Linhagem Real</option><option value="ul">Ultra Lendárias</option><option value="atualizacao1">Atualização 1 — Ecos dos Clãs</option></select></label>
           <label>Raridade<select name="raridade"><option value="">Todas</option>${['C', 'R', 'SR', 'UR', 'UL', 'U'].map((r) => `<option>${r}</option>`).join('')}</select></label>
-          <label>Deck<select name="deck"><option value="">Todos</option>${D.decks.map((d) => `<option value="${d.id}">${esc(d.nome)}</option>`).join('')}</select></label>
+          <label>Deck<select name="deck"><option value="">Todos</option>${D.decks.filter((d) => !d.avulsa).map((d) => `<option value="${d.id}">${esc(d.nome)}</option>`).join('')}</select></label>
           <label>Mostrar<select name="status"><option value="">Todas</option><option value="obtida">Obtidas</option><option value="faltante">Faltantes</option><option value="favorita">Favoritas</option></select></label></form>
           <div class="rolagem-x"><table class="tabela"><thead><tr><th>Código</th><th>Carta</th><th>Raridade</th><th>Quantidade</th><th>Favorita</th></tr></thead><tbody id="tcol"></tbody></table></div></div>`;
       const f = $('#fcol');
@@ -429,7 +430,7 @@
     D.personagens.forEach((p) => { if (ok(p.nome + ' ' + p.lore.map((l) => l[0]).join(' '))) r.push({ tipo: 'Personagem', titulo: p.nome, sub: p.cartas.length + ' cartas', href: '#/personagem/' + p.id, img: p.imagem }); });
     D.clas.forEach((c) => { if (ok('cla ' + c.nome + ' ' + c.identidade.map((l) => l[0]).join(' '))) r.push({ tipo: 'Clã', titulo: 'Clã ' + c.nome, sub: c.cartas.length + ' cartas', href: '#/cla/' + c.id, img: c.emblema }); });
     D.auras.forEach((a) => { if (ok('aura ' + a.nome + ' ' + a.desc)) r.push({ tipo: 'Aura', titulo: a.nome, sub: a.desc, href: '#/aura/' + a.id }); });
-    D.decks.forEach((d) => { if (ok('deck ' + d.nome + ' ' + d.estrategia)) r.push({ tipo: 'Deck', titulo: d.nome, sub: d.estilo, href: '#/deck/' + d.id, img: d.caixa.img }); });
+    D.decks.filter((d) => !d.avulsa).forEach((d) => { if (ok('deck ' + d.nome + ' ' + d.estrategia)) r.push({ tipo: 'Deck', titulo: d.nome, sub: d.estilo, href: '#/deck/' + d.id, img: d.caixa.img }); });
     D.regras.forEach((s) => { if (ok(s.titulo + ' ' + s.blocos.map((b) => b.texto).join(' '))) r.push({ tipo: 'Regra', titulo: s.titulo, sub: 'Manual Oficial', href: '#/manual' }); });
     D.colecoes.forEach((c) => { if (ok(c.nome + ' ' + c.itens.join(' '))) r.push({ tipo: 'Coleção', titulo: c.nome, sub: c.status, href: '#/colecoes' }); });
     D.categorias.forEach((c) => { if (ok(c.nome + ' ' + c.desc)) r.push({ tipo: 'Categoria', titulo: c.nome, sub: c.desc, href: '#/galeria?categoria=' + c.id }); });

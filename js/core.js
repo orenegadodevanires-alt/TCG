@@ -25,6 +25,7 @@
     const k = c.codigo || '';
     if (/^(EXO|LO|KO)-/.test(k)) return 'exp-onsep';
     if (/^ZL-EX/.test(k)) return 'exp-linhagem';
+    if (/^EC-/.test(k)) return 'atualizacao1'; // cartas avulsas da Atualização 1 (não pertencem a nenhum deck)
     if (/^(MN|AR)-/.test(k)) return c.raridade === 'UL' ? 'ul' : 'fase2';
     if (/UL\d|LEG/.test(k) || c.raridade === 'UL') return 'ul';
     return 'fase1';
@@ -44,7 +45,7 @@
     personagem: (id, txt) => DB.personagem[id] ? `<a href="#/personagem/${id}">${esc(txt ?? DB.personagem[id].nome)}</a>` : esc(txt ?? '—'),
     cla: (id, txt) => DB.cla[id] ? `<a href="#/cla/${id}">${esc(txt ?? DB.cla[id].nome)}</a>` : esc(txt ?? '—'),
     aura: (id, txt) => DB.aura[id] ? `<a href="#/aura/${id}">${esc(txt ?? DB.aura[id].nome)}</a>` : esc(txt ?? '—'),
-    deck: (id, txt) => DB.deck[id] ? `<a href="#/deck/${id}">${esc(txt ?? DB.deck[id].nome)}</a>` : esc(txt ?? '—'),
+    deck: (id, txt) => DB.deck[id] ? (DB.deck[id].avulsa ? `<a href="#/galeria?colecao=atualizacao1">${esc(txt ?? 'Carta avulsa')}</a>` : `<a href="#/deck/${id}">${esc(txt ?? DB.deck[id].nome)}</a>`) : esc(txt ?? '—'),
     categoria: (id) => `<a href="#/galeria?categoria=${id}">${esc(CAT_NOME[id] || id)}</a>`,
     raridade: (r) => r ? `<a href="#/galeria?raridade=${r}">${esc(r)}</a>` : '<span class="muted">Não informada</span>',
   };
