@@ -91,7 +91,7 @@
           ${D.jogo.intro.map(([t, f]) => `<p>${esc(t)} ${fonteTag(f)}</p>`).join('')}
           <div class="numeros">
             <div class="numero"><b>${t.cartas}</b><span>cartas catalogadas</span></div>
-            <div class="numero"><b>${D.decks.length}</b><span>decks oficiais</span></div>
+            <div class="numero"><b>${D.decks.filter((d) => !d.avulsa).length}</b><span>decks oficiais</span></div>
             <div class="numero"><b>${D.personagens.length}</b><span>personagens</span></div>
             <div class="numero"><b>${D.clas.length}</b><span>clãs</span></div>
           </div>

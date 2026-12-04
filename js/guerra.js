@@ -69,7 +69,7 @@
             <small>${esc(GR.classes[h.classe].desc)}</small></button>`; }).join('')}</div>
         ${exigeZero && !setup.herois.includes('zero') ? '<p class="dl-erros">Para permitir o Ritual, Zero precisa estar no grupo.</p>' : ''}</section>
       <section class="painel"><h2>Deck do grupo</h2><p class="mini">O grupo joga com 1 deck oficial da TCG (versão de duelo).</p>
-        <div class="dl-decks">${DB.D.decks.map((d) => `<button type="button" class="dl-deck" data-deck="${d.id}" aria-pressed="${setup.deckId === d.id}"><img src="${esc(d.caixa.img)}" alt="" loading="lazy"><b>${esc(d.nome)}</b></button>`).join('')}</div></section>
+        <div class="dl-decks">${DB.D.decks.filter((d) => !d.avulsa).map((d) => `<button type="button" class="dl-deck" data-deck="${d.id}" aria-pressed="${setup.deckId === d.id}"><img src="${esc(d.caixa.img)}" alt="" loading="lazy"><b>${esc(d.nome)}</b></button>`).join('')}</div></section>
       <section class="painel"><h2>Estilo do Mestre</h2><div class="dl-opcoes">${Object.entries(GR.estilos).map(([k, e]) => `<button type="button" class="dl-opcao" data-estilo="${k}" aria-pressed="${setup.estilo === k}"><b>${esc(e.nome)}</b><span>${esc(e.desc)}</span></button>`).join('')}</div></section>
       <p><button type="button" class="btn dl-grande" id="grComecar" ${ok ? '' : 'disabled'}>⚔ Começar missão</button></p>`;
       $$('[data-lado]', main).forEach((b) => b.addEventListener('click', () => { setup.lado = b.dataset.lado; desenhar(); }));

@@ -1010,5 +1010,437 @@
   ],
   "imagem": "assets/cartas/cena/bk-008.webp",
   "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "kenshi-fozag",
+  "nome": "Kenshi Fozag",
+  "cla": "fozag",
+  "deck": "ecos",
+  "ecos": true,
+  "lore": [
+   [
+    "Antepassado do Clã Fozag, de muitas gerações atrás; a lenda diz que dobrou o primeiro origami de fogo.",
+    "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)"
+   ]
+  ],
+  "cartas": [
+   "ec-001"
+  ],
+  "formas": [
+   "ec-001"
+  ],
+  "decks": [
+   "ecos"
+  ],
+  "imagem": "assets/cartas/cena/ec-001.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "nami-fozag",
+  "nome": "Nami Fozag",
+  "cla": "fozag",
+  "deck": "ecos",
+  "ecos": true,
+  "lore": [
+   [
+    "Sentinela da fortaleza Fozag.",
+    "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)"
+   ]
+  ],
+  "cartas": [
+   "ec-002"
+  ],
+  "formas": [
+   "ec-002"
+  ],
+  "decks": [
+   "ecos"
+  ],
+  "imagem": "assets/cartas/cena/ec-002.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "ryuuen-minaga",
+  "nome": "Ryuuen Minaga",
+  "cla": "minaga",
+  "deck": "ecos",
+  "ecos": true,
+  "lore": [
+   [
+    "Antepassado do Clã Minaga: guardião de um templo distante, gerações antes de Asura.",
+    "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)"
+   ]
+  ],
+  "cartas": [
+   "ec-007"
+  ],
+  "formas": [
+   "ec-007"
+  ],
+  "decks": [
+   "ecos"
+  ],
+  "imagem": "assets/cartas/cena/ec-007.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "hana",
+  "nome": "Hana",
+  "cla": "minaga",
+  "deck": "ecos",
+  "ecos": true,
+  "lore": [
+   [
+    "Servidora do Clã Minaga que cuida dos tigres brancos.",
+    "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)"
+   ]
+  ],
+  "cartas": [
+   "ec-008"
+  ],
+  "formas": [
+   "ec-008"
+  ],
+  "decks": [
+   "ecos"
+  ],
+  "imagem": "assets/cartas/cena/ec-008.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "toma-onsep",
+  "nome": "Toma Onsep",
+  "cla": "onsep",
+  "deck": "ecos",
+  "ecos": true,
+  "lore": [
+   [
+    "Monge de um ramo distante dos Onsep que grava runas nos templos antigos.",
+    "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)"
+   ]
+  ],
+  "cartas": [
+   "ec-013"
+  ],
+  "formas": [
+   "ec-013"
+  ],
+  "decks": [
+   "ecos"
+  ],
+  "imagem": "assets/cartas/cena/ec-013.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "mei-onsep",
+  "nome": "Mei Onsep",
+  "cla": "onsep",
+  "deck": "ecos",
+  "ecos": true,
+  "lore": [
+   [
+    "Ninja de um ramo distante do Clã Onsep.",
+    "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)"
+   ]
+  ],
+  "cartas": [
+   "ec-014"
+  ],
+  "formas": [
+   "ec-014"
+  ],
+  "decks": [
+   "ecos"
+  ],
+  "imagem": "assets/cartas/cena/ec-014.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "guardia-velada",
+  "nome": "Guardiã Velada",
+  "cla": "koani",
+  "deck": "ecos",
+  "ecos": true,
+  "lore": [
+   [
+    "Guardiã anônima do Templo das Névoas.",
+    "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)"
+   ]
+  ],
+  "cartas": [
+   "ec-019"
+  ],
+  "formas": [
+   "ec-019"
+  ],
+  "decks": [
+   "ecos"
+  ],
+  "imagem": "assets/cartas/cena/ec-019.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "ren-koani",
+  "nome": "Ren Koani",
+  "cla": "koani",
+  "deck": "ecos",
+  "ecos": true,
+  "lore": [
+   [
+    "Espião do Clã Koani.",
+    "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)"
+   ]
+  ],
+  "cartas": [
+   "ec-020"
+  ],
+  "formas": [
+   "ec-020"
+  ],
+  "decks": [
+   "ecos"
+  ],
+  "imagem": "assets/cartas/cena/ec-020.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "sir-aldric-de-valfendra",
+  "nome": "Sir Aldric de Valfendra",
+  "cla": "vanires",
+  "deck": "ecos",
+  "ecos": true,
+  "lore": [
+   [
+    "Capitão da Guarda de Prata de Valfendra; serve à coroa, sem sangue real.",
+    "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)"
+   ]
+  ],
+  "cartas": [
+   "ec-025"
+  ],
+  "formas": [
+   "ec-025"
+  ],
+  "decks": [
+   "ecos"
+  ],
+  "imagem": "assets/cartas/cena/ec-025.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "mira",
+  "nome": "Mira",
+  "cla": "vanires",
+  "deck": "ecos",
+  "ecos": true,
+  "lore": [
+   [
+    "Escudeira aprendiz da Guarda de Prata.",
+    "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)"
+   ]
+  ],
+  "cartas": [
+   "ec-026"
+  ],
+  "formas": [
+   "ec-026"
+  ],
+  "decks": [
+   "ecos"
+  ],
+  "imagem": "assets/cartas/cena/ec-026.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "arauto-cinzento",
+  "nome": "Arauto Cinzento",
+  "cla": "vanberk",
+  "deck": "ecos",
+  "ecos": true,
+  "lore": [
+   [
+    "Membro de uma outra trinca do Véu Branco: o que fala.",
+    "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)"
+   ]
+  ],
+  "cartas": [
+   "ec-031"
+  ],
+  "formas": [
+   "ec-031"
+  ],
+  "decks": [
+   "ecos"
+  ],
+  "imagem": "assets/cartas/cena/ec-031.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "vigia-cinzenta",
+  "nome": "Vigia Cinzenta",
+  "cla": "vanberk",
+  "deck": "ecos",
+  "ecos": true,
+  "lore": [
+   [
+    "Membro de uma outra trinca do Véu Branco: a que olha.",
+    "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)"
+   ]
+  ],
+  "cartas": [
+   "ec-032"
+  ],
+  "formas": [
+   "ec-032"
+  ],
+  "decks": [
+   "ecos"
+  ],
+  "imagem": "assets/cartas/cena/ec-032.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "carrasco-cinzento",
+  "nome": "Carrasco Cinzento",
+  "cla": "vanberk",
+  "deck": "ecos",
+  "ecos": true,
+  "lore": [
+   [
+    "Membro de uma outra trinca do Véu Branco: o que age.",
+    "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)"
+   ]
+  ],
+  "cartas": [
+   "ec-033"
+  ],
+  "formas": [
+   "ec-033"
+  ],
+  "decks": [
+   "ecos"
+  ],
+  "imagem": "assets/cartas/cena/ec-033.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "bruna-aron",
+  "nome": "Bruna Aron",
+  "cla": "aron",
+  "deck": "ecos",
+  "ecos": true,
+  "lore": [
+   [
+    "Aprendiz da guilda Olho de Ferro, na Rua das Forjas.",
+    "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)"
+   ]
+  ],
+  "cartas": [
+   "ec-037"
+  ],
+  "formas": [
+   "ec-037"
+  ],
+  "decks": [
+   "ecos"
+  ],
+  "imagem": "assets/cartas/cena/ec-037.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "torvald-aron",
+  "nome": "Torvald Aron",
+  "cla": "aron",
+  "deck": "ecos",
+  "ecos": true,
+  "lore": [
+   [
+    "Ferreiro mais velho do Clã Aron, nas Montanhas Forjadas.",
+    "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)"
+   ]
+  ],
+  "cartas": [
+   "ec-038"
+  ],
+  "formas": [
+   "ec-038"
+  ],
+  "decks": [
+   "ecos"
+  ],
+  "imagem": "assets/cartas/cena/ec-038.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "korv-boamek",
+  "nome": "Korv Boamek",
+  "cla": "boamek",
+  "deck": "ecos",
+  "ecos": true,
+  "lore": [
+   [
+    "Ex-gladiador de um ramo distante do Clã Boamek.",
+    "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)"
+   ]
+  ],
+  "cartas": [
+   "ec-042"
+  ],
+  "formas": [
+   "ec-042"
+  ],
+  "decks": [
+   "ecos"
+  ],
+  "imagem": "assets/cartas/cena/ec-042.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "velha-mabel",
+  "nome": "Velha Mabel",
+  "cla": "boamek",
+  "deck": "ecos",
+  "ecos": true,
+  "lore": [
+   [
+    "Envenenadora a serviço do Clã Boamek.",
+    "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)"
+   ]
+  ],
+  "cartas": [
+   "ec-043"
+  ],
+  "formas": [
+   "ec-043"
+  ],
+  "decks": [
+   "ecos"
+  ],
+  "imagem": "assets/cartas/cena/ec-043.webp",
+  "imagem_tipo": "cena da carta oficial"
+ },
+ {
+  "id": "mercador-de-reliquias",
+  "nome": "Mercador de Relíquias",
+  "cla": null,
+  "deck": "ecos",
+  "ecos": true,
+  "lore": [
+   [
+    "Mercador sem clã que vende relíquias de todos os clãs.",
+    "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)"
+   ]
+  ],
+  "cartas": [
+   "ec-047"
+  ],
+  "formas": [
+   "ec-047"
+  ],
+  "decks": [
+   "ecos"
+  ],
+  "imagem": "assets/cartas/cena/ec-047.webp",
+  "imagem_tipo": "cena da carta oficial"
  }
 ]

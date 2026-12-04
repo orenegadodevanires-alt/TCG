@@ -25439,5 +25439,2641 @@
    ],
    "aura": "#c06bff"
   }
+ },
+ {
+  "id": "ec-001",
+  "codigo": "EC-001",
+  "codigo_impresso": [],
+  "nome": "Kenshi Fozag",
+  "subtitulo": "O Primeiro Dobrador",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "fozag",
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "UL",
+  "raridades_versoes": [],
+  "P": 8,
+  "R": 7,
+  "pr_impresso": null,
+  "efeito": "Exige sacrifício. Ao entrar em campo, invoque 2 Grous de Brasa (P: 2 / R: 2). Ao atacar, ganha +2 de poder até o fim do turno.",
+  "frase": "Antes da lâmina, houve o papel.",
+  "tags": [],
+  "auras": [],
+  "personagem": "kenshi-fozag",
+  "personagens": [
+   "kenshi-fozag"
+  ],
+  "checklist": {
+   "nome": "Kenshi Fozag — O Primeiro Dobrador",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 351,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-001.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-001.webp",
+   "thumb": "assets/cartas/thumb/ec-001.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ff7a1a"
+  }
+ },
+ {
+  "id": "ec-002",
+  "codigo": "EC-002",
+  "codigo_impresso": [],
+  "nome": "Nami Fozag",
+  "subtitulo": "Sentinela das Brasas",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "fozag",
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": 3,
+  "R": 4,
+  "pr_impresso": null,
+  "efeito": "Quando for destruída, cause 2 de dano em todos os personagens inimigos.",
+  "frase": "Se eu cair, o fogo fica.",
+  "tags": [],
+  "auras": [],
+  "personagem": "nami-fozag",
+  "personagens": [
+   "nami-fozag"
+  ],
+  "checklist": {
+   "nome": "Nami Fozag — Sentinela das Brasas",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 352,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-002.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-002.webp",
+   "thumb": "assets/cartas/thumb/ec-002.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ff7a1a"
+  }
+ },
+ {
+  "id": "ec-003",
+  "codigo": "EC-003",
+  "codigo_impresso": [],
+  "nome": "Origami Ancestral",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "fozag",
+  "categoria": "habilidade",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "habilidade",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Invoque 2 Grous de Brasa (P: 1 / R: 1).",
+  "frase": "Mil dobras, uma só chama.",
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Origami Ancestral",
+   "categoria": "habilidade",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 353,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-003.webp",
+   "moldura": "vermelha",
+   "icone": "chama",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-003.webp",
+   "thumb": "assets/cartas/thumb/ec-003.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ff7a1a"
+  }
+ },
+ {
+  "id": "ec-004",
+  "codigo": "EC-004",
+  "codigo_impresso": [],
+  "nome": "Grou de Papel em Brasa",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "fozag",
+  "categoria": "item",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "item",
+  "raridade": "C",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "O portador recebe +1 de poder.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Grou de Papel em Brasa",
+   "categoria": "item",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 354,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-004.webp",
+   "moldura": "laranja",
+   "icone": "espada",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-004.webp",
+   "thumb": "assets/cartas/thumb/ec-004.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ff7a1a"
+  }
+ },
+ {
+  "id": "ec-005",
+  "codigo": "EC-005",
+  "codigo_impresso": [],
+  "nome": "Cinzas da Fortaleza Fozag",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "fozag",
+  "categoria": "campo",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "campo",
+  "raridade": "SR",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Enquanto este campo estiver ativo, personagens do Clã Fozag ganham +1 de poder.",
+  "frase": "Aqui, até o vento queima.",
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Cinzas da Fortaleza Fozag",
+   "categoria": "campo",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 355,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-005.webp",
+   "moldura": "verde",
+   "icone": "castelo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-005.webp",
+   "thumb": "assets/cartas/thumb/ec-005.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ff7a1a"
+  }
+ },
+ {
+  "id": "ec-006",
+  "codigo": "EC-006",
+  "codigo_impresso": [],
+  "nome": "Dobra Proibida",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "fozag",
+  "categoria": "ritual",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "ritual",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Escolha 1 personagem aliado: ele ganha +3 de poder e pode atacar os PE diretamente neste turno. Você perde 2 PE.",
+  "frase": "Algumas dobras não se desfazem.",
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Dobra Proibida",
+   "categoria": "ritual",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 356,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-006.webp",
+   "moldura": "carmesim",
+   "icone": "pocao_vermelha",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-006.webp",
+   "thumb": "assets/cartas/thumb/ec-006.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ff7a1a"
+  }
+ },
+ {
+  "id": "ec-007",
+  "codigo": "EC-007",
+  "codigo_impresso": [],
+  "nome": "Ryuuen Minaga",
+  "subtitulo": "Sentinela do Templo Dourado",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "minaga",
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "SR",
+  "raridades_versoes": [],
+  "P": 4,
+  "R": 6,
+  "pr_impresso": null,
+  "efeito": "Não pode ser alvo de efeitos inimigos.",
+  "frase": "Gerações antes do Domador, o templo já tinha um guardião.",
+  "tags": [],
+  "auras": [],
+  "personagem": "ryuuen-minaga",
+  "personagens": [
+   "ryuuen-minaga"
+  ],
+  "checklist": {
+   "nome": "Ryuuen Minaga — Sentinela do Templo Dourado",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 357,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-007.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-007.webp",
+   "thumb": "assets/cartas/thumb/ec-007.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ffc23a"
+  }
+ },
+ {
+  "id": "ec-008",
+  "codigo": "EC-008",
+  "codigo_impresso": [],
+  "nome": "Hana",
+  "subtitulo": "Tratadora de Tigres do Clã Minaga",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "minaga",
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "C",
+  "raridades_versoes": [],
+  "P": 2,
+  "R": 3,
+  "pr_impresso": null,
+  "efeito": "Ao entrar em campo, cure 1 de dano de todos os personagens aliados.",
+  "frase": "Tigre ferido não ruge. Espera.",
+  "tags": [],
+  "auras": [],
+  "personagem": "hana",
+  "personagens": [
+   "hana"
+  ],
+  "checklist": {
+   "nome": "Hana — Tratadora de Tigres do Clã Minaga",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 358,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-008.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-008.webp",
+   "thumb": "assets/cartas/thumb/ec-008.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ffc23a"
+  }
+ },
+ {
+  "id": "ec-009",
+  "codigo": "EC-009",
+  "codigo_impresso": [],
+  "nome": "Escama Dourada",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "minaga",
+  "categoria": "item",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "item",
+  "raridade": "UR",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "O portador recebe +2 de resistência e não pode ser alvo de efeitos inimigos.",
+  "frase": "Caiu de um dragão que ninguém viu voar.",
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Escama Dourada",
+   "categoria": "item",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 359,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-009.webp",
+   "moldura": "laranja",
+   "icone": "espada",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-009.webp",
+   "thumb": "assets/cartas/thumb/ec-009.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ffc23a"
+  }
+ },
+ {
+  "id": "ec-010",
+  "codigo": "EC-010",
+  "codigo_impresso": [],
+  "nome": "Chama do Templo Distante",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "minaga",
+  "categoria": "habilidade",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "habilidade",
+  "raridade": "SR",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Escolha 1 personagem aliado: ele ganha +2 de poder até o fim do turno. Compre 1 carta.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Chama do Templo Distante",
+   "categoria": "habilidade",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 360,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-010.webp",
+   "moldura": "vermelha",
+   "icone": "chama",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-010.webp",
+   "thumb": "assets/cartas/thumb/ec-010.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ffc23a"
+  }
+ },
+ {
+  "id": "ec-011",
+  "codigo": "EC-011",
+  "codigo_impresso": [],
+  "nome": "Rugido Distante",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "minaga",
+  "categoria": "armadilha",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "armadilha",
+  "raridade": "SR",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Ative quando o oponente invocar um personagem. Anule a invocação.",
+  "frase": "Ouviram o dragão. Ninguém soube de onde.",
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Rugido Distante",
+   "categoria": "armadilha",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 361,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-011.webp",
+   "moldura": "azul",
+   "icone": "coroa_espinhos",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-011.webp",
+   "thumb": "assets/cartas/thumb/ec-011.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ffc23a"
+  }
+ },
+ {
+  "id": "ec-012",
+  "codigo": "EC-012",
+  "codigo_impresso": [],
+  "nome": "Juramento do Tigre Branco",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "minaga",
+  "categoria": "cla",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "cla",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Enquanto estiver em jogo, personagens do Clã Minaga ganham +1 de resistência.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Juramento do Tigre Branco",
+   "categoria": "cla",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 362,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-012.webp",
+   "moldura": "roxa",
+   "icone": "castelo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-012.webp",
+   "thumb": "assets/cartas/thumb/ec-012.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ffc23a"
+  }
+ },
+ {
+  "id": "ec-013",
+  "codigo": "EC-013",
+  "codigo_impresso": [],
+  "nome": "Toma Onsep",
+  "subtitulo": "Entalhador de Runas",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "onsep",
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": 2,
+  "R": 4,
+  "pr_impresso": null,
+  "efeito": "Ao entrar em campo, compre 1 carta.",
+  "frase": "Cada runa é uma promessa. Algumas eu quebrei.",
+  "tags": [],
+  "auras": [],
+  "personagem": "toma-onsep",
+  "personagens": [
+   "toma-onsep"
+  ],
+  "checklist": {
+   "nome": "Toma Onsep — Entalhador de Runas",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 363,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-013.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-013.webp",
+   "thumb": "assets/cartas/thumb/ec-013.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#5dff5d"
+  }
+ },
+ {
+  "id": "ec-014",
+  "codigo": "EC-014",
+  "codigo_impresso": [],
+  "nome": "Mei Onsep",
+  "subtitulo": "Lâmina da Névoa Verde",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "onsep",
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "SR",
+  "raridades_versoes": [],
+  "P": 4,
+  "R": 3,
+  "pr_impresso": null,
+  "efeito": "Pode atacar duas vezes por turno.",
+  "frase": "Você viu um golpe. Eu dei dois.",
+  "tags": [],
+  "auras": [],
+  "personagem": "mei-onsep",
+  "personagens": [
+   "mei-onsep"
+  ],
+  "checklist": {
+   "nome": "Mei Onsep — Lâmina da Névoa Verde",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 364,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-014.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-014.webp",
+   "thumb": "assets/cartas/thumb/ec-014.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#5dff5d"
+  }
+ },
+ {
+  "id": "ec-015",
+  "codigo": "EC-015",
+  "codigo_impresso": [],
+  "nome": "Runa da Raiz Antiga",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "onsep",
+  "categoria": "runa",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "runa",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Recupere 1 personagem do seu cemitério para a mão.",
+  "frase": "O que a terra guarda, a runa devolve.",
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Runa da Raiz Antiga",
+   "categoria": "runa",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 365,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-015.webp",
+   "moldura": "azul",
+   "icone": "pocao_azul",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-015.webp",
+   "thumb": "assets/cartas/thumb/ec-015.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#5dff5d"
+  }
+ },
+ {
+  "id": "ec-016",
+  "codigo": "EC-016",
+  "codigo_impresso": [],
+  "nome": "Katar de Jade Rachada",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "onsep",
+  "categoria": "item",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "item",
+  "raridade": "UL",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "O portador recebe +2 de poder e pode atacar duas vezes por turno. Ao equipar, você perde 2 PE.",
+  "frase": "Rachou no primeiro golpe. Nunca parou de cortar.",
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Katar de Jade Rachada",
+   "categoria": "item",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 366,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-016.webp",
+   "moldura": "laranja",
+   "icone": "espada",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-016.webp",
+   "thumb": "assets/cartas/thumb/ec-016.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#5dff5d"
+  }
+ },
+ {
+  "id": "ec-017",
+  "codigo": "EC-017",
+  "codigo_impresso": [],
+  "nome": "Passo Sem Rastro",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "onsep",
+  "categoria": "habilidade",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "habilidade",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Escolha 1 personagem aliado: ele pode atacar os PE diretamente neste turno.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Passo Sem Rastro",
+   "categoria": "habilidade",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 367,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-017.webp",
+   "moldura": "vermelha",
+   "icone": "chama",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-017.webp",
+   "thumb": "assets/cartas/thumb/ec-017.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#5dff5d"
+  }
+ },
+ {
+  "id": "ec-018",
+  "codigo": "EC-018",
+  "codigo_impresso": [],
+  "nome": "Templo das Runas Verdes",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "onsep",
+  "categoria": "campo",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "campo",
+  "raridade": "UR",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Enquanto este campo estiver ativo, personagens do Clã Onsep ganham +1 de poder e +1 de resistência.",
+  "frase": "As paredes lembram quem passou.",
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Templo das Runas Verdes",
+   "categoria": "campo",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 368,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-018.webp",
+   "moldura": "verde",
+   "icone": "castelo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-018.webp",
+   "thumb": "assets/cartas/thumb/ec-018.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#5dff5d"
+  }
+ },
+ {
+  "id": "ec-019",
+  "codigo": "EC-019",
+  "codigo_impresso": [],
+  "nome": "Guardiã Velada",
+  "subtitulo": "Templo das Névoas",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "koani",
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": 3,
+  "R": 3,
+  "pr_impresso": null,
+  "efeito": "Ao entrar em campo, 1 personagem inimigo não pode atacar no próximo turno.",
+  "frase": "Quem entra no templo não sai igual.",
+  "tags": [],
+  "auras": [],
+  "personagem": "guardia-velada",
+  "personagens": [
+   "guardia-velada"
+  ],
+  "checklist": {
+   "nome": "Guardiã Velada — Templo das Névoas",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 369,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-019.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-019.webp",
+   "thumb": "assets/cartas/thumb/ec-019.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#b06bff"
+  }
+ },
+ {
+  "id": "ec-020",
+  "codigo": "EC-020",
+  "codigo_impresso": [],
+  "nome": "Ren Koani",
+  "subtitulo": "O Informante",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "koani",
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "C",
+  "raridades_versoes": [],
+  "P": 2,
+  "R": 2,
+  "pr_impresso": null,
+  "efeito": "Ao entrar em campo, o oponente descarta 1 carta aleatória da mão.",
+  "frase": "Eu não roubo segredos. Eles caem.",
+  "tags": [],
+  "auras": [],
+  "personagem": "ren-koani",
+  "personagens": [
+   "ren-koani"
+  ],
+  "checklist": {
+   "nome": "Ren Koani — O Informante",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 370,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-020.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-020.webp",
+   "thumb": "assets/cartas/thumb/ec-020.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#b06bff"
+  }
+ },
+ {
+  "id": "ec-021",
+  "codigo": "EC-021",
+  "codigo_impresso": [],
+  "nome": "Névoa do Templo",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "koani",
+  "categoria": "habilidade",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "habilidade",
+  "raridade": "C",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Escolha 1 personagem aliado: ele não pode ser alvo de efeitos inimigos neste turno.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Névoa do Templo",
+   "categoria": "habilidade",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 371,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-021.webp",
+   "moldura": "vermelha",
+   "icone": "chama",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-021.webp",
+   "thumb": "assets/cartas/thumb/ec-021.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#b06bff"
+  }
+ },
+ {
+  "id": "ec-022",
+  "codigo": "EC-022",
+  "codigo_impresso": [],
+  "nome": "Adaga do Silêncio Eterno",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "koani",
+  "categoria": "item",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "item",
+  "raridade": "SR",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "O portador recebe +2 de poder. Quando o portador for destruído, o oponente descarta 1 carta aleatória.",
+  "frase": "Quem a empunha não fala mais o próprio nome.",
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Adaga do Silêncio Eterno",
+   "categoria": "item",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 372,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-022.webp",
+   "moldura": "laranja",
+   "icone": "espada",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-022.webp",
+   "thumb": "assets/cartas/thumb/ec-022.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#b06bff"
+  }
+ },
+ {
+  "id": "ec-023",
+  "codigo": "EC-023",
+  "codigo_impresso": [],
+  "nome": "Emboscada na Névoa",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "koani",
+  "categoria": "armadilha",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "armadilha",
+  "raridade": "UR",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Ative quando o inimigo declarar ataque. Anule o ataque e cause 2 de dano no atacante.",
+  "frase": "Você atacou a névoa. A névoa respondeu.",
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Emboscada na Névoa",
+   "categoria": "armadilha",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 373,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-023.webp",
+   "moldura": "azul",
+   "icone": "coroa_espinhos",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-023.webp",
+   "thumb": "assets/cartas/thumb/ec-023.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#b06bff"
+  }
+ },
+ {
+  "id": "ec-024",
+  "codigo": "EC-024",
+  "codigo_impresso": [],
+  "nome": "Contrato de Sombra",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "koani",
+  "categoria": "maldicao",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "maldicao",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Escolha 1 personagem inimigo: ele perde 2 de poder permanentemente. Você perde 1 PE.",
+  "frase": "Todo contrato Koani cobra duas vezes.",
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Contrato de Sombra",
+   "categoria": "maldicao",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 374,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-024.webp",
+   "moldura": "azul",
+   "icone": "coroa_espinhos",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-024.webp",
+   "thumb": "assets/cartas/thumb/ec-024.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#b06bff"
+  }
+ },
+ {
+  "id": "ec-025",
+  "codigo": "EC-025",
+  "codigo_impresso": [],
+  "nome": "Sir Aldric de Valfendra",
+  "subtitulo": "Capitão da Guarda de Prata",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "vanires",
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "SR",
+  "raridades_versoes": [],
+  "P": 5,
+  "R": 6,
+  "pr_impresso": null,
+  "efeito": "Enquanto estiver em campo, personagens do Clã Vanires ganham +1 de resistência.",
+  "frase": "Um golpe só é justo se não falhar. Uma guarda, se não ceder.",
+  "tags": [],
+  "auras": [],
+  "personagem": "sir-aldric-de-valfendra",
+  "personagens": [
+   "sir-aldric-de-valfendra"
+  ],
+  "checklist": {
+   "nome": "Sir Aldric de Valfendra — Capitão da Guarda de Prata",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 375,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-025.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-025.webp",
+   "thumb": "assets/cartas/thumb/ec-025.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ffd76a"
+  }
+ },
+ {
+  "id": "ec-026",
+  "codigo": "EC-026",
+  "codigo_impresso": [],
+  "nome": "Mira",
+  "subtitulo": "Escudeira do Código de Prata",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "vanires",
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "C",
+  "raridades_versoes": [],
+  "P": 2,
+  "R": 3,
+  "pr_impresso": null,
+  "efeito": "Ao entrar em campo, recupere 1 PE.",
+  "frase": "Ainda não tenho brasão. Tenho escudo.",
+  "tags": [],
+  "auras": [],
+  "personagem": "mira",
+  "personagens": [
+   "mira"
+  ],
+  "checklist": {
+   "nome": "Mira — Escudeira do Código de Prata",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 376,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-026.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-026.webp",
+   "thumb": "assets/cartas/thumb/ec-026.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ffd76a"
+  }
+ },
+ {
+  "id": "ec-027",
+  "codigo": "EC-027",
+  "codigo_impresso": [],
+  "nome": "Estandarte de Valfendra",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "vanires",
+  "categoria": "cla",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "cla",
+  "raridade": "SR",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Enquanto estiver em jogo, personagens do Clã Vanires ganham +1 de poder.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Estandarte de Valfendra",
+   "categoria": "cla",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 377,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-027.webp",
+   "moldura": "roxa",
+   "icone": "castelo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-027.webp",
+   "thumb": "assets/cartas/thumb/ec-027.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ffd76a"
+  }
+ },
+ {
+  "id": "ec-028",
+  "codigo": "EC-028",
+  "codigo_impresso": [],
+  "nome": "Escudo do Código de Prata",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "vanires",
+  "categoria": "item",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "item",
+  "raridade": "SR",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "O portador recebe +2 de resistência. Ao equipar, recupere 1 PE.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Escudo do Código de Prata",
+   "categoria": "item",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 378,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-028.webp",
+   "moldura": "laranja",
+   "icone": "espada",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-028.webp",
+   "thumb": "assets/cartas/thumb/ec-028.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ffd76a"
+  }
+ },
+ {
+  "id": "ec-029",
+  "codigo": "EC-029",
+  "codigo_impresso": [],
+  "nome": "Bênção da Aurora",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "vanires",
+  "categoria": "habilidade",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "habilidade",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Recupere 2 PE.",
+  "frase": "A luz chega para todos. Primeiro aos que resistem.",
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Bênção da Aurora",
+   "categoria": "habilidade",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 379,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-029.webp",
+   "moldura": "vermelha",
+   "icone": "chama",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-029.webp",
+   "thumb": "assets/cartas/thumb/ec-029.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ffd76a"
+  }
+ },
+ {
+  "id": "ec-030",
+  "codigo": "EC-030",
+  "codigo_impresso": [],
+  "nome": "Juízo de Prata",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "vanires",
+  "categoria": "interrupcao",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "interrupcao",
+  "raridade": "UR",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Ative quando o oponente ativar uma técnica. Anule o efeito e compre 1 carta.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Juízo de Prata",
+   "categoria": "interrupcao",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 380,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-030.webp",
+   "moldura": "azul",
+   "icone": "coroa_espinhos",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-030.webp",
+   "thumb": "assets/cartas/thumb/ec-030.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ffd76a"
+  }
+ },
+ {
+  "id": "ec-031",
+  "codigo": "EC-031",
+  "codigo_impresso": [],
+  "nome": "Arauto Cinzento",
+  "subtitulo": "Um que Fala",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "vanberk",
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "SR",
+  "raridades_versoes": [],
+  "P": 2,
+  "R": 4,
+  "pr_impresso": null,
+  "efeito": "Ao entrar em campo, compre 1 carta e o oponente descarta 1 carta aleatória.",
+  "frase": "Três sempre. Eu sou o que fala.",
+  "tags": [],
+  "auras": [],
+  "personagem": "arauto-cinzento",
+  "personagens": [
+   "arauto-cinzento"
+  ],
+  "checklist": {
+   "nome": "Arauto Cinzento — Um que Fala",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 381,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-031.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-031.webp",
+   "thumb": "assets/cartas/thumb/ec-031.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#fff0b0"
+  }
+ },
+ {
+  "id": "ec-032",
+  "codigo": "EC-032",
+  "codigo_impresso": [],
+  "nome": "Vigia Cinzenta",
+  "subtitulo": "Um que Olha",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "vanberk",
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "SR",
+  "raridades_versoes": [],
+  "P": 3,
+  "R": 5,
+  "pr_impresso": null,
+  "efeito": "Não pode ser alvo de efeitos inimigos. Ao entrar em campo, 1 personagem inimigo não pode atacar no próximo turno.",
+  "frase": "Três sempre. Eu sou a que olha.",
+  "tags": [],
+  "auras": [],
+  "personagem": "vigia-cinzenta",
+  "personagens": [
+   "vigia-cinzenta"
+  ],
+  "checklist": {
+   "nome": "Vigia Cinzenta — Um que Olha",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 382,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-032.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-032.webp",
+   "thumb": "assets/cartas/thumb/ec-032.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#fff0b0"
+  }
+ },
+ {
+  "id": "ec-033",
+  "codigo": "EC-033",
+  "codigo_impresso": [],
+  "nome": "Carrasco Cinzento",
+  "subtitulo": "Um que Age",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "vanberk",
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "UL",
+  "raridades_versoes": [],
+  "P": 8,
+  "R": 7,
+  "pr_impresso": null,
+  "efeito": "Exige sacrifício. Ao entrar em campo, destrua o personagem inimigo de menor resistência.",
+  "frase": "Três sempre. Eu sou o que age.",
+  "tags": [],
+  "auras": [],
+  "personagem": "carrasco-cinzento",
+  "personagens": [
+   "carrasco-cinzento"
+  ],
+  "checklist": {
+   "nome": "Carrasco Cinzento — Um que Age",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 383,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-033.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-033.webp",
+   "thumb": "assets/cartas/thumb/ec-033.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#fff0b0"
+  }
+ },
+ {
+  "id": "ec-034",
+  "codigo": "EC-034",
+  "codigo_impresso": [],
+  "nome": "Selo do Véu Branco",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "vanberk",
+  "categoria": "runa",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "runa",
+  "raridade": "SR",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Escolha 1 personagem inimigo: ele perde 2 de poder permanentemente.",
+  "frase": "Gravado em prata, lido em silêncio.",
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Selo do Véu Branco",
+   "categoria": "runa",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 384,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-034.webp",
+   "moldura": "azul",
+   "icone": "pocao_azul",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-034.webp",
+   "thumb": "assets/cartas/thumb/ec-034.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#fff0b0"
+  }
+ },
+ {
+  "id": "ec-035",
+  "codigo": "EC-035",
+  "codigo_impresso": [],
+  "nome": "Capela Cinzenta",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "vanberk",
+  "categoria": "campo",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "campo",
+  "raridade": "UR",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Enquanto este campo estiver ativo, personagens do Clã Vanberk não podem ser alvo de efeitos inimigos.",
+  "frase": "Nenhuma maldição atravessa estas pedras.",
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Capela Cinzenta",
+   "categoria": "campo",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 385,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-035.webp",
+   "moldura": "verde",
+   "icone": "castelo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-035.webp",
+   "thumb": "assets/cartas/thumb/ec-035.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#fff0b0"
+  }
+ },
+ {
+  "id": "ec-036",
+  "codigo": "EC-036",
+  "codigo_impresso": [],
+  "nome": "Exorcismo Silencioso",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "vanberk",
+  "categoria": "ritual",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "ritual",
+  "raridade": "SR",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Destrua 1 personagem inimigo com resistência 2 ou menos.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Exorcismo Silencioso",
+   "categoria": "ritual",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 386,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-036.webp",
+   "moldura": "carmesim",
+   "icone": "pocao_vermelha",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-036.webp",
+   "thumb": "assets/cartas/thumb/ec-036.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#fff0b0"
+  }
+ },
+ {
+  "id": "ec-037",
+  "codigo": "EC-037",
+  "codigo_impresso": [],
+  "nome": "Bruna Aron",
+  "subtitulo": "Aprendiz do Olho de Ferro",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "aron",
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": 3,
+  "R": 3,
+  "pr_impresso": null,
+  "efeito": "Ao entrar em campo, recupere 1 Item do seu cemitério para a mão.",
+  "frase": "Mestre Roger diz que eu martelo torto. O metal discorda.",
+  "tags": [],
+  "auras": [],
+  "personagem": "bruna-aron",
+  "personagens": [
+   "bruna-aron"
+  ],
+  "checklist": {
+   "nome": "Bruna Aron — Aprendiz do Olho de Ferro",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 387,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-037.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-037.webp",
+   "thumb": "assets/cartas/thumb/ec-037.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ff8a2a"
+  }
+ },
+ {
+  "id": "ec-038",
+  "codigo": "EC-038",
+  "codigo_impresso": [],
+  "nome": "Torvald Aron",
+  "subtitulo": "Ancião das Montanhas Forjadas",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "aron",
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "UR",
+  "raridades_versoes": [],
+  "P": 4,
+  "R": 7,
+  "pr_impresso": null,
+  "efeito": "Enquanto estiver em campo, seus personagens equipados com Item ganham +1 de poder e +1 de resistência.",
+  "frase": "Ignazion acendeu a primeira forja. Eu só nunca deixei apagar.",
+  "tags": [],
+  "auras": [],
+  "personagem": "torvald-aron",
+  "personagens": [
+   "torvald-aron"
+  ],
+  "checklist": {
+   "nome": "Torvald Aron — Ancião das Montanhas Forjadas",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 388,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-038.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-038.webp",
+   "thumb": "assets/cartas/thumb/ec-038.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ff8a2a"
+  }
+ },
+ {
+  "id": "ec-039",
+  "codigo": "EC-039",
+  "codigo_impresso": [],
+  "nome": "Martelo de Brasa Viva",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "aron",
+  "categoria": "item",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "item",
+  "raridade": "UR",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "O portador recebe +2 de poder e +2 de resistência.",
+  "frase": "Ainda quente desde a Guerra do Milênio, dizem.",
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Martelo de Brasa Viva",
+   "categoria": "item",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 389,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-039.webp",
+   "moldura": "laranja",
+   "icone": "espada",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-039.webp",
+   "thumb": "assets/cartas/thumb/ec-039.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ff8a2a"
+  }
+ },
+ {
+  "id": "ec-040",
+  "codigo": "EC-040",
+  "codigo_impresso": [],
+  "nome": "Têmpera Rápida",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "aron",
+  "categoria": "habilidade",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "habilidade",
+  "raridade": "C",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Escolha 1 personagem aliado: ele ganha +2 de resistência até o fim do turno.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Têmpera Rápida",
+   "categoria": "habilidade",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 390,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-040.webp",
+   "moldura": "vermelha",
+   "icone": "chama",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-040.webp",
+   "thumb": "assets/cartas/thumb/ec-040.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ff8a2a"
+  }
+ },
+ {
+  "id": "ec-041",
+  "codigo": "EC-041",
+  "codigo_impresso": [],
+  "nome": "Fagulha de Ferro",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "aron",
+  "categoria": "armadilha",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "armadilha",
+  "raridade": "C",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Ative quando o inimigo declarar ataque. Cause 1 de dano no atacante.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Fagulha de Ferro",
+   "categoria": "armadilha",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 391,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-041.webp",
+   "moldura": "azul",
+   "icone": "coroa_espinhos",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-041.webp",
+   "thumb": "assets/cartas/thumb/ec-041.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#ff8a2a"
+  }
+ },
+ {
+  "id": "ec-042",
+  "codigo": "EC-042",
+  "codigo_impresso": [],
+  "nome": "Korv Boamek",
+  "subtitulo": "Gladiador Sem Correntes",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "boamek",
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": 6,
+  "R": 4,
+  "pr_impresso": null,
+  "efeito": "Ao atacar, ganha +2 de poder até o fim do turno e, no fim desse turno, perde 1 de resistência.",
+  "frase": "Saí da arena. A arena nunca saiu de mim.",
+  "tags": [],
+  "auras": [],
+  "personagem": "korv-boamek",
+  "personagens": [
+   "korv-boamek"
+  ],
+  "checklist": {
+   "nome": "Korv Boamek — Gladiador Sem Correntes",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 392,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-042.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-042.webp",
+   "thumb": "assets/cartas/thumb/ec-042.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#c06bff"
+  }
+ },
+ {
+  "id": "ec-043",
+  "codigo": "EC-043",
+  "codigo_impresso": [],
+  "nome": "Velha Mabel",
+  "subtitulo": "A Envenenadora",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "boamek",
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "C",
+  "raridades_versoes": [],
+  "P": 1,
+  "R": 3,
+  "pr_impresso": null,
+  "efeito": "Ao entrar em campo, todos os personagens inimigos perdem 1 de poder permanentemente.",
+  "frase": "Chá, querido? Está quentinho.",
+  "tags": [],
+  "auras": [],
+  "personagem": "velha-mabel",
+  "personagens": [
+   "velha-mabel"
+  ],
+  "checklist": {
+   "nome": "Velha Mabel — A Envenenadora",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 393,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-043.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-043.webp",
+   "thumb": "assets/cartas/thumb/ec-043.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#c06bff"
+  }
+ },
+ {
+  "id": "ec-044",
+  "codigo": "EC-044",
+  "codigo_impresso": [],
+  "nome": "Frasco de Veneno Lento",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "boamek",
+  "categoria": "maldicao",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "maldicao",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Cause 1 de dano em todos os personagens inimigos.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Frasco de Veneno Lento",
+   "categoria": "maldicao",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 394,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-044.webp",
+   "moldura": "azul",
+   "icone": "coroa_espinhos",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-044.webp",
+   "thumb": "assets/cartas/thumb/ec-044.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#c06bff"
+  }
+ },
+ {
+  "id": "ec-045",
+  "codigo": "EC-045",
+  "codigo_impresso": [],
+  "nome": "Correntes da Arena",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "boamek",
+  "categoria": "armadilha",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "armadilha",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Ative quando o inimigo declarar ataque. Anule o ataque. Você perde 1 PE.",
+  "frase": "Todo campeão começou acorrentado.",
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Correntes da Arena",
+   "categoria": "armadilha",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 395,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-045.webp",
+   "moldura": "azul",
+   "icone": "coroa_espinhos",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-045.webp",
+   "thumb": "assets/cartas/thumb/ec-045.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#c06bff"
+  }
+ },
+ {
+  "id": "ec-046",
+  "codigo": "EC-046",
+  "codigo_impresso": [],
+  "nome": "Sussurro Corruptor",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": "boamek",
+  "categoria": "habilidade",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "habilidade",
+  "raridade": "C",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "O oponente perde 1 de energia.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Sussurro Corruptor",
+   "categoria": "habilidade",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 396,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-046.webp",
+   "moldura": "vermelha",
+   "icone": "chama",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-046.webp",
+   "thumb": "assets/cartas/thumb/ec-046.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#c06bff"
+  }
+ },
+ {
+  "id": "ec-047",
+  "codigo": "EC-047",
+  "codigo_impresso": [],
+  "nome": "Mercador de Relíquias",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": null,
+  "categoria": "personagem",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "personagem",
+  "raridade": "C",
+  "raridades_versoes": [],
+  "P": 2,
+  "R": 2,
+  "pr_impresso": null,
+  "efeito": "Ao entrar em campo, compre 1 carta.",
+  "frase": "Tenho um pedaço de tudo. Inclusive de coisas que ainda não aconteceram.",
+  "tags": [],
+  "auras": [],
+  "personagem": "mercador-de-reliquias",
+  "personagens": [
+   "mercador-de-reliquias"
+  ],
+  "checklist": {
+   "nome": "Mercador de Relíquias",
+   "categoria": "personagem",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 397,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-047.webp",
+   "moldura": "dourada",
+   "icone": "elmo",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-047.webp",
+   "thumb": "assets/cartas/thumb/ec-047.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#e8c46a"
+  }
+ },
+ {
+  "id": "ec-048",
+  "codigo": "EC-048",
+  "codigo_impresso": [],
+  "nome": "Poção Comum",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": null,
+  "categoria": "item",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "item",
+  "raridade": "C",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "O portador recebe +1 de resistência.",
+  "frase": null,
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Poção Comum",
+   "categoria": "item",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 398,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-048.webp",
+   "moldura": "laranja",
+   "icone": "espada",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-048.webp",
+   "thumb": "assets/cartas/thumb/ec-048.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#e8c46a"
+  }
+ },
+ {
+  "id": "ec-049",
+  "codigo": "EC-049",
+  "codigo_impresso": [],
+  "nome": "Eco do Selo das Eras",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": null,
+  "categoria": "ritual",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "ritual",
+  "raridade": "R",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "Destrua 1 personagem inimigo. Você perde 3 PE.",
+  "frase": "Não é o selo. É só o que ele deixou para trás.",
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Eco do Selo das Eras",
+   "categoria": "ritual",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 399,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-049.webp",
+   "moldura": "carmesim",
+   "icone": "pocao_vermelha",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-049.webp",
+   "thumb": "assets/cartas/thumb/ec-049.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#e8c46a"
+  }
+ },
+ {
+  "id": "ec-050",
+  "codigo": "EC-050",
+  "codigo_impresso": [],
+  "nome": "Fragmento de Val'Zaruun",
+  "subtitulo": "",
+  "nome_impresso": null,
+  "subtitulo_impresso": null,
+  "deck": "ecos",
+  "cla": null,
+  "categoria": "item",
+  "categoria_origem": "proposta aprovada pelo criador",
+  "categoria_checklist": "item",
+  "raridade": "UL",
+  "raridades_versoes": [],
+  "P": null,
+  "R": null,
+  "pr_impresso": null,
+  "efeito": "O portador recebe +3 de poder, +2 de resistência e não pode ser alvo de efeitos inimigos. Você perde 2 PE.",
+  "frase": "Ninguém sabe quem o trouxe. Os dragões sabem.",
+  "tags": [],
+  "auras": [],
+  "personagem": null,
+  "personagens": [],
+  "checklist": {
+   "nome": "Fragmento de Val'Zaruun",
+   "categoria": "item",
+   "similaridade": 1.0
+  },
+  "status": [],
+  "pendente": false,
+  "ordem": 400,
+  "obs": [
+   "Carta criada a partir de proposta aprovada pelo criador."
+  ],
+  "efeito_fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "conflito_codigo": [],
+  "versoes": [],
+  "arte": {
+   "cena": "assets/cartas/cena/ec-050.webp",
+   "moldura": "laranja",
+   "icone": "espada",
+   "anim": null,
+   "fx": null,
+   "full": "assets/cartas/full/ec-050.webp",
+   "thumb": "assets/cartas/thumb/ec-050.webp",
+   "tipo": [
+    "ilustração digital gerada para a carta"
+   ],
+   "aura": "#e8c46a"
+  }
  }
 ]

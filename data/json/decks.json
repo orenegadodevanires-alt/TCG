@@ -3464,5 +3464,496 @@
    "img": "assets/caixas/boamek.webp",
    "oficial": true
   }
+ },
+ {
+  "id": "ecos",
+  "nome": "Atualização 1 — Ecos dos Clãs",
+  "personagem": null,
+  "cla": null,
+  "avulsa": true,
+  "estilo": "Cartas avulsas de todos os clãs",
+  "estrategia": "Primeira atualização do jogo: 50 cartas avulsas de todos os clãs, vendidas uma a uma na loja e sorteadas nos boosters. A raridade de cada carta segue a vantagem que ela dá no duelo.",
+  "fonte": "Atualização 1 — Ecos dos Clãs (proposta aprovada pela criadora em 04/12/2026)",
+  "ranking": "Coleção de cartas avulsas (não é um deck pronto)",
+  "total_declarado": "50",
+  "titulo_checklist": "ATUALIZAÇÃO 1 — ECOS DOS CLÃS (50 cartas avulsas)",
+  "lista": [
+   {
+    "codigo": "EC-001",
+    "nome_checklist": "Kenshi Fozag — O Primeiro Dobrador",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "ec-001"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-002",
+    "nome_checklist": "Nami Fozag — Sentinela das Brasas",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "ec-002"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-003",
+    "nome_checklist": "Origami Ancestral",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "ec-003"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-004",
+    "nome_checklist": "Grou de Papel em Brasa",
+    "categoria_checklist": "Item",
+    "cartas": [
+     "ec-004"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-005",
+    "nome_checklist": "Cinzas da Fortaleza Fozag",
+    "categoria_checklist": "Campo",
+    "cartas": [
+     "ec-005"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-006",
+    "nome_checklist": "Dobra Proibida",
+    "categoria_checklist": "Ritual",
+    "cartas": [
+     "ec-006"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-007",
+    "nome_checklist": "Ryuuen Minaga — Sentinela do Templo Dourado",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "ec-007"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-008",
+    "nome_checklist": "Hana — Tratadora de Tigres do Clã Minaga",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "ec-008"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-009",
+    "nome_checklist": "Escama Dourada",
+    "categoria_checklist": "Item",
+    "cartas": [
+     "ec-009"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-010",
+    "nome_checklist": "Chama do Templo Distante",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "ec-010"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-011",
+    "nome_checklist": "Rugido Distante",
+    "categoria_checklist": "Armadilha",
+    "cartas": [
+     "ec-011"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-012",
+    "nome_checklist": "Juramento do Tigre Branco",
+    "categoria_checklist": "Cla",
+    "cartas": [
+     "ec-012"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-013",
+    "nome_checklist": "Toma Onsep — Entalhador de Runas",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "ec-013"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-014",
+    "nome_checklist": "Mei Onsep — Lâmina da Névoa Verde",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "ec-014"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-015",
+    "nome_checklist": "Runa da Raiz Antiga",
+    "categoria_checklist": "Runa",
+    "cartas": [
+     "ec-015"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-016",
+    "nome_checklist": "Katar de Jade Rachada",
+    "categoria_checklist": "Item",
+    "cartas": [
+     "ec-016"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-017",
+    "nome_checklist": "Passo Sem Rastro",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "ec-017"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-018",
+    "nome_checklist": "Templo das Runas Verdes",
+    "categoria_checklist": "Campo",
+    "cartas": [
+     "ec-018"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-019",
+    "nome_checklist": "Guardiã Velada — Templo das Névoas",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "ec-019"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-020",
+    "nome_checklist": "Ren Koani — O Informante",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "ec-020"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-021",
+    "nome_checklist": "Névoa do Templo",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "ec-021"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-022",
+    "nome_checklist": "Adaga do Silêncio Eterno",
+    "categoria_checklist": "Item",
+    "cartas": [
+     "ec-022"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-023",
+    "nome_checklist": "Emboscada na Névoa",
+    "categoria_checklist": "Armadilha",
+    "cartas": [
+     "ec-023"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-024",
+    "nome_checklist": "Contrato de Sombra",
+    "categoria_checklist": "Maldicao",
+    "cartas": [
+     "ec-024"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-025",
+    "nome_checklist": "Sir Aldric de Valfendra — Capitão da Guarda de Prata",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "ec-025"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-026",
+    "nome_checklist": "Mira — Escudeira do Código de Prata",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "ec-026"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-027",
+    "nome_checklist": "Estandarte de Valfendra",
+    "categoria_checklist": "Cla",
+    "cartas": [
+     "ec-027"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-028",
+    "nome_checklist": "Escudo do Código de Prata",
+    "categoria_checklist": "Item",
+    "cartas": [
+     "ec-028"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-029",
+    "nome_checklist": "Bênção da Aurora",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "ec-029"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-030",
+    "nome_checklist": "Juízo de Prata",
+    "categoria_checklist": "Interrupcao",
+    "cartas": [
+     "ec-030"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-031",
+    "nome_checklist": "Arauto Cinzento — Um que Fala",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "ec-031"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-032",
+    "nome_checklist": "Vigia Cinzenta — Um que Olha",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "ec-032"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-033",
+    "nome_checklist": "Carrasco Cinzento — Um que Age",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "ec-033"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-034",
+    "nome_checklist": "Selo do Véu Branco",
+    "categoria_checklist": "Runa",
+    "cartas": [
+     "ec-034"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-035",
+    "nome_checklist": "Capela Cinzenta",
+    "categoria_checklist": "Campo",
+    "cartas": [
+     "ec-035"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-036",
+    "nome_checklist": "Exorcismo Silencioso",
+    "categoria_checklist": "Ritual",
+    "cartas": [
+     "ec-036"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-037",
+    "nome_checklist": "Bruna Aron — Aprendiz do Olho de Ferro",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "ec-037"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-038",
+    "nome_checklist": "Torvald Aron — Ancião das Montanhas Forjadas",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "ec-038"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-039",
+    "nome_checklist": "Martelo de Brasa Viva",
+    "categoria_checklist": "Item",
+    "cartas": [
+     "ec-039"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-040",
+    "nome_checklist": "Têmpera Rápida",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "ec-040"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-041",
+    "nome_checklist": "Fagulha de Ferro",
+    "categoria_checklist": "Armadilha",
+    "cartas": [
+     "ec-041"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-042",
+    "nome_checklist": "Korv Boamek — Gladiador Sem Correntes",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "ec-042"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-043",
+    "nome_checklist": "Velha Mabel — A Envenenadora",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "ec-043"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-044",
+    "nome_checklist": "Frasco de Veneno Lento",
+    "categoria_checklist": "Maldicao",
+    "cartas": [
+     "ec-044"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-045",
+    "nome_checklist": "Correntes da Arena",
+    "categoria_checklist": "Armadilha",
+    "cartas": [
+     "ec-045"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-046",
+    "nome_checklist": "Sussurro Corruptor",
+    "categoria_checklist": "Habilidade",
+    "cartas": [
+     "ec-046"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-047",
+    "nome_checklist": "Mercador de Relíquias",
+    "categoria_checklist": "Personagem",
+    "cartas": [
+     "ec-047"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-048",
+    "nome_checklist": "Poção Comum",
+    "categoria_checklist": "Item",
+    "cartas": [
+     "ec-048"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-049",
+    "nome_checklist": "Eco do Selo das Eras",
+    "categoria_checklist": "Ritual",
+    "cartas": [
+     "ec-049"
+    ],
+    "status": "confere"
+   },
+   {
+    "codigo": "EC-050",
+    "nome_checklist": "Fragmento de Val'Zaruun",
+    "categoria_checklist": "Item",
+    "cartas": [
+     "ec-050"
+    ],
+    "status": "confere"
+   }
+  ],
+  "extras": [],
+  "total_cartas": 50,
+  "com_arte": 50,
+  "curva": {
+   "UL": 4,
+   "R": 15,
+   "C": 11,
+   "SR": 13,
+   "UR": 7
+  },
+  "categorias": {
+   "personagem": 18,
+   "habilidade": 7,
+   "item": 8,
+   "campo": 3,
+   "ritual": 3,
+   "armadilha": 4,
+   "cla": 2,
+   "runa": 2,
+   "maldicao": 2,
+   "interrupcao": 1
+  },
+  "caixa": {
+   "img": "assets/caixas/ecos.webp",
+   "oficial": false
+  }
  }
 ]

@@ -103,11 +103,19 @@
    "zb-029",
    "zb-030",
    "zb-031",
-   "zb-032"
+   "zb-032",
+   "ec-001",
+   "ec-002",
+   "ec-003",
+   "ec-004",
+   "ec-005",
+   "ec-006"
   ],
   "personagens": [
    "zero-fozag",
-   "blade-fozag"
+   "blade-fozag",
+   "kenshi-fozag",
+   "nami-fozag"
   ],
   "decks": [
    "zero",
@@ -216,12 +224,20 @@
    "kk-029",
    "kk-030",
    "kk-031",
-   "kk-032"
+   "kk-032",
+   "ec-019",
+   "ec-020",
+   "ec-021",
+   "ec-022",
+   "ec-023",
+   "ec-024"
   ],
   "personagens": [
    "sariel-koani",
    "rokan-koani",
-   "kael-koani"
+   "kael-koani",
+   "guardia-velada",
+   "ren-koani"
   ],
   "decks": [
    "sariel",
@@ -298,13 +314,21 @@
    "ko-001",
    "ko-002",
    "ko-003",
-   "zr-019-juramento"
+   "zr-019-juramento",
+   "ec-013",
+   "ec-014",
+   "ec-015",
+   "ec-016",
+   "ec-017",
+   "ec-018"
   ],
   "personagens": [
    "aryk-onsep",
    "kaisen-onsep",
    "lys-onsep",
-   "drakar-onsep"
+   "drakar-onsep",
+   "toma-onsep",
+   "mei-onsep"
   ],
   "decks": [
    "aryk"
@@ -373,14 +397,22 @@
    "mn-031",
    "mn-032",
    "mn-033",
-   "mn-034"
+   "mn-034",
+   "ec-007",
+   "ec-008",
+   "ec-009",
+   "ec-010",
+   "ec-011",
+   "ec-012"
   ],
   "personagens": [
    "zero-minaga",
    "asura-minaga",
    "tessy-minaga",
    "minaga-fundador",
-   "abyssol"
+   "abyssol",
+   "ryuuen-minaga",
+   "hana"
   ],
   "decks": [
    "minaga"
@@ -448,11 +480,20 @@
    "jv-029",
    "jv-030",
    "jv-031",
-   "jv-032"
+   "jv-032",
+   "ec-031",
+   "ec-032",
+   "ec-033",
+   "ec-034",
+   "ec-035",
+   "ec-036"
   ],
   "personagens": [
    "john-vanberk",
-   "bento-vanberk"
+   "bento-vanberk",
+   "arauto-cinzento",
+   "vigia-cinzenta",
+   "carrasco-cinzento"
   ],
   "decks": [
    "john"
@@ -520,12 +561,20 @@
    "zl-ex001",
    "zl-ex002",
    "zl-ex003",
-   "zl-ex004"
+   "zl-ex004",
+   "ec-025",
+   "ec-026",
+   "ec-027",
+   "ec-028",
+   "ec-029",
+   "ec-030"
   ],
   "personagens": [
    "liam-vanires",
    "okoda-vanires",
-   "jade-vanires"
+   "jade-vanires",
+   "sir-aldric-de-valfendra",
+   "mira"
   ],
   "decks": [
    "liam"
@@ -582,14 +631,21 @@
    "ar-031",
    "ar-032",
    "ar-033",
-   "ar-034"
+   "ar-034",
+   "ec-037",
+   "ec-038",
+   "ec-039",
+   "ec-040",
+   "ec-041"
   ],
   "personagens": [
    "gareth-aron",
    "roger-aron",
    "sylvia-aron",
    "elena-aron",
-   "ignazion-aron"
+   "ignazion-aron",
+   "bruna-aron",
+   "torvald-aron"
   ],
   "decks": [
    "aron"
@@ -650,13 +706,20 @@
    "bk-031",
    "bk-032",
    "bk-033",
-   "bk-034"
+   "bk-034",
+   "ec-042",
+   "ec-043",
+   "ec-044",
+   "ec-045",
+   "ec-046"
   ],
   "personagens": [
    "vex-boamek",
    "lyra-boamek",
    "draven-boamek",
-   "isis-boamek"
+   "isis-boamek",
+   "korv-boamek",
+   "velha-mabel"
   ],
   "decks": [
    "boamek"

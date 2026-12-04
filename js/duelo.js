@@ -97,7 +97,7 @@
           <button type="button" class="btn ${cfg.origem === 'meu' ? '' : 'sec'}" data-origem="meu">Meu deck (${meuDeck.length} cartas)</button>
           <a class="btn sec" href="#/duelo/montar">✎ Montar / editar meu deck</a>
         </div>
-        ${cfg.origem === 'pronto' ? `<div class="dl-decks">${DB.D.decks.map((d) => `<button type="button" class="dl-deck" data-deck="${d.id}" aria-pressed="${cfg.deckId === d.id}">
+        ${cfg.origem === 'pronto' ? `<div class="dl-decks">${DB.D.decks.filter((d) => !d.avulsa).map((d) => `<button type="button" class="dl-deck" data-deck="${d.id}" aria-pressed="${cfg.deckId === d.id}">
             <img src="${esc((d.caixa && d.caixa.img) || 'assets/caixas/' + d.id + '.webp')}" alt="" loading="lazy"><b>${esc(d.nome)}</b></button>`).join('')}</div>
           <p class="mini">Deck pronto em versão de duelo: as cartas jogáveis do deck oficial, com cópias extras dos personagens do próprio deck (até 12 personagens, máximo de 3 cópias) no lugar das cartas mais fracas, ajustado ao tamanho do modo.</p>` : ''}
         <p>${deck.length} cartas · ${nUn} personagens ${erros.length ? '' : '<span class="chip ok">deck válido</span>'}</p>
@@ -155,7 +155,7 @@
           ${erros.length ? `<ul class="dl-erros">${erros.map((e) => `<li>${esc(e)}</li>`).join('')}</ul>` : '<p><span class="chip ok">Deck válido para o modo ' + esc(Mo.nome) + '</span></p>'}
           ${Object.entries(porTipo).map(([t, l]) => `<h3>${TIPO_NOME[t] || t} (${l.reduce((a, id) => a + cont[id], 0)})</h3><ul class="dl-lista">${l.map((id) => `<li><span>${cont[id]}×</span> ${esc(nome(id))} <button type="button" class="link" data-menos="${id}" aria-label="Remover uma cópia">−</button></li>`).join('')}</ul>`).join('') || '<p class="muted">Vazio. Adicione cartas pelo botão +.</p>'}
           <p class="dl-acoes">
-            <select id="basePronto"><option value="">Começar de um deck pronto…</option>${DB.D.decks.map((d) => `<option value="${d.id}">${esc(d.nome)}</option>`).join('')}</select>
+            <select id="basePronto"><option value="">Começar de um deck pronto…</option>${DB.D.decks.filter((d) => !d.avulsa).map((d) => `<option value="${d.id}">${esc(d.nome)}</option>`).join('')}</select>
             <button type="button" class="btn sec" id="limpar">Limpar</button>
             <a class="btn" href="#/duelo/novo" id="usar">Usar este deck</a>
           </p>
