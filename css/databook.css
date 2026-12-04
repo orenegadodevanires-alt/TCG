@@ -606,3 +606,9 @@ body:not(.dl-jogando) .dl-toast.on-toast { display: block; }
   .bx *, .bx { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .05s !important; }
   .bx-raios.on { opacity: .5; }
 }
+/* aba Decks: seção das cartas avulsas (não pertencem a nenhum deck) */
+.avulsas-cab { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.avulsas-cab img { width: 130px; border-radius: 10px; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+.avulsas-cab > div { flex: 1 1 260px; min-width: 0; }
+.avulsas-cab h3 { margin-top: 0; }
+

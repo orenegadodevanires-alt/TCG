@@ -309,7 +309,19 @@
   // ======================= DECKS =======================
   rota(/^\/decks$/, (main) => {
     main.innerHTML = `<h1>Decks Oficiais</h1><p class="muted">Decks de protagonistas (Fase 1). Decks de clãs, vilões e expansões temáticas estão em <a href="#/colecoes">Coleções</a>.</p>
-      <div class="grade g2">${D.decks.filter((d) => !d.avulsa).map((d) => `<a class="cartao" href="#/deck/${d.id}"><img src="${esc(d.caixa.img)}" alt="" style="width:110px;height:160px" loading="lazy"><div><h3>${esc(d.nome)}</h3><p>${esc(d.estilo)}</p><p>${L.cla ? 'Clã ' + esc(CLA_NOME[d.cla]) : ''} · ${d.total_cartas} cartas (${d.com_arte} com arte) · declarado: ${esc(d.total_declarado)}</p><p class="mini">Dossiê de testes: ${esc(d.ranking)}</p></div></a>`).join('')}</div>`;
+      <div class="grade g2">${D.decks.filter((d) => !d.avulsa).map((d) => `<a class="cartao" href="#/deck/${d.id}"><img src="${esc(d.caixa.img)}" alt="" style="width:110px;height:160px" loading="lazy"><div><h3>${esc(d.nome)}</h3><p>${esc(d.estilo)}</p><p>${L.cla ? 'Clã ' + esc(CLA_NOME[d.cla]) : ''} · ${d.total_cartas} cartas (${d.com_arte} com arte) · declarado: ${esc(d.total_declarado)}</p><p class="mini">Dossiê de testes: ${esc(d.ranking)}</p></div></a>`).join('')}</div>
+      ${D.decks.filter((d) => d.avulsa).map((d) => {
+        const lista = DB.cartasOrdenadas.filter((c) => c.deck === d.id);
+        const obt = lista.filter((c) => Store.qtd(c.id)).length;
+        return `<div class="titulo-sec"><h2>Cartas avulsas</h2><a href="#/galeria?colecao=atualizacao1">ver na galeria</a></div>
+      <div class="painel avulsas-cab"><img src="${esc(d.caixa.img)}" alt="" loading="lazy"><div>
+        <h3>${esc(d.nome)}</h3>
+        <p>Cartas que não pertencem a nenhum deck: cada uma é vendida sozinha na loja, sai nos boosters conforme a raridade e pode entrar em qualquer deck que você montar.</p>
+        <p class="mini">${lista.length} cartas · ${['C', 'R', 'SR', 'UR', 'UL', 'U'].filter((r) => d.curva[r]).map((r) => `${d.curva[r]} ${r}`).join(' · ')} · você tem ${obt} de ${lista.length}</p>
+        <p><a class="btn" href="#/galeria?colecao=atualizacao1">Ver todas as cartas avulsas</a> <a class="btn sec" href="#/loja?aba=cartas">Comprar na loja</a></p>
+      </div></div>
+      <div data-lista>${grade(lista)}</div>`;
+      }).join('')}`;
   });
   rota(/^\/deck\/(.+)$/, (main, [id]) => {
     const d = DB.deck[id]; if (!d) { main.innerHTML = '<p class="vazio">Deck não encontrado.</p>'; return; }
