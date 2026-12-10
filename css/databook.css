@@ -636,3 +636,67 @@ body:not(.dl-jogando) .dl-toast.on-toast { display: block; }
 .cp-numeros { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
 .cp-numeros .numero b { display: block; font-size: 1.3rem; color: var(--ouro-claro); }
 .cp-numeros .numero span { font-size: .8rem; color: var(--texto2); }
+
+/* ===================== Abertura Alien Gang Games (igual à de A Origem) ===================== */
+html.ag-travado, html.ag-travado body { overflow: hidden; }
+.ag-abertura { position: fixed; inset: 0; z-index: 9999; background: #000; display: grid; place-items: center; cursor: pointer; transition: opacity .45s; }
+.ag-abertura.sai { opacity: 0; pointer-events: none; }
+.ag-abertura img { width: min(78vw, 78vh); height: auto; opacity: 0; will-change: opacity, transform; user-select: none; -webkit-user-drag: none; }
+.ag-gesto { position: absolute; left: 0; right: 0; top: 50%; text-align: center; font: 15px Georgia, serif; color: #c9b88a; animation: agPulso 1.6s ease-in-out infinite; margin: 0; }
+.ag-pular { position: absolute; right: 18px; bottom: 18px; background: transparent; border: 1px solid #5a4a2a; color: #9a8a6a; font: 13px Georgia, serif; padding: 6px 12px; border-radius: 6px; cursor: pointer; }
+.ag-pular:hover { color: var(--ouro-claro); border-color: var(--ouro); }
+@keyframes agPulso { 0%, 100% { opacity: .5; } 50% { opacity: .95; } }
+@media (prefers-reduced-motion: reduce) { .ag-gesto { animation: none; } }
+
+/* ===================== Vaníres Lobby ===================== */
+.lb { max-width: 1180px; margin: 0 auto; }
+.lb-topo { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; padding: 14px 18px; border: 1px solid var(--linha); border-radius: var(--raio);
+  background: linear-gradient(180deg, rgba(40,28,14,.95), rgba(18,13,8,.95)); box-shadow: var(--sombra); }
+.lb-marca { display: flex; align-items: center; gap: 10px; font-family: var(--fonte-titulo); }
+.lb-marca b { display: block; color: var(--ouro-claro); letter-spacing: .06em; font-size: 1.15rem; }
+.lb-marca small { color: #9a8a6a; }
+.lb-conta { display: flex; align-items: center; gap: 12px; margin-left: auto; flex-wrap: wrap; }
+.lb-avatar { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font: 700 1.2rem var(--fonte-titulo); color: #1b140d;
+  background: radial-gradient(circle at 35% 30%, var(--ouro-claro), var(--ouro) 55%, var(--ouro-esc)); box-shadow: 0 0 0 2px #2a1f12, 0 0 0 3px var(--ouro-esc); }
+.lb-quem b { display: block; color: var(--texto); }
+.lb-quem small { color: #9a8a6a; font-family: monospace; letter-spacing: .05em; }
+.lb-diam { background: rgba(111,168,220,.12); border: 1px solid #3d5f80; color: #cfe4f7; border-radius: 999px; padding: 5px 12px; cursor: pointer; font: inherit; }
+.lb-diam:hover { border-color: var(--azul); }
+.lb-premium { color: #9a8a6a; font-size: .92rem; }
+.lb-links { display: flex; gap: 14px; flex-basis: 100%; justify-content: flex-end; font-size: .95rem; }
+.lb-links a, .lb-links button { color: #c8b892; background: none; border: 0; font: inherit; cursor: pointer; padding: 0; text-decoration: none; }
+.lb-links a:hover, .lb-links button:hover { color: var(--ouro-claro); text-decoration: underline; }
+.lb-ola { text-align: center; color: #c8b892; margin: 18px 0 14px; font-style: italic; }
+.lb-jogos { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+.lb-jogo { position: relative; overflow: hidden; border-radius: 14px; border: 1px solid var(--ouro-esc); min-height: 460px; display: flex; flex-direction: column;
+  background: #0b0805; box-shadow: var(--sombra); isolation: isolate; transition: transform .25s, box-shadow .25s; }
+.lb-jogo::before { content: ''; position: absolute; inset: 0; z-index: -2; background: var(--fundo) center/cover no-repeat; transform: scale(1.03); transition: transform 6s ease-out; }
+.lb-jogo::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,.15) 0%, rgba(8,6,4,.55) 45%, rgba(8,6,4,.96) 78%); }
+.lb-jogo:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(0,0,0,.7), 0 0 0 1px var(--ouro); }
+.lb-jogo:hover::before { transform: scale(1.09); }
+.lb-jogo.fechado { filter: grayscale(.7); }
+.lb-arte { flex: 1; display: grid; place-items: center; padding: 26px 26px 0; }
+.lb-arte img { max-width: 78%; max-height: 190px; object-fit: contain; filter: drop-shadow(0 6px 18px rgba(0,0,0,.8)); }
+.lb-corpo { padding: 14px 24px 22px; text-align: center; }
+.lb-corpo h2 { font-family: var(--fonte-titulo); color: var(--ouro-claro); font-size: 1.3rem; margin: 0 0 6px; text-shadow: 0 2px 6px #000; }
+.lb-status { margin: 0 0 12px; font-size: .9rem; color: #c8b892; }
+.lb-entrar { display: block; width: 100%; padding: 14px 18px; border-radius: 8px; cursor: pointer; font: 700 1.05rem var(--fonte-titulo); letter-spacing: .08em;
+  color: #1b140d; border: 1px solid #f7e3a8; background: linear-gradient(180deg, #f3dc9c, #d9b45a 55%, #a7832f); box-shadow: 0 4px 0 #6b5020, 0 8px 18px rgba(0,0,0,.5); transition: transform .12s, filter .2s; }
+.lb-entrar:hover:not(:disabled) { filter: brightness(1.08); }
+.lb-entrar:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #6b5020; }
+.lb-entrar:disabled { cursor: not-allowed; filter: grayscale(.8) brightness(.7); }
+.lb-desc { color: var(--texto); margin: 14px 0 0; line-height: 1.45; }
+.lb-baixar { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(138,106,44,.4); font-size: .92rem; color: #c8b892; }
+.lb-baixar p { margin: 4px 0; }
+.lb-embreve { opacity: .65; cursor: default; }
+.lb-versao { margin: 8px 0 0; font-size: .8rem; color: #8a7a5c; }
+.lb-servicos { margin: 22px 0 6px; padding: 12px 18px; border: 1px solid var(--linha); border-radius: var(--raio); background: rgba(20,15,10,.8); }
+.lb-servicos h3 { margin: 0 0 8px; font-family: var(--fonte-titulo); font-size: 1rem; color: var(--ouro); }
+.lb-servicos ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 6px 18px; }
+.lb-servicos small { color: #9a8a6a; }
+.lb-ponto { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; background: #6a5a3c; vertical-align: middle; }
+.lb-ponto.ok { background: var(--ok); box-shadow: 0 0 6px var(--ok); }
+.lb-ponto.aviso { background: var(--aviso); }
+.lb-ponto.erro { background: var(--perigo); }
+#navLobby { color: var(--ouro-claro); }
+@media (max-width: 640px) { .lb-conta { margin-left: 0; } .lb-links { justify-content: flex-start; } .lb-jogo { min-height: 400px; } }

@@ -40,6 +40,14 @@
     iniciando = (async () => {
       await carregarLib();
       sb = window.supabase.createClient(CFG.url, CFG.chave, { auth: { flowType: 'pkce', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+      // aberto pelo jogo instalado (.exe/.apk): ?app=… marca a origem; ?th=… é um passe de uso único (função sso)
+      // trocado por uma sessão própria deste navegador. O passe sai da barra de endereço na hora.
+      const mApp = /[?&]app=(windows|android)/.exec(location.hash), mTh = /[?&]th=([^&]+)/.exec(location.hash);
+      if (mApp) { try { sessionStorage.setItem('lb_app', mApp[1]); } catch (e) { /* */ } }
+      if (mTh) {
+        history.replaceState(null, '', location.pathname + location.search + location.hash.replace(/[?&]th=[^&]+/, '').replace(/[?&]app=[a-z]+/, '').replace(/\?$/, ''));
+        try { await sb.auth.verifyOtp({ token_hash: decodeURIComponent(mTh[1]), type: 'magiclink' }); } catch (e) { console.warn('passe do jogo recusado', e); }
+      }
       const { data } = await sb.auth.getSession();
       sessao = data.session;
       if (/[?&](code|error)=/.test(location.search)) history.replaceState(null, '', location.pathname + location.hash);
@@ -49,7 +57,7 @@
         topo();
         if (ev === 'PASSWORD_RECOVERY') location.hash = '#/conta/nova-senha';
       });
-      topo();
+      topo(); lobbyNaEntrada();
       return sb;
     })();
     iniciando.catch(() => { iniciando = null; });
@@ -81,6 +89,25 @@
     a.hidden = !CONFIGURADO;
     a.textContent = sessao ? (perfil ? '👤 ' + perfil.apelido : '👤 Minha conta') : 'Entrar';
     if (sessao && !perfil && sb) meuPerfil().catch(() => {});
+    // "Voltar para o Lobby": ao lado da conta, só para quem está logado
+    let l = $('#navLobby');
+    if (!l) {
+      l = Object.assign(document.createElement('a'), { id: 'navLobby', href: '#/lobby', textContent: '🏰 Lobby', title: 'Voltar para o Vaníres Lobby' });
+      a.before(l);
+      l.addEventListener('click', (e) => {   // no meio de uma partida online: avisa antes de sair da mesa
+        if (/^#\/pvp\/partida\//.test(location.hash) && window.DueloUI && window.DueloUI.ativo && window.DueloUI.ativo()
+            && !confirm('Voltar para o Lobby? A partida continua no servidor e você pode retomá-la depois em Jogar online.')) e.preventDefault();
+      });
+    }
+    l.hidden = !sessao;
+  }
+  // quem já tem sessão e abre o site pela porta da frente vai direto ao Lobby (uma vez por visita)
+  function lobbyNaEntrada() {
+    try {
+      if (!sessao || sessionStorage.getItem('lb_entrada')) return;
+      sessionStorage.setItem('lb_entrada', '1');
+      if (location.hash === '' || location.hash === '#' || location.hash === '#/') location.hash = '#/lobby';
+    } catch (e) { /* sem armazenamento */ }
   }
   document.addEventListener('DOMContentLoaded', topo);
   // sessão salva ou volta do e-mail de confirmação: liga o cliente já na abertura
@@ -737,7 +764,136 @@
     $$('[data-missao]', main).forEach((b) => b.addEventListener('click', async () => {
       try { await rpc('admin_missao', { p_id: b.dataset.missao, p_ativa: b.dataset.ativa === 'true' }); feito(); } catch (e) { aviso(e.message, 'erro'); }
     }));
+    // ---- Universo Vaníres: os dois jogos, carteira de Diamantes e saúde do plano grátis
+    let VV = null; try { VV = await rpc('painel_vanires'); } catch (e) { /* vanires.sql ainda não aplicado */ }
+    if (VV) {
+      const S = VV.saude || {}, pct = (a, b) => Math.round((100 * a) / b);
+      const alerta = (a, b, nome) => (pct(a, b) >= 70 ? `<p class="cp-erro">⚠ ${esc(nome)} em ${pct(a, b)}% do limite do plano grátis: hora de avaliar um plano maior.</p>` : '');
+      const EST = { operacional: 'Operacional', instabilidade: 'Instabilidade', manutencao: 'Em manutenção', indisponivel: 'Indisponível' };
+      main.insertAdjacentHTML('beforeend', `
+      <section class="painel"><h2>Universo Vaníres</h2><div class="cp-numeros">
+        ${num(VV.contas, 'Contas Vaníres')}${num(VV.so_tcg, 'só TCG')}${num(VV.so_origem, 'só A Origem')}${num(VV.os_dois, 'jogam os dois')}
+        ${num(VV.ativos_dia, 'ativos hoje (DAU)')}${num(VV.ativos_semana, 'ativos 7 dias (WAU)')}${num(VV.ativos_mes, 'ativos 30 dias (MAU)')}
+        ${num(VV.diamantes_circulacao, '💎 em circulação')}${num(VV.diamantes_comprados, '💎 comprados')}${num(VV.diamantes_conquistados, '💎 conquistados')}${num(VV.diamantes_promocionais, '💎 promocionais')}${num(VV.diamantes_gastos_30d, '💎 gastos (30 dias)')}
+      </div>
+      <h3>Saúde do servidor (plano grátis)</h3>
+      <p>Banco: ${n(S.banco_mb + ' MB')} de ${S.banco_limite_mb} MB (${pct(S.banco_mb, S.banco_limite_mb)}%) · contas ativas no mês: ${n(S.contas_mes)} de ${S.contas_limite}</p>
+      ${alerta(S.banco_mb, S.banco_limite_mb, 'O banco de dados')}${alerta(S.contas_mes, S.contas_limite, 'O número de contas ativas')}
+      <p class="mini">Tráfego e chamadas de funções: conferir em Supabase › Organization › Usage (limites: 5 GB/mês e 500 mil chamadas/mês).</p>
+      <h3>Status dos serviços</h3>
+      <ul class="cp-missoes">${(VV.servicos || []).map((s) => `<li><div><b>${esc(s.nome)}</b><small>${esc(EST[s.estado] || s.estado)}${s.mensagem ? ' · ' + esc(s.mensagem) : ''}</small></div>
+        <form class="cp-form" data-servico="${esc(s.id)}"><select aria-label="Estado de ${esc(s.nome)}">${Object.entries(EST).map(([k, v]) => `<option value="${k}"${k === s.estado ? ' selected' : ''}>${v}</option>`).join('')}</select>
+        <input placeholder="mensagem (opcional)" value="${esc(s.mensagem || '')}" aria-label="Mensagem"><button class="btn sec" type="submit">Salvar</button></form></li>`).join('')}</ul>
+      <h3>Diamantes (crédito manual)</h3>
+      <form id="adDiam" class="cp-form"><input type="email" required placeholder="e-mail da conta" aria-label="E-mail">
+        <select aria-label="Tipo"><option value="conquistado">Conquistado (prêmio)</option><option value="promocional">Promocional (campanha)</option><option value="ajuste">Ajuste (retira)</option></select>
+        <input type="number" min="1" max="100000" required placeholder="quantidade" aria-label="Quantidade"><input required placeholder="motivo" aria-label="Motivo"><button class="btn" type="submit">Lançar</button></form>
+      <ul>${(VV.movimentos || []).map((m) => `<li>${esc(dataBR(m.quando))} — ${esc(m.email)} · ${esc(m.tipo)} ${m.qtd > 0 ? '+' : ''}${m.qtd} 💎 · ${esc(m.jogo)} · ${esc(m.origem || '')}</li>`).join('') || '<li>Nenhuma movimentação de Diamantes ainda.</li>'}</ul></section>`);
+      $$('[data-servico]', main).forEach((f) => f.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        try { await rpc('definir_servico', { p_id: f.dataset.servico, p_estado: $('select', f).value, p_mensagem: $('input', f).value }); feito('Status atualizado.'); } catch (e) { aviso(e.message, 'erro'); }
+      }));
+      $('#adDiam', main).addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const [em, , qt, mo] = $$('input', ev.target).map((i) => i.value), tp = $('select', ev.target).value;
+        if (!confirm(`${tp === 'ajuste' ? 'Retirar' : 'Creditar'} ${qt} Diamantes (${tp}) na conta ${em}? Motivo: ${mo}. Fica registrado.`)) return;
+        try { const r = await rpc('admin_diamantes', { p_email: em, p_tipo: tp, p_qtd: Number(qt), p_motivo: mo }); feito(`Feito. Saldo agora: ${r.saldo} 💎.`); } catch (e) { aviso(e.message, 'erro'); }
+      });
+    }
   }, { login: 'Entre com a conta de administrador.' }));
+
+  // ------------------------------------------------------------------ VANÍRES LOBBY
+  // Porta de entrada do universo: Conta Vaníres → escolha do jogo. A sessão é a mesma do site inteiro
+  // (TCG em #/online, A Origem em origem/), então ninguém faz login duas vezes.
+  const plataforma = () => (/Android/i.test(navigator.userAgent) ? 'android' : /Windows/i.test(navigator.userAgent) ? 'windows' : 'web');
+  const ESTADO_SERV = { operacional: ['Operacional', 'ok'], instabilidade: ['Instabilidade', 'aviso'], manutencao: ['Em manutenção', 'aviso'], indisponivel: ['Indisponível', 'erro'] };
+  async function vivo(url, metodo) {          // verificação real: a função ou a página respondem?
+    try { const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 6000); const r = await fetch(url, { method: metodo || 'GET', signal: ctl.signal, cache: 'no-store' }); clearTimeout(t); return r.ok || r.status === 204; } catch (e) { return false; }
+  }
+  U.rota(/^\/lobby$/, pagina(async (main) => {
+    const [P, ST] = await Promise.all([rpc('meu_perfil_vanires'), rpc('status_servicos')]);
+    rpc('registrar_acesso', { p_jogo: 'lobby', p_plataforma: plataforma() }).catch(() => {});
+    const DL = (CFG && CFG.downloads) || {};
+    let doApp = null; try { doApp = sessionStorage.getItem('lb_app'); } catch (e) { /* */ }
+    const serv = Object.fromEntries((ST.servicos || []).map((s) => [s.id, s]));
+    const nome = (P && P.nome) || 'Jogador';
+    const ini = esc(nome.trim().charAt(0).toUpperCase() || 'V');
+    const cartao = (id, cls, fundo, logo, titulo, desc, botao, extra) => {
+      const s = serv[id] || { estado: 'operacional' }, [rot, tom] = ESTADO_SERV[s.estado] || ESTADO_SERV.operacional;
+      const fechado = s.estado === 'manutencao' || s.estado === 'indisponivel';
+      return `<article class="lb-jogo ${cls}${fechado ? ' fechado' : ''}" style="--fundo:url('${fundo}')">
+        <div class="lb-arte"><img src="${logo}" alt="" loading="lazy"></div>
+        <div class="lb-corpo"><h2>${titulo}</h2>
+          <p class="lb-status" data-servico="${id}"><span class="lb-ponto ${tom}"></span>${rot}${s.mensagem ? ' · ' + esc(s.mensagem) : ''}</p>
+          <button class="lb-entrar" type="button" data-jogo="${id}"${fechado ? ' disabled' : ''}>${botao}</button>
+          <p class="lb-desc">${desc}</p>${extra || ''}</div></article>`;
+    };
+    const baixar = (rot, url, icone) => (url ? `<a class="btn sec" href="${esc(url)}" rel="noopener">${icone} ${rot}</a>` : `<span class="btn sec lb-embreve" title="Link de download em preparação">${icone} ${rot} · em breve</span>`);
+    main.innerHTML = `<section class="lb">
+      <header class="lb-topo">
+        <div class="lb-marca"><img src="assets/ui/emblema.webp" alt="" width="34" height="30"><span><b>Vaníres Lobby</b><small>Universo O Renegado de Vaníres</small></span></div>
+        <div class="lb-conta">
+          <span class="lb-avatar" aria-hidden="true">${ini}</span>
+          <span class="lb-quem"><b>${esc(nome)}</b><small title="Identificador da Conta Vaníres">ID ${esc(String(P.id).slice(0, 8).toUpperCase())}</small></span>
+          <button type="button" class="lb-diam" id="lbDiam" title="Ver extrato de Diamantes">💎 <b>${P.carteira.saldo}</b></button>
+          <span class="lb-premium" title="Passes Premium em preparação">${P.assinaturas && P.assinaturas.length ? '⭐ Premium' : 'Sem passe Premium'}</span>
+        </div>
+        <nav class="lb-links" aria-label="Conta Vaníres"><a href="#/conta">Perfil, compras e configurações</a><a href="#/minhas-cartas">Minhas cartas</a><button type="button" id="lbSair">Sair da conta</button></nav>
+      </header>
+      <p class="lb-ola">Bem-vindo, ${esc(nome)}. A mesma conta vale nos dois jogos: escolha seu destino.</p>
+      <div class="lb-jogos">
+        ${cartao('tcg', 'lb-tcg', 'assets/arenas/arena-2.webp', 'assets/ui/logo.webp', 'O Renegado de Vaníres — TCG',
+          'Construa seu deck, descubra cartas dos clãs de Vaníres, enfrente adversários, desenvolva suas estratégias e dispute seu lugar nos rankings.',
+          'ENTRAR NO TCG ONLINE', `<p class="lb-versao">${esc(window.DB ? window.DB.D.meta.totais.cartas + ' cartas · base de ' + window.DB.D.meta.gerado_em.slice(0, 10) : '')}</p>`)}
+        ${cartao('origem', 'lb-origem', 'assets/lobby/origem_fundo.jpg', 'assets/lobby/origem_logo.png', 'O Renegado de Vaníres: A Origem',
+          'Entre no mundo de Vaníres, acompanhe a jornada de Zero Fozag, explore regiões perigosas, enfrente criaturas, descubra mistérios e sobreviva em uma aventura de RPG.',
+          doApp ? 'VOLTAR AO ORIGIN SURVIVOR' : 'ENTRAR NO ORIGIN SURVIVOR', `<div class="lb-baixar"><p><b>Melhor desempenho:</b> baixe o jogo. No navegador ele também funciona.</p>
+            <p class="chips">${baixar('Windows (PC)', DL.windows, '🖥')}${baixar('Android (APK)', DL.android, '📱')}</p></div><p class="lb-versao" id="lbVerOrigem"></p>`)}
+      </div>
+      <section class="lb-servicos" aria-label="Status dos serviços"><h3>Status dos serviços</h3><ul id="lbServ">${(ST.servicos || []).map((s) => `<li data-id="${s.id}"><span class="lb-ponto"></span>${esc(s.nome)} <small>verificando…</small></li>`).join('')}</ul></section>
+    </section>`;
+
+    // status: estado declarado pela administração + verificação real de cada serviço
+    const fn = (nomeFn) => vivo(CFG.url + '/functions/v1/' + nomeFn, 'OPTIONS');
+    const checks = {
+      conta: Promise.resolve(!!P), carteira: Promise.resolve(P && P.carteira != null), temporadas: Promise.resolve(true),
+      tcg: fn('pvp'), pagamentos: fn('pix'), origem: vivo('origem/index.html', 'HEAD'),
+    };
+    for (const s of ST.servicos || []) {
+      const li = $(`#lbServ [data-id="${s.id}"]`, main); if (!li) continue;
+      checks[s.id].then((ok) => {
+        let est = s.estado; if (!ok && est === 'operacional') est = s.id === 'origem' ? 'indisponivel' : 'instabilidade';
+        const [rot, tom] = ESTADO_SERV[est];
+        li.innerHTML = `<span class="lb-ponto ${tom}"></span>${esc(s.nome)} <small>${rot}${s.mensagem ? ' · ' + esc(s.mensagem) : ''}</small>`;
+        if (s.id === 'origem' && !ok && !doApp) {       // versão web ainda não publicada: o botão avisa em vez de levar a uma página vazia
+          const b = $('[data-jogo="origem"]', main); if (b) { b.disabled = true; b.textContent = 'EM BREVE NO NAVEGADOR'; }
+        }
+      });
+    }
+    vivo('origem/data/config.js').then(async (ok) => {
+      if (!ok) return;
+      try { const t = await (await fetch('origem/data/config.js', { cache: 'no-store' })).text(); const v = /versao:\s*'([^']+)'/.exec(t); if (v) $('#lbVerOrigem', main).textContent = 'Versão ' + v[1]; } catch (e) { /* */ }
+    });
+    $$('[data-jogo]', main).forEach((b) => b.addEventListener('click', async () => {
+      const jogo = b.dataset.jogo;
+      try { await rpc('registrar_acesso', { p_jogo: jogo, p_plataforma: plataforma() }); } catch (e) { /* não impede de jogar */ }
+      if (jogo === 'tcg') location.hash = '#/online';
+      else if (doApp) { window.close(); aviso('O Origin Survivor continua aberto no seu ' + (doApp === 'android' ? 'celular' : 'PC') + '. Pode voltar para ele.', 'ok'); }
+      else location.href = 'origem/index.html';
+    }));
+    $('#lbSair', main).addEventListener('click', async () => {
+      if (!confirm('Sair da Conta Vaníres neste aparelho?')) return;
+      await sb.auth.signOut(); location.hash = '#/';
+    });
+    $('#lbDiam', main).addEventListener('click', async () => {
+      try {
+        const C = await rpc('minha_carteira');
+        U.abrirModal(`<h2>💎 Diamantes</h2><p>Saldo: <b>${C.saldo}</b> (comprados ${C.comprados} · conquistados ${C.conquistados} · promocionais ${C.promocionais})</p>
+          <p class="mini">O mesmo saldo vale no TCG e em A Origem.</p>
+          <ul>${(C.extrato || []).map((m) => `<li>${esc(dataBR(m.quando))} — ${m.qtd > 0 ? '+' : ''}${m.qtd} 💎 (${esc(m.tipo)}${m.jogo !== 'central' ? ' · ' + esc(m.jogo === 'tcg' ? 'TCG' : 'A Origem') : ''}) · saldo ${m.saldo}</li>`).join('') || '<li>Nenhuma movimentação ainda.</li>'}</ul>`);
+      } catch (e) { aviso(e.message, 'erro'); }
+    });
+  }, { login: 'Entre com sua Conta Vaníres para escolher o jogo. É a mesma conta do TCG: quem já tem cadastro não precisa criar outro.' }));
 
   // ------------------------------------------------------------------ HALL DA FAMA
   U.rota(/^\/hall-da-fama$/, pagina(async (main) => {

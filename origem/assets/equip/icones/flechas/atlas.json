@@ -1,0 +1,902 @@
+{
+"flechas_comuns_01": {
+"file": "assets/equip/icones/flechas/flechas_comuns_01.webp",
+"w": 64,
+"h": 11,
+"cat": "flechas",
+"folha": "comuns",
+"celula": [
+1,
+1
+],
+"origem_arquivo": "org/flechas/flechas_comuns.jpg",
+"origem_pos": [
+9,
+110,
+334,
+55
+],
+"fundo": [
+254,
+1,
+252
+],
+"halo": 0.0,
+"ponta": "direita"
+},
+"flechas_comuns_02": {
+"file": "assets/equip/icones/flechas/flechas_comuns_02.webp",
+"w": 64,
+"h": 10,
+"cat": "flechas",
+"folha": "comuns",
+"celula": [
+1,
+2
+],
+"origem_arquivo": "org/flechas/flechas_comuns.jpg",
+"origem_pos": [
+361,
+111,
+334,
+53
+],
+"fundo": [
+253,
+0,
+252
+],
+"halo": 0.0,
+"ponta": "direita"
+},
+"flechas_comuns_03": {
+"file": "assets/equip/icones/flechas/flechas_comuns_03.webp",
+"w": 64,
+"h": 12,
+"cat": "flechas",
+"folha": "comuns",
+"celula": [
+1,
+3
+],
+"origem_arquivo": "org/flechas/flechas_comuns.jpg",
+"origem_pos": [
+713,
+108,
+334,
+61
+],
+"fundo": [
+253,
+0,
+251
+],
+"halo": 0.0,
+"ponta": "direita"
+},
+"flechas_comuns_04": {
+"file": "assets/equip/icones/flechas/flechas_comuns_04.webp",
+"w": 64,
+"h": 12,
+"cat": "flechas",
+"folha": "comuns",
+"celula": [
+1,
+4
+],
+"origem_arquivo": "org/flechas/flechas_comuns.jpg",
+"origem_pos": [
+1065,
+99,
+334,
+64
+],
+"fundo": [
+253,
+1,
+251
+],
+"halo": 0.0,
+"ponta": "direita"
+},
+"flechas_comuns_05": {
+"file": "assets/equip/icones/flechas/flechas_comuns_05.webp",
+"w": 64,
+"h": 9,
+"cat": "flechas",
+"folha": "comuns",
+"celula": [
+2,
+1
+],
+"origem_arquivo": "org/flechas/flechas_comuns.jpg",
+"origem_pos": [
+9,
+361,
+334,
+46
+],
+"fundo": [
+253,
+0,
+251
+],
+"halo": 0.0,
+"ponta": "direita"
+},
+"flechas_comuns_06": {
+"file": "assets/equip/icones/flechas/flechas_comuns_06.webp",
+"w": 64,
+"h": 10,
+"cat": "flechas",
+"folha": "comuns",
+"celula": [
+2,
+2
+],
+"origem_arquivo": "org/flechas/flechas_comuns.jpg",
+"origem_pos": [
+361,
+359,
+335,
+51
+],
+"fundo": [
+253,
+0,
+251
+],
+"halo": 0.0,
+"ponta": "direita"
+},
+"flechas_comuns_07": {
+"file": "assets/equip/icones/flechas/flechas_comuns_07.webp",
+"w": 64,
+"h": 11,
+"cat": "flechas",
+"folha": "comuns",
+"celula": [
+2,
+3
+],
+"origem_arquivo": "org/flechas/flechas_comuns.jpg",
+"origem_pos": [
+713,
+355,
+334,
+57
+],
+"fundo": [
+253,
+0,
+251
+],
+"halo": 0.0,
+"ponta": "direita"
+},
+"flechas_comuns_08": {
+"file": "assets/equip/icones/flechas/flechas_comuns_08.webp",
+"w": 64,
+"h": 11,
+"cat": "flechas",
+"folha": "comuns",
+"celula": [
+2,
+4
+],
+"origem_arquivo": "org/flechas/flechas_comuns.jpg",
+"origem_pos": [
+1066,
+356,
+333,
+56
+],
+"fundo": [
+253,
+0,
+251
+],
+"halo": 0.0,
+"ponta": "direita"
+},
+"flechas_comuns_09": {
+"file": "assets/equip/icones/flechas/flechas_comuns_09.webp",
+"w": 64,
+"h": 11,
+"cat": "flechas",
+"folha": "comuns",
+"celula": [
+3,
+1
+],
+"origem_arquivo": "org/flechas/flechas_comuns.jpg",
+"origem_pos": [
+9,
+612,
+334,
+55
+],
+"fundo": [
+253,
+1,
+251
+],
+"halo": 0.0,
+"ponta": "direita"
+},
+"flechas_comuns_10": {
+"file": "assets/equip/icones/flechas/flechas_comuns_10.webp",
+"w": 64,
+"h": 8,
+"cat": "flechas",
+"folha": "comuns",
+"celula": [
+3,
+2
+],
+"origem_arquivo": "org/flechas/flechas_comuns.jpg",
+"origem_pos": [
+360,
+619,
+335,
+40
+],
+"fundo": [
+253,
+1,
+251
+],
+"halo": 0.0,
+"ponta": "direita"
+},
+"flechas_comuns_11": {
+"file": "assets/equip/icones/flechas/flechas_comuns_11.webp",
+"w": 64,
+"h": 11,
+"cat": "flechas",
+"folha": "comuns",
+"celula": [
+3,
+3
+],
+"origem_arquivo": "org/flechas/flechas_comuns.jpg",
+"origem_pos": [
+713,
+612,
+334,
+55
+],
+"fundo": [
+253,
+1,
+251
+],
+"halo": 0.0,
+"ponta": "direita"
+},
+"flechas_comuns_12": {
+"file": "assets/equip/icones/flechas/flechas_comuns_12.webp",
+"w": 64,
+"h": 14,
+"cat": "flechas",
+"folha": "comuns",
+"celula": [
+3,
+4
+],
+"origem_arquivo": "org/flechas/flechas_comuns.jpg",
+"origem_pos": [
+1065,
+604,
+334,
+72
+],
+"fundo": [
+253,
+2,
+251
+],
+"halo": 0.0,
+"ponta": "direita"
+},
+"flechas_elementais_01": {
+"file": "assets/equip/icones/flechas/flechas_elementais_01.webp",
+"w": 64,
+"h": 13,
+"cat": "flechas",
+"folha": "elementais",
+"celula": [
+1,
+1
+],
+"origem_arquivo": "org/flechas/flechas_elementais.jpg",
+"origem_pos": [
+9,
+100,
+334,
+67
+],
+"fundo": [
+251,
+0,
+251
+],
+"halo": 0.0,
+"ponta": "direita"
+},
+"flechas_elementais_02": {
+"file": "assets/equip/icones/flechas/flechas_elementais_02.webp",
+"w": 64,
+"h": 11,
+"cat": "flechas",
+"folha": "elementais",
+"celula": [
+1,
+2
+],
+"origem_arquivo": "org/flechas/flechas_elementais.jpg",
+"origem_pos": [
+361,
+108,
+333,
+59
+],
+"fundo": [
+251,
+0,
+251
+],
+"halo": 0.0,
+"ponta": "direita"
+},
+"flechas_elementais_03": {
+"file": "assets/equip/icones/flechas/flechas_elementais_03.webp",
+"w": 64,
+"h": 14,
+"cat": "flechas",
+"folha": "elementais",
+"celula": [
+1,
+3
+],
+"origem_arquivo": "org/flechas/flechas_elementais.jpg",
+"origem_pos": [
+713,
+98,
+334,
+75
+],
+"fundo": [
+251,
+0,
+251
+],
+"halo": 0.0,
+"ponta": "direita"
+},
+"flechas_elementais_04": {
+"file": "assets/equip/icones/flechas/flechas_elementais_04.webp",
+"w": 64,
+"h": 12,
+"cat": "flechas",
+"folha": "elementais",
+"celula": [
+1,
+4
+],
+"origem_arquivo": "org/flechas/flechas_elementais.jpg",
+"origem_pos": [
+1065,
+106,
+334,
+64
+],
+"fundo": [
+251,
+0,
+251
+],
+"halo": 0.0,
+"ponta": "direita"
+},
+"flechas_elementais_05": {
+"file": "assets/equip/icones/flechas/flechas_elementais_05.webp",
+"w": 64,
+"h": 11,
+"cat": "flechas",
+"folha": "elementais",
+"celula": [
+2,
+1
+],
+"origem_arquivo": "org/flechas/flechas_elementais.jpg",
+"origem_pos": [
+9,
+356,
+333,
+56
+],
+"fundo": [
+251,
+0,
+251
+],
+"halo": 0.0,
+"ponta": "direita"
+},
+"flechas_elementais_06": {
+"file": "assets/equip/icones/flechas/flechas_elementais_06.webp",
+"w": 64,
+"h": 11,
+"cat": "flechas",
+"folha": "elementais",
+"celula": [
+2,
+2
+],
+"origem_arquivo": "org/flechas/flechas_elementais.jpg",
+"origem_pos": [
+361,
+354,
+334,
+60
+],
+"fundo": [
+251,
+0,
+251
+],
+"halo": 0.0,
+"ponta": "direita"
+},
+"flechas_elementais_07": {
+"file": "assets/equip/icones/flechas/flechas_elementais_07.webp",
+"w": 64,
+"h": 11,
+"cat": "flechas",
+"folha": "elementais",
+"celula": [
+2,
+3
+],
+"origem_arquivo": "org/flechas/flechas_elementais.jpg",
+"origem_pos": [
+712,
+355,
+335,
+58
+],
+"fundo": [
+251,
+0,
+251
+],
+"halo": 0.0,
+"ponta": "direita"
+},
+"flechas_elementais_08": {
+"file": "assets/equip/icones/flechas/flechas_elementais_08.webp",
+"w": 64,
+"h": 11,
+"cat": "flechas",
+"folha": "elementais",
+"celula": [
+2,
+4
+],
+"origem_arquivo": "org/flechas/flechas_elementais.jpg",
+"origem_pos": [
+1065,
+354,
+334,
+60
+],
+"fundo": [
+251,
+0,
+251
+],
+"halo": 0.0,
+"ponta": "direita"
+},
+"flechas_elementais_09": {
+"file": "assets/equip/icones/flechas/flechas_elementais_09.webp",
+"w": 64,
+"h": 13,
+"cat": "flechas",
+"folha": "elementais",
+"celula": [
+3,
+1
+],
+"origem_arquivo": "org/flechas/flechas_elementais.jpg",
+"origem_pos": [
+9,
+606,
+335,
+66
+],
+"fundo": [
+251,
+0,
+251
+],
+"halo": 0.0,
+"ponta": "direita"
+},
+"flechas_elementais_10": {
+"file": "assets/equip/icones/flechas/flechas_elementais_10.webp",
+"w": 64,
+"h": 11,
+"cat": "flechas",
+"folha": "elementais",
+"celula": [
+3,
+2
+],
+"origem_arquivo": "org/flechas/flechas_elementais.jpg",
+"origem_pos": [
+360,
+610,
+335,
+59
+],
+"fundo": [
+251,
+0,
+251
+],
+"halo": 0.0,
+"ponta": "direita"
+},
+"flechas_elementais_11": {
+"file": "assets/equip/icones/flechas/flechas_elementais_11.webp",
+"w": 64,
+"h": 12,
+"cat": "flechas",
+"folha": "elementais",
+"celula": [
+3,
+3
+],
+"origem_arquivo": "org/flechas/flechas_elementais.jpg",
+"origem_pos": [
+713,
+607,
+333,
+64
+],
+"fundo": [
+251,
+0,
+251
+],
+"halo": 0.0,
+"ponta": "direita"
+},
+"flechas_elementais_12": {
+"file": "assets/equip/icones/flechas/flechas_elementais_12.webp",
+"w": 64,
+"h": 11,
+"cat": "flechas",
+"folha": "elementais",
+"celula": [
+3,
+4
+],
+"origem_arquivo": "org/flechas/flechas_elementais.jpg",
+"origem_pos": [
+1068,
+611,
+331,
+57
+],
+"fundo": [
+251,
+1,
+250
+],
+"halo": 0.0,
+"ponta": "direita"
+},
+"flechas_especiais_01": {
+"file": "assets/equip/icones/flechas/flechas_especiais_01.webp",
+"w": 64,
+"h": 24,
+"cat": "flechas",
+"folha": "especiais",
+"celula": [
+1,
+1
+],
+"origem_arquivo": "org/flechas/flechas_especiais_PONTA_ESQUERDA.jpg",
+"origem_pos": [
+8,
+76,
+335,
+127
+],
+"fundo": [
+254,
+1,
+252
+],
+"halo": 0.0,
+"ponta": "direita"
+},
+"flechas_especiais_02": {
+"file": "assets/equip/icones/flechas/flechas_especiais_02.webp",
+"w": 64,
+"h": 24,
+"cat": "flechas",
+"folha": "especiais",
+"celula": [
+1,
+2
+],
+"origem_arquivo": "org/flechas/flechas_especiais_PONTA_ESQUERDA.jpg",
+"origem_pos": [
+360,
+76,
+336,
+127
+],
+"fundo": [
+254,
+1,
+252
+],
+"halo": 0.0,
+"ponta": "direita"
+},
+"flechas_especiais_03": {
+"file": "assets/equip/icones/flechas/flechas_especiais_03.webp",
+"w": 64,
+"h": 18,
+"cat": "flechas",
+"folha": "especiais",
+"celula": [
+1,
+3
+],
+"origem_arquivo": "org/flechas/flechas_especiais_PONTA_ESQUERDA.jpg",
+"origem_pos": [
+712,
+92,
+336,
+94
+],
+"fundo": [
+254,
+1,
+252
+],
+"halo": 0.0,
+"ponta": "direita"
+},
+"flechas_especiais_04": {
+"file": "assets/equip/icones/flechas/flechas_especiais_04.webp",
+"w": 64,
+"h": 17,
+"cat": "flechas",
+"folha": "especiais",
+"celula": [
+1,
+4
+],
+"origem_arquivo": "org/flechas/flechas_especiais_PONTA_ESQUERDA.jpg",
+"origem_pos": [
+1065,
+95,
+335,
+90
+],
+"fundo": [
+253,
+1,
+252
+],
+"halo": 0.0,
+"ponta": "direita"
+},
+"flechas_especiais_05": {
+"file": "assets/equip/icones/flechas/flechas_especiais_05.webp",
+"w": 64,
+"h": 18,
+"cat": "flechas",
+"folha": "especiais",
+"celula": [
+2,
+1
+],
+"origem_arquivo": "org/flechas/flechas_especiais_PONTA_ESQUERDA.jpg",
+"origem_pos": [
+8,
+337,
+335,
+94
+],
+"fundo": [
+254,
+0,
+251
+],
+"halo": 0.0,
+"ponta": "direita"
+},
+"flechas_especiais_06": {
+"file": "assets/equip/icones/flechas/flechas_especiais_06.webp",
+"w": 64,
+"h": 22,
+"cat": "flechas",
+"folha": "especiais",
+"celula": [
+2,
+2
+],
+"origem_arquivo": "org/flechas/flechas_especiais_PONTA_ESQUERDA.jpg",
+"origem_pos": [
+359,
+326,
+338,
+116
+],
+"fundo": [
+254,
+0,
+251
+],
+"halo": 0.0,
+"ponta": "direita"
+},
+"flechas_especiais_07": {
+"file": "assets/equip/icones/flechas/flechas_especiais_07.webp",
+"w": 64,
+"h": 21,
+"cat": "flechas",
+"folha": "especiais",
+"celula": [
+2,
+3
+],
+"origem_arquivo": "org/flechas/flechas_especiais_PONTA_ESQUERDA.jpg",
+"origem_pos": [
+711,
+329,
+337,
+111
+],
+"fundo": [
+254,
+0,
+251
+],
+"halo": 0.0,
+"ponta": "direita"
+},
+"flechas_especiais_08": {
+"file": "assets/equip/icones/flechas/flechas_especiais_08.webp",
+"w": 64,
+"h": 21,
+"cat": "flechas",
+"folha": "especiais",
+"celula": [
+2,
+4
+],
+"origem_arquivo": "org/flechas/flechas_especiais_PONTA_ESQUERDA.jpg",
+"origem_pos": [
+1064,
+329,
+336,
+110
+],
+"fundo": [
+253,
+1,
+252
+],
+"halo": 0.0,
+"ponta": "direita"
+},
+"flechas_especiais_09": {
+"file": "assets/equip/icones/flechas/flechas_especiais_09.webp",
+"w": 64,
+"h": 21,
+"cat": "flechas",
+"folha": "especiais",
+"celula": [
+3,
+1
+],
+"origem_arquivo": "org/flechas/flechas_especiais_PONTA_ESQUERDA.jpg",
+"origem_pos": [
+7,
+574,
+337,
+109
+],
+"fundo": [
+253,
+1,
+252
+],
+"halo": 0.0,
+"ponta": "direita"
+},
+"flechas_especiais_10": {
+"file": "assets/equip/icones/flechas/flechas_especiais_10.webp",
+"w": 64,
+"h": 20,
+"cat": "flechas",
+"folha": "especiais",
+"celula": [
+3,
+2
+],
+"origem_arquivo": "org/flechas/flechas_especiais_PONTA_ESQUERDA.jpg",
+"origem_pos": [
+360,
+577,
+336,
+103
+],
+"fundo": [
+253,
+1,
+252
+],
+"halo": 0.0,
+"ponta": "direita"
+},
+"flechas_especiais_11": {
+"file": "assets/equip/icones/flechas/flechas_especiais_11.webp",
+"w": 64,
+"h": 16,
+"cat": "flechas",
+"folha": "especiais",
+"celula": [
+3,
+3
+],
+"origem_arquivo": "org/flechas/flechas_especiais_PONTA_ESQUERDA.jpg",
+"origem_pos": [
+712,
+587,
+337,
+83
+],
+"fundo": [
+253,
+0,
+252
+],
+"halo": 0.0,
+"ponta": "direita"
+},
+"flechas_especiais_12": {
+"file": "assets/equip/icones/flechas/flechas_especiais_12.webp",
+"w": 64,
+"h": 22,
+"cat": "flechas",
+"folha": "especiais",
+"celula": [
+3,
+4
+],
+"origem_arquivo": "org/flechas/flechas_especiais_PONTA_ESQUERDA.jpg",
+"origem_pos": [
+1064,
+572,
+335,
+113
+],
+"fundo": [
+253,
+2,
+252
+],
+"halo": 0.0,
+"ponta": "direita"
+}
+}

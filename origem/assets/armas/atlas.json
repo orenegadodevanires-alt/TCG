@@ -1,0 +1,3613 @@
+{
+ "adaga_01": {
+  "file": "assets/armas/adaga_01.png",
+  "icon": "assets/armas/icon/adaga_01.png",
+  "w": 55,
+  "h": 17,
+  "cabo": [
+   11.8,
+   8.5
+  ],
+  "ponta": [
+   54.3,
+   8.5
+  ],
+  "categoria": "adaga",
+  "origem_arquivo": "Armas do jogo/Adaga/Picsart_26-10-28_10-32-30-706.jpg",
+  "origem_pos": [
+   59,
+   91,
+   110,
+   376
+  ],
+  "grupo": "a1"
+ },
+ "adaga_02": {
+  "file": "assets/armas/adaga_02.png",
+  "icon": "assets/armas/icon/adaga_02.png",
+  "w": 60,
+  "h": 16,
+  "cabo": [
+   12.2,
+   8.0
+  ],
+  "ponta": [
+   59.3,
+   8.0
+  ],
+  "categoria": "adaga",
+  "origem_arquivo": "Armas do jogo/Adaga/Picsart_26-10-28_10-32-30-706.jpg",
+  "origem_pos": [
+   246,
+   60,
+   105,
+   407
+  ],
+  "grupo": "a1"
+ },
+ "adaga_03": {
+  "file": "assets/armas/adaga_03.png",
+  "icon": "assets/armas/icon/adaga_03.png",
+  "w": 64,
+  "h": 18,
+  "cabo": [
+   13.2,
+   8.9
+  ],
+  "ponta": [
+   63.3,
+   8.9
+  ],
+  "categoria": "adaga",
+  "origem_arquivo": "Armas do jogo/Adaga/Picsart_26-10-28_10-32-30-706.jpg",
+  "origem_pos": [
+   422,
+   38,
+   118,
+   437
+  ],
+  "grupo": "a1"
+ },
+ "adaga_04": {
+  "file": "assets/armas/adaga_04.png",
+  "icon": "assets/armas/icon/adaga_04.png",
+  "w": 67,
+  "h": 21,
+  "cabo": [
+   13.6,
+   10.4
+  ],
+  "ponta": [
+   66.3,
+   10.4
+  ],
+  "categoria": "adaga",
+  "origem_arquivo": "Armas do jogo/Adaga/Picsart_26-10-28_10-32-30-706.jpg",
+  "origem_pos": [
+   595,
+   21,
+   135,
+   456
+  ],
+  "grupo": "a1"
+ },
+ "adaga_05": {
+  "file": "assets/armas/adaga_05.png",
+  "icon": "assets/armas/icon/adaga_05.png",
+  "w": 71,
+  "h": 21,
+  "cabo": [
+   14.7,
+   8.6
+  ],
+  "ponta": [
+   70.3,
+   10.4
+  ],
+  "categoria": "adaga",
+  "origem_arquivo": "Armas do jogo/Adaga/Picsart_26-10-28_10-32-30-706.jpg",
+  "origem_pos": [
+   778,
+   8,
+   140,
+   483
+  ],
+  "grupo": "a1"
+ },
+ "adaga_06": {
+  "file": "assets/armas/adaga_06.png",
+  "icon": "assets/armas/icon/adaga_06.png",
+  "w": 63,
+  "h": 19,
+  "cabo": [
+   12.5,
+   9.4
+  ],
+  "ponta": [
+   62.3,
+   9.4
+  ],
+  "categoria": "adaga",
+  "origem_arquivo": "Armas do jogo/Adaga/Picsart_26-10-28_10-32-30-706.jpg",
+  "origem_pos": [
+   1087,
+   48,
+   125,
+   434
+  ],
+  "grupo": "a2"
+ },
+ "adaga_07": {
+  "file": "assets/armas/adaga_07.png",
+  "icon": "assets/armas/icon/adaga_07.png",
+  "w": 64,
+  "h": 20,
+  "cabo": [
+   13.0,
+   9.9
+  ],
+  "ponta": [
+   63.3,
+   10.0
+  ],
+  "categoria": "adaga",
+  "origem_arquivo": "Armas do jogo/Adaga/Picsart_26-10-28_10-32-30-706.jpg",
+  "origem_pos": [
+   1258,
+   46,
+   128,
+   436
+  ],
+  "grupo": "a2"
+ },
+ "adaga_08": {
+  "file": "assets/armas/adaga_08.png",
+  "icon": "assets/armas/icon/adaga_08.png",
+  "w": 64,
+  "h": 19,
+  "cabo": [
+   12.9,
+   9.4
+  ],
+  "ponta": [
+   63.3,
+   9.4
+  ],
+  "categoria": "adaga",
+  "origem_arquivo": "Armas do jogo/Adaga/Picsart_26-10-28_10-32-30-706.jpg",
+  "origem_pos": [
+   1430,
+   46,
+   127,
+   436
+  ],
+  "grupo": "a2"
+ },
+ "adaga_09": {
+  "file": "assets/armas/adaga_09.png",
+  "icon": "assets/armas/icon/adaga_09.png",
+  "w": 64,
+  "h": 20,
+  "cabo": [
+   13.0,
+   9.9
+  ],
+  "ponta": [
+   63.3,
+   9.9
+  ],
+  "categoria": "adaga",
+  "origem_arquivo": "Armas do jogo/Adaga/Picsart_26-10-28_10-32-30-706.jpg",
+  "origem_pos": [
+   1601,
+   46,
+   128,
+   436
+  ],
+  "grupo": "a2"
+ },
+ "adaga_10": {
+  "file": "assets/armas/adaga_10.png",
+  "icon": "assets/armas/icon/adaga_10.png",
+  "w": 64,
+  "h": 20,
+  "cabo": [
+   13.3,
+   10.0
+  ],
+  "ponta": [
+   63.3,
+   9.9
+  ],
+  "categoria": "adaga",
+  "origem_arquivo": "Armas do jogo/Adaga/Picsart_26-10-28_10-32-30-706.jpg",
+  "origem_pos": [
+   1773,
+   46,
+   128,
+   436
+  ],
+  "grupo": "a2"
+ },
+ "adaga_11": {
+  "file": "assets/armas/adaga_11.png",
+  "icon": "assets/armas/icon/adaga_11.png",
+  "w": 60,
+  "h": 20,
+  "cabo": [
+   9.5,
+   9.9
+  ],
+  "ponta": [
+   59.3,
+   9.9
+  ],
+  "categoria": "adaga",
+  "origem_arquivo": "Armas do jogo/Adaga/Picsart_26-10-28_10-32-30-706.jpg",
+  "origem_pos": [
+   131,
+   573,
+   133,
+   411
+  ],
+  "grupo": "a3"
+ },
+ "adaga_12": {
+  "file": "assets/armas/adaga_12.png",
+  "icon": "assets/armas/icon/adaga_12.png",
+  "w": 62,
+  "h": 20,
+  "cabo": [
+   10.3,
+   9.9
+  ],
+  "ponta": [
+   61.3,
+   9.9
+  ],
+  "categoria": "adaga",
+  "origem_arquivo": "Armas do jogo/Adaga/Picsart_26-10-28_10-32-30-706.jpg",
+  "origem_pos": [
+   341,
+   573,
+   134,
+   423
+  ],
+  "grupo": "a3"
+ },
+ "adaga_13": {
+  "file": "assets/armas/adaga_13.png",
+  "icon": "assets/armas/icon/adaga_13.png",
+  "w": 66,
+  "h": 21,
+  "cabo": [
+   11.5,
+   10.4
+  ],
+  "ponta": [
+   65.3,
+   10.4
+  ],
+  "categoria": "adaga",
+  "origem_arquivo": "Armas do jogo/Adaga/Picsart_26-10-28_10-32-30-706.jpg",
+  "origem_pos": [
+   548,
+   566,
+   136,
+   449
+  ],
+  "grupo": "a3"
+ },
+ "adaga_14": {
+  "file": "assets/armas/adaga_14.png",
+  "icon": "assets/armas/icon/adaga_14.png",
+  "w": 65,
+  "h": 21,
+  "cabo": [
+   11.7,
+   10.4
+  ],
+  "ponta": [
+   64.3,
+   10.4
+  ],
+  "categoria": "adaga",
+  "origem_arquivo": "Armas do jogo/Adaga/Picsart_26-10-28_10-32-30-706.jpg",
+  "origem_pos": [
+   759,
+   562,
+   136,
+   447
+  ],
+  "grupo": "a3"
+ },
+ "adaga_15": {
+  "file": "assets/armas/adaga_15.png",
+  "icon": "assets/armas/icon/adaga_15.png",
+  "w": 76,
+  "h": 11,
+  "cabo": [
+   11.8,
+   4.8
+  ],
+  "ponta": [
+   75.3,
+   6.4
+  ],
+  "categoria": "adaga",
+  "origem_arquivo": "Armas do jogo/Adaga/Picsart_26-10-28_10-32-30-706.jpg",
+  "origem_pos": [
+   1152,
+   519,
+   72,
+   519
+  ],
+  "grupo": "a4"
+ },
+ "adaga_16": {
+  "file": "assets/armas/adaga_16.png",
+  "icon": "assets/armas/icon/adaga_16.png",
+  "w": 72,
+  "h": 15,
+  "cabo": [
+   11.9,
+   8.0
+  ],
+  "ponta": [
+   71.3,
+   8.5
+  ],
+  "categoria": "adaga",
+  "origem_arquivo": "Armas do jogo/Adaga/Picsart_26-10-28_10-32-30-706.jpg",
+  "origem_pos": [
+   1342,
+   544,
+   94,
+   492
+  ],
+  "grupo": "a4"
+ },
+ "adaga_17": {
+  "file": "assets/armas/adaga_17.png",
+  "icon": "assets/armas/icon/adaga_17.png",
+  "w": 74,
+  "h": 21,
+  "cabo": [
+   12.4,
+   10.4
+  ],
+  "ponta": [
+   73.3,
+   10.4
+  ],
+  "categoria": "adaga",
+  "origem_arquivo": "Armas do jogo/Adaga/Picsart_26-10-28_10-32-30-706.jpg",
+  "origem_pos": [
+   1527,
+   538,
+   136,
+   506
+  ],
+  "grupo": "a4"
+ },
+ "adaga_18": {
+  "file": "assets/armas/adaga_18.png",
+  "icon": "assets/armas/icon/adaga_18.png",
+  "w": 77,
+  "h": 20,
+  "cabo": [
+   12.5,
+   9.9
+  ],
+  "ponta": [
+   76.3,
+   10.0
+  ],
+  "categoria": "adaga",
+  "origem_arquivo": "Armas do jogo/Adaga/Picsart_26-10-28_10-32-30-706.jpg",
+  "origem_pos": [
+   1738,
+   523,
+   128,
+   530
+  ],
+  "grupo": "a4"
+ },
+ "adaga_19": {
+  "file": "assets/armas/adaga_19.png",
+  "icon": "assets/armas/icon/adaga_19.png",
+  "w": 56,
+  "h": 18,
+  "cabo": [
+   10.7,
+   8.6
+  ],
+  "ponta": [
+   55.3,
+   9.4
+  ],
+  "categoria": "adaga",
+  "origem_arquivo": "Armas do jogo/Adaga/Picsart_26-10-28_10-32-30-706.jpg",
+  "origem_pos": [
+   142,
+   1134,
+   120,
+   384
+  ],
+  "grupo": "a5"
+ },
+ "adaga_20": {
+  "file": "assets/armas/adaga_20.png",
+  "icon": "assets/armas/icon/adaga_20.png",
+  "w": 56,
+  "h": 11,
+  "cabo": [
+   8.8,
+   6.1
+  ],
+  "ponta": [
+   55.3,
+   5.6
+  ],
+  "categoria": "adaga",
+  "origem_arquivo": "Armas do jogo/Adaga/Picsart_26-10-28_10-32-30-706.jpg",
+  "origem_pos": [
+   335,
+   1131,
+   67,
+   385
+  ],
+  "grupo": "a5"
+ },
+ "adaga_21": {
+  "file": "assets/armas/adaga_21.png",
+  "icon": "assets/armas/icon/adaga_21.png",
+  "w": 60,
+  "h": 20,
+  "cabo": [
+   11.1,
+   9.7
+  ],
+  "ponta": [
+   59.3,
+   10.1
+  ],
+  "categoria": "adaga",
+  "origem_arquivo": "Armas do jogo/Adaga/Picsart_26-10-28_10-32-30-706.jpg",
+  "origem_pos": [
+   469,
+   1119,
+   133,
+   411
+  ],
+  "grupo": "a5"
+ },
+ "adaga_22": {
+  "file": "assets/armas/adaga_22.png",
+  "icon": "assets/armas/icon/adaga_22.png",
+  "w": 66,
+  "h": 19,
+  "cabo": [
+   12.1,
+   9.3
+  ],
+  "ponta": [
+   65.3,
+   9.7
+  ],
+  "categoria": "adaga",
+  "origem_arquivo": "Armas do jogo/Adaga/Picsart_26-10-28_10-32-30-706.jpg",
+  "origem_pos": [
+   642,
+   1098,
+   126,
+   449
+  ],
+  "grupo": "a5"
+ },
+ "adaga_23": {
+  "file": "assets/armas/adaga_23.png",
+  "icon": "assets/armas/icon/adaga_23.png",
+  "w": 68,
+  "h": 23,
+  "cabo": [
+   12.0,
+   11.3
+  ],
+  "ponta": [
+   67.3,
+   11.6
+  ],
+  "categoria": "adaga",
+  "origem_arquivo": "Armas do jogo/Adaga/Picsart_26-10-28_10-32-30-706.jpg",
+  "origem_pos": [
+   803,
+   1087,
+   149,
+   463
+  ],
+  "grupo": "a5"
+ },
+ "adaga_24": {
+  "file": "assets/armas/adaga_24.png",
+  "icon": "assets/armas/icon/adaga_24.png",
+  "w": 41,
+  "h": 9,
+  "cabo": [
+   2.1,
+   3.8
+  ],
+  "ponta": [
+   40.3,
+   4.6
+  ],
+  "categoria": "adaga",
+  "origem_arquivo": "Armas do jogo/Adaga/Picsart_26-10-28_10-32-30-706.jpg",
+  "origem_pos": [
+   1119,
+   1187,
+   52,
+   281
+  ],
+  "grupo": "a6"
+ },
+ "adaga_25": {
+  "file": "assets/armas/adaga_25.png",
+  "icon": "assets/armas/icon/adaga_25.png",
+  "w": 46,
+  "h": 13,
+  "cabo": [
+   10.6,
+   6.4
+  ],
+  "ponta": [
+   45.3,
+   5.7
+  ],
+  "categoria": "adaga",
+  "origem_arquivo": "Armas do jogo/Adaga/Picsart_26-10-28_10-32-30-706.jpg",
+  "origem_pos": [
+   1229,
+   1162,
+   83,
+   314
+  ],
+  "grupo": "a6"
+ },
+ "adaga_26": {
+  "file": "assets/armas/adaga_26.png",
+  "icon": "assets/armas/icon/adaga_26.png",
+  "w": 52,
+  "h": 11,
+  "cabo": [
+   11.2,
+   5.6
+  ],
+  "ponta": [
+   51.3,
+   5.3
+  ],
+  "categoria": "adaga",
+  "origem_arquivo": "Armas do jogo/Adaga/Picsart_26-10-28_10-32-30-706.jpg",
+  "origem_pos": [
+   1380,
+   1138,
+   72,
+   355
+  ],
+  "grupo": "a6"
+ },
+ "adaga_27": {
+  "file": "assets/armas/adaga_27.png",
+  "icon": "assets/armas/icon/adaga_27.png",
+  "w": 64,
+  "h": 15,
+  "cabo": [
+   12.1,
+   7.5
+  ],
+  "ponta": [
+   63.3,
+   7.6
+  ],
+  "categoria": "adaga",
+  "origem_arquivo": "Armas do jogo/Adaga/Picsart_26-10-28_10-32-30-706.jpg",
+  "origem_pos": [
+   1506,
+   1109,
+   99,
+   439
+  ],
+  "grupo": "a6"
+ },
+ "adaga_28": {
+  "file": "assets/armas/adaga_28.png",
+  "icon": "assets/armas/icon/adaga_28.png",
+  "w": 54,
+  "h": 15,
+  "cabo": [
+   6.4,
+   7.4
+  ],
+  "ponta": [
+   53.3,
+   9.3
+  ],
+  "categoria": "adaga",
+  "origem_arquivo": "Armas do jogo/Adaga/Picsart_26-10-28_10-32-30-706.jpg",
+  "origem_pos": [
+   1650,
+   1126,
+   98,
+   369
+  ],
+  "grupo": "a6"
+ },
+ "adaga_29": {
+  "file": "assets/armas/adaga_29.png",
+  "icon": "assets/armas/icon/adaga_29.png",
+  "w": 69,
+  "h": 22,
+  "cabo": [
+   13.2,
+   8.7
+  ],
+  "ponta": [
+   68.3,
+   18.0
+  ],
+  "categoria": "adaga",
+  "origem_arquivo": "Armas do jogo/Adaga/Picsart_26-10-28_10-32-30-706.jpg",
+  "origem_pos": [
+   1784,
+   1086,
+   142,
+   472
+  ],
+  "grupo": "a6"
+ },
+ "adaga_30": {
+  "file": "assets/armas/adaga_30.png",
+  "icon": "assets/armas/icon/adaga_30.png",
+  "w": 58,
+  "h": 9,
+  "cabo": [
+   9.1,
+   4.7
+  ],
+  "ponta": [
+   57.3,
+   6.3
+  ],
+  "categoria": "adaga",
+  "origem_arquivo": "Armas do jogo/Adaga/Picsart_26-10-28_10-32-30-706.jpg",
+  "origem_pos": [
+   128,
+   1610,
+   56,
+   395
+  ],
+  "grupo": "a7"
+ },
+ "adaga_31": {
+  "file": "assets/armas/adaga_31.png",
+  "icon": "assets/armas/icon/adaga_31.png",
+  "w": 60,
+  "h": 18,
+  "cabo": [
+   12.3,
+   9.0
+  ],
+  "ponta": [
+   59.3,
+   9.0
+  ],
+  "categoria": "adaga",
+  "origem_arquivo": "Armas do jogo/Adaga/Picsart_26-10-28_10-32-30-706.jpg",
+  "origem_pos": [
+   293,
+   1596,
+   120,
+   410
+  ],
+  "grupo": "a7"
+ },
+ "adaga_32": {
+  "file": "assets/armas/adaga_32.png",
+  "icon": "assets/armas/icon/adaga_32.png",
+  "w": 62,
+  "h": 21,
+  "cabo": [
+   12.6,
+   10.3
+  ],
+  "ponta": [
+   61.3,
+   10.6
+  ],
+  "categoria": "adaga",
+  "origem_arquivo": "Armas do jogo/Adaga/Picsart_26-10-28_10-32-30-706.jpg",
+  "origem_pos": [
+   478,
+   1586,
+   136,
+   424
+  ],
+  "grupo": "a7"
+ },
+ "adaga_33": {
+  "file": "assets/armas/adaga_33.png",
+  "icon": "assets/armas/icon/adaga_33.png",
+  "w": 65,
+  "h": 19,
+  "cabo": [
+   13.1,
+   9.4
+  ],
+  "ponta": [
+   64.3,
+   12.8
+  ],
+  "categoria": "adaga",
+  "origem_arquivo": "Armas do jogo/Adaga/Picsart_26-10-28_10-32-30-706.jpg",
+  "origem_pos": [
+   678,
+   1569,
+   125,
+   443
+  ],
+  "grupo": "a7"
+ },
+ "adaga_34": {
+  "file": "assets/armas/adaga_34.png",
+  "icon": "assets/armas/icon/adaga_34.png",
+  "w": 71,
+  "h": 21,
+  "cabo": [
+   14.8,
+   10.3
+  ],
+  "ponta": [
+   70.3,
+   10.5
+  ],
+  "categoria": "adaga",
+  "origem_arquivo": "Armas do jogo/Adaga/Picsart_26-10-28_10-32-30-706.jpg",
+  "origem_pos": [
+   868,
+   1551,
+   139,
+   484
+  ],
+  "grupo": "a7"
+ },
+ "adaga_35": {
+  "file": "assets/armas/adaga_35.png",
+  "icon": "assets/armas/icon/adaga_35.png",
+  "w": 84,
+  "h": 21,
+  "cabo": [
+   13.6,
+   10.0
+  ],
+  "ponta": [
+   83.3,
+   6.7
+  ],
+  "categoria": "adaga",
+  "origem_arquivo": "Armas do jogo/Adaga/Picsart_26-10-28_10-32-30-706.jpg",
+  "origem_pos": [
+   1276,
+   1562,
+   577,
+   140
+  ],
+  "grupo": "a8"
+ },
+ "adaga_36": {
+  "file": "assets/armas/adaga_36.png",
+  "icon": "assets/armas/icon/adaga_36.png",
+  "w": 83,
+  "h": 19,
+  "cabo": [
+   13.6,
+   8.8
+  ],
+  "ponta": [
+   82.3,
+   6.8
+  ],
+  "categoria": "adaga",
+  "origem_arquivo": "Armas do jogo/Adaga/Picsart_26-10-28_10-32-30-706.jpg",
+  "origem_pos": [
+   1279,
+   1725,
+   573,
+   125
+  ],
+  "grupo": "a8"
+ },
+ "adaga_37": {
+  "file": "assets/armas/adaga_37.png",
+  "icon": "assets/armas/icon/adaga_37.png",
+  "w": 75,
+  "h": 20,
+  "cabo": [
+   9.0,
+   10.0
+  ],
+  "ponta": [
+   74.3,
+   10.0
+  ],
+  "categoria": "adaga",
+  "origem_arquivo": "Armas do jogo/Adaga/Picsart_26-10-28_10-32-30-706.jpg",
+  "origem_pos": [
+   1303,
+   1877,
+   517,
+   130
+  ],
+  "grupo": "a8"
+ },
+ "katana_01": {
+  "file": "assets/armas/katana_01.png",
+  "icon": "assets/armas/icon/katana_01.png",
+  "w": 134,
+  "h": 15,
+  "cabo": [
+   15.9,
+   7.0
+  ],
+  "ponta": [
+   133.1,
+   1.7
+  ],
+  "categoria": "katana",
+  "origem_arquivo": "Armas do jogo/Katana (Curta e Longa)/Picsart_26-10-28_10-17-40-954.jpg",
+  "origem_pos": [
+   89,
+   40,
+   742,
+   78
+  ],
+  "grupo": "k1"
+ },
+ "katana_02": {
+  "file": "assets/armas/katana_02.png",
+  "icon": "assets/armas/icon/katana_02.png",
+  "w": 134,
+  "h": 16,
+  "cabo": [
+   15.6,
+   7.6
+  ],
+  "ponta": [
+   133.1,
+   2.1
+  ],
+  "categoria": "katana",
+  "origem_arquivo": "Armas do jogo/Katana (Curta e Longa)/Picsart_26-10-28_10-17-40-954.jpg",
+  "origem_pos": [
+   88,
+   128,
+   742,
+   80
+  ],
+  "grupo": "k1"
+ },
+ "katana_03": {
+  "file": "assets/armas/katana_03.png",
+  "icon": "assets/armas/icon/katana_03.png",
+  "w": 137,
+  "h": 16,
+  "cabo": [
+   18.0,
+   7.5
+  ],
+  "ponta": [
+   136.1,
+   1.8
+  ],
+  "categoria": "katana",
+  "origem_arquivo": "Armas do jogo/Katana (Curta e Longa)/Picsart_26-10-28_10-17-40-954.jpg",
+  "origem_pos": [
+   86,
+   219,
+   758,
+   81
+  ],
+  "grupo": "k1"
+ },
+ "katana_04": {
+  "file": "assets/armas/katana_04.png",
+  "icon": "assets/armas/icon/katana_04.png",
+  "w": 140,
+  "h": 17,
+  "cabo": [
+   18.0,
+   8.0
+  ],
+  "ponta": [
+   139.3,
+   2.3
+  ],
+  "categoria": "katana",
+  "origem_arquivo": "Armas do jogo/Katana (Curta e Longa)/Picsart_26-10-28_10-17-40-954.jpg",
+  "origem_pos": [
+   86,
+   308,
+   774,
+   86
+  ],
+  "grupo": "k1"
+ },
+ "katana_05": {
+  "file": "assets/armas/katana_05.png",
+  "icon": "assets/armas/icon/katana_05.png",
+  "w": 148,
+  "h": 17,
+  "cabo": [
+   21.3,
+   8.0
+  ],
+  "ponta": [
+   147.1,
+   2.1
+  ],
+  "categoria": "katana",
+  "origem_arquivo": "Armas do jogo/Katana (Curta e Longa)/Picsart_26-10-28_10-17-40-954.jpg",
+  "origem_pos": [
+   84,
+   401,
+   820,
+   89
+  ],
+  "grupo": "k1"
+ },
+ "katana_06": {
+  "file": "assets/armas/katana_06.png",
+  "icon": "assets/armas/icon/katana_06.png",
+  "w": 128,
+  "h": 15,
+  "cabo": [
+   15.1,
+   7.3
+  ],
+  "ponta": [
+   127.1,
+   1.3
+  ],
+  "categoria": "katana",
+  "origem_arquivo": "Armas do jogo/Katana (Curta e Longa)/Picsart_26-10-28_10-17-40-954.jpg",
+  "origem_pos": [
+   1165,
+   29,
+   707,
+   78
+  ],
+  "grupo": "k2"
+ },
+ "katana_07": {
+  "file": "assets/armas/katana_07.png",
+  "icon": "assets/armas/icon/katana_07.png",
+  "w": 128,
+  "h": 15,
+  "cabo": [
+   15.2,
+   7.4
+  ],
+  "ponta": [
+   127.1,
+   1.2
+  ],
+  "categoria": "katana",
+  "origem_arquivo": "Armas do jogo/Katana (Curta e Longa)/Picsart_26-10-28_10-17-40-954.jpg",
+  "origem_pos": [
+   1164,
+   117,
+   706,
+   78
+  ],
+  "grupo": "k2"
+ },
+ "katana_08": {
+  "file": "assets/armas/katana_08.png",
+  "icon": "assets/armas/icon/katana_08.png",
+  "w": 130,
+  "h": 16,
+  "cabo": [
+   17.1,
+   7.7
+  ],
+  "ponta": [
+   129.1,
+   1.3
+  ],
+  "categoria": "katana",
+  "origem_arquivo": "Armas do jogo/Katana (Curta e Longa)/Picsart_26-10-28_10-17-40-954.jpg",
+  "origem_pos": [
+   1162,
+   204,
+   720,
+   80
+  ],
+  "grupo": "k2"
+ },
+ "katana_09": {
+  "file": "assets/armas/katana_09.png",
+  "icon": "assets/armas/icon/katana_09.png",
+  "w": 134,
+  "h": 16,
+  "cabo": [
+   17.6,
+   7.8
+  ],
+  "ponta": [
+   133.1,
+   1.5
+  ],
+  "categoria": "katana",
+  "origem_arquivo": "Armas do jogo/Katana (Curta e Longa)/Picsart_26-10-28_10-17-40-954.jpg",
+  "origem_pos": [
+   1160,
+   291,
+   737,
+   83
+  ],
+  "grupo": "k2"
+ },
+ "katana_10": {
+  "file": "assets/armas/katana_10.png",
+  "icon": "assets/armas/icon/katana_10.png",
+  "w": 141,
+  "h": 17,
+  "cabo": [
+   20.4,
+   8.1
+  ],
+  "ponta": [
+   140.1,
+   1.3
+  ],
+  "categoria": "katana",
+  "origem_arquivo": "Armas do jogo/Katana (Curta e Longa)/Picsart_26-10-28_10-17-40-954.jpg",
+  "origem_pos": [
+   1158,
+   381,
+   777,
+   85
+  ],
+  "grupo": "k2"
+ },
+ "katana_11": {
+  "file": "assets/armas/katana_11.png",
+  "icon": "assets/armas/icon/katana_11.png",
+  "w": 136,
+  "h": 18,
+  "cabo": [
+   17.2,
+   8.3
+  ],
+  "ponta": [
+   133.7,
+   4.3
+  ],
+  "categoria": "katana",
+  "origem_arquivo": "Armas do jogo/Katana (Curta e Longa)/Picsart_26-10-28_10-17-40-954.jpg",
+  "origem_pos": [
+   85,
+   618,
+   735,
+   77
+  ],
+  "grupo": "k3"
+ },
+ "katana_12": {
+  "file": "assets/armas/katana_12.png",
+  "icon": "assets/armas/icon/katana_12.png",
+  "w": 136,
+  "h": 18,
+  "cabo": [
+   17.1,
+   8.6
+  ],
+  "ponta": [
+   133.7,
+   4.5
+  ],
+  "categoria": "katana",
+  "origem_arquivo": "Armas do jogo/Katana (Curta e Longa)/Picsart_26-10-28_10-17-40-954.jpg",
+  "origem_pos": [
+   85,
+   705,
+   736,
+   79
+  ],
+  "grupo": "k3"
+ },
+ "katana_13": {
+  "file": "assets/armas/katana_13.png",
+  "icon": "assets/armas/icon/katana_13.png",
+  "w": 139,
+  "h": 19,
+  "cabo": [
+   19.2,
+   8.8
+  ],
+  "ponta": [
+   136.7,
+   4.4
+  ],
+  "categoria": "katana",
+  "origem_arquivo": "Armas do jogo/Katana (Curta e Longa)/Picsart_26-10-28_10-17-40-954.jpg",
+  "origem_pos": [
+   85,
+   795,
+   750,
+   81
+  ],
+  "grupo": "k3"
+ },
+ "katana_14": {
+  "file": "assets/armas/katana_14.png",
+  "icon": "assets/armas/icon/katana_14.png",
+  "w": 142,
+  "h": 20,
+  "cabo": [
+   19.4,
+   9.4
+  ],
+  "ponta": [
+   139.7,
+   5.0
+  ],
+  "categoria": "katana",
+  "origem_arquivo": "Armas do jogo/Katana (Curta e Longa)/Picsart_26-10-28_10-17-40-954.jpg",
+  "origem_pos": [
+   85,
+   883,
+   768,
+   85
+  ],
+  "grupo": "k3"
+ },
+ "katana_15": {
+  "file": "assets/armas/katana_15.png",
+  "icon": "assets/armas/icon/katana_15.png",
+  "w": 150,
+  "h": 20,
+  "cabo": [
+   23.0,
+   9.3
+  ],
+  "ponta": [
+   147.7,
+   4.7
+  ],
+  "categoria": "katana",
+  "origem_arquivo": "Armas do jogo/Katana (Curta e Longa)/Picsart_26-10-28_10-17-40-954.jpg",
+  "origem_pos": [
+   83,
+   975,
+   813,
+   88
+  ],
+  "grupo": "k3"
+ },
+ "katana_16": {
+  "file": "assets/armas/katana_16.png",
+  "icon": "assets/armas/icon/katana_16.png",
+  "w": 128,
+  "h": 15,
+  "cabo": [
+   15.2,
+   6.8
+  ],
+  "ponta": [
+   127.1,
+   2.8
+  ],
+  "categoria": "katana",
+  "origem_arquivo": "Armas do jogo/Katana (Curta e Longa)/Picsart_26-10-28_10-17-40-954.jpg",
+  "origem_pos": [
+   1140,
+   520,
+   706,
+   74
+  ],
+  "grupo": "k4"
+ },
+ "katana_17": {
+  "file": "assets/armas/katana_17.png",
+  "icon": "assets/armas/icon/katana_17.png",
+  "w": 128,
+  "h": 15,
+  "cabo": [
+   15.0,
+   7.0
+  ],
+  "ponta": [
+   127.1,
+   3.0
+  ],
+  "categoria": "katana",
+  "origem_arquivo": "Armas do jogo/Katana (Curta e Longa)/Picsart_26-10-28_10-17-40-954.jpg",
+  "origem_pos": [
+   1139,
+   604,
+   708,
+   76
+  ],
+  "grupo": "k4"
+ },
+ "katana_18": {
+  "file": "assets/armas/katana_18.png",
+  "icon": "assets/armas/icon/katana_18.png",
+  "w": 130,
+  "h": 15,
+  "cabo": [
+   17.1,
+   6.7
+  ],
+  "ponta": [
+   129.1,
+   2.7
+  ],
+  "categoria": "katana",
+  "origem_arquivo": "Armas do jogo/Katana (Curta e Longa)/Picsart_26-10-28_10-17-40-954.jpg",
+  "origem_pos": [
+   1140,
+   691,
+   720,
+   77
+  ],
+  "grupo": "k4"
+ },
+ "katana_19": {
+  "file": "assets/armas/katana_19.png",
+  "icon": "assets/armas/icon/katana_19.png",
+  "w": 134,
+  "h": 16,
+  "cabo": [
+   17.3,
+   7.5
+  ],
+  "ponta": [
+   133.1,
+   3.4
+  ],
+  "categoria": "katana",
+  "origem_arquivo": "Armas do jogo/Katana (Curta e Longa)/Picsart_26-10-28_10-17-40-954.jpg",
+  "origem_pos": [
+   1140,
+   775,
+   737,
+   82
+  ],
+  "grupo": "k4"
+ },
+ "katana_20": {
+  "file": "assets/armas/katana_20.png",
+  "icon": "assets/armas/icon/katana_20.png",
+  "w": 141,
+  "h": 16,
+  "cabo": [
+   20.2,
+   7.3
+  ],
+  "ponta": [
+   140.1,
+   3.2
+  ],
+  "categoria": "katana",
+  "origem_arquivo": "Armas do jogo/Katana (Curta e Longa)/Picsart_26-10-28_10-17-40-954.jpg",
+  "origem_pos": [
+   1140,
+   864,
+   780,
+   84
+  ],
+  "grupo": "k4"
+ },
+ "katana_curta_01": {
+  "file": "assets/armas/katana_curta_01.png",
+  "icon": "assets/armas/icon/katana_curta_01.png",
+  "w": 84,
+  "h": 13,
+  "cabo": [
+   12.5,
+   6.5
+  ],
+  "ponta": [
+   83.1,
+   4.1
+  ],
+  "categoria": "katana_curta",
+  "origem_arquivo": "Armas do jogo/Katana (Curta e Longa)/Picsart_26-10-28_10-17-40-954.jpg",
+  "origem_pos": [
+   54,
+   1110,
+   65,
+   459
+  ],
+  "grupo": "k5"
+ },
+ "katana_curta_02": {
+  "file": "assets/armas/katana_curta_02.png",
+  "icon": "assets/armas/icon/katana_curta_02.png",
+  "w": 84,
+  "h": 13,
+  "cabo": [
+   12.5,
+   6.3
+  ],
+  "ponta": [
+   83.1,
+   3.2
+  ],
+  "categoria": "katana_curta",
+  "origem_arquivo": "Armas do jogo/Katana (Curta e Longa)/Picsart_26-10-28_10-17-40-954.jpg",
+  "origem_pos": [
+   249,
+   1109,
+   62,
+   461
+  ],
+  "grupo": "k5"
+ },
+ "katana_curta_03": {
+  "file": "assets/armas/katana_curta_03.png",
+  "icon": "assets/armas/icon/katana_curta_03.png",
+  "w": 85,
+  "h": 17,
+  "cabo": [
+   12.8,
+   8.4
+  ],
+  "ponta": [
+   84.1,
+   4.9
+  ],
+  "categoria": "katana_curta",
+  "origem_arquivo": "Armas do jogo/Katana (Curta e Longa)/Picsart_26-10-28_10-17-40-954.jpg",
+  "origem_pos": [
+   430,
+   1106,
+   88,
+   465
+  ],
+  "grupo": "k5"
+ },
+ "katana_curta_04": {
+  "file": "assets/armas/katana_curta_04.png",
+  "icon": "assets/armas/icon/katana_curta_04.png",
+  "w": 86,
+  "h": 19,
+  "cabo": [
+   13.4,
+   10.7
+  ],
+  "ponta": [
+   85.1,
+   5.6
+  ],
+  "categoria": "katana_curta",
+  "origem_arquivo": "Armas do jogo/Katana (Curta e Longa)/Picsart_26-10-28_10-17-40-954.jpg",
+  "origem_pos": [
+   618,
+   1101,
+   97,
+   473
+  ],
+  "grupo": "k5"
+ },
+ "katana_curta_05": {
+  "file": "assets/armas/katana_curta_05.png",
+  "icon": "assets/armas/icon/katana_curta_05.png",
+  "w": 89,
+  "h": 22,
+  "cabo": [
+   16.4,
+   11.0
+  ],
+  "ponta": [
+   88.1,
+   7.2
+  ],
+  "categoria": "katana_curta",
+  "origem_arquivo": "Armas do jogo/Katana (Curta e Longa)/Picsart_26-10-28_10-17-40-954.jpg",
+  "origem_pos": [
+   800,
+   1093,
+   112,
+   490
+  ],
+  "grupo": "k5"
+ },
+ "katana_curta_06": {
+  "file": "assets/armas/katana_curta_06.png",
+  "icon": "assets/armas/icon/katana_curta_06.png",
+  "w": 97,
+  "h": 17,
+  "cabo": [
+   15.0,
+   8.6
+  ],
+  "ponta": [
+   96.1,
+   11.5
+  ],
+  "categoria": "katana_curta",
+  "origem_arquivo": "Armas do jogo/Katana (Curta e Longa)/Picsart_26-10-28_10-17-40-954.jpg",
+  "origem_pos": [
+   209,
+   1579,
+   534,
+   88
+  ],
+  "grupo": "k6"
+ },
+ "katana_curta_07": {
+  "file": "assets/armas/katana_curta_07.png",
+  "icon": "assets/armas/icon/katana_curta_07.png",
+  "w": 97,
+  "h": 17,
+  "cabo": [
+   15.2,
+   8.6
+  ],
+  "ponta": [
+   96.1,
+   11.7
+  ],
+  "categoria": "katana_curta",
+  "origem_arquivo": "Armas do jogo/Katana (Curta e Longa)/Picsart_26-10-28_10-17-40-954.jpg",
+  "origem_pos": [
+   209,
+   1767,
+   534,
+   85
+  ],
+  "grupo": "k6"
+ },
+ "katana_curta_08": {
+  "file": "assets/armas/katana_curta_08.png",
+  "icon": "assets/armas/icon/katana_curta_08.png",
+  "w": 97,
+  "h": 17,
+  "cabo": [
+   14.7,
+   8.4
+  ],
+  "ponta": [
+   96.1,
+   11.4
+  ],
+  "categoria": "katana_curta",
+  "origem_arquivo": "Armas do jogo/Katana (Curta e Longa)/Picsart_26-10-28_10-17-40-954.jpg",
+  "origem_pos": [
+   209,
+   1952,
+   531,
+   85
+  ],
+  "grupo": "k6"
+ },
+ "katana_curta_09": {
+  "file": "assets/armas/katana_curta_09.png",
+  "icon": "assets/armas/icon/katana_curta_09.png",
+  "w": 88,
+  "h": 13,
+  "cabo": [
+   13.9,
+   6.4
+  ],
+  "ponta": [
+   87.1,
+   8.9
+  ],
+  "categoria": "katana_curta",
+  "origem_arquivo": "Armas do jogo/Katana (Curta e Longa)/Picsart_26-10-28_10-17-40-954.jpg",
+  "origem_pos": [
+   1086,
+   1012,
+   64,
+   481
+  ],
+  "grupo": "k7"
+ },
+ "katana_curta_10": {
+  "file": "assets/armas/katana_curta_10.png",
+  "icon": "assets/armas/icon/katana_curta_10.png",
+  "w": 89,
+  "h": 14,
+  "cabo": [
+   14.0,
+   6.9
+  ],
+  "ponta": [
+   88.1,
+   10.5
+  ],
+  "categoria": "katana_curta",
+  "origem_arquivo": "Armas do jogo/Katana (Curta e Longa)/Picsart_26-10-28_10-17-40-954.jpg",
+  "origem_pos": [
+   1234,
+   1007,
+   69,
+   486
+  ],
+  "grupo": "k7"
+ },
+ "katana_curta_11": {
+  "file": "assets/armas/katana_curta_11.png",
+  "icon": "assets/armas/icon/katana_curta_11.png",
+  "w": 90,
+  "h": 15,
+  "cabo": [
+   14.1,
+   7.3
+  ],
+  "ponta": [
+   89.1,
+   11.8
+  ],
+  "categoria": "katana_curta",
+  "origem_arquivo": "Armas do jogo/Katana (Curta e Longa)/Picsart_26-10-28_10-17-40-954.jpg",
+  "origem_pos": [
+   1387,
+   999,
+   75,
+   494
+  ],
+  "grupo": "k7"
+ },
+ "katana_curta_12": {
+  "file": "assets/armas/katana_curta_12.png",
+  "icon": "assets/armas/icon/katana_curta_12.png",
+  "w": 90,
+  "h": 15,
+  "cabo": [
+   14.0,
+   7.5
+  ],
+  "ponta": [
+   89.1,
+   12.0
+  ],
+  "categoria": "katana_curta",
+  "origem_arquivo": "Armas do jogo/Katana (Curta e Longa)/Picsart_26-10-28_10-17-40-954.jpg",
+  "origem_pos": [
+   1543,
+   999,
+   75,
+   495
+  ],
+  "grupo": "k7"
+ },
+ "katana_curta_13": {
+  "file": "assets/armas/katana_curta_13.png",
+  "icon": "assets/armas/icon/katana_curta_13.png",
+  "w": 91,
+  "h": 16,
+  "cabo": [
+   14.5,
+   7.7
+  ],
+  "ponta": [
+   90.1,
+   12.9
+  ],
+  "categoria": "katana_curta",
+  "origem_arquivo": "Armas do jogo/Katana (Curta e Longa)/Picsart_26-10-28_10-17-40-954.jpg",
+  "origem_pos": [
+   1700,
+   995,
+   80,
+   499
+  ],
+  "grupo": "k7"
+ },
+ "katana_curta_14": {
+  "file": "assets/armas/katana_curta_14.png",
+  "icon": "assets/armas/icon/katana_curta_14.png",
+  "w": 92,
+  "h": 18,
+  "cabo": [
+   15.0,
+   8.2
+  ],
+  "ponta": [
+   91.1,
+   13.2
+  ],
+  "categoria": "katana_curta",
+  "origem_arquivo": "Armas do jogo/Katana (Curta e Longa)/Picsart_26-10-28_10-17-40-954.jpg",
+  "origem_pos": [
+   1860,
+   986,
+   95,
+   508
+  ],
+  "grupo": "k7"
+ },
+ "katana_curta_15": {
+  "file": "assets/armas/katana_curta_15.png",
+  "icon": "assets/armas/icon/katana_curta_15.png",
+  "w": 87,
+  "h": 14,
+  "cabo": [
+   14.1,
+   6.8
+  ],
+  "ponta": [
+   86.1,
+   9.4
+  ],
+  "categoria": "katana_curta",
+  "origem_arquivo": "Armas do jogo/Katana (Curta e Longa)/Picsart_26-10-28_10-17-40-954.jpg",
+  "origem_pos": [
+   1094,
+   1542,
+   68,
+   478
+  ],
+  "grupo": "k8"
+ },
+ "katana_curta_16": {
+  "file": "assets/armas/katana_curta_16.png",
+  "icon": "assets/armas/icon/katana_curta_16.png",
+  "w": 88,
+  "h": 15,
+  "cabo": [
+   13.9,
+   7.4
+  ],
+  "ponta": [
+   87.1,
+   10.9
+  ],
+  "categoria": "katana_curta",
+  "origem_arquivo": "Armas do jogo/Katana (Curta e Longa)/Picsart_26-10-28_10-17-40-954.jpg",
+  "origem_pos": [
+   1238,
+   1538,
+   76,
+   481
+  ],
+  "grupo": "k8"
+ },
+ "katana_curta_17": {
+  "file": "assets/armas/katana_curta_17.png",
+  "icon": "assets/armas/icon/katana_curta_17.png",
+  "w": 89,
+  "h": 16,
+  "cabo": [
+   14.2,
+   7.7
+  ],
+  "ponta": [
+   88.1,
+   12.2
+  ],
+  "categoria": "katana_curta",
+  "origem_arquivo": "Armas do jogo/Katana (Curta e Longa)/Picsart_26-10-28_10-17-40-954.jpg",
+  "origem_pos": [
+   1390,
+   1529,
+   81,
+   491
+  ],
+  "grupo": "k8"
+ },
+ "katana_curta_18": {
+  "file": "assets/armas/katana_curta_18.png",
+  "icon": "assets/armas/icon/katana_curta_18.png",
+  "w": 91,
+  "h": 17,
+  "cabo": [
+   14.8,
+   8.3
+  ],
+  "ponta": [
+   90.1,
+   12.7
+  ],
+  "categoria": "katana_curta",
+  "origem_arquivo": "Armas do jogo/Katana (Curta e Longa)/Picsart_26-10-28_10-17-40-954.jpg",
+  "origem_pos": [
+   1541,
+   1530,
+   89,
+   499
+  ],
+  "grupo": "k8"
+ },
+ "katana_curta_19": {
+  "file": "assets/armas/katana_curta_19.png",
+  "icon": "assets/armas/icon/katana_curta_19.png",
+  "w": 90,
+  "h": 17,
+  "cabo": [
+   14.3,
+   8.2
+  ],
+  "ponta": [
+   89.1,
+   13.1
+  ],
+  "categoria": "katana_curta",
+  "origem_arquivo": "Armas do jogo/Katana (Curta e Longa)/Picsart_26-10-28_10-17-40-954.jpg",
+  "origem_pos": [
+   1699,
+   1526,
+   87,
+   494
+  ],
+  "grupo": "k8"
+ },
+ "katana_curta_20": {
+  "file": "assets/armas/katana_curta_20.png",
+  "icon": "assets/armas/icon/katana_curta_20.png",
+  "w": 94,
+  "h": 20,
+  "cabo": [
+   16.5,
+   10.0
+  ],
+  "ponta": [
+   93.1,
+   14.8
+  ],
+  "categoria": "katana_curta",
+  "origem_arquivo": "Armas do jogo/Katana (Curta e Longa)/Picsart_26-10-28_10-17-40-954.jpg",
+  "origem_pos": [
+   1852,
+   1518,
+   104,
+   516
+  ],
+  "grupo": "k8"
+ },
+ "katar_01": {
+  "file": "assets/armas/katar_01.png",
+  "icon": "assets/armas/icon/katar_01.png",
+  "w": 61,
+  "h": 18,
+  "cabo": [
+   10.8,
+   9.0
+  ],
+  "ponta": [
+   60.3,
+   9.0
+  ],
+  "categoria": "katar",
+  "origem_arquivo": "Armas do jogo/Katar/Picsart_26-10-28_10-12-01-117.jpg",
+  "origem_pos": [
+   103,
+   30,
+   120,
+   416
+  ],
+  "grupo": "t1"
+ },
+ "katar_02": {
+  "file": "assets/armas/katar_02.png",
+  "icon": "assets/armas/icon/katar_02.png",
+  "w": 60,
+  "h": 18,
+  "cabo": [
+   10.1,
+   9.0
+  ],
+  "ponta": [
+   59.3,
+   8.9
+  ],
+  "categoria": "katar",
+  "origem_arquivo": "Armas do jogo/Katar/Picsart_26-10-28_10-12-01-117.jpg",
+  "origem_pos": [
+   264,
+   32,
+   120,
+   413
+  ],
+  "grupo": "t1"
+ },
+ "katar_03": {
+  "file": "assets/armas/katar_03.png",
+  "icon": "assets/armas/icon/katar_03.png",
+  "w": 61,
+  "h": 20,
+  "cabo": [
+   11.9,
+   10.0
+  ],
+  "ponta": [
+   60.3,
+   9.9
+  ],
+  "categoria": "katar",
+  "origem_arquivo": "Armas do jogo/Katar/Picsart_26-10-28_10-12-01-117.jpg",
+  "origem_pos": [
+   420,
+   27,
+   130,
+   418
+  ],
+  "grupo": "t1"
+ },
+ "katar_04": {
+  "file": "assets/armas/katar_04.png",
+  "icon": "assets/armas/icon/katar_04.png",
+  "w": 61,
+  "h": 22,
+  "cabo": [
+   13.2,
+   11.0
+  ],
+  "ponta": [
+   60.3,
+   10.9
+  ],
+  "categoria": "katar",
+  "origem_arquivo": "Armas do jogo/Katar/Picsart_26-10-28_10-12-01-117.jpg",
+  "origem_pos": [
+   574,
+   25,
+   144,
+   419
+  ],
+  "grupo": "t1"
+ },
+ "katar_05": {
+  "file": "assets/armas/katar_05.png",
+  "icon": "assets/armas/icon/katar_05.png",
+  "w": 62,
+  "h": 20,
+  "cabo": [
+   12.8,
+   10.0
+  ],
+  "ponta": [
+   61.3,
+   9.9
+  ],
+  "categoria": "katar",
+  "origem_arquivo": "Armas do jogo/Katar/Picsart_26-10-28_10-12-01-117.jpg",
+  "origem_pos": [
+   740,
+   25,
+   134,
+   421
+  ],
+  "grupo": "t1"
+ },
+ "katar_06": {
+  "file": "assets/armas/katar_06.png",
+  "icon": "assets/armas/icon/katar_06.png",
+  "w": 67,
+  "h": 20,
+  "cabo": [
+   11.8,
+   10.0
+  ],
+  "ponta": [
+   66.3,
+   9.9
+  ],
+  "categoria": "katar",
+  "origem_arquivo": "Armas do jogo/Katar/Picsart_26-10-28_10-12-01-117.jpg",
+  "origem_pos": [
+   1054,
+   21,
+   132,
+   457
+  ],
+  "grupo": "t2"
+ },
+ "katar_07": {
+  "file": "assets/armas/katar_07.png",
+  "icon": "assets/armas/icon/katar_07.png",
+  "w": 67,
+  "h": 20,
+  "cabo": [
+   11.4,
+   10.0
+  ],
+  "ponta": [
+   66.3,
+   9.9
+  ],
+  "categoria": "katar",
+  "origem_arquivo": "Armas do jogo/Katar/Picsart_26-10-28_10-12-01-117.jpg",
+  "origem_pos": [
+   1230,
+   23,
+   132,
+   455
+  ],
+  "grupo": "t2"
+ },
+ "katar_08": {
+  "file": "assets/armas/katar_08.png",
+  "icon": "assets/armas/icon/katar_08.png",
+  "w": 67,
+  "h": 22,
+  "cabo": [
+   13.2,
+   11.0
+  ],
+  "ponta": [
+   66.3,
+   10.9
+  ],
+  "categoria": "katar",
+  "origem_arquivo": "Armas do jogo/Katar/Picsart_26-10-28_10-12-01-117.jpg",
+  "origem_pos": [
+   1401,
+   18,
+   144,
+   460
+  ],
+  "grupo": "t2"
+ },
+ "katar_09": {
+  "file": "assets/armas/katar_09.png",
+  "icon": "assets/armas/icon/katar_09.png",
+  "w": 68,
+  "h": 22,
+  "cabo": [
+   14.3,
+   11.0
+  ],
+  "ponta": [
+   67.3,
+   10.9
+  ],
+  "categoria": "katar",
+  "origem_arquivo": "Armas do jogo/Katar/Picsart_26-10-28_10-12-01-117.jpg",
+  "origem_pos": [
+   1578,
+   16,
+   144,
+   462
+  ],
+  "grupo": "t2"
+ },
+ "katar_10": {
+  "file": "assets/armas/katar_10.png",
+  "icon": "assets/armas/icon/katar_10.png",
+  "w": 68,
+  "h": 22,
+  "cabo": [
+   15.3,
+   11.0
+  ],
+  "ponta": [
+   67.3,
+   10.9
+  ],
+  "categoria": "katar",
+  "origem_arquivo": "Armas do jogo/Katar/Picsart_26-10-28_10-12-01-117.jpg",
+  "origem_pos": [
+   1753,
+   16,
+   147,
+   462
+  ],
+  "grupo": "t2"
+ },
+ "katar_11": {
+  "file": "assets/armas/katar_11.png",
+  "icon": "assets/armas/icon/katar_11.png",
+  "w": 66,
+  "h": 20,
+  "cabo": [
+   11.7,
+   10.0
+  ],
+  "ponta": [
+   65.3,
+   10.0
+  ],
+  "categoria": "katar",
+  "origem_arquivo": "Armas do jogo/Katar/Picsart_26-10-28_10-12-01-117.jpg",
+  "origem_pos": [
+   97,
+   500,
+   130,
+   450
+  ],
+  "grupo": "t3"
+ },
+ "katar_12": {
+  "file": "assets/armas/katar_12.png",
+  "icon": "assets/armas/icon/katar_12.png",
+  "w": 66,
+  "h": 20,
+  "cabo": [
+   11.3,
+   10.0
+  ],
+  "ponta": [
+   65.3,
+   9.9
+  ],
+  "categoria": "katar",
+  "origem_arquivo": "Armas do jogo/Katar/Picsart_26-10-28_10-12-01-117.jpg",
+  "origem_pos": [
+   271,
+   500,
+   130,
+   449
+  ],
+  "grupo": "t3"
+ },
+ "katar_13": {
+  "file": "assets/armas/katar_13.png",
+  "icon": "assets/armas/icon/katar_13.png",
+  "w": 66,
+  "h": 21,
+  "cabo": [
+   12.9,
+   10.5
+  ],
+  "ponta": [
+   65.3,
+   10.4
+  ],
+  "categoria": "katar",
+  "origem_arquivo": "Armas do jogo/Katar/Picsart_26-10-28_10-12-01-117.jpg",
+  "origem_pos": [
+   440,
+   497,
+   141,
+   452
+  ],
+  "grupo": "t3"
+ },
+ "katar_14": {
+  "file": "assets/armas/katar_14.png",
+  "icon": "assets/armas/icon/katar_14.png",
+  "w": 66,
+  "h": 21,
+  "cabo": [
+   13.5,
+   10.5
+  ],
+  "ponta": [
+   65.3,
+   10.3
+  ],
+  "categoria": "katar",
+  "origem_arquivo": "Armas do jogo/Katar/Picsart_26-10-28_10-12-01-117.jpg",
+  "origem_pos": [
+   614,
+   495,
+   141,
+   454
+  ],
+  "grupo": "t3"
+ },
+ "katar_15": {
+  "file": "assets/armas/katar_15.png",
+  "icon": "assets/armas/icon/katar_15.png",
+  "w": 67,
+  "h": 21,
+  "cabo": [
+   13.8,
+   10.5
+  ],
+  "ponta": [
+   66.3,
+   10.4
+  ],
+  "categoria": "katar",
+  "origem_arquivo": "Armas do jogo/Katar/Picsart_26-10-28_10-12-01-117.jpg",
+  "origem_pos": [
+   788,
+   495,
+   141,
+   455
+  ],
+  "grupo": "t3"
+ },
+ "katar_16": {
+  "file": "assets/armas/katar_16.png",
+  "icon": "assets/armas/icon/katar_16.png",
+  "w": 60,
+  "h": 18,
+  "cabo": [
+   10.7,
+   9.0
+  ],
+  "ponta": [
+   59.3,
+   8.9
+  ],
+  "categoria": "katar",
+  "origem_arquivo": "Armas do jogo/Katar/Picsart_26-10-28_10-12-01-117.jpg",
+  "origem_pos": [
+   1098,
+   544,
+   118,
+   409
+  ],
+  "grupo": "t4"
+ },
+ "katar_17": {
+  "file": "assets/armas/katar_17.png",
+  "icon": "assets/armas/icon/katar_17.png",
+  "w": 59,
+  "h": 20,
+  "cabo": [
+   9.9,
+   10.0
+  ],
+  "ponta": [
+   58.3,
+   9.9
+  ],
+  "categoria": "katar",
+  "origem_arquivo": "Armas do jogo/Katar/Picsart_26-10-28_10-12-01-117.jpg",
+  "origem_pos": [
+   1249,
+   547,
+   133,
+   405
+  ],
+  "grupo": "t4"
+ },
+ "katar_18": {
+  "file": "assets/armas/katar_18.png",
+  "icon": "assets/armas/icon/katar_18.png",
+  "w": 60,
+  "h": 20,
+  "cabo": [
+   11.7,
+   10.0
+  ],
+  "ponta": [
+   59.3,
+   9.9
+  ],
+  "categoria": "katar",
+  "origem_arquivo": "Armas do jogo/Katar/Picsart_26-10-28_10-12-01-117.jpg",
+  "origem_pos": [
+   1409,
+   542,
+   128,
+   411
+  ],
+  "grupo": "t4"
+ },
+ "katar_19": {
+  "file": "assets/armas/katar_19.png",
+  "icon": "assets/armas/icon/katar_19.png",
+  "w": 60,
+  "h": 20,
+  "cabo": [
+   12.3,
+   10.0
+  ],
+  "ponta": [
+   59.3,
+   9.9
+  ],
+  "categoria": "katar",
+  "origem_arquivo": "Armas do jogo/Katar/Picsart_26-10-28_10-12-01-117.jpg",
+  "origem_pos": [
+   1567,
+   540,
+   129,
+   412
+  ],
+  "grupo": "t4"
+ },
+ "katar_20": {
+  "file": "assets/armas/katar_20.png",
+  "icon": "assets/armas/icon/katar_20.png",
+  "w": 60,
+  "h": 20,
+  "cabo": [
+   12.3,
+   10.0
+  ],
+  "ponta": [
+   59.3,
+   9.9
+  ],
+  "categoria": "katar",
+  "origem_arquivo": "Armas do jogo/Katar/Picsart_26-10-28_10-12-01-117.jpg",
+  "origem_pos": [
+   1725,
+   540,
+   129,
+   413
+  ],
+  "grupo": "t4"
+ },
+ "katar_21": {
+  "file": "assets/armas/katar_21.png",
+  "icon": "assets/armas/icon/katar_21.png",
+  "w": 62,
+  "h": 19,
+  "cabo": [
+   10.6,
+   9.5
+  ],
+  "ponta": [
+   61.3,
+   9.5
+  ],
+  "categoria": "katar",
+  "origem_arquivo": "Armas do jogo/Katar/Picsart_26-10-28_10-12-01-117.jpg",
+  "origem_pos": [
+   97,
+   1055,
+   123,
+   422
+  ],
+  "grupo": "t5"
+ },
+ "katar_22": {
+  "file": "assets/armas/katar_22.png",
+  "icon": "assets/armas/icon/katar_22.png",
+  "w": 62,
+  "h": 19,
+  "cabo": [
+   10.4,
+   9.5
+  ],
+  "ponta": [
+   61.3,
+   9.4
+  ],
+  "categoria": "katar",
+  "origem_arquivo": "Armas do jogo/Katar/Picsart_26-10-28_10-12-01-117.jpg",
+  "origem_pos": [
+   261,
+   1054,
+   123,
+   422
+  ],
+  "grupo": "t5"
+ },
+ "katar_23": {
+  "file": "assets/armas/katar_23.png",
+  "icon": "assets/armas/icon/katar_23.png",
+  "w": 63,
+  "h": 20,
+  "cabo": [
+   12.3,
+   10.0
+  ],
+  "ponta": [
+   62.3,
+   9.9
+  ],
+  "categoria": "katar",
+  "origem_arquivo": "Armas do jogo/Katar/Picsart_26-10-28_10-12-01-117.jpg",
+  "origem_pos": [
+   420,
+   1049,
+   134,
+   427
+  ],
+  "grupo": "t5"
+ },
+ "katar_24": {
+  "file": "assets/armas/katar_24.png",
+  "icon": "assets/armas/icon/katar_24.png",
+  "w": 63,
+  "h": 20,
+  "cabo": [
+   12.1,
+   10.0
+  ],
+  "ponta": [
+   62.3,
+   9.7
+  ],
+  "categoria": "katar",
+  "origem_arquivo": "Armas do jogo/Katar/Picsart_26-10-28_10-12-01-117.jpg",
+  "origem_pos": [
+   584,
+   1047,
+   134,
+   429
+  ],
+  "grupo": "t5"
+ },
+ "katar_25": {
+  "file": "assets/armas/katar_25.png",
+  "icon": "assets/armas/icon/katar_25.png",
+  "w": 63,
+  "h": 24,
+  "cabo": [
+   13.8,
+   12.0
+  ],
+  "ponta": [
+   62.3,
+   11.9
+  ],
+  "categoria": "katar",
+  "origem_arquivo": "Armas do jogo/Katar/Picsart_26-10-28_10-12-01-117.jpg",
+  "origem_pos": [
+   735,
+   1047,
+   162,
+   430
+  ],
+  "grupo": "t5"
+ },
+ "katar_26": {
+  "file": "assets/armas/katar_26.png",
+  "icon": "assets/armas/icon/katar_26.png",
+  "w": 73,
+  "h": 22,
+  "cabo": [
+   12.9,
+   11.0
+  ],
+  "ponta": [
+   72.3,
+   11.0
+  ],
+  "categoria": "katar",
+  "origem_arquivo": "Armas do jogo/Katar/Picsart_26-10-28_10-12-01-117.jpg",
+  "origem_pos": [
+   995,
+   1011,
+   145,
+   501
+  ],
+  "grupo": "t6"
+ },
+ "katar_27": {
+  "file": "assets/armas/katar_27.png",
+  "icon": "assets/armas/icon/katar_27.png",
+  "w": 73,
+  "h": 22,
+  "cabo": [
+   12.2,
+   11.0
+  ],
+  "ponta": [
+   72.3,
+   10.9
+  ],
+  "categoria": "katar",
+  "origem_arquivo": "Armas do jogo/Katar/Picsart_26-10-28_10-12-01-117.jpg",
+  "origem_pos": [
+   1189,
+   1014,
+   145,
+   497
+  ],
+  "grupo": "t6"
+ },
+ "katar_28": {
+  "file": "assets/armas/katar_28.png",
+  "icon": "assets/armas/icon/katar_28.png",
+  "w": 74,
+  "h": 24,
+  "cabo": [
+   14.5,
+   12.0
+  ],
+  "ponta": [
+   73.3,
+   11.9
+  ],
+  "categoria": "katar",
+  "origem_arquivo": "Armas do jogo/Katar/Picsart_26-10-28_10-12-01-117.jpg",
+  "origem_pos": [
+   1377,
+   1007,
+   157,
+   504
+  ],
+  "grupo": "t6"
+ },
+ "katar_29": {
+  "file": "assets/armas/katar_29.png",
+  "icon": "assets/armas/icon/katar_29.png",
+  "w": 74,
+  "h": 26,
+  "cabo": [
+   15.9,
+   13.0
+  ],
+  "ponta": [
+   73.3,
+   12.9
+  ],
+  "categoria": "katar",
+  "origem_arquivo": "Armas do jogo/Katar/Picsart_26-10-28_10-12-01-117.jpg",
+  "origem_pos": [
+   1562,
+   1005,
+   175,
+   506
+  ],
+  "grupo": "t6"
+ },
+ "katar_30": {
+  "file": "assets/armas/katar_30.png",
+  "icon": "assets/armas/icon/katar_30.png",
+  "w": 74,
+  "h": 24,
+  "cabo": [
+   15.3,
+   12.0
+  ],
+  "ponta": [
+   73.3,
+   11.9
+  ],
+  "categoria": "katar",
+  "origem_arquivo": "Armas do jogo/Katar/Picsart_26-10-28_10-12-01-117.jpg",
+  "origem_pos": [
+   1762,
+   1005,
+   162,
+   507
+  ],
+  "grupo": "t6"
+ },
+ "katar_31": {
+  "file": "assets/armas/katar_31.png",
+  "icon": "assets/armas/icon/katar_31.png",
+  "w": 61,
+  "h": 18,
+  "cabo": [
+   10.9,
+   9.0
+  ],
+  "ponta": [
+   60.3,
+   8.9
+  ],
+  "categoria": "katar",
+  "origem_arquivo": "Armas do jogo/Katar/Picsart_26-10-28_10-12-01-117.jpg",
+  "origem_pos": [
+   96,
+   1575,
+   120,
+   415
+  ],
+  "grupo": "t7"
+ },
+ "katar_32": {
+  "file": "assets/armas/katar_32.png",
+  "icon": "assets/armas/icon/katar_32.png",
+  "w": 60,
+  "h": 18,
+  "cabo": [
+   10.0,
+   9.0
+  ],
+  "ponta": [
+   59.3,
+   8.9
+  ],
+  "categoria": "katar",
+  "origem_arquivo": "Armas do jogo/Katar/Picsart_26-10-28_10-12-01-117.jpg",
+  "origem_pos": [
+   257,
+   1577,
+   120,
+   412
+  ],
+  "grupo": "t7"
+ },
+ "katar_33": {
+  "file": "assets/armas/katar_33.png",
+  "icon": "assets/armas/icon/katar_33.png",
+  "w": 61,
+  "h": 20,
+  "cabo": [
+   11.9,
+   10.0
+  ],
+  "ponta": [
+   60.3,
+   9.9
+  ],
+  "categoria": "katar",
+  "origem_arquivo": "Armas do jogo/Katar/Picsart_26-10-28_10-12-01-117.jpg",
+  "origem_pos": [
+   412,
+   1572,
+   130,
+   417
+  ],
+  "grupo": "t7"
+ },
+ "katar_34": {
+  "file": "assets/armas/katar_34.png",
+  "icon": "assets/armas/icon/katar_34.png",
+  "w": 61,
+  "h": 20,
+  "cabo": [
+   12.5,
+   10.0
+  ],
+  "ponta": [
+   60.3,
+   9.9
+  ],
+  "categoria": "katar",
+  "origem_arquivo": "Armas do jogo/Katar/Picsart_26-10-28_10-12-01-117.jpg",
+  "origem_pos": [
+   572,
+   1570,
+   130,
+   419
+  ],
+  "grupo": "t7"
+ },
+ "katar_35": {
+  "file": "assets/armas/katar_35.png",
+  "icon": "assets/armas/icon/katar_35.png",
+  "w": 61,
+  "h": 20,
+  "cabo": [
+   12.6,
+   10.0
+  ],
+  "ponta": [
+   60.3,
+   9.9
+  ],
+  "categoria": "katar",
+  "origem_arquivo": "Armas do jogo/Katar/Picsart_26-10-28_10-12-01-117.jpg",
+  "origem_pos": [
+   733,
+   1570,
+   130,
+   419
+  ],
+  "grupo": "t7"
+ },
+ "katar_36": {
+  "file": "assets/armas/katar_36.png",
+  "icon": "assets/armas/icon/katar_36.png",
+  "w": 64,
+  "h": 20,
+  "cabo": [
+   11.8,
+   10.0
+  ],
+  "ponta": [
+   63.3,
+   9.4
+  ],
+  "categoria": "katar",
+  "origem_arquivo": "Armas do jogo/Katar/Picsart_26-10-28_10-12-01-117.jpg",
+  "origem_pos": [
+   1086,
+   1584,
+   128,
+   437
+  ],
+  "grupo": "t8"
+ },
+ "katar_37": {
+  "file": "assets/armas/katar_37.png",
+  "icon": "assets/armas/icon/katar_37.png",
+  "w": 64,
+  "h": 20,
+  "cabo": [
+   11.3,
+   10.0
+  ],
+  "ponta": [
+   63.3,
+   9.4
+  ],
+  "categoria": "katar",
+  "origem_arquivo": "Armas do jogo/Katar/Picsart_26-10-28_10-12-01-117.jpg",
+  "origem_pos": [
+   1255,
+   1583,
+   128,
+   436
+  ],
+  "grupo": "t8"
+ },
+ "katar_38": {
+  "file": "assets/armas/katar_38.png",
+  "icon": "assets/armas/icon/katar_38.png",
+  "w": 64,
+  "h": 20,
+  "cabo": [
+   11.4,
+   10.0
+  ],
+  "ponta": [
+   63.3,
+   9.4
+  ],
+  "categoria": "katar",
+  "origem_arquivo": "Armas do jogo/Katar/Picsart_26-10-28_10-12-01-117.jpg",
+  "origem_pos": [
+   1424,
+   1581,
+   128,
+   436
+  ],
+  "grupo": "t8"
+ },
+ "katar_39": {
+  "file": "assets/armas/katar_39.png",
+  "icon": "assets/armas/icon/katar_39.png",
+  "w": 64,
+  "h": 21,
+  "cabo": [
+   12.6,
+   10.5
+  ],
+  "ponta": [
+   63.3,
+   9.9
+  ],
+  "categoria": "katar",
+  "origem_arquivo": "Armas do jogo/Katar/Picsart_26-10-28_10-12-01-117.jpg",
+  "origem_pos": [
+   1588,
+   1577,
+   138,
+   439
+  ],
+  "grupo": "t8"
+ },
+ "katar_40": {
+  "file": "assets/armas/katar_40.png",
+  "icon": "assets/armas/icon/katar_40.png",
+  "w": 65,
+  "h": 21,
+  "cabo": [
+   13.5,
+   10.5
+  ],
+  "ponta": [
+   64.3,
+   9.9
+  ],
+  "categoria": "katar",
+  "origem_arquivo": "Armas do jogo/Katar/Picsart_26-10-28_10-12-01-117.jpg",
+  "origem_pos": [
+   1758,
+   1573,
+   137,
+   441
+  ],
+  "grupo": "t8"
+ },
+ "lanca_01": {
+  "file": "assets/armas/lanca_01.png",
+  "icon": "assets/armas/icon/lanca_01.png",
+  "w": 140,
+  "h": 14,
+  "cabo": [
+   42.3,
+   7.3
+  ],
+  "ponta": [
+   139.1,
+   6.9
+  ],
+  "categoria": "lanca",
+  "origem_arquivo": "Armas do jogo/Lança/Picsart_26-10-28_10-38-51-731.jpg",
+  "origem_pos": [
+   295,
+   96,
+   71,
+   761
+  ],
+  "grupo": "l1"
+ },
+ "lanca_02": {
+  "file": "assets/armas/lanca_02.png",
+  "icon": "assets/armas/icon/lanca_02.png",
+  "w": 141,
+  "h": 30,
+  "cabo": [
+   42.6,
+   19.9
+  ],
+  "ponta": [
+   140.1,
+   19.3
+  ],
+  "categoria": "lanca",
+  "origem_arquivo": "Armas do jogo/Lança/Picsart_26-10-28_10-38-51-731.jpg",
+  "origem_pos": [
+   491,
+   94,
+   158,
+   767
+  ],
+  "grupo": "l1"
+ },
+ "lanca_03": {
+  "file": "assets/armas/lanca_03.png",
+  "icon": "assets/armas/icon/lanca_03.png",
+  "w": 142,
+  "h": 24,
+  "cabo": [
+   42.9,
+   12.2
+  ],
+  "ponta": [
+   141.1,
+   11.5
+  ],
+  "categoria": "lanca",
+  "origem_arquivo": "Armas do jogo/Lança/Picsart_26-10-28_10-38-51-731.jpg",
+  "origem_pos": [
+   794,
+   93,
+   124,
+   769
+  ],
+  "grupo": "l1"
+ },
+ "lanca_04": {
+  "file": "assets/armas/lanca_04.png",
+  "icon": "assets/armas/icon/lanca_04.png",
+  "w": 140,
+  "h": 19,
+  "cabo": [
+   42.3,
+   11.4
+  ],
+  "ponta": [
+   139.1,
+   2.8
+  ],
+  "categoria": "lanca",
+  "origem_arquivo": "Armas do jogo/Lança/Picsart_26-10-28_10-38-51-731.jpg",
+  "origem_pos": [
+   1058,
+   94,
+   95,
+   762
+  ],
+  "grupo": "l1"
+ },
+ "lanca_05": {
+  "file": "assets/armas/lanca_05.png",
+  "icon": "assets/armas/icon/lanca_05.png",
+  "w": 141,
+  "h": 27,
+  "cabo": [
+   42.6,
+   13.0
+  ],
+  "ponta": [
+   140.1,
+   12.5
+  ],
+  "categoria": "lanca",
+  "origem_arquivo": "Armas do jogo/Lança/Picsart_26-10-28_10-38-51-731.jpg",
+  "origem_pos": [
+   1301,
+   90,
+   141,
+   768
+  ],
+  "grupo": "l1"
+ },
+ "lanca_06": {
+  "file": "assets/armas/lanca_06.png",
+  "icon": "assets/armas/icon/lanca_06.png",
+  "w": 149,
+  "h": 41,
+  "cabo": [
+   45.0,
+   21.1
+  ],
+  "ponta": [
+   148.3,
+   20.8
+  ],
+  "categoria": "lanca",
+  "origem_arquivo": "Armas do jogo/Lança/Picsart_26-10-28_10-38-51-731.jpg",
+  "origem_pos": [
+   1550,
+   48,
+   215,
+   812
+  ],
+  "grupo": "l1"
+ },
+ "lanca_07": {
+  "file": "assets/armas/lanca_07.png",
+  "icon": "assets/armas/icon/lanca_07.png",
+  "w": 150,
+  "h": 19,
+  "cabo": [
+   45.3,
+   9.9
+  ],
+  "ponta": [
+   149.1,
+   9.8
+  ],
+  "categoria": "lanca",
+  "origem_arquivo": "Armas do jogo/Lança/Picsart_26-10-28_10-38-51-731.jpg",
+  "origem_pos": [
+   271,
+   1115,
+   99,
+   815
+  ],
+  "grupo": "l2"
+ },
+ "lanca_08": {
+  "file": "assets/armas/lanca_08.png",
+  "icon": "assets/armas/icon/lanca_08.png",
+  "w": 150,
+  "h": 16,
+  "cabo": [
+   45.3,
+   7.8
+  ],
+  "ponta": [
+   149.1,
+   7.6
+  ],
+  "categoria": "lanca",
+  "origem_arquivo": "Armas do jogo/Lança/Picsart_26-10-28_10-38-51-731.jpg",
+  "origem_pos": [
+   482,
+   1115,
+   80,
+   817
+  ],
+  "grupo": "l2"
+ },
+ "lanca_09": {
+  "file": "assets/armas/lanca_09.png",
+  "icon": "assets/armas/icon/lanca_09.png",
+  "w": 154,
+  "h": 15,
+  "cabo": [
+   46.5,
+   7.3
+  ],
+  "ponta": [
+   153.1,
+   7.4
+  ],
+  "categoria": "lanca",
+  "origem_arquivo": "Armas do jogo/Lança/Picsart_26-10-28_10-38-51-731.jpg",
+  "origem_pos": [
+   687,
+   1096,
+   75,
+   836
+  ],
+  "grupo": "l2"
+ },
+ "lanca_10": {
+  "file": "assets/armas/lanca_10.png",
+  "icon": "assets/armas/icon/lanca_10.png",
+  "w": 154,
+  "h": 40,
+  "cabo": [
+   46.5,
+   19.9
+  ],
+  "ponta": [
+   153.1,
+   19.8
+  ],
+  "categoria": "lanca",
+  "origem_arquivo": "Armas do jogo/Lança/Picsart_26-10-28_10-38-51-731.jpg",
+  "origem_pos": [
+   833,
+   1094,
+   214,
+   837
+  ],
+  "grupo": "l2"
+ },
+ "lanca_11": {
+  "file": "assets/armas/lanca_11.png",
+  "icon": "assets/armas/icon/lanca_11.png",
+  "w": 154,
+  "h": 30,
+  "cabo": [
+   46.5,
+   16.0
+  ],
+  "ponta": [
+   153.1,
+   15.6
+  ],
+  "categoria": "lanca",
+  "origem_arquivo": "Armas do jogo/Lança/Picsart_26-10-28_10-38-51-731.jpg",
+  "origem_pos": [
+   1087,
+   1093,
+   159,
+   837
+  ],
+  "grupo": "l2"
+ },
+ "lanca_12": {
+  "file": "assets/armas/lanca_12.png",
+  "icon": "assets/armas/icon/lanca_12.png",
+  "w": 157,
+  "h": 45,
+  "cabo": [
+   47.3,
+   22.2
+  ],
+  "ponta": [
+   156.1,
+   22.4
+  ],
+  "categoria": "lanca",
+  "origem_arquivo": "Armas do jogo/Lança/Picsart_26-10-28_10-38-51-731.jpg",
+  "origem_pos": [
+   1294,
+   1078,
+   238,
+   851
+  ],
+  "grupo": "l2"
+ },
+ "lanca_13": {
+  "file": "assets/armas/lanca_13.png",
+  "icon": "assets/armas/icon/lanca_13.png",
+  "w": 160,
+  "h": 36,
+  "cabo": [
+   48.3,
+   17.9
+  ],
+  "ponta": [
+   159.1,
+   17.9
+  ],
+  "categoria": "lanca",
+  "origem_arquivo": "Armas do jogo/Lança/Picsart_26-10-28_10-38-51-731.jpg",
+  "origem_pos": [
+   1580,
+   1062,
+   188,
+   870
+  ],
+  "grupo": "l2"
+ },
+ "espada_curta_01": {
+  "file": "assets/armas/espada_curta_01.png",
+  "icon": "assets/armas/icon/espada_curta_01.png",
+  "w": 91,
+  "h": 31,
+  "cabo": [
+   19.5,
+   15.6
+  ],
+  "ponta": [
+   90.3,
+   19.6
+  ],
+  "categoria": "espada_curta",
+  "origem_arquivo": "Armas do jogo/Lâminas (Curta e Longa)/Picsart_26-10-28_10-35-16-488.jpg",
+  "origem_pos": [
+   34,
+   98,
+   212,
+   644
+  ],
+  "grupo": "e1"
+ },
+ "espada_curta_02": {
+  "file": "assets/armas/espada_curta_02.png",
+  "icon": "assets/armas/icon/espada_curta_02.png",
+  "w": 94,
+  "h": 31,
+  "cabo": [
+   16.7,
+   15.4
+  ],
+  "ponta": [
+   93.3,
+   15.4
+  ],
+  "categoria": "espada_curta",
+  "origem_arquivo": "Armas do jogo/Lâminas (Curta e Longa)/Picsart_26-10-28_10-35-16-488.jpg",
+  "origem_pos": [
+   270,
+   74,
+   217,
+   670
+  ],
+  "grupo": "e1"
+ },
+ "espada_curta_03": {
+  "file": "assets/armas/espada_curta_03.png",
+  "icon": "assets/armas/icon/espada_curta_03.png",
+  "w": 98,
+  "h": 33,
+  "cabo": [
+   23.8,
+   16.4
+  ],
+  "ponta": [
+   97.3,
+   16.4
+  ],
+  "categoria": "espada_curta",
+  "origem_arquivo": "Armas do jogo/Lâminas (Curta e Longa)/Picsart_26-10-28_10-35-16-488.jpg",
+  "origem_pos": [
+   511,
+   69,
+   230,
+   692
+  ],
+  "grupo": "e1"
+ },
+ "espada_curta_04": {
+  "file": "assets/armas/espada_curta_04.png",
+  "icon": "assets/armas/icon/espada_curta_04.png",
+  "w": 104,
+  "h": 25,
+  "cabo": [
+   17.1,
+   12.4
+  ],
+  "ponta": [
+   103.3,
+   12.5
+  ],
+  "categoria": "espada_curta",
+  "origem_arquivo": "Armas do jogo/Lâminas (Curta e Longa)/Picsart_26-10-28_10-35-16-488.jpg",
+  "origem_pos": [
+   805,
+   67,
+   170,
+   741
+  ],
+  "grupo": "e1"
+ },
+ "espada_curta_05": {
+  "file": "assets/armas/espada_curta_05.png",
+  "icon": "assets/armas/icon/espada_curta_05.png",
+  "w": 105,
+  "h": 33,
+  "cabo": [
+   16.1,
+   15.2
+  ],
+  "ponta": [
+   104.3,
+   16.4
+  ],
+  "categoria": "espada_curta",
+  "origem_arquivo": "Armas do jogo/Lâminas (Curta e Longa)/Picsart_26-10-28_10-35-16-488.jpg",
+  "origem_pos": [
+   996,
+   60,
+   229,
+   748
+  ],
+  "grupo": "e1"
+ },
+ "espada_curta_06": {
+  "file": "assets/armas/espada_curta_06.png",
+  "icon": "assets/armas/icon/espada_curta_06.png",
+  "w": 87,
+  "h": 29,
+  "cabo": [
+   18.7,
+   14.6
+  ],
+  "ponta": [
+   86.3,
+   18.5
+  ],
+  "categoria": "espada_curta",
+  "origem_arquivo": "Armas do jogo/Lâminas (Curta e Longa)/Picsart_26-10-28_10-35-16-488.jpg",
+  "origem_pos": [
+   1285,
+   108,
+   203,
+   620
+  ],
+  "grupo": "e1"
+ },
+ "espada_curta_07": {
+  "file": "assets/armas/espada_curta_07.png",
+  "icon": "assets/armas/icon/espada_curta_07.png",
+  "w": 91,
+  "h": 30,
+  "cabo": [
+   16.5,
+   14.7
+  ],
+  "ponta": [
+   90.3,
+   15.0
+  ],
+  "categoria": "espada_curta",
+  "origem_arquivo": "Armas do jogo/Lâminas (Curta e Longa)/Picsart_26-10-28_10-35-16-488.jpg",
+  "origem_pos": [
+   1512,
+   86,
+   210,
+   645
+  ],
+  "grupo": "e1"
+ },
+ "espada_curta_08": {
+  "file": "assets/armas/espada_curta_08.png",
+  "icon": "assets/armas/icon/espada_curta_08.png",
+  "w": 94,
+  "h": 32,
+  "cabo": [
+   16.4,
+   15.9
+  ],
+  "ponta": [
+   93.3,
+   15.9
+  ],
+  "categoria": "espada_curta",
+  "origem_arquivo": "Armas do jogo/Lâminas (Curta e Longa)/Picsart_26-10-28_10-35-16-488.jpg",
+  "origem_pos": [
+   1744,
+   79,
+   222,
+   667
+  ],
+  "grupo": "e1"
+ },
+ "espada_01": {
+  "file": "assets/armas/espada_01.png",
+  "icon": "assets/armas/icon/espada_01.png",
+  "w": 104,
+  "h": 20,
+  "cabo": [
+   12.9,
+   9.9
+  ],
+  "ponta": [
+   103.3,
+   10.0
+  ],
+  "categoria": "espada",
+  "origem_arquivo": "Armas do jogo/Lâminas (Curta e Longa)/Picsart_26-10-28_10-35-16-488.jpg",
+  "origem_pos": [
+   180,
+   1060,
+   136,
+   737
+  ],
+  "grupo": "e2"
+ },
+ "espada_02": {
+  "file": "assets/armas/espada_02.png",
+  "icon": "assets/armas/icon/espada_02.png",
+  "w": 120,
+  "h": 33,
+  "cabo": [
+   16.4,
+   16.5
+  ],
+  "ponta": [
+   119.3,
+   16.5
+  ],
+  "categoria": "espada",
+  "origem_arquivo": "Armas do jogo/Lâminas (Curta e Longa)/Picsart_26-10-28_10-35-16-488.jpg",
+  "origem_pos": [
+   456,
+   1024,
+   226,
+   857
+  ],
+  "grupo": "e2"
+ },
+ "espada_03": {
+  "file": "assets/armas/espada_03.png",
+  "icon": "assets/armas/icon/espada_03.png",
+  "w": 122,
+  "h": 30,
+  "cabo": [
+   16.4,
+   14.9
+  ],
+  "ponta": [
+   121.3,
+   14.8
+  ],
+  "categoria": "espada",
+  "origem_arquivo": "Armas do jogo/Lâminas (Curta e Longa)/Picsart_26-10-28_10-35-16-488.jpg",
+  "origem_pos": [
+   780,
+   1021,
+   210,
+   867
+  ],
+  "grupo": "e2"
+ },
+ "espada_04": {
+  "file": "assets/armas/espada_04.png",
+  "icon": "assets/armas/icon/espada_04.png",
+  "w": 134,
+  "h": 37,
+  "cabo": [
+   18.5,
+   18.4
+  ],
+  "ponta": [
+   133.3,
+   18.5
+  ],
+  "categoria": "espada",
+  "origem_arquivo": "Armas do jogo/Lâminas (Curta e Longa)/Picsart_26-10-28_10-35-16-488.jpg",
+  "origem_pos": [
+   1070,
+   986,
+   257,
+   956
+  ],
+  "grupo": "e2"
+ },
+ "espada_05": {
+  "file": "assets/armas/espada_05.png",
+  "icon": "assets/armas/icon/espada_05.png",
+  "w": 131,
+  "h": 32,
+  "cabo": [
+   19.6,
+   15.9
+  ],
+  "ponta": [
+   130.3,
+   15.7
+  ],
+  "categoria": "espada",
+  "origem_arquivo": "Armas do jogo/Lâminas (Curta e Longa)/Picsart_26-10-28_10-35-16-488.jpg",
+  "origem_pos": [
+   1400,
+   1000,
+   224,
+   929
+  ],
+  "grupo": "e2"
+ },
+ "espada_06": {
+  "file": "assets/armas/espada_06.png",
+  "icon": "assets/armas/icon/espada_06.png",
+  "w": 140,
+  "h": 33,
+  "cabo": [
+   22.1,
+   16.2
+  ],
+  "ponta": [
+   139.3,
+   16.4
+  ],
+  "categoria": "espada",
+  "origem_arquivo": "Armas do jogo/Lâminas (Curta e Longa)/Picsart_26-10-28_10-35-16-488.jpg",
+  "origem_pos": [
+   1720,
+   960,
+   226,
+   997
+  ],
+  "grupo": "e2"
+ },
+ "machado_01": {
+  "file": "assets/armas/machado_01.png",
+  "icon": "assets/armas/icon/machado_01.png",
+  "w": 81,
+  "h": 24,
+  "cabo": [
+   14.1,
+   5.3
+  ],
+  "ponta": [
+   80.3,
+   4.9
+  ],
+  "categoria": "machado",
+  "origem_arquivo": "Armas do jogo/Machado/Picsart_26-10-28_10-36-33-379.jpg",
+  "origem_pos": [
+   200,
+   229,
+   164,
+   572
+  ],
+  "grupo": "m1"
+ },
+ "machado_02": {
+  "file": "assets/armas/machado_02.png",
+  "icon": "assets/armas/icon/machado_02.png",
+  "w": 86,
+  "h": 30,
+  "cabo": [
+   15.0,
+   12.3
+  ],
+  "ponta": [
+   85.3,
+   12.4
+  ],
+  "categoria": "machado",
+  "origem_arquivo": "Armas do jogo/Machado/Picsart_26-10-28_10-36-33-379.jpg",
+  "origem_pos": [
+   421,
+   195,
+   208,
+   607
+  ],
+  "grupo": "m1"
+ },
+ "machado_03": {
+  "file": "assets/armas/machado_03.png",
+  "icon": "assets/armas/icon/machado_03.png",
+  "w": 87,
+  "h": 34,
+  "cabo": [
+   15.2,
+   13.5
+  ],
+  "ponta": [
+   86.3,
+   29.4
+  ],
+  "categoria": "machado",
+  "origem_arquivo": "Armas do jogo/Machado/Picsart_26-10-28_10-36-33-379.jpg",
+  "origem_pos": [
+   683,
+   194,
+   235,
+   618
+  ],
+  "grupo": "m1"
+ },
+ "machado_04": {
+  "file": "assets/armas/machado_04.png",
+  "icon": "assets/armas/icon/machado_04.png",
+  "w": 94,
+  "h": 38,
+  "cabo": [
+   16.4,
+   19.1
+  ],
+  "ponta": [
+   93.3,
+   18.9
+  ],
+  "categoria": "machado",
+  "origem_arquivo": "Armas do jogo/Machado/Picsart_26-10-28_10-36-33-379.jpg",
+  "origem_pos": [
+   947,
+   165,
+   265,
+   665
+  ],
+  "grupo": "m1"
+ },
+ "machado_05": {
+  "file": "assets/armas/machado_05.png",
+  "icon": "assets/armas/icon/machado_05.png",
+  "w": 98,
+  "h": 38,
+  "cabo": [
+   17.0,
+   18.9
+  ],
+  "ponta": [
+   97.3,
+   18.6
+  ],
+  "categoria": "machado",
+  "origem_arquivo": "Armas do jogo/Machado/Picsart_26-10-28_10-36-33-379.jpg",
+  "origem_pos": [
+   1243,
+   138,
+   262,
+   693
+  ],
+  "grupo": "m1"
+ },
+ "machado_06": {
+  "file": "assets/armas/machado_06.png",
+  "icon": "assets/armas/icon/machado_06.png",
+  "w": 114,
+  "h": 47,
+  "cabo": [
+   19.8,
+   23.4
+  ],
+  "ponta": [
+   113.3,
+   23.4
+  ],
+  "categoria": "machado",
+  "origem_arquivo": "Armas do jogo/Machado/Picsart_26-10-28_10-36-33-379.jpg",
+  "origem_pos": [
+   1525,
+   95,
+   328,
+   808
+  ],
+  "grupo": "m1"
+ },
+ "machado_07": {
+  "file": "assets/armas/machado_07.png",
+  "icon": "assets/armas/icon/machado_07.png",
+  "w": 97,
+  "h": 27,
+  "cabo": [
+   16.9,
+   7.1
+  ],
+  "ponta": [
+   96.3,
+   7.8
+  ],
+  "categoria": "machado",
+  "origem_arquivo": "Armas do jogo/Machado/Picsart_26-10-28_10-36-33-379.jpg",
+  "origem_pos": [
+   211,
+   1110,
+   185,
+   685
+  ],
+  "grupo": "m2"
+ },
+ "machado_08": {
+  "file": "assets/armas/machado_08.png",
+  "icon": "assets/armas/icon/machado_08.png",
+  "w": 98,
+  "h": 30,
+  "cabo": [
+   17.0,
+   8.8
+  ],
+  "ponta": [
+   97.3,
+   25.7
+  ],
+  "categoria": "machado",
+  "origem_arquivo": "Armas do jogo/Machado/Picsart_26-10-28_10-36-33-379.jpg",
+  "origem_pos": [
+   420,
+   1112,
+   210,
+   691
+  ],
+  "grupo": "m2"
+ },
+ "machado_09": {
+  "file": "assets/armas/machado_09.png",
+  "icon": "assets/armas/icon/machado_09.png",
+  "w": 102,
+  "h": 25,
+  "cabo": [
+   17.7,
+   5.0
+  ],
+  "ponta": [
+   101.3,
+   19.4
+  ],
+  "categoria": "machado",
+  "origem_arquivo": "Armas do jogo/Machado/Picsart_26-10-28_10-36-33-379.jpg",
+  "origem_pos": [
+   662,
+   1090,
+   168,
+   720
+  ],
+  "grupo": "m2"
+ },
+ "machado_10": {
+  "file": "assets/armas/machado_10.png",
+  "icon": "assets/armas/icon/machado_10.png",
+  "w": 110,
+  "h": 30,
+  "cabo": [
+   19.1,
+   13.7
+  ],
+  "ponta": [
+   109.3,
+   13.9
+  ],
+  "categoria": "machado",
+  "origem_arquivo": "Armas do jogo/Machado/Picsart_26-10-28_10-36-33-379.jpg",
+  "origem_pos": [
+   848,
+   1049,
+   204,
+   779
+  ],
+  "grupo": "m2"
+ },
+ "machado_11": {
+  "file": "assets/armas/machado_11.png",
+  "icon": "assets/armas/icon/machado_11.png",
+  "w": 112,
+  "h": 34,
+  "cabo": [
+   19.4,
+   17.4
+  ],
+  "ponta": [
+   111.3,
+   16.9
+  ],
+  "categoria": "machado",
+  "origem_arquivo": "Armas do jogo/Machado/Picsart_26-10-28_10-36-33-379.jpg",
+  "origem_pos": [
+   1075,
+   1050,
+   234,
+   792
+  ],
+  "grupo": "m2"
+ },
+ "machado_12": {
+  "file": "assets/armas/machado_12.png",
+  "icon": "assets/armas/icon/machado_12.png",
+  "w": 124,
+  "h": 31,
+  "cabo": [
+   21.4,
+   15.4
+  ],
+  "ponta": [
+   123.3,
+   17.2
+  ],
+  "categoria": "machado",
+  "origem_arquivo": "Armas do jogo/Machado/Picsart_26-10-28_10-36-33-379.jpg",
+  "origem_pos": [
+   1327,
+   1000,
+   213,
+   880
+  ],
+  "grupo": "m2"
+ },
+ "machado_13": {
+  "file": "assets/armas/machado_13.png",
+  "icon": "assets/armas/icon/machado_13.png",
+  "w": 122,
+  "h": 43,
+  "cabo": [
+   21.1,
+   21.4
+  ],
+  "ponta": [
+   121.3,
+   22.1
+  ],
+  "categoria": "machado",
+  "origem_arquivo": "Armas do jogo/Machado/Picsart_26-10-28_10-36-33-379.jpg",
+  "origem_pos": [
+   1551,
+   1019,
+   300,
+   869
+  ],
+  "grupo": "m2"
+ }
+}

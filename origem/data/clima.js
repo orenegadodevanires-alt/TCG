@@ -1,0 +1,40 @@
+window.V = window.V || {};
+// Clima de cada um dos 16 cenários: céu (topo, meio, horizonte, cor do ar), sol, tratamento de cor e
+// o que flutua no ar. Dá a cada lugar uma identidade própria, a partir do que o roteiro diz dele.
+// Partículas: areia (vento rasteiro), cinza (flocos caindo), brasa (sobe e pisca), esporo (flutua
+// e brilha verde), gota (cai do teto), faisca (estalos curtos), ouro (pó dourado subindo devagar),
+// vagalume (pisca perto do chão).
+V.CLIMA = {
+  1:  { nome: 'Campo de Descarte', ceu: ['#090605', '#24150d', '#7a3e1a', '150,80,40'], sol: '255,140,60',
+        grade: { mul: '#ffd2a0', a: 0.2, top: 'rgba(255,150,60,0.10)' }, part: [{ tipo: 'areia', cor: '214,170,120', n: 0.55 }] },
+  2:  { nome: 'Garganta do Sino', ceu: ['#0a0505', '#2a0f0a', '#8a2e18', '150,60,40'], sol: '255,110,60',
+        grade: { mul: '#ffc0a0', a: 0.24, top: 'rgba(220,70,40,0.12)' }, part: [{ tipo: 'areia', cor: '200,140,110', n: 0.4 }, { tipo: 'cinza', cor: '120,90,80', n: 0.2 }] },
+  3:  { nome: 'Aldeia dos Exilados', ceu: ['#0b0706', '#2b1a10', '#a0582a', '170,100,50'], sol: '255,160,80',
+        grade: { mul: '#ffd8a8', a: 0.16, top: 'rgba(255,170,90,0.10)' }, part: [{ tipo: 'brasa', cor: '255,150,60', n: 0.18 }, { tipo: 'vagalume', cor: '230,220,120', n: 0.12 }] },
+  4:  { nome: 'Complexo Fozag de Observação', ceu: ['#06070a', '#1a1c24', '#5a4a44', '90,90,100'], sol: '220,150,110',
+        grade: { mul: '#c8ccd8', a: 0.24, top: 'rgba(60,70,100,0.12)' }, part: [{ tipo: 'cinza', cor: '150,150,160', n: 0.4 }] },
+  5:  { nome: 'Dunas das Areias Cortantes', ceu: ['#120a04', '#3a2410', '#c07a32', '190,120,60'], sol: '255,180,90',
+        grade: { mul: '#ffe0a8', a: 0.18, top: 'rgba(255,190,90,0.12)' }, part: [{ tipo: 'areia', cor: '230,190,130', n: 1 }] },
+  6:  { nome: 'Aldeia do Poço Morto', ceu: ['#070806', '#1c2014', '#6a6030', '100,110,70'], sol: '200,190,110',
+        grade: { mul: '#c8d8a8', a: 0.26, top: 'rgba(80,110,40,0.14)' }, part: [{ tipo: 'esporo', cor: '150,200,110', n: 0.5 }, { tipo: 'gota', cor: '150,170,140', n: 0.25 }] },
+  7:  { nome: 'Cavernas da Carniça', grade: { mul: '#c8b098', a: 0.26, top: 'rgba(90,40,30,0.12)' },
+        part: [{ tipo: 'gota', cor: '170,150,130', n: 0.5 }, { tipo: 'esporo', cor: '170,210,120', n: 0.35 }] },
+  8:  { nome: 'Laboratório Fozag', grade: { mul: '#a8c8c4', a: 0.28, top: 'rgba(30,90,80,0.14)' },
+        part: [{ tipo: 'faisca', cor: '170,255,220', n: 0.3 }, { tipo: 'gota', cor: '140,170,160', n: 0.3 }] },
+  9:  { nome: 'Ruínas do Sul / Ecos Minaga', ceu: ['#07060c', '#1e1630', '#7a4a5a', '110,80,110'], sol: '240,170,120',
+        grade: { mul: '#d8c4e0', a: 0.22, top: 'rgba(110,60,140,0.12)' }, part: [{ tipo: 'ouro', cor: '255,210,120', n: 0.6 }] },
+  10: { nome: 'Desfiladeiro Rubro', ceu: ['#0d0403', '#3a0e08', '#b0381c', '170,60,40'], sol: '255,90,40',
+        grade: { mul: '#ffb8a0', a: 0.24, top: 'rgba(230,60,30,0.12)' }, part: [{ tipo: 'brasa', cor: '255,120,50', n: 0.6 }, { tipo: 'areia', cor: '210,120,90', n: 0.35 }] },
+  11: { nome: 'Fortaleza das Sombras Esquecidas', ceu: ['#04050a', '#12152a', '#4a3a4a', '70,70,100'], sol: '200,140,150',
+        grade: { mul: '#b8c0e0', a: 0.24, top: 'rgba(40,50,110,0.14)' }, part: [{ tipo: 'cinza', cor: '150,150,175', n: 0.35 }, { tipo: 'brasa', cor: '255,140,70', n: 0.15 }] },
+  12: { nome: 'Fortaleza Fozag: Subsolo', grade: { mul: '#d8a0a0', a: 0.28, top: 'rgba(140,20,20,0.16)' },
+        part: [{ tipo: 'faisca', cor: '255,140,110', n: 0.3 }, { tipo: 'gota', cor: '160,130,130', n: 0.3 }] },
+  13: { nome: 'Terras de Provação Fozag', ceu: ['#08080a', '#25221f', '#6a5040', '120,110,100'], sol: '230,160,120',
+        grade: { mul: '#d8d0c8', a: 0.24, top: 'rgba(90,80,70,0.12)' }, part: [{ tipo: 'cinza', cor: '170,165,160', n: 1 }] },
+  14: { nome: 'Estrada de Valfendra', ceu: ['#0a0d16', '#2c3046', '#b07858', '130,120,130'], sol: '255,200,150',
+        grade: { mul: '#e8e0d0', a: 0.12, top: 'rgba(255,200,150,0.08)' }, part: [{ tipo: 'vagalume', cor: '220,240,140', n: 0.35 }, { tipo: 'ouro', cor: '255,230,170', n: 0.2 }] },
+  15: { nome: 'Valfendra / Distrito do Coliseu', ceu: ['#0b0810', '#2a1c2c', '#c06a3a', '150,100,100'], sol: '255,170,100',
+        grade: { mul: '#f0d0c0', a: 0.14, top: 'rgba(255,150,100,0.10)' }, part: [{ tipo: 'brasa', cor: '255,180,90', n: 0.2 }, { tipo: 'ouro', cor: '255,220,160', n: 0.2 }] },
+  16: { nome: 'Coliseu Boamek', ceu: ['#100a06', '#3a2412', '#d89040', '200,140,70'], sol: '255,210,120',
+        grade: { mul: '#ffe0b0', a: 0.14, top: 'rgba(255,200,110,0.12)' }, part: [{ tipo: 'ouro', cor: '255,220,140', n: 0.7 }, { tipo: 'areia', cor: '230,190,130', n: 0.3 }] },
+};

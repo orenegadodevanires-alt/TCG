@@ -1,0 +1,190 @@
+(function (V) {
+  'use strict';
+  // Conta Vaníres (a mesma do TCG) e a ligação de src/rede.js ao servidor central (Supabase).
+  //
+  //  - A aventura continua inteira offline: nada aqui é exigido para jogar. Sem conta ou sem internet, o jogo segue.
+  //  - Site (tcg…/origem/): mesma origem do Vaníres Lobby, então a sessão do Lobby vale aqui (login único) e
+  //    as renovações do token são gravadas no mesmo lugar, para o Lobby continuar logado.
+  //  - .exe e .apk: login dentro do jogo; a sessão fica no armazenamento do jogo (V.storage).
+  //  - Só a chave PÚBLICA (anon) do projeto vai no jogo. A segurança está nas regras do banco: o servidor
+  //    confere a conta em cada chamada e o saldo de Diamantes nunca vem do jogo.
+  //  - "Voltar para o Lobby": no site volta à página do Lobby; no .exe abre o Lobby numa janela à parte já logada
+  //    (o jogo fica aberto); no .apk abre o Lobby já logado.
+  const C = (V.conta = {});
+  const URL = 'https://wntwyslxbosokhrhblgt.supabase.co';
+  const ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndudHd5c2x4Ym9zb2tocmhibGd0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxNjYzMjUsImV4cCI6MjExMTc0MjMyNX0.AZk-1YLKExZTGTJSoZ47lTTbv_UKyeYBoo38WJy-a9Q';
+  C.SITE = 'https://tcg.orenegadodevanires.workers.dev/';
+  const CHAVE_SITE = 'sb-wntwyslxbosokhrhblgt-auth-token';   // onde o Lobby (supabase-js) guarda a sessão
+
+  C.plataforma = () => (window.native ? 'windows' : /Android/i.test(navigator.userAgent) ? 'android' : 'web');
+  // no site, mesma origem do Lobby: divide a sessão com ele
+  const noSite = () => /^https?:$/.test(location.protocol) && /\/origem\//.test(location.pathname) && !window.native;
+
+  // ---------- sessão ----------
+  function le() {
+    try {
+      if (noSite()) { const t = localStorage.getItem(CHAVE_SITE); return t ? JSON.parse(t) : null; }
+      return (V.storage && V.storage.get('conta_vanires')) || null;
+    } catch (e) { return null; }
+  }
+  function grava(s) {
+    try {
+      if (noSite()) { if (s) localStorage.setItem(CHAVE_SITE, JSON.stringify(s)); else localStorage.removeItem(CHAVE_SITE); return; }
+      if (!V.storage) return;
+      if (s) V.storage.set('conta_vanires', s); else V.storage.remove('conta_vanires');
+    } catch (e) { /* sem armazenamento: fica só nesta sessão */ }
+  }
+  let sessao = le();
+  C.logado = () => !!(sessao && sessao.access_token);
+  C.email = () => (sessao && sessao.user && sessao.user.email) || '';
+  C.nome = null;
+
+  function pedido(rota, corpo, token) {
+    const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const t = setTimeout(() => ctl && ctl.abort(), 10000);
+    return fetch(URL + rota, {
+      method: 'POST', signal: ctl ? ctl.signal : undefined,
+      headers: { apikey: ANON, 'Content-Type': 'application/json', Authorization: 'Bearer ' + (token || ANON) },
+      body: JSON.stringify(corpo || {}),
+    }).then((r) => r.text().then((txt) => {
+      clearTimeout(t);
+      let j = null; try { j = txt ? JSON.parse(txt) : null; } catch (e) { /* corpo não-JSON */ }
+      if (!r.ok) { const e = new Error((j && (j.message || j.msg || j.error_description || j.error)) || ('http ' + r.status)); e.status = r.status; throw e; }
+      return j;
+    }));
+  }
+  function guardaSessao(j) {
+    if (!j || !j.access_token) throw new Error('Resposta de login inválida.');
+    const ant = sessao || {};
+    sessao = Object.assign({}, ant, j, { expires_at: j.expires_at || Math.floor(Date.now() / 1000) + (j.expires_in || 3600) });
+    grava(sessao); return sessao;
+  }
+  function renova() {
+    if (!sessao || !sessao.refresh_token) return Promise.reject(new Error('Entre na sua Conta Vaníres.'));
+    return pedido('/auth/v1/token?grant_type=refresh_token', { refresh_token: sessao.refresh_token }).then(guardaSessao)
+      .catch((e) => { if (e.status === 400 || e.status === 401) { sessao = null; grava(null); } throw e; });
+  }
+  function token() {
+    if (noSite()) sessao = le() || sessao;          // o Lobby pode ter renovado ou saído
+    if (!sessao || !sessao.access_token) return Promise.reject(new Error('Entre na sua Conta Vaníres.'));
+    if ((sessao.expires_at || 0) - 60 < Date.now() / 1000) return renova().then((s) => s.access_token);
+    return Promise.resolve(sessao.access_token);
+  }
+  C.entrar = function (email, senha) {
+    return pedido('/auth/v1/token?grant_type=password', { email: String(email || '').trim(), password: String(senha || '') })
+      .then(guardaSessao).then(() => true)
+      .catch((e) => { throw new Error(/invalid|credentials/i.test(e.message) ? 'E-mail ou senha incorretos.' : /confirm/i.test(e.message) ? 'Confirme o seu e-mail antes de entrar.' : 'Não foi possível entrar: ' + e.message); });
+  };
+  C.sair = function () {
+    const t = sessao && sessao.access_token; sessao = null; C.nome = null; grava(null);
+    if (t) pedido('/auth/v1/logout', {}, t).catch(() => {});
+    if (V.rede && V.rede.online()) V.rede.desconectar();
+  };
+  C.rpc = function (nome, args) {
+    return token().then((tk) => pedido('/rest/v1/rpc/' + nome, args || {}, tk))
+      .catch((e) => { if (e.status === 401) return renova().then((s) => pedido('/rest/v1/rpc/' + nome, args || {}, s.access_token)); throw e; });
+  };
+
+  // ---------- adaptador do servidor para src/rede.js ----------
+  if (V.rede) {
+    V.rede.servidor = {
+      conectar() {
+        if (!C.logado()) return Promise.resolve({ ok: false, motivo: 'entre na Conta Vaníres' });
+        return C.rpc('origem_conectar', { p_plataforma: C.plataforma() }).then((r) => { if (r && r.conta) C.nome = r.conta.nome; return r; });
+      },
+      enviar: (op) => C.rpc('origem_operacao', { p_op: op }),
+      sincronizar: (x) => C.rpc('origem_sincronizar', { p_resumo: x.resumo, p_offline_desde: x.offlineDesde || null }),
+    };
+  }
+
+  // ---------- Voltar para o Lobby ----------
+  // .exe/.apk: pede ao servidor um passe de uso único (função sso) e o Lobby o troca por uma sessão PRÓPRIA.
+  // A sessão do jogo nunca sai do jogo (cada lado renova a sua; ninguém derruba o login do outro).
+  C.passeLobby = function () {
+    if (!C.logado()) return Promise.resolve(null);
+    return token().then((tk) => fetch(URL + '/functions/v1/sso', { method: 'POST', headers: { apikey: ANON, Authorization: 'Bearer ' + tk, 'Content-Type': 'application/json' }, body: '{}' }))
+      .then((r) => (r.ok ? r.json() : null)).then((j) => (j && j.token_hash) || null).catch(() => null);
+  };
+  C.urlLobby = function (passe) {
+    return C.SITE + '#/lobby?app=' + C.plataforma() + (passe ? '&th=' + encodeURIComponent(passe) : '');
+  };
+  C.irLobby = function () {
+    if (noSite()) { location.href = '../#/lobby'; return; }
+    C.passeLobby().then((passe) => {
+      const u = C.urlLobby(passe);
+      if (window.native && window.native.abrirLobby) window.native.abrirLobby(u);   // .exe: janela à parte, o jogo continua aberto
+      else { const w = window.open(u, '_blank'); if (!w) location.href = u; }
+    });
+  };
+  // confirmação dentro do jogo (sem janelas do sistema: funcionam igual no PC, no Android e no navegador)
+  C.pedeLobby = function (de) {
+    const G = V.game, emJogo = de === 'pausa';
+    G.menu = { type: 'vanires_lobby', idx: 0, prev: de, emJogo };
+    if (V.audio) V.audio.play('ui');
+  };
+  const U = V.ui;
+  if (U && U.MENUS) U.MENUS.vanires_lobby = {
+    update(G, m, dt, k) {
+      const I = V.input; k.nav(m, 2);
+      const volta = () => { I.consume('pause'); if (m.prev === 'pausa') U.openPause(); else if (m.prev === 'rede') V.rede.abreMenu(m.prevRede || 'titulo'); else U.openTitle(); };
+      if (k.back()) { volta(); return; }
+      if (k.confirm()) { I.consume('interact'); I.consume('jump'); if (m.idx === 0) { volta(); C.irLobby(); } else volta(); }
+    },
+    draw(ctx, G, m, kit) {
+      const W = V.W, H = V.H, w = 520, h = 230, x = W / 2 - w / 2, y = H / 2 - h / 2;
+      if (kit && kit.panel) kit.panel(ctx, x, y, w, h); else { ctx.fillStyle = 'rgba(20,16,12,0.96)'; ctx.fillRect(x, y, w, h); }
+      ctx.textAlign = 'center'; ctx.fillStyle = '#d9c9a3'; ctx.font = 'bold 22px Georgia, serif'; ctx.fillText('Voltar para o Lobby', W / 2, y + 40);
+      ctx.font = '14px Georgia, serif'; ctx.fillStyle = '#9a8a6a';
+      const txt = noSite()
+        ? (m.emJogo ? ['O jogo salva nas fogueiras: o que aconteceu desde a última', 'fogueira não fica guardado ao sair.'] : ['Você volta ao Vaníres Lobby, com a mesma conta.'])
+        : ['O Lobby abre com a sua Conta Vaníres; o jogo continua aberto aqui.', C.logado() ? '' : 'Sem conta conectada: o Lobby vai pedir o login.'];
+      txt.forEach((t, i) => ctx.fillText(t, W / 2, y + 76 + i * 20));
+      ['Ir para o Lobby', 'Ficar no jogo'].forEach((t, i) => {
+        ctx.fillStyle = m.idx === i ? '#f0d9a0' : '#8a7a5c'; ctx.font = (m.idx === i ? 'bold ' : '') + '19px Georgia, serif';
+        ctx.fillText((m.idx === i ? '▸ ' : '') + t, W / 2, y + 160 + i * 30);
+        if (kit && kit.linha) kit.linha(m, 'idx', i, W / 2 - 180, y + 160 + i * 30 - 22, 360, 30);
+      });
+    },
+  };
+
+  // ---------- tela de login (formulário sobre o jogo; o jogo está parado num menu) ----------
+  C.abreLogin = function (aoEntrar) {
+    if (document.getElementById('vaniresLogin')) return;
+    const el = document.createElement('div'); el.id = 'vaniresLogin';
+    el.style.cssText = 'position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.72);font-family:Georgia,serif';
+    el.innerHTML = '<form style="width:min(92vw,380px);background:#1b140d;border:1px solid #8a6a2c;border-radius:10px;padding:22px 24px;color:#eadfc8;box-shadow:0 10px 30px #000">'
+      + '<h2 style="margin:0 0 4px;color:#f3dc9c;font-size:20px;text-align:center">Conta Vaníres</h2>'
+      + '<p style="margin:0 0 14px;font-size:13px;color:#9a8a6a;text-align:center">A mesma conta do TCG. A aventura funciona sem conta; ela só libera os recursos online.</p>'
+      + '<label style="display:block;font-size:13px;margin-bottom:8px">E-mail<input name="email" type="email" autocomplete="username" required style="display:block;width:100%;box-sizing:border-box;margin-top:3px;padding:8px;background:#0d0a07;border:1px solid #4a3a22;color:#eadfc8;border-radius:6px;font:15px Georgia,serif"></label>'
+      + '<label style="display:block;font-size:13px;margin-bottom:12px">Senha<input name="senha" type="password" autocomplete="current-password" required style="display:block;width:100%;box-sizing:border-box;margin-top:3px;padding:8px;background:#0d0a07;border:1px solid #4a3a22;color:#eadfc8;border-radius:6px;font:15px Georgia,serif"></label>'
+      + '<p data-msg style="min-height:18px;margin:0 0 8px;font-size:13px;color:#e06a4f"></p>'
+      + '<div style="display:flex;gap:10px"><button type="submit" style="flex:1;padding:10px;border-radius:6px;border:1px solid #f7e3a8;background:linear-gradient(#f3dc9c,#a7832f);color:#1b140d;font:bold 15px Georgia,serif;cursor:pointer">Entrar</button>'
+      + '<button type="button" data-cancela style="padding:10px 14px;border-radius:6px;border:1px solid #4a3a22;background:#0d0a07;color:#c8b892;font:15px Georgia,serif;cursor:pointer">Cancelar</button></div>'
+      + '<p style="margin:14px 0 0;font-size:13px;text-align:center"><a data-site="conta" href="#" style="color:#d9b45a">Criar conta</a> · <a data-site="conta" href="#" style="color:#d9b45a">Esqueci a senha</a></p></form>';
+    document.body.append(el);
+    const f = el.querySelector('form'), msg = el.querySelector('[data-msg]');
+    // o teclado vai para o formulário, não para o jogo
+    ['keydown', 'keyup', 'keypress'].forEach((ev) => el.addEventListener(ev, (e) => { e.stopPropagation(); if (ev === 'keydown' && e.key === 'Escape') fecha(); }));
+    const fecha = () => { el.remove(); try { V.game.canvas && V.game.canvas.focus(); } catch (e) { /* */ } };
+    el.querySelector('[data-cancela]').addEventListener('click', fecha);
+    el.querySelectorAll('[data-site]').forEach((a) => a.addEventListener('click', (e) => {
+      e.preventDefault(); const u = C.SITE + '#/conta';
+      if (window.native && window.native.abrirLobby) window.native.abrirLobby(u); else window.open(u, '_blank');
+    }));
+    f.addEventListener('submit', (e) => {
+      e.preventDefault(); msg.style.color = '#c8b892'; msg.textContent = 'Entrando…';
+      C.entrar(f.email.value, f.senha.value).then(() => { fecha(); if (aoEntrar) aoEntrar(); })
+        .catch((er) => { msg.style.color = '#e06a4f'; msg.textContent = er.message; });
+    });
+    setTimeout(() => f.email.focus(), 30);
+  };
+
+  // ---------- início: tenta conectar em segundo plano (nunca bloqueia a entrada) ----------
+  C.instala = function () {
+    if (!V.rede) return;
+    const pref = (V.storage && V.storage.get('rede')) || {};
+    if (C.logado() && pref.modo !== 'offline') V.rede.conectar();
+    if (V.rede.instala) V.rede.instala();
+  };
+  if (typeof window !== 'undefined') window.addEventListener('load', () => setTimeout(C.instala, 1500));
+})((window.V = window.V || {}));

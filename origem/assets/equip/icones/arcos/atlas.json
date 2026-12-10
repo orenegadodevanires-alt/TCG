@@ -1,0 +1,1455 @@
+{
+"arcos_simples_01": {
+"file": "assets/equip/icones/arcos/arcos_simples_01.webp",
+"w": 63,
+"h": 64,
+"cat": "arcos",
+"folha": "simples",
+"celula": [
+1,
+1
+],
+"origem_arquivo": "org/arcos/arcos_simples_COM_TEXTO.jpg",
+"origem_pos": [
+11,
+7,
+280,
+285
+],
+"fundo": [
+248,
+2,
+248
+],
+"halo": 0.0,
+"texto": 4985
+},
+"arcos_simples_02": {
+"file": "assets/equip/icones/arcos/arcos_simples_02.webp",
+"w": 63,
+"h": 64,
+"cat": "arcos",
+"folha": "simples",
+"celula": [
+1,
+2
+],
+"origem_arquivo": "org/arcos/arcos_simples_COM_TEXTO.jpg",
+"origem_pos": [
+311,
+7,
+278,
+284
+],
+"fundo": [
+206,
+90,
+200
+],
+"halo": 0.0,
+"texto": 4800
+},
+"arcos_simples_03": {
+"file": "assets/equip/icones/arcos/arcos_simples_03.webp",
+"w": 63,
+"h": 64,
+"cat": "arcos",
+"folha": "simples",
+"celula": [
+1,
+3
+],
+"origem_arquivo": "org/arcos/arcos_simples_COM_TEXTO.jpg",
+"origem_pos": [
+610,
+8,
+281,
+284
+],
+"fundo": [
+229,
+87,
+220
+],
+"halo": 0.0,
+"texto": 5024
+},
+"arcos_simples_04": {
+"file": "assets/equip/icones/arcos/arcos_simples_04.webp",
+"w": 63,
+"h": 64,
+"cat": "arcos",
+"folha": "simples",
+"celula": [
+1,
+4
+],
+"origem_arquivo": "org/arcos/arcos_simples_COM_TEXTO.jpg",
+"origem_pos": [
+910,
+8,
+280,
+284
+],
+"fundo": [
+227,
+39,
+227
+],
+"halo": 0.0,
+"texto": 8936,
+"imperfeito": "letra do nome em inglês cobria 482 px do arco (apagada por inpaint)"
+},
+"arcos_simples_05": {
+"file": "assets/equip/icones/arcos/arcos_simples_05.webp",
+"w": 62,
+"h": 64,
+"cat": "arcos",
+"folha": "simples",
+"celula": [
+2,
+1
+],
+"origem_arquivo": "org/arcos/arcos_simples_COM_TEXTO.jpg",
+"origem_pos": [
+15,
+306,
+276,
+284
+],
+"fundo": [
+227,
+90,
+219
+],
+"halo": 0.0,
+"texto": 7233
+},
+"arcos_simples_06": {
+"file": "assets/equip/icones/arcos/arcos_simples_06.webp",
+"w": 63,
+"h": 64,
+"cat": "arcos",
+"folha": "simples",
+"celula": [
+2,
+2
+],
+"origem_arquivo": "org/arcos/arcos_simples_COM_TEXTO.jpg",
+"origem_pos": [
+313,
+306,
+279,
+284
+],
+"fundo": [
+220,
+60,
+217
+],
+"halo": 0.0,
+"texto": 7380
+},
+"arcos_simples_07": {
+"file": "assets/equip/icones/arcos/arcos_simples_07.webp",
+"w": 64,
+"h": 64,
+"cat": "arcos",
+"folha": "simples",
+"celula": [
+2,
+3
+],
+"origem_arquivo": "org/arcos/arcos_simples_COM_TEXTO.jpg",
+"origem_pos": [
+609,
+306,
+283,
+284
+],
+"fundo": [
+247,
+2,
+248
+],
+"halo": 0.0,
+"texto": 5519
+},
+"arcos_simples_08": {
+"file": "assets/equip/icones/arcos/arcos_simples_08.webp",
+"w": 64,
+"h": 64,
+"cat": "arcos",
+"folha": "simples",
+"celula": [
+2,
+4
+],
+"origem_arquivo": "org/arcos/arcos_simples_COM_TEXTO.jpg",
+"origem_pos": [
+909,
+306,
+282,
+284
+],
+"fundo": [
+226,
+90,
+219
+],
+"halo": 0.0,
+"texto": 5606
+},
+"arcos_simples_09": {
+"file": "assets/equip/icones/arcos/arcos_simples_09.webp",
+"w": 63,
+"h": 64,
+"cat": "arcos",
+"folha": "simples",
+"celula": [
+3,
+1
+],
+"origem_arquivo": "org/arcos/arcos_simples_COM_TEXTO.jpg",
+"origem_pos": [
+10,
+604,
+278,
+284
+],
+"fundo": [
+246,
+2,
+247
+],
+"halo": 0.0,
+"texto": 5445
+},
+"arcos_simples_10": {
+"file": "assets/equip/icones/arcos/arcos_simples_10.webp",
+"w": 63,
+"h": 64,
+"cat": "arcos",
+"folha": "simples",
+"celula": [
+3,
+2
+],
+"origem_arquivo": "org/arcos/arcos_simples_COM_TEXTO.jpg",
+"origem_pos": [
+311,
+604,
+275,
+280
+],
+"fundo": [
+194,
+89,
+195
+],
+"halo": 0.0,
+"texto": 5973
+},
+"arcos_simples_11": {
+"file": "assets/equip/icones/arcos/arcos_simples_11.webp",
+"w": 63,
+"h": 64,
+"cat": "arcos",
+"folha": "simples",
+"celula": [
+3,
+3
+],
+"origem_arquivo": "org/arcos/arcos_simples_COM_TEXTO.jpg",
+"origem_pos": [
+609,
+604,
+281,
+285
+],
+"fundo": [
+225,
+90,
+218
+],
+"halo": 0.0,
+"texto": 5802
+},
+"arcos_simples_12": {
+"file": "assets/equip/icones/arcos/arcos_simples_12.webp",
+"w": 63,
+"h": 64,
+"cat": "arcos",
+"folha": "simples",
+"celula": [
+3,
+4
+],
+"origem_arquivo": "org/arcos/arcos_simples_COM_TEXTO.jpg",
+"origem_pos": [
+909,
+605,
+280,
+284
+],
+"fundo": [
+185,
+106,
+171
+],
+"halo": 0.0,
+"texto": 4657
+},
+"arcos_dourados_01": {
+"file": "assets/equip/icones/arcos/arcos_dourados_01.webp",
+"w": 64,
+"h": 64,
+"cat": "arcos",
+"folha": "dourados",
+"celula": [
+1,
+1
+],
+"origem_arquivo": "org/arcos/arcos_dourados.jpg",
+"origem_pos": [
+7,
+7,
+286,
+285
+],
+"fundo": [
+234,
+36,
+233
+],
+"halo": 0.0
+},
+"arcos_dourados_02": {
+"file": "assets/equip/icones/arcos/arcos_dourados_02.webp",
+"w": 64,
+"h": 64,
+"cat": "arcos",
+"folha": "dourados",
+"celula": [
+1,
+2
+],
+"origem_arquivo": "org/arcos/arcos_dourados.jpg",
+"origem_pos": [
+307,
+7,
+286,
+285
+],
+"fundo": [
+183,
+27,
+171
+],
+"halo": 0.0
+},
+"arcos_dourados_03": {
+"file": "assets/equip/icones/arcos/arcos_dourados_03.webp",
+"w": 64,
+"h": 64,
+"cat": "arcos",
+"folha": "dourados",
+"celula": [
+1,
+3
+],
+"origem_arquivo": "org/arcos/arcos_dourados.jpg",
+"origem_pos": [
+607,
+7,
+286,
+285
+],
+"fundo": [
+234,
+35,
+232
+],
+"halo": 0.0
+},
+"arcos_dourados_04": {
+"file": "assets/equip/icones/arcos/arcos_dourados_04.webp",
+"w": 64,
+"h": 63,
+"cat": "arcos",
+"folha": "dourados",
+"celula": [
+1,
+4
+],
+"origem_arquivo": "org/arcos/arcos_dourados.jpg",
+"origem_pos": [
+907,
+7,
+285,
+282
+],
+"fundo": [
+184,
+27,
+171
+],
+"halo": 0.0
+},
+"arcos_dourados_05": {
+"file": "assets/equip/icones/arcos/arcos_dourados_05.webp",
+"w": 64,
+"h": 64,
+"cat": "arcos",
+"folha": "dourados",
+"celula": [
+2,
+1
+],
+"origem_arquivo": "org/arcos/arcos_dourados.jpg",
+"origem_pos": [
+8,
+306,
+285,
+284
+],
+"fundo": [
+183,
+26,
+171
+],
+"halo": 0.0
+},
+"arcos_dourados_06": {
+"file": "assets/equip/icones/arcos/arcos_dourados_06.webp",
+"w": 64,
+"h": 64,
+"cat": "arcos",
+"folha": "dourados",
+"celula": [
+2,
+2
+],
+"origem_arquivo": "org/arcos/arcos_dourados.jpg",
+"origem_pos": [
+308,
+306,
+285,
+284
+],
+"fundo": [
+235,
+34,
+233
+],
+"halo": 0.0
+},
+"arcos_dourados_07": {
+"file": "assets/equip/icones/arcos/arcos_dourados_07.webp",
+"w": 64,
+"h": 64,
+"cat": "arcos",
+"folha": "dourados",
+"celula": [
+2,
+3
+],
+"origem_arquivo": "org/arcos/arcos_dourados.jpg",
+"origem_pos": [
+607,
+306,
+286,
+284
+],
+"fundo": [
+183,
+26,
+171
+],
+"halo": 0.0
+},
+"arcos_dourados_08": {
+"file": "assets/equip/icones/arcos/arcos_dourados_08.webp",
+"w": 64,
+"h": 64,
+"cat": "arcos",
+"folha": "dourados",
+"celula": [
+2,
+4
+],
+"origem_arquivo": "org/arcos/arcos_dourados.jpg",
+"origem_pos": [
+908,
+307,
+284,
+283
+],
+"fundo": [
+233,
+35,
+232
+],
+"halo": 0.0
+},
+"arcos_dourados_09": {
+"file": "assets/equip/icones/arcos/arcos_dourados_09.webp",
+"w": 64,
+"h": 64,
+"cat": "arcos",
+"folha": "dourados",
+"celula": [
+3,
+1
+],
+"origem_arquivo": "org/arcos/arcos_dourados.jpg",
+"origem_pos": [
+7,
+604,
+286,
+285
+],
+"fundo": [
+234,
+34,
+233
+],
+"halo": 0.0
+},
+"arcos_dourados_10": {
+"file": "assets/equip/icones/arcos/arcos_dourados_10.webp",
+"w": 64,
+"h": 64,
+"cat": "arcos",
+"folha": "dourados",
+"celula": [
+3,
+2
+],
+"origem_arquivo": "org/arcos/arcos_dourados.jpg",
+"origem_pos": [
+307,
+604,
+286,
+285
+],
+"fundo": [
+182,
+26,
+169
+],
+"halo": 0.0
+},
+"arcos_dourados_11": {
+"file": "assets/equip/icones/arcos/arcos_dourados_11.webp",
+"w": 64,
+"h": 64,
+"cat": "arcos",
+"folha": "dourados",
+"celula": [
+3,
+3
+],
+"origem_arquivo": "org/arcos/arcos_dourados.jpg",
+"origem_pos": [
+609,
+605,
+283,
+284
+],
+"fundo": [
+235,
+34,
+234
+],
+"halo": 0.0
+},
+"arcos_dourados_12": {
+"file": "assets/equip/icones/arcos/arcos_dourados_12.webp",
+"w": 64,
+"h": 64,
+"cat": "arcos",
+"folha": "dourados",
+"celula": [
+3,
+4
+],
+"origem_arquivo": "org/arcos/arcos_dourados.jpg",
+"origem_pos": [
+907,
+604,
+286,
+284
+],
+"fundo": [
+181,
+27,
+170
+],
+"halo": 0.0
+},
+"arcos_celestiais_01": {
+"file": "assets/equip/icones/arcos/arcos_celestiais_01.webp",
+"w": 63,
+"h": 64,
+"cat": "arcos",
+"folha": "celestiais",
+"celula": [
+1,
+1
+],
+"origem_arquivo": "org/arcos/arcos_celestiais.jpg",
+"origem_pos": [
+12,
+7,
+275,
+281
+],
+"fundo": [
+180,
+25,
+165
+],
+"halo": 0.0
+},
+"arcos_celestiais_02": {
+"file": "assets/equip/icones/arcos/arcos_celestiais_02.webp",
+"w": 63,
+"h": 64,
+"cat": "arcos",
+"folha": "celestiais",
+"celula": [
+1,
+2
+],
+"origem_arquivo": "org/arcos/arcos_celestiais.jpg",
+"origem_pos": [
+317,
+7,
+269,
+272
+],
+"fundo": [
+180,
+24,
+165
+],
+"halo": 0.0
+},
+"arcos_celestiais_03": {
+"file": "assets/equip/icones/arcos/arcos_celestiais_03.webp",
+"w": 64,
+"h": 63,
+"cat": "arcos",
+"folha": "celestiais",
+"celula": [
+1,
+3
+],
+"origem_arquivo": "org/arcos/arcos_celestiais.jpg",
+"origem_pos": [
+607,
+7,
+286,
+283
+],
+"fundo": [
+180,
+24,
+164
+],
+"halo": 0.0
+},
+"arcos_celestiais_04": {
+"file": "assets/equip/icones/arcos/arcos_celestiais_04.webp",
+"w": 63,
+"h": 64,
+"cat": "arcos",
+"folha": "celestiais",
+"celula": [
+1,
+4
+],
+"origem_arquivo": "org/arcos/arcos_celestiais.jpg",
+"origem_pos": [
+911,
+7,
+277,
+282
+],
+"fundo": [
+180,
+24,
+164
+],
+"halo": 0.0
+},
+"arcos_celestiais_05": {
+"file": "assets/equip/icones/arcos/arcos_celestiais_05.webp",
+"w": 64,
+"h": 64,
+"cat": "arcos",
+"folha": "celestiais",
+"celula": [
+2,
+1
+],
+"origem_arquivo": "org/arcos/arcos_celestiais.jpg",
+"origem_pos": [
+10,
+306,
+278,
+276
+],
+"fundo": [
+180,
+25,
+165
+],
+"halo": 0.0
+},
+"arcos_celestiais_06": {
+"file": "assets/equip/icones/arcos/arcos_celestiais_06.webp",
+"w": 64,
+"h": 64,
+"cat": "arcos",
+"folha": "celestiais",
+"celula": [
+2,
+2
+],
+"origem_arquivo": "org/arcos/arcos_celestiais.jpg",
+"origem_pos": [
+307,
+306,
+286,
+284
+],
+"fundo": [
+180,
+24,
+164
+],
+"halo": 0.0
+},
+"arcos_celestiais_07": {
+"file": "assets/equip/icones/arcos/arcos_celestiais_07.webp",
+"w": 64,
+"h": 64,
+"cat": "arcos",
+"folha": "celestiais",
+"celula": [
+2,
+3
+],
+"origem_arquivo": "org/arcos/arcos_celestiais.jpg",
+"origem_pos": [
+609,
+306,
+284,
+284
+],
+"fundo": [
+179,
+24,
+164
+],
+"halo": 0.0
+},
+"arcos_celestiais_08": {
+"file": "assets/equip/icones/arcos/arcos_celestiais_08.webp",
+"w": 64,
+"h": 64,
+"cat": "arcos",
+"folha": "celestiais",
+"celula": [
+2,
+4
+],
+"origem_arquivo": "org/arcos/arcos_celestiais.jpg",
+"origem_pos": [
+911,
+306,
+281,
+282
+],
+"fundo": [
+180,
+25,
+164
+],
+"halo": 0.0
+},
+"arcos_celestiais_09": {
+"file": "assets/equip/icones/arcos/arcos_celestiais_09.webp",
+"w": 64,
+"h": 64,
+"cat": "arcos",
+"folha": "celestiais",
+"celula": [
+3,
+1
+],
+"origem_arquivo": "org/arcos/arcos_celestiais.jpg",
+"origem_pos": [
+7,
+604,
+286,
+285
+],
+"fundo": [
+181,
+25,
+164
+],
+"halo": 0.0
+},
+"arcos_celestiais_10": {
+"file": "assets/equip/icones/arcos/arcos_celestiais_10.webp",
+"w": 64,
+"h": 64,
+"cat": "arcos",
+"folha": "celestiais",
+"celula": [
+3,
+2
+],
+"origem_arquivo": "org/arcos/arcos_celestiais.jpg",
+"origem_pos": [
+311,
+604,
+280,
+279
+],
+"fundo": [
+181,
+24,
+165
+],
+"halo": 0.0
+},
+"arcos_celestiais_11": {
+"file": "assets/equip/icones/arcos/arcos_celestiais_11.webp",
+"w": 64,
+"h": 64,
+"cat": "arcos",
+"folha": "celestiais",
+"celula": [
+3,
+3
+],
+"origem_arquivo": "org/arcos/arcos_celestiais.jpg",
+"origem_pos": [
+608,
+604,
+285,
+285
+],
+"fundo": [
+180,
+24,
+166
+],
+"halo": 0.0
+},
+"arcos_celestiais_12": {
+"file": "assets/equip/icones/arcos/arcos_celestiais_12.webp",
+"w": 63,
+"h": 64,
+"cat": "arcos",
+"folha": "celestiais",
+"celula": [
+3,
+4
+],
+"origem_arquivo": "org/arcos/arcos_celestiais.jpg",
+"origem_pos": [
+912,
+604,
+269,
+273
+],
+"fundo": [
+181,
+25,
+166
+],
+"halo": 0.0
+},
+"arcos_sombrios_01": {
+"file": "assets/equip/icones/arcos/arcos_sombrios_01.webp",
+"w": 62,
+"h": 64,
+"cat": "arcos",
+"folha": "sombrios",
+"celula": [
+1,
+1
+],
+"origem_arquivo": "org/arcos/arcos_sombrios.jpg",
+"origem_pos": [
+14,
+7,
+276,
+285
+],
+"fundo": [
+252,
+0,
+251
+],
+"halo": 0.0
+},
+"arcos_sombrios_02": {
+"file": "assets/equip/icones/arcos/arcos_sombrios_02.webp",
+"w": 63,
+"h": 64,
+"cat": "arcos",
+"folha": "sombrios",
+"celula": [
+1,
+2
+],
+"origem_arquivo": "org/arcos/arcos_sombrios.jpg",
+"origem_pos": [
+311,
+8,
+277,
+282
+],
+"fundo": [
+253,
+0,
+251
+],
+"halo": 0.0
+},
+"arcos_sombrios_03": {
+"file": "assets/equip/icones/arcos/arcos_sombrios_03.webp",
+"w": 63,
+"h": 64,
+"cat": "arcos",
+"folha": "sombrios",
+"celula": [
+1,
+3
+],
+"origem_arquivo": "org/arcos/arcos_sombrios.jpg",
+"origem_pos": [
+611,
+9,
+279,
+283
+],
+"fundo": [
+252,
+0,
+251
+],
+"halo": 0.0
+},
+"arcos_sombrios_04": {
+"file": "assets/equip/icones/arcos/arcos_sombrios_04.webp",
+"w": 64,
+"h": 64,
+"cat": "arcos",
+"folha": "sombrios",
+"celula": [
+1,
+4
+],
+"origem_arquivo": "org/arcos/arcos_sombrios.jpg",
+"origem_pos": [
+909,
+10,
+280,
+282
+],
+"fundo": [
+252,
+1,
+251
+],
+"halo": 0.0
+},
+"arcos_sombrios_05": {
+"file": "assets/equip/icones/arcos/arcos_sombrios_05.webp",
+"w": 61,
+"h": 64,
+"cat": "arcos",
+"folha": "sombrios",
+"celula": [
+2,
+1
+],
+"origem_arquivo": "org/arcos/arcos_sombrios.jpg",
+"origem_pos": [
+18,
+306,
+270,
+281
+],
+"fundo": [
+251,
+0,
+253
+],
+"halo": 0.0
+},
+"arcos_sombrios_06": {
+"file": "assets/equip/icones/arcos/arcos_sombrios_06.webp",
+"w": 61,
+"h": 64,
+"cat": "arcos",
+"folha": "sombrios",
+"celula": [
+2,
+2
+],
+"origem_arquivo": "org/arcos/arcos_sombrios.jpg",
+"origem_pos": [
+317,
+306,
+267,
+280
+],
+"fundo": [
+253,
+0,
+251
+],
+"halo": 0.0
+},
+"arcos_sombrios_07": {
+"file": "assets/equip/icones/arcos/arcos_sombrios_07.webp",
+"w": 63,
+"h": 64,
+"cat": "arcos",
+"folha": "sombrios",
+"celula": [
+2,
+3
+],
+"origem_arquivo": "org/arcos/arcos_sombrios.jpg",
+"origem_pos": [
+613,
+306,
+277,
+280
+],
+"fundo": [
+253,
+0,
+251
+],
+"halo": 0.0
+},
+"arcos_sombrios_08": {
+"file": "assets/equip/icones/arcos/arcos_sombrios_08.webp",
+"w": 62,
+"h": 64,
+"cat": "arcos",
+"folha": "sombrios",
+"celula": [
+2,
+4
+],
+"origem_arquivo": "org/arcos/arcos_sombrios.jpg",
+"origem_pos": [
+916,
+306,
+275,
+284
+],
+"fundo": [
+253,
+0,
+251
+],
+"halo": 0.0
+},
+"arcos_sombrios_09": {
+"file": "assets/equip/icones/arcos/arcos_sombrios_09.webp",
+"w": 63,
+"h": 64,
+"cat": "arcos",
+"folha": "sombrios",
+"celula": [
+3,
+1
+],
+"origem_arquivo": "org/arcos/arcos_sombrios.jpg",
+"origem_pos": [
+10,
+604,
+279,
+285
+],
+"fundo": [
+252,
+1,
+253
+],
+"halo": 0.0
+},
+"arcos_sombrios_10": {
+"file": "assets/equip/icones/arcos/arcos_sombrios_10.webp",
+"w": 62,
+"h": 64,
+"cat": "arcos",
+"folha": "sombrios",
+"celula": [
+3,
+2
+],
+"origem_arquivo": "org/arcos/arcos_sombrios.jpg",
+"origem_pos": [
+314,
+604,
+276,
+285
+],
+"fundo": [
+251,
+0,
+253
+],
+"halo": 0.0
+},
+"arcos_sombrios_11": {
+"file": "assets/equip/icones/arcos/arcos_sombrios_11.webp",
+"w": 62,
+"h": 64,
+"cat": "arcos",
+"folha": "sombrios",
+"celula": [
+3,
+3
+],
+"origem_arquivo": "org/arcos/arcos_sombrios.jpg",
+"origem_pos": [
+612,
+604,
+276,
+285
+],
+"fundo": [
+251,
+0,
+253
+],
+"halo": 0.0
+},
+"arcos_sombrios_12": {
+"file": "assets/equip/icones/arcos/arcos_sombrios_12.webp",
+"w": 62,
+"h": 64,
+"cat": "arcos",
+"folha": "sombrios",
+"celula": [
+3,
+4
+],
+"origem_arquivo": "org/arcos/arcos_sombrios.jpg",
+"origem_pos": [
+912,
+604,
+276,
+285
+],
+"fundo": [
+251,
+1,
+252
+],
+"halo": 0.0
+},
+"arcos_demoniacos_01": {
+"file": "assets/equip/icones/arcos/arcos_demoniacos_01.webp",
+"w": 62,
+"h": 64,
+"cat": "arcos",
+"folha": "demoniacos",
+"celula": [
+1,
+1
+],
+"origem_arquivo": "org/arcos/arcos_demoniacos.jpg",
+"origem_pos": [
+13,
+7,
+274,
+281
+],
+"fundo": [
+181,
+29,
+165
+],
+"halo": 0.0
+},
+"arcos_demoniacos_02": {
+"file": "assets/equip/icones/arcos/arcos_demoniacos_02.webp",
+"w": 64,
+"h": 64,
+"cat": "arcos",
+"folha": "demoniacos",
+"celula": [
+1,
+2
+],
+"origem_arquivo": "org/arcos/arcos_demoniacos.jpg",
+"origem_pos": [
+317,
+7,
+271,
+272
+],
+"fundo": [
+181,
+29,
+165
+],
+"halo": 0.0
+},
+"arcos_demoniacos_03": {
+"file": "assets/equip/icones/arcos/arcos_demoniacos_03.webp",
+"w": 63,
+"h": 64,
+"cat": "arcos",
+"folha": "demoniacos",
+"celula": [
+1,
+3
+],
+"origem_arquivo": "org/arcos/arcos_demoniacos.jpg",
+"origem_pos": [
+613,
+7,
+275,
+280
+],
+"fundo": [
+181,
+29,
+166
+],
+"halo": 0.0
+},
+"arcos_demoniacos_04": {
+"file": "assets/equip/icones/arcos/arcos_demoniacos_04.webp",
+"w": 62,
+"h": 64,
+"cat": "arcos",
+"folha": "demoniacos",
+"celula": [
+1,
+4
+],
+"origem_arquivo": "org/arcos/arcos_demoniacos.jpg",
+"origem_pos": [
+913,
+7,
+276,
+284
+],
+"fundo": [
+182,
+30,
+165
+],
+"halo": 0.0038
+},
+"arcos_demoniacos_05": {
+"file": "assets/equip/icones/arcos/arcos_demoniacos_05.webp",
+"w": 64,
+"h": 63,
+"cat": "arcos",
+"folha": "demoniacos",
+"celula": [
+2,
+1
+],
+"origem_arquivo": "org/arcos/arcos_demoniacos.jpg",
+"origem_pos": [
+10,
+306,
+278,
+275
+],
+"fundo": [
+181,
+29,
+166
+],
+"halo": 0.0
+},
+"arcos_demoniacos_06": {
+"file": "assets/equip/icones/arcos/arcos_demoniacos_06.webp",
+"w": 64,
+"h": 63,
+"cat": "arcos",
+"folha": "demoniacos",
+"celula": [
+2,
+2
+],
+"origem_arquivo": "org/arcos/arcos_demoniacos.jpg",
+"origem_pos": [
+307,
+306,
+286,
+282
+],
+"fundo": [
+181,
+28,
+165
+],
+"halo": 0.0
+},
+"arcos_demoniacos_07": {
+"file": "assets/equip/icones/arcos/arcos_demoniacos_07.webp",
+"w": 64,
+"h": 64,
+"cat": "arcos",
+"folha": "demoniacos",
+"celula": [
+2,
+3
+],
+"origem_arquivo": "org/arcos/arcos_demoniacos.jpg",
+"origem_pos": [
+609,
+306,
+284,
+283
+],
+"fundo": [
+181,
+28,
+165
+],
+"halo": 0.0
+},
+"arcos_demoniacos_08": {
+"file": "assets/equip/icones/arcos/arcos_demoniacos_08.webp",
+"w": 64,
+"h": 64,
+"cat": "arcos",
+"folha": "demoniacos",
+"celula": [
+2,
+4
+],
+"origem_arquivo": "org/arcos/arcos_demoniacos.jpg",
+"origem_pos": [
+911,
+306,
+277,
+275
+],
+"fundo": [
+181,
+29,
+164
+],
+"halo": 0.0036
+},
+"arcos_demoniacos_09": {
+"file": "assets/equip/icones/arcos/arcos_demoniacos_09.webp",
+"w": 63,
+"h": 64,
+"cat": "arcos",
+"folha": "demoniacos",
+"celula": [
+3,
+1
+],
+"origem_arquivo": "org/arcos/arcos_demoniacos.jpg",
+"origem_pos": [
+11,
+605,
+278,
+282
+],
+"fundo": [
+182,
+28,
+166
+],
+"halo": 0.0
+},
+"arcos_demoniacos_10": {
+"file": "assets/equip/icones/arcos/arcos_demoniacos_10.webp",
+"w": 64,
+"h": 64,
+"cat": "arcos",
+"folha": "demoniacos",
+"celula": [
+3,
+2
+],
+"origem_arquivo": "org/arcos/arcos_demoniacos.jpg",
+"origem_pos": [
+313,
+606,
+279,
+280
+],
+"fundo": [
+182,
+28,
+166
+],
+"halo": 0.0
+},
+"arcos_demoniacos_11": {
+"file": "assets/equip/icones/arcos/arcos_demoniacos_11.webp",
+"w": 64,
+"h": 64,
+"cat": "arcos",
+"folha": "demoniacos",
+"celula": [
+3,
+3
+],
+"origem_arquivo": "org/arcos/arcos_demoniacos.jpg",
+"origem_pos": [
+613,
+605,
+277,
+279
+],
+"fundo": [
+182,
+27,
+166
+],
+"halo": 0.0
+},
+"arcos_demoniacos_12": {
+"file": "assets/equip/icones/arcos/arcos_demoniacos_12.webp",
+"w": 64,
+"h": 64,
+"cat": "arcos",
+"folha": "demoniacos",
+"celula": [
+3,
+4
+],
+"origem_arquivo": "org/arcos/arcos_demoniacos.jpg",
+"origem_pos": [
+912,
+605,
+280,
+281
+],
+"fundo": [
+181,
+28,
+165
+],
+"halo": 0.0063
+}
+}

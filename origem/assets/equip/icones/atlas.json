@@ -1,0 +1,8010 @@
+{
+"aneis_01": {
+"file": "assets/equip/icones/aneis/aneis_01.webp",
+"w": 27,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794229780816.jpg",
+"origem_pos": [
+53,
+167,
+178,
+422
+],
+"halo": 0.0007
+},
+"aneis_02": {
+"file": "assets/equip/icones/aneis/aneis_02.webp",
+"w": 26,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794229780816.jpg",
+"origem_pos": [
+242,
+167,
+172,
+422
+],
+"halo": 0.0
+},
+"aneis_03": {
+"file": "assets/equip/icones/aneis/aneis_03.webp",
+"w": 26,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794229780816.jpg",
+"origem_pos": [
+423,
+167,
+169,
+422
+],
+"halo": 0.0
+},
+"aneis_04": {
+"file": "assets/equip/icones/aneis/aneis_04.webp",
+"w": 25,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794229780816.jpg",
+"origem_pos": [
+606,
+167,
+167,
+422
+],
+"halo": 0.0
+},
+"aneis_05": {
+"file": "assets/equip/icones/aneis/aneis_05.webp",
+"w": 26,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794229780816.jpg",
+"origem_pos": [
+784,
+167,
+169,
+422
+],
+"halo": 0.0
+},
+"aneis_06": {
+"file": "assets/equip/icones/aneis/aneis_06.webp",
+"w": 26,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794229780816.jpg",
+"origem_pos": [
+964,
+167,
+171,
+422
+],
+"halo": 0.0
+},
+"aneis_07": {
+"file": "assets/equip/icones/aneis/aneis_07.webp",
+"w": 27,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794229780816.jpg",
+"origem_pos": [
+1145,
+167,
+176,
+422
+],
+"halo": 0.0
+},
+"aneis_08": {
+"file": "assets/equip/icones/aneis/aneis_08.webp",
+"w": 53,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794230068675.jpg",
+"origem_pos": [
+58,
+199,
+310,
+371
+],
+"halo": 0.0
+},
+"aneis_09": {
+"file": "assets/equip/icones/aneis/aneis_09.webp",
+"w": 51,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794230068675.jpg",
+"origem_pos": [
+413,
+207,
+282,
+353
+],
+"halo": 0.0
+},
+"aneis_10": {
+"file": "assets/equip/icones/aneis/aneis_10.webp",
+"w": 46,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794230068675.jpg",
+"origem_pos": [
+740,
+190,
+272,
+376
+],
+"halo": 0.0
+},
+"aneis_11": {
+"file": "assets/equip/icones/aneis/aneis_11.webp",
+"w": 48,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794230068675.jpg",
+"origem_pos": [
+1058,
+188,
+294,
+388
+],
+"halo": 0.0
+},
+"aneis_12": {
+"file": "assets/equip/icones/aneis/aneis_12.webp",
+"w": 44,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794230091776.jpg",
+"origem_pos": [
+56,
+188,
+283,
+410
+],
+"halo": 0.0
+},
+"aneis_13": {
+"file": "assets/equip/icones/aneis/aneis_13.webp",
+"w": 40,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794230091776.jpg",
+"origem_pos": [
+394,
+165,
+270,
+437
+],
+"halo": 0.0
+},
+"aneis_14": {
+"file": "assets/equip/icones/aneis/aneis_14.webp",
+"w": 45,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794230091776.jpg",
+"origem_pos": [
+719,
+186,
+292,
+416
+],
+"halo": 0.0
+},
+"aneis_15": {
+"file": "assets/equip/icones/aneis/aneis_15.webp",
+"w": 44,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794230091776.jpg",
+"origem_pos": [
+1061,
+174,
+299,
+437
+],
+"halo": 0.0
+},
+"aneis_16": {
+"file": "assets/equip/icones/aneis/aneis_16.webp",
+"w": 45,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794230116232.jpg",
+"origem_pos": [
+92,
+228,
+236,
+334
+],
+"halo": 0.0
+},
+"aneis_17": {
+"file": "assets/equip/icones/aneis/aneis_17.webp",
+"w": 52,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794230116232.jpg",
+"origem_pos": [
+402,
+227,
+273,
+338
+],
+"halo": 0.0
+},
+"aneis_18": {
+"file": "assets/equip/icones/aneis/aneis_18.webp",
+"w": 46,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794230116232.jpg",
+"origem_pos": [
+744,
+207,
+260,
+358
+],
+"halo": 0.0
+},
+"aneis_19": {
+"file": "assets/equip/icones/aneis/aneis_19.webp",
+"w": 54,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794230116232.jpg",
+"origem_pos": [
+1064,
+232,
+278,
+330
+],
+"halo": 0.0
+},
+"aneis_20": {
+"file": "assets/equip/icones/aneis/aneis_20.webp",
+"w": 48,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794230137843.jpg",
+"origem_pos": [
+100,
+221,
+248,
+330
+],
+"halo": 0.0
+},
+"aneis_21": {
+"file": "assets/equip/icones/aneis/aneis_21.webp",
+"w": 51,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794230137843.jpg",
+"origem_pos": [
+416,
+215,
+270,
+341
+],
+"halo": 0.0
+},
+"aneis_22": {
+"file": "assets/equip/icones/aneis/aneis_22.webp",
+"w": 48,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794230137843.jpg",
+"origem_pos": [
+749,
+221,
+248,
+329
+],
+"halo": 0.0
+},
+"aneis_23": {
+"file": "assets/equip/icones/aneis/aneis_23.webp",
+"w": 48,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794230137843.jpg",
+"origem_pos": [
+1077,
+218,
+251,
+338
+],
+"halo": 0.0
+},
+"aneis_24": {
+"file": "assets/equip/icones/aneis/aneis_24.webp",
+"w": 49,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794230172249.jpg",
+"origem_pos": [
+60,
+207,
+292,
+379
+],
+"halo": 0.0
+},
+"aneis_25": {
+"file": "assets/equip/icones/aneis/aneis_25.webp",
+"w": 46,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794230172249.jpg",
+"origem_pos": [
+411,
+210,
+270,
+376
+],
+"halo": 0.0
+},
+"aneis_26": {
+"file": "assets/equip/icones/aneis/aneis_26.webp",
+"w": 46,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794230172249.jpg",
+"origem_pos": [
+740,
+202,
+279,
+386
+],
+"halo": 0.0
+},
+"aneis_27": {
+"file": "assets/equip/icones/aneis/aneis_27.webp",
+"w": 48,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794230172249.jpg",
+"origem_pos": [
+1072,
+210,
+284,
+380
+],
+"halo": 0.0
+},
+"aneis_28": {
+"file": "assets/equip/icones/aneis/aneis_28.webp",
+"w": 48,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794230196815.jpg",
+"origem_pos": [
+44,
+184,
+307,
+409
+],
+"halo": 0.0
+},
+"aneis_29": {
+"file": "assets/equip/icones/aneis/aneis_29.webp",
+"w": 43,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794230196815.jpg",
+"origem_pos": [
+391,
+180,
+285,
+422
+],
+"halo": 0.0
+},
+"aneis_30": {
+"file": "assets/equip/icones/aneis/aneis_30.webp",
+"w": 43,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794230196815.jpg",
+"origem_pos": [
+726,
+169,
+291,
+435
+],
+"halo": 0.0
+},
+"aneis_31": {
+"file": "assets/equip/icones/aneis/aneis_31.webp",
+"w": 46,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794230196815.jpg",
+"origem_pos": [
+1061,
+179,
+304,
+421
+],
+"halo": 0.0
+},
+"aneis_32": {
+"file": "assets/equip/icones/aneis/aneis_32.webp",
+"w": 48,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794230228144.jpg",
+"origem_pos": [
+45,
+185,
+306,
+405
+],
+"halo": 0.0
+},
+"aneis_33": {
+"file": "assets/equip/icones/aneis/aneis_33.webp",
+"w": 44,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794230228144.jpg",
+"origem_pos": [
+392,
+168,
+292,
+427
+],
+"halo": 0.0
+},
+"aneis_34": {
+"file": "assets/equip/icones/aneis/aneis_34.webp",
+"w": 44,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794230228144.jpg",
+"origem_pos": [
+722,
+179,
+295,
+426
+],
+"halo": 0.0
+},
+"aneis_35": {
+"file": "assets/equip/icones/aneis/aneis_35.webp",
+"w": 46,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794230228144.jpg",
+"origem_pos": [
+1061,
+179,
+303,
+424
+],
+"halo": 0.0
+},
+"aneis_36": {
+"file": "assets/equip/icones/aneis/aneis_36.webp",
+"w": 64,
+"h": 46,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358094658.jpg",
+"origem_pos": [
+35,
+29,
+281,
+200
+],
+"halo": 0.0
+},
+"aneis_37": {
+"file": "assets/equip/icones/aneis/aneis_37.webp",
+"w": 64,
+"h": 46,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358094658.jpg",
+"origem_pos": [
+387,
+29,
+282,
+201
+],
+"halo": 0.0
+},
+"aneis_38": {
+"file": "assets/equip/icones/aneis/aneis_38.webp",
+"w": 64,
+"h": 44,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358094658.jpg",
+"origem_pos": [
+739,
+31,
+282,
+193
+],
+"halo": 0.0
+},
+"aneis_39": {
+"file": "assets/equip/icones/aneis/aneis_39.webp",
+"w": 64,
+"h": 46,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358094658.jpg",
+"origem_pos": [
+1091,
+29,
+281,
+200
+],
+"halo": 0.0
+},
+"aneis_40": {
+"file": "assets/equip/icones/aneis/aneis_40.webp",
+"w": 64,
+"h": 46,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358094658.jpg",
+"origem_pos": [
+36,
+285,
+281,
+204
+],
+"halo": 0.0
+},
+"aneis_41": {
+"file": "assets/equip/icones/aneis/aneis_41.webp",
+"w": 64,
+"h": 44,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358094658.jpg",
+"origem_pos": [
+387,
+289,
+282,
+196
+],
+"halo": 0.0
+},
+"aneis_42": {
+"file": "assets/equip/icones/aneis/aneis_42.webp",
+"w": 64,
+"h": 46,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358094658.jpg",
+"origem_pos": [
+740,
+286,
+280,
+200
+],
+"halo": 0.0
+},
+"aneis_43": {
+"file": "assets/equip/icones/aneis/aneis_43.webp",
+"w": 64,
+"h": 44,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358094658.jpg",
+"origem_pos": [
+1091,
+289,
+281,
+194
+],
+"halo": 0.0
+},
+"aneis_44": {
+"file": "assets/equip/icones/aneis/aneis_44.webp",
+"w": 64,
+"h": 45,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358094658.jpg",
+"origem_pos": [
+36,
+543,
+280,
+195
+],
+"halo": 0.0
+},
+"aneis_45": {
+"file": "assets/equip/icones/aneis/aneis_45.webp",
+"w": 64,
+"h": 43,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358094658.jpg",
+"origem_pos": [
+387,
+544,
+282,
+191
+],
+"halo": 0.0
+},
+"aneis_46": {
+"file": "assets/equip/icones/aneis/aneis_46.webp",
+"w": 64,
+"h": 45,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358094658.jpg",
+"origem_pos": [
+739,
+543,
+281,
+196
+],
+"halo": 0.0
+},
+"aneis_47": {
+"file": "assets/equip/icones/aneis/aneis_47.webp",
+"w": 64,
+"h": 46,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358094658.jpg",
+"origem_pos": [
+1092,
+541,
+280,
+200
+],
+"halo": 0.0
+},
+"aneis_48": {
+"file": "assets/equip/icones/aneis/aneis_48.webp",
+"w": 64,
+"h": 50,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358226074.jpg",
+"origem_pos": [
+51,
+27,
+303,
+236
+],
+"halo": 0.0
+},
+"aneis_49": {
+"file": "assets/equip/icones/aneis/aneis_49.webp",
+"w": 64,
+"h": 60,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358226074.jpg",
+"origem_pos": [
+444,
+26,
+243,
+228
+],
+"halo": 0.0
+},
+"aneis_50": {
+"file": "assets/equip/icones/aneis/aneis_50.webp",
+"w": 64,
+"h": 54,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358226074.jpg",
+"origem_pos": [
+767,
+30,
+269,
+227
+],
+"halo": 0.0
+},
+"aneis_51": {
+"file": "assets/equip/icones/aneis/aneis_51.webp",
+"w": 64,
+"h": 49,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358226074.jpg",
+"origem_pos": [
+1079,
+50,
+266,
+202
+],
+"halo": 0.0
+},
+"aneis_52": {
+"file": "assets/equip/icones/aneis/aneis_52.webp",
+"w": 64,
+"h": 54,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358226074.jpg",
+"origem_pos": [
+83,
+278,
+248,
+210
+],
+"halo": 0.0037
+},
+"aneis_53": {
+"file": "assets/equip/icones/aneis/aneis_53.webp",
+"w": 64,
+"h": 46,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358226074.jpg",
+"origem_pos": [
+417,
+281,
+300,
+216
+],
+"halo": 0.0
+},
+"aneis_54": {
+"file": "assets/equip/icones/aneis/aneis_54.webp",
+"w": 64,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358226074.jpg",
+"origem_pos": [
+786,
+263,
+232,
+231
+],
+"halo": 0.0
+},
+"aneis_55": {
+"file": "assets/equip/icones/aneis/aneis_55.webp",
+"w": 63,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358226074.jpg",
+"origem_pos": [
+1125,
+277,
+212,
+216
+],
+"halo": 0.0004
+},
+"aneis_56": {
+"file": "assets/equip/icones/aneis/aneis_56.webp",
+"w": 64,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358226074.jpg",
+"origem_pos": [
+86,
+503,
+239,
+240
+],
+"halo": 0.0
+},
+"aneis_57": {
+"file": "assets/equip/icones/aneis/aneis_57.webp",
+"w": 63,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358226074.jpg",
+"origem_pos": [
+453,
+515,
+226,
+230
+],
+"halo": 0.0
+},
+"aneis_58": {
+"file": "assets/equip/icones/aneis/aneis_58.webp",
+"w": 57,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358226074.jpg",
+"origem_pos": [
+801,
+504,
+214,
+239
+],
+"halo": 0.0
+},
+"aneis_59": {
+"file": "assets/equip/icones/aneis/aneis_59.webp",
+"w": 60,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358226074.jpg",
+"origem_pos": [
+1117,
+503,
+226,
+240
+],
+"halo": 0.0
+},
+"aneis_60": {
+"file": "assets/equip/icones/aneis/aneis_60.webp",
+"w": 64,
+"h": 57,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358274100.jpg",
+"origem_pos": [
+45,
+3,
+283,
+253
+],
+"halo": 0.0
+},
+"aneis_61": {
+"file": "assets/equip/icones/aneis/aneis_61.webp",
+"w": 64,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358274100.jpg",
+"origem_pos": [
+413,
+6,
+252,
+251
+],
+"halo": 0.0
+},
+"aneis_62": {
+"file": "assets/equip/icones/aneis/aneis_62.webp",
+"w": 64,
+"h": 59,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358274100.jpg",
+"origem_pos": [
+749,
+16,
+258,
+239
+],
+"halo": 0.0
+},
+"aneis_63": {
+"file": "assets/equip/icones/aneis/aneis_63.webp",
+"w": 63,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358274100.jpg",
+"origem_pos": [
+1089,
+0,
+254,
+257
+],
+"halo": 0.0
+},
+"aneis_64": {
+"file": "assets/equip/icones/aneis/aneis_64.webp",
+"w": 62,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358274100.jpg",
+"origem_pos": [
+81,
+257,
+246,
+253
+],
+"halo": 0.0
+},
+"aneis_65": {
+"file": "assets/equip/icones/aneis/aneis_65.webp",
+"w": 64,
+"h": 59,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358274100.jpg",
+"origem_pos": [
+413,
+275,
+253,
+234
+],
+"halo": 0.0
+},
+"aneis_66": {
+"file": "assets/equip/icones/aneis/aneis_66.webp",
+"w": 64,
+"h": 62,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358274100.jpg",
+"origem_pos": [
+753,
+262,
+254,
+247
+],
+"halo": 0.0
+},
+"aneis_67": {
+"file": "assets/equip/icones/aneis/aneis_67.webp",
+"w": 64,
+"h": 58,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358274100.jpg",
+"origem_pos": [
+1091,
+276,
+256,
+233
+],
+"halo": 0.0
+},
+"aneis_68": {
+"file": "assets/equip/icones/aneis/aneis_68.webp",
+"w": 64,
+"h": 58,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358274100.jpg",
+"origem_pos": [
+74,
+521,
+258,
+235
+],
+"halo": 0.0
+},
+"aneis_69": {
+"file": "assets/equip/icones/aneis/aneis_69.webp",
+"w": 64,
+"h": 60,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358274100.jpg",
+"origem_pos": [
+413,
+518,
+253,
+239
+],
+"halo": 0.0
+},
+"aneis_70": {
+"file": "assets/equip/icones/aneis/aneis_70.webp",
+"w": 64,
+"h": 63,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358274100.jpg",
+"origem_pos": [
+757,
+515,
+249,
+244
+],
+"halo": 0.0
+},
+"aneis_71": {
+"file": "assets/equip/icones/aneis/aneis_71.webp",
+"w": 64,
+"h": 61,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358274100.jpg",
+"origem_pos": [
+1089,
+512,
+259,
+247
+],
+"halo": 0.0
+},
+"aneis_72": {
+"file": "assets/equip/icones/aneis/aneis_72.webp",
+"w": 63,
+"h": 64,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358323185.jpg",
+"origem_pos": [
+61,
+8,
+256,
+260
+],
+"halo": 0.0
+},
+"aneis_73": {
+"file": "assets/equip/icones/aneis/aneis_73.webp",
+"w": 64,
+"h": 48,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358323185.jpg",
+"origem_pos": [
+401,
+43,
+270,
+204
+],
+"halo": 0.0
+},
+"aneis_74": {
+"file": "assets/equip/icones/aneis/aneis_74.webp",
+"w": 64,
+"h": 47,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358323185.jpg",
+"origem_pos": [
+743,
+45,
+267,
+198
+],
+"halo": 0.0
+},
+"aneis_75": {
+"file": "assets/equip/icones/aneis/aneis_75.webp",
+"w": 64,
+"h": 43,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358323185.jpg",
+"origem_pos": [
+1075,
+52,
+280,
+186
+],
+"halo": 0.0
+},
+"aneis_76": {
+"file": "assets/equip/icones/aneis/aneis_76.webp",
+"w": 64,
+"h": 45,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358323185.jpg",
+"origem_pos": [
+53,
+292,
+280,
+199
+],
+"halo": 0.0
+},
+"aneis_77": {
+"file": "assets/equip/icones/aneis/aneis_77.webp",
+"w": 64,
+"h": 51,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358323185.jpg",
+"origem_pos": [
+408,
+284,
+256,
+205
+],
+"halo": 0.0
+},
+"aneis_78": {
+"file": "assets/equip/icones/aneis/aneis_78.webp",
+"w": 64,
+"h": 51,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358323185.jpg",
+"origem_pos": [
+739,
+270,
+273,
+216
+],
+"halo": 0.0
+},
+"aneis_79": {
+"file": "assets/equip/icones/aneis/aneis_79.webp",
+"w": 64,
+"h": 57,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358323185.jpg",
+"origem_pos": [
+1086,
+265,
+258,
+230
+],
+"halo": 0.0
+},
+"aneis_80": {
+"file": "assets/equip/icones/aneis/aneis_80.webp",
+"w": 64,
+"h": 46,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358323185.jpg",
+"origem_pos": [
+55,
+529,
+278,
+198
+],
+"halo": 0.0
+},
+"aneis_81": {
+"file": "assets/equip/icones/aneis/aneis_81.webp",
+"w": 64,
+"h": 45,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358323185.jpg",
+"origem_pos": [
+393,
+526,
+283,
+199
+],
+"halo": 0.0
+},
+"aneis_82": {
+"file": "assets/equip/icones/aneis/aneis_82.webp",
+"w": 64,
+"h": 48,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358323185.jpg",
+"origem_pos": [
+735,
+528,
+281,
+209
+],
+"halo": 0.0
+},
+"aneis_83": {
+"file": "assets/equip/icones/aneis/aneis_83.webp",
+"w": 64,
+"h": 45,
+"cat": "aneis",
+"origem_arquivo": "Equipamentos/Aneis/1794358323185.jpg",
+"origem_pos": [
+1076,
+522,
+279,
+198
+],
+"halo": 0.0
+},
+"armaduras_01": {
+"file": "assets/equip/icones/armaduras/armaduras_01.webp",
+"w": 64,
+"h": 64,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794351507600.jpg",
+"origem_pos": [
+5,
+3,
+290,
+290
+],
+"halo": 0.0
+},
+"armaduras_02": {
+"file": "assets/equip/icones/armaduras/armaduras_02.webp",
+"w": 62,
+"h": 64,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794351507600.jpg",
+"origem_pos": [
+307,
+0,
+286,
+295
+],
+"halo": 0.0
+},
+"armaduras_03": {
+"file": "assets/equip/icones/armaduras/armaduras_03.webp",
+"w": 64,
+"h": 60,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794351507600.jpg",
+"origem_pos": [
+605,
+13,
+290,
+274
+],
+"halo": 0.0
+},
+"armaduras_04": {
+"file": "assets/equip/icones/armaduras/armaduras_04.webp",
+"w": 64,
+"h": 62,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794351507600.jpg",
+"origem_pos": [
+908,
+10,
+284,
+274
+],
+"halo": 0.0
+},
+"armaduras_05": {
+"file": "assets/equip/icones/armaduras/armaduras_05.webp",
+"w": 63,
+"h": 64,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794351507600.jpg",
+"origem_pos": [
+4,
+300,
+291,
+295
+],
+"halo": 0.0
+},
+"armaduras_06": {
+"file": "assets/equip/icones/armaduras/armaduras_06.webp",
+"w": 64,
+"h": 64,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794351507600.jpg",
+"origem_pos": [
+308,
+305,
+284,
+285
+],
+"halo": 0.0
+},
+"armaduras_07": {
+"file": "assets/equip/icones/armaduras/armaduras_07.webp",
+"w": 64,
+"h": 63,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794351507600.jpg",
+"origem_pos": [
+606,
+305,
+288,
+285
+],
+"halo": 0.0
+},
+"armaduras_08": {
+"file": "assets/equip/icones/armaduras/armaduras_08.webp",
+"w": 64,
+"h": 62,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794351507600.jpg",
+"origem_pos": [
+903,
+305,
+295,
+287
+],
+"halo": 0.0
+},
+"armaduras_09": {
+"file": "assets/equip/icones/armaduras/armaduras_09.webp",
+"w": 64,
+"h": 62,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794351507600.jpg",
+"origem_pos": [
+4,
+601,
+293,
+285
+],
+"halo": 0.0
+},
+"armaduras_10": {
+"file": "assets/equip/icones/armaduras/armaduras_10.webp",
+"w": 64,
+"h": 62,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794351507600.jpg",
+"origem_pos": [
+310,
+607,
+285,
+278
+],
+"halo": 0.0
+},
+"armaduras_11": {
+"file": "assets/equip/icones/armaduras/armaduras_11.webp",
+"w": 64,
+"h": 64,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794351507600.jpg",
+"origem_pos": [
+609,
+600,
+282,
+283
+],
+"halo": 0.0
+},
+"armaduras_12": {
+"file": "assets/equip/icones/armaduras/armaduras_12.webp",
+"w": 62,
+"h": 64,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794351507600.jpg",
+"origem_pos": [
+907,
+601,
+286,
+293
+],
+"halo": 0.0
+},
+"armaduras_13": {
+"file": "assets/equip/icones/armaduras/armaduras_13.webp",
+"w": 64,
+"h": 64,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794351701467.jpg",
+"origem_pos": [
+5,
+2,
+290,
+291
+],
+"halo": 0.0
+},
+"armaduras_14": {
+"file": "assets/equip/icones/armaduras/armaduras_14.webp",
+"w": 62,
+"h": 64,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794351701467.jpg",
+"origem_pos": [
+307,
+1,
+286,
+293
+],
+"halo": 0.0
+},
+"armaduras_15": {
+"file": "assets/equip/icones/armaduras/armaduras_15.webp",
+"w": 64,
+"h": 61,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794351701467.jpg",
+"origem_pos": [
+606,
+12,
+288,
+275
+],
+"halo": 0.0
+},
+"armaduras_16": {
+"file": "assets/equip/icones/armaduras/armaduras_16.webp",
+"w": 64,
+"h": 60,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794351701467.jpg",
+"origem_pos": [
+902,
+10,
+296,
+277
+],
+"halo": 0.0
+},
+"armaduras_17": {
+"file": "assets/equip/icones/armaduras/armaduras_17.webp",
+"w": 64,
+"h": 62,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794351701467.jpg",
+"origem_pos": [
+0,
+299,
+300,
+292
+],
+"halo": 0.0
+},
+"armaduras_18": {
+"file": "assets/equip/icones/armaduras/armaduras_18.webp",
+"w": 64,
+"h": 63,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794351701467.jpg",
+"origem_pos": [
+308,
+308,
+284,
+279
+],
+"halo": 0.0
+},
+"armaduras_19": {
+"file": "assets/equip/icones/armaduras/armaduras_19.webp",
+"w": 61,
+"h": 64,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794351701467.jpg",
+"origem_pos": [
+610,
+297,
+280,
+293
+],
+"halo": 0.0
+},
+"armaduras_20": {
+"file": "assets/equip/icones/armaduras/armaduras_20.webp",
+"w": 64,
+"h": 64,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794351701467.jpg",
+"origem_pos": [
+905,
+304,
+290,
+288
+],
+"halo": 0.0
+},
+"armaduras_21": {
+"file": "assets/equip/icones/armaduras/armaduras_21.webp",
+"w": 64,
+"h": 64,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794351701467.jpg",
+"origem_pos": [
+5,
+601,
+290,
+288
+],
+"halo": 0.0
+},
+"armaduras_22": {
+"file": "assets/equip/icones/armaduras/armaduras_22.webp",
+"w": 64,
+"h": 62,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794351701467.jpg",
+"origem_pos": [
+304,
+603,
+293,
+286
+],
+"halo": 0.0
+},
+"armaduras_23": {
+"file": "assets/equip/icones/armaduras/armaduras_23.webp",
+"w": 63,
+"h": 64,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794351701467.jpg",
+"origem_pos": [
+604,
+600,
+292,
+296
+],
+"halo": 0.0
+},
+"armaduras_24": {
+"file": "assets/equip/icones/armaduras/armaduras_24.webp",
+"w": 64,
+"h": 64,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794351701467.jpg",
+"origem_pos": [
+903,
+600,
+294,
+295
+],
+"halo": 0.0
+},
+"armaduras_25": {
+"file": "assets/equip/icones/armaduras/armaduras_25.webp",
+"w": 64,
+"h": 47,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794351760534.jpg",
+"origem_pos": [
+11,
+9,
+331,
+242
+],
+"halo": 0.0
+},
+"armaduras_26": {
+"file": "assets/equip/icones/armaduras/armaduras_26.webp",
+"w": 64,
+"h": 53,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794351760534.jpg",
+"origem_pos": [
+381,
+8,
+294,
+245
+],
+"halo": 0.0
+},
+"armaduras_27": {
+"file": "assets/equip/icones/armaduras/armaduras_27.webp",
+"w": 64,
+"h": 46,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794351760534.jpg",
+"origem_pos": [
+710,
+8,
+341,
+243
+],
+"halo": 0.0
+},
+"armaduras_28": {
+"file": "assets/equip/icones/armaduras/armaduras_28.webp",
+"w": 64,
+"h": 54,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794351760534.jpg",
+"origem_pos": [
+1086,
+7,
+292,
+247
+],
+"halo": 0.0
+},
+"armaduras_29": {
+"file": "assets/equip/icones/armaduras/armaduras_29.webp",
+"w": 64,
+"h": 48,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794351760534.jpg",
+"origem_pos": [
+9,
+259,
+335,
+253
+],
+"halo": 0.0
+},
+"armaduras_30": {
+"file": "assets/equip/icones/armaduras/armaduras_30.webp",
+"w": 64,
+"h": 50,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794351760534.jpg",
+"origem_pos": [
+370,
+263,
+316,
+248
+],
+"halo": 0.0
+},
+"armaduras_31": {
+"file": "assets/equip/icones/armaduras/armaduras_31.webp",
+"w": 64,
+"h": 53,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794351760534.jpg",
+"origem_pos": [
+728,
+258,
+304,
+253
+],
+"halo": 0.0
+},
+"armaduras_32": {
+"file": "assets/equip/icones/armaduras/armaduras_32.webp",
+"w": 64,
+"h": 53,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794351760534.jpg",
+"origem_pos": [
+1079,
+254,
+306,
+255
+],
+"halo": 0.0
+},
+"armaduras_33": {
+"file": "assets/equip/icones/armaduras/armaduras_33.webp",
+"w": 64,
+"h": 52,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794351760534.jpg",
+"origem_pos": [
+24,
+521,
+305,
+247
+],
+"halo": 0.0
+},
+"armaduras_34": {
+"file": "assets/equip/icones/armaduras/armaduras_34.webp",
+"w": 64,
+"h": 60,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794351760534.jpg",
+"origem_pos": [
+377,
+483,
+303,
+285
+],
+"halo": 0.0
+},
+"armaduras_35": {
+"file": "assets/equip/icones/armaduras/armaduras_35.webp",
+"w": 64,
+"h": 49,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794351760534.jpg",
+"origem_pos": [
+723,
+524,
+314,
+242
+],
+"halo": 0.0
+},
+"armaduras_36": {
+"file": "assets/equip/icones/armaduras/armaduras_36.webp",
+"w": 64,
+"h": 51,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794351760534.jpg",
+"origem_pos": [
+1075,
+516,
+314,
+251
+],
+"halo": 0.0
+},
+"armaduras_37": {
+"file": "assets/equip/icones/armaduras/armaduras_37.webp",
+"w": 64,
+"h": 51,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353125916.jpg",
+"origem_pos": [
+19,
+2,
+320,
+253
+],
+"halo": 0.0
+},
+"armaduras_38": {
+"file": "assets/equip/icones/armaduras/armaduras_38.webp",
+"w": 64,
+"h": 47,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353125916.jpg",
+"origem_pos": [
+365,
+13,
+331,
+242
+],
+"halo": 0.0
+},
+"armaduras_39": {
+"file": "assets/equip/icones/armaduras/armaduras_39.webp",
+"w": 64,
+"h": 49,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353125916.jpg",
+"origem_pos": [
+715,
+2,
+331,
+254
+],
+"halo": 0.0
+},
+"armaduras_40": {
+"file": "assets/equip/icones/armaduras/armaduras_40.webp",
+"w": 64,
+"h": 48,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353125916.jpg",
+"origem_pos": [
+1069,
+11,
+323,
+244
+],
+"halo": 0.0
+},
+"armaduras_41": {
+"file": "assets/equip/icones/armaduras/armaduras_41.webp",
+"w": 64,
+"h": 47,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353125916.jpg",
+"origem_pos": [
+9,
+259,
+339,
+248
+],
+"halo": 0.0
+},
+"armaduras_42": {
+"file": "assets/equip/icones/armaduras/armaduras_42.webp",
+"w": 64,
+"h": 47,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353125916.jpg",
+"origem_pos": [
+362,
+261,
+337,
+247
+],
+"halo": 0.0
+},
+"armaduras_43": {
+"file": "assets/equip/icones/armaduras/armaduras_43.webp",
+"w": 64,
+"h": 47,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353125916.jpg",
+"origem_pos": [
+715,
+263,
+332,
+243
+],
+"halo": 0.0
+},
+"armaduras_44": {
+"file": "assets/equip/icones/armaduras/armaduras_44.webp",
+"w": 64,
+"h": 47,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353125916.jpg",
+"origem_pos": [
+1064,
+261,
+334,
+246
+],
+"halo": 0.0
+},
+"armaduras_45": {
+"file": "assets/equip/icones/armaduras/armaduras_45.webp",
+"w": 64,
+"h": 48,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353125916.jpg",
+"origem_pos": [
+14,
+513,
+330,
+246
+],
+"halo": 0.0
+},
+"armaduras_46": {
+"file": "assets/equip/icones/armaduras/armaduras_46.webp",
+"w": 64,
+"h": 47,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353125916.jpg",
+"origem_pos": [
+360,
+513,
+341,
+253
+],
+"halo": 0.0
+},
+"armaduras_47": {
+"file": "assets/equip/icones/armaduras/armaduras_47.webp",
+"w": 64,
+"h": 47,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353125916.jpg",
+"origem_pos": [
+713,
+513,
+335,
+248
+],
+"halo": 0.0
+},
+"armaduras_48": {
+"file": "assets/equip/icones/armaduras/armaduras_48.webp",
+"w": 64,
+"h": 48,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353125916.jpg",
+"origem_pos": [
+1065,
+512,
+333,
+248
+],
+"halo": 0.0
+},
+"armaduras_49": {
+"file": "assets/equip/icones/armaduras/armaduras_49.webp",
+"w": 64,
+"h": 50,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353471779.jpg",
+"origem_pos": [
+24,
+17,
+293,
+230
+],
+"halo": 0.0
+},
+"armaduras_50": {
+"file": "assets/equip/icones/armaduras/armaduras_50.webp",
+"w": 64,
+"h": 53,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353471779.jpg",
+"origem_pos": [
+362,
+0,
+305,
+252
+],
+"halo": 0.0
+},
+"armaduras_51": {
+"file": "assets/equip/icones/armaduras/armaduras_51.webp",
+"w": 64,
+"h": 50,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353471779.jpg",
+"origem_pos": [
+705,
+12,
+306,
+241
+],
+"halo": 0.0
+},
+"armaduras_52": {
+"file": "assets/equip/icones/armaduras/armaduras_52.webp",
+"w": 64,
+"h": 53,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353471779.jpg",
+"origem_pos": [
+1051,
+0,
+301,
+251
+],
+"halo": 0.0
+},
+"armaduras_53": {
+"file": "assets/equip/icones/armaduras/armaduras_53.webp",
+"w": 64,
+"h": 53,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353471779.jpg",
+"origem_pos": [
+20,
+259,
+303,
+252
+],
+"halo": 0.0
+},
+"armaduras_54": {
+"file": "assets/equip/icones/armaduras/armaduras_54.webp",
+"w": 64,
+"h": 53,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353471779.jpg",
+"origem_pos": [
+361,
+256,
+307,
+255
+],
+"halo": 0.0
+},
+"armaduras_55": {
+"file": "assets/equip/icones/armaduras/armaduras_55.webp",
+"w": 64,
+"h": 55,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353471779.jpg",
+"origem_pos": [
+709,
+255,
+299,
+256
+],
+"halo": 0.0
+},
+"armaduras_56": {
+"file": "assets/equip/icones/armaduras/armaduras_56.webp",
+"w": 64,
+"h": 52,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353471779.jpg",
+"origem_pos": [
+1049,
+262,
+304,
+247
+],
+"halo": 0.0
+},
+"armaduras_57": {
+"file": "assets/equip/icones/armaduras/armaduras_57.webp",
+"w": 64,
+"h": 54,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353471779.jpg",
+"origem_pos": [
+18,
+513,
+305,
+255
+],
+"halo": 0.0
+},
+"armaduras_58": {
+"file": "assets/equip/icones/armaduras/armaduras_58.webp",
+"w": 64,
+"h": 54,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353471779.jpg",
+"origem_pos": [
+365,
+515,
+298,
+251
+],
+"halo": 0.0
+},
+"armaduras_59": {
+"file": "assets/equip/icones/armaduras/armaduras_59.webp",
+"w": 64,
+"h": 51,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353471779.jpg",
+"origem_pos": [
+707,
+530,
+301,
+238
+],
+"halo": 0.0
+},
+"armaduras_60": {
+"file": "assets/equip/icones/armaduras/armaduras_60.webp",
+"w": 64,
+"h": 53,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353471779.jpg",
+"origem_pos": [
+1049,
+517,
+304,
+251
+],
+"halo": 0.0
+},
+"armaduras_61": {
+"file": "assets/equip/icones/armaduras/armaduras_61.webp",
+"w": 64,
+"h": 50,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353640136.jpg",
+"origem_pos": [
+16,
+2,
+320,
+251
+],
+"halo": 0.0
+},
+"armaduras_62": {
+"file": "assets/equip/icones/armaduras/armaduras_62.webp",
+"w": 64,
+"h": 46,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353640136.jpg",
+"origem_pos": [
+359,
+9,
+338,
+243
+],
+"halo": 0.0
+},
+"armaduras_63": {
+"file": "assets/equip/icones/armaduras/armaduras_63.webp",
+"w": 64,
+"h": 46,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353640136.jpg",
+"origem_pos": [
+709,
+11,
+342,
+244
+],
+"halo": 0.0
+},
+"armaduras_64": {
+"file": "assets/equip/icones/armaduras/armaduras_64.webp",
+"w": 64,
+"h": 48,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353640136.jpg",
+"origem_pos": [
+1063,
+0,
+338,
+255
+],
+"halo": 0.0
+},
+"armaduras_65": {
+"file": "assets/equip/icones/armaduras/armaduras_65.webp",
+"w": 64,
+"h": 47,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353640136.jpg",
+"origem_pos": [
+7,
+260,
+338,
+249
+],
+"halo": 0.0
+},
+"armaduras_66": {
+"file": "assets/equip/icones/armaduras/armaduras_66.webp",
+"w": 64,
+"h": 48,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353640136.jpg",
+"origem_pos": [
+361,
+258,
+335,
+251
+],
+"halo": 0.0
+},
+"armaduras_67": {
+"file": "assets/equip/icones/armaduras/armaduras_67.webp",
+"w": 64,
+"h": 48,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353640136.jpg",
+"origem_pos": [
+713,
+258,
+334,
+251
+],
+"halo": 0.0
+},
+"armaduras_68": {
+"file": "assets/equip/icones/armaduras/armaduras_68.webp",
+"w": 64,
+"h": 49,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353640136.jpg",
+"origem_pos": [
+1069,
+259,
+325,
+247
+],
+"halo": 0.0
+},
+"armaduras_69": {
+"file": "assets/equip/icones/armaduras/armaduras_69.webp",
+"w": 64,
+"h": 48,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353640136.jpg",
+"origem_pos": [
+7,
+510,
+338,
+254
+],
+"halo": 0.0
+},
+"armaduras_70": {
+"file": "assets/equip/icones/armaduras/armaduras_70.webp",
+"w": 64,
+"h": 48,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353640136.jpg",
+"origem_pos": [
+359,
+513,
+338,
+253
+],
+"halo": 0.0
+},
+"armaduras_71": {
+"file": "assets/equip/icones/armaduras/armaduras_71.webp",
+"w": 64,
+"h": 48,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353640136.jpg",
+"origem_pos": [
+713,
+518,
+334,
+249
+],
+"halo": 0.0
+},
+"armaduras_72": {
+"file": "assets/equip/icones/armaduras/armaduras_72.webp",
+"w": 64,
+"h": 49,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353640136.jpg",
+"origem_pos": [
+1065,
+510,
+334,
+258
+],
+"halo": 0.0
+},
+"armaduras_73": {
+"file": "assets/equip/icones/armaduras/armaduras_73.webp",
+"w": 61,
+"h": 64,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353738785.jpg",
+"origem_pos": [
+19,
+21,
+218,
+230
+],
+"halo": 0.0
+},
+"armaduras_74": {
+"file": "assets/equip/icones/armaduras/armaduras_74.webp",
+"w": 63,
+"h": 64,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353738785.jpg",
+"origem_pos": [
+265,
+9,
+238,
+242
+],
+"halo": 0.0
+},
+"armaduras_75": {
+"file": "assets/equip/icones/armaduras/armaduras_75.webp",
+"w": 58,
+"h": 64,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353738785.jpg",
+"origem_pos": [
+534,
+21,
+212,
+232
+],
+"halo": 0.0
+},
+"armaduras_76": {
+"file": "assets/equip/icones/armaduras/armaduras_76.webp",
+"w": 64,
+"h": 64,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353738785.jpg",
+"origem_pos": [
+777,
+18,
+238,
+237
+],
+"halo": 0.0
+},
+"armaduras_77": {
+"file": "assets/equip/icones/armaduras/armaduras_77.webp",
+"w": 62,
+"h": 64,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353738785.jpg",
+"origem_pos": [
+7,
+260,
+242,
+249
+],
+"halo": 0.0
+},
+"armaduras_78": {
+"file": "assets/equip/icones/armaduras/armaduras_78.webp",
+"w": 64,
+"h": 63,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353738785.jpg",
+"origem_pos": [
+269,
+275,
+230,
+227
+],
+"halo": 0.0
+},
+"armaduras_79": {
+"file": "assets/equip/icones/armaduras/armaduras_79.webp",
+"w": 62,
+"h": 64,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353738785.jpg",
+"origem_pos": [
+519,
+261,
+242,
+248
+],
+"halo": 0.0
+},
+"armaduras_80": {
+"file": "assets/equip/icones/armaduras/armaduras_80.webp",
+"w": 64,
+"h": 61,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353738785.jpg",
+"origem_pos": [
+774,
+273,
+245,
+232
+],
+"halo": 0.0
+},
+"armaduras_81": {
+"file": "assets/equip/icones/armaduras/armaduras_81.webp",
+"w": 64,
+"h": 60,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353738785.jpg",
+"origem_pos": [
+5,
+530,
+246,
+231
+],
+"halo": 0.0
+},
+"armaduras_82": {
+"file": "assets/equip/icones/armaduras/armaduras_82.webp",
+"w": 62,
+"h": 64,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353738785.jpg",
+"origem_pos": [
+269,
+525,
+230,
+236
+],
+"halo": 0.0
+},
+"armaduras_83": {
+"file": "assets/equip/icones/armaduras/armaduras_83.webp",
+"w": 64,
+"h": 60,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353738785.jpg",
+"origem_pos": [
+516,
+528,
+249,
+234
+],
+"halo": 0.0
+},
+"armaduras_84": {
+"file": "assets/equip/icones/armaduras/armaduras_84.webp",
+"w": 64,
+"h": 61,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353738785.jpg",
+"origem_pos": [
+775,
+529,
+242,
+232
+],
+"halo": 0.0
+},
+"armaduras_85": {
+"file": "assets/equip/icones/armaduras/armaduras_85.webp",
+"w": 64,
+"h": 61,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353738785.jpg",
+"origem_pos": [
+6,
+785,
+245,
+232
+],
+"halo": 0.0
+},
+"armaduras_86": {
+"file": "assets/equip/icones/armaduras/armaduras_86.webp",
+"w": 64,
+"h": 64,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353738785.jpg",
+"origem_pos": [
+261,
+777,
+246,
+245
+],
+"halo": 0.0
+},
+"armaduras_87": {
+"file": "assets/equip/icones/armaduras/armaduras_87.webp",
+"w": 64,
+"h": 61,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353738785.jpg",
+"origem_pos": [
+517,
+785,
+246,
+233
+],
+"halo": 0.0
+},
+"armaduras_88": {
+"file": "assets/equip/icones/armaduras/armaduras_88.webp",
+"w": 62,
+"h": 64,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353790191.jpg",
+"origem_pos": [
+9,
+7,
+238,
+246
+],
+"halo": 0.0
+},
+"armaduras_89": {
+"file": "assets/equip/icones/armaduras/armaduras_89.webp",
+"w": 62,
+"h": 64,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353790191.jpg",
+"origem_pos": [
+265,
+7,
+238,
+246
+],
+"halo": 0.0
+},
+"armaduras_90": {
+"file": "assets/equip/icones/armaduras/armaduras_90.webp",
+"w": 62,
+"h": 64,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353790191.jpg",
+"origem_pos": [
+521,
+7,
+238,
+245
+],
+"halo": 0.0
+},
+"armaduras_91": {
+"file": "assets/equip/icones/armaduras/armaduras_91.webp",
+"w": 63,
+"h": 64,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353790191.jpg",
+"origem_pos": [
+775,
+7,
+242,
+246
+],
+"halo": 0.0
+},
+"armaduras_92": {
+"file": "assets/equip/icones/armaduras/armaduras_92.webp",
+"w": 62,
+"h": 64,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353790191.jpg",
+"origem_pos": [
+7,
+261,
+242,
+248
+],
+"halo": 0.0
+},
+"armaduras_93": {
+"file": "assets/equip/icones/armaduras/armaduras_93.webp",
+"w": 61,
+"h": 64,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353790191.jpg",
+"origem_pos": [
+269,
+263,
+230,
+243
+],
+"halo": 0.0
+},
+"armaduras_94": {
+"file": "assets/equip/icones/armaduras/armaduras_94.webp",
+"w": 62,
+"h": 64,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353790191.jpg",
+"origem_pos": [
+519,
+261,
+242,
+248
+],
+"halo": 0.0
+},
+"armaduras_95": {
+"file": "assets/equip/icones/armaduras/armaduras_95.webp",
+"w": 62,
+"h": 64,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353790191.jpg",
+"origem_pos": [
+773,
+259,
+246,
+252
+],
+"halo": 0.0
+},
+"armaduras_96": {
+"file": "assets/equip/icones/armaduras/armaduras_96.webp",
+"w": 63,
+"h": 64,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353790191.jpg",
+"origem_pos": [
+6,
+517,
+245,
+248
+],
+"halo": 0.0
+},
+"armaduras_97": {
+"file": "assets/equip/icones/armaduras/armaduras_97.webp",
+"w": 64,
+"h": 62,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353790191.jpg",
+"origem_pos": [
+263,
+525,
+243,
+237
+],
+"halo": 0.0
+},
+"armaduras_98": {
+"file": "assets/equip/icones/armaduras/armaduras_98.webp",
+"w": 63,
+"h": 64,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353790191.jpg",
+"origem_pos": [
+519,
+517,
+242,
+247
+],
+"halo": 0.0
+},
+"armaduras_99": {
+"file": "assets/equip/icones/armaduras/armaduras_99.webp",
+"w": 64,
+"h": 64,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353790191.jpg",
+"origem_pos": [
+775,
+519,
+242,
+242
+],
+"halo": 0.0024
+},
+"armaduras_100": {
+"file": "assets/equip/icones/armaduras/armaduras_100.webp",
+"w": 64,
+"h": 61,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353790191.jpg",
+"origem_pos": [
+6,
+785,
+245,
+232
+],
+"halo": 0.0
+},
+"armaduras_101": {
+"file": "assets/equip/icones/armaduras/armaduras_101.webp",
+"w": 64,
+"h": 63,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353790191.jpg",
+"origem_pos": [
+261,
+777,
+247,
+245
+],
+"halo": 0.0
+},
+"armaduras_102": {
+"file": "assets/equip/icones/armaduras/armaduras_102.webp",
+"w": 64,
+"h": 62,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353790191.jpg",
+"origem_pos": [
+517,
+783,
+246,
+238
+],
+"halo": 0.0
+},
+"armaduras_103": {
+"file": "assets/equip/icones/armaduras/armaduras_103.webp",
+"w": 62,
+"h": 64,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353899254.jpg",
+"origem_pos": [
+9,
+7,
+238,
+246
+],
+"halo": 0.0
+},
+"armaduras_104": {
+"file": "assets/equip/icones/armaduras/armaduras_104.webp",
+"w": 60,
+"h": 64,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353899254.jpg",
+"origem_pos": [
+269,
+7,
+231,
+246
+],
+"halo": 0.0
+},
+"armaduras_105": {
+"file": "assets/equip/icones/armaduras/armaduras_105.webp",
+"w": 62,
+"h": 64,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353899254.jpg",
+"origem_pos": [
+521,
+7,
+238,
+245
+],
+"halo": 0.0
+},
+"armaduras_106": {
+"file": "assets/equip/icones/armaduras/armaduras_106.webp",
+"w": 61,
+"h": 64,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353899254.jpg",
+"origem_pos": [
+777,
+7,
+238,
+249
+],
+"halo": 0.0
+},
+"armaduras_107": {
+"file": "assets/equip/icones/armaduras/armaduras_107.webp",
+"w": 62,
+"h": 64,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353899254.jpg",
+"origem_pos": [
+7,
+260,
+242,
+249
+],
+"halo": 0.0
+},
+"armaduras_108": {
+"file": "assets/equip/icones/armaduras/armaduras_108.webp",
+"w": 63,
+"h": 64,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353899254.jpg",
+"origem_pos": [
+264,
+263,
+240,
+243
+],
+"halo": 0.0
+},
+"armaduras_109": {
+"file": "assets/equip/icones/armaduras/armaduras_109.webp",
+"w": 60,
+"h": 64,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353899254.jpg",
+"origem_pos": [
+523,
+261,
+234,
+249
+],
+"halo": 0.0
+},
+"armaduras_110": {
+"file": "assets/equip/icones/armaduras/armaduras_110.webp",
+"w": 62,
+"h": 64,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353899254.jpg",
+"origem_pos": [
+773,
+259,
+245,
+251
+],
+"halo": 0.0
+},
+"armaduras_111": {
+"file": "assets/equip/icones/armaduras/armaduras_111.webp",
+"w": 64,
+"h": 63,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353899254.jpg",
+"origem_pos": [
+2,
+517,
+252,
+247
+],
+"halo": 0.0
+},
+"armaduras_112": {
+"file": "assets/equip/icones/armaduras/armaduras_112.webp",
+"w": 64,
+"h": 63,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353899254.jpg",
+"origem_pos": [
+263,
+524,
+243,
+240
+],
+"halo": 0.0
+},
+"armaduras_113": {
+"file": "assets/equip/icones/armaduras/armaduras_113.webp",
+"w": 60,
+"h": 64,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353899254.jpg",
+"origem_pos": [
+523,
+516,
+234,
+251
+],
+"halo": 0.0
+},
+"armaduras_114": {
+"file": "assets/equip/icones/armaduras/armaduras_114.webp",
+"w": 63,
+"h": 64,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353899254.jpg",
+"origem_pos": [
+774,
+518,
+244,
+247
+],
+"halo": 0.0
+},
+"armaduras_115": {
+"file": "assets/equip/icones/armaduras/armaduras_115.webp",
+"w": 63,
+"h": 64,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353899254.jpg",
+"origem_pos": [
+9,
+776,
+239,
+243
+],
+"halo": 0.0
+},
+"armaduras_116": {
+"file": "assets/equip/icones/armaduras/armaduras_116.webp",
+"w": 64,
+"h": 63,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353899254.jpg",
+"origem_pos": [
+261,
+777,
+247,
+245
+],
+"halo": 0.0
+},
+"armaduras_117": {
+"file": "assets/equip/icones/armaduras/armaduras_117.webp",
+"w": 64,
+"h": 62,
+"cat": "armaduras",
+"origem_arquivo": "Equipamentos/Armaduras/1794353899254.jpg",
+"origem_pos": [
+517,
+783,
+246,
+238
+],
+"halo": 0.0
+},
+"botas_01": {
+"file": "assets/equip/icones/botas/botas_01.webp",
+"w": 59,
+"h": 64,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794231035369.jpg",
+"origem_pos": [
+25,
+23,
+324,
+351
+],
+"halo": 0.0
+},
+"botas_02": {
+"file": "assets/equip/icones/botas/botas_02.webp",
+"w": 60,
+"h": 64,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794231035369.jpg",
+"origem_pos": [
+380,
+37,
+313,
+336
+],
+"halo": 0.0
+},
+"botas_03": {
+"file": "assets/equip/icones/botas/botas_03.webp",
+"w": 58,
+"h": 64,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794231035369.jpg",
+"origem_pos": [
+730,
+37,
+308,
+337
+],
+"halo": 0.0
+},
+"botas_04": {
+"file": "assets/equip/icones/botas/botas_04.webp",
+"w": 61,
+"h": 64,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794231035369.jpg",
+"origem_pos": [
+1063,
+49,
+309,
+324
+],
+"halo": 0.0
+},
+"botas_05": {
+"file": "assets/equip/icones/botas/botas_05.webp",
+"w": 61,
+"h": 64,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794231035369.jpg",
+"origem_pos": [
+27,
+399,
+328,
+343
+],
+"halo": 0.0
+},
+"botas_06": {
+"file": "assets/equip/icones/botas/botas_06.webp",
+"w": 58,
+"h": 64,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794231035369.jpg",
+"origem_pos": [
+382,
+403,
+309,
+339
+],
+"halo": 0.0
+},
+"botas_07": {
+"file": "assets/equip/icones/botas/botas_07.webp",
+"w": 64,
+"h": 64,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794231035369.jpg",
+"origem_pos": [
+719,
+411,
+332,
+331
+],
+"halo": 0.0
+},
+"botas_08": {
+"file": "assets/equip/icones/botas/botas_08.webp",
+"w": 55,
+"h": 64,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794231035369.jpg",
+"origem_pos": [
+1064,
+394,
+302,
+349
+],
+"halo": 0.0
+},
+"botas_09": {
+"file": "assets/equip/icones/botas/botas_09.webp",
+"w": 64,
+"h": 61,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357527504.jpg",
+"origem_pos": [
+18,
+17,
+265,
+251
+],
+"halo": 0.0
+},
+"botas_10": {
+"file": "assets/equip/icones/botas/botas_10.webp",
+"w": 64,
+"h": 63,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357527504.jpg",
+"origem_pos": [
+328,
+19,
+253,
+250
+],
+"halo": 0.0
+},
+"botas_11": {
+"file": "assets/equip/icones/botas/botas_11.webp",
+"w": 64,
+"h": 61,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357527504.jpg",
+"origem_pos": [
+618,
+22,
+256,
+245
+],
+"halo": 0.0066
+},
+"botas_12": {
+"file": "assets/equip/icones/botas/botas_12.webp",
+"w": 64,
+"h": 57,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357527504.jpg",
+"origem_pos": [
+922,
+32,
+262,
+235
+],
+"halo": 0.0
+},
+"botas_13": {
+"file": "assets/equip/icones/botas/botas_13.webp",
+"w": 62,
+"h": 64,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357527504.jpg",
+"origem_pos": [
+27,
+311,
+249,
+255
+],
+"halo": 0.0
+},
+"botas_14": {
+"file": "assets/equip/icones/botas/botas_14.webp",
+"w": 59,
+"h": 64,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357527504.jpg",
+"origem_pos": [
+351,
+327,
+221,
+240
+],
+"halo": 0.0
+},
+"botas_15": {
+"file": "assets/equip/icones/botas/botas_15.webp",
+"w": 64,
+"h": 59,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357527504.jpg",
+"origem_pos": [
+617,
+323,
+265,
+243
+],
+"halo": 0.0
+},
+"botas_16": {
+"file": "assets/equip/icones/botas/botas_16.webp",
+"w": 64,
+"h": 60,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357527504.jpg",
+"origem_pos": [
+921,
+323,
+260,
+244
+],
+"halo": 0.0
+},
+"botas_17": {
+"file": "assets/equip/icones/botas/botas_17.webp",
+"w": 60,
+"h": 64,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357527504.jpg",
+"origem_pos": [
+38,
+604,
+245,
+260
+],
+"halo": 0.0
+},
+"botas_18": {
+"file": "assets/equip/icones/botas/botas_18.webp",
+"w": 64,
+"h": 63,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357527504.jpg",
+"origem_pos": [
+334,
+621,
+245,
+242
+],
+"halo": 0.0
+},
+"botas_19": {
+"file": "assets/equip/icones/botas/botas_19.webp",
+"w": 62,
+"h": 64,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357527504.jpg",
+"origem_pos": [
+631,
+610,
+244,
+253
+],
+"halo": 0.0063
+},
+"botas_20": {
+"file": "assets/equip/icones/botas/botas_20.webp",
+"w": 64,
+"h": 63,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357527504.jpg",
+"origem_pos": [
+920,
+612,
+261,
+255
+],
+"halo": 0.0
+},
+"botas_21": {
+"file": "assets/equip/icones/botas/botas_21.webp",
+"w": 64,
+"h": 62,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357578396.jpg",
+"origem_pos": [
+18,
+11,
+265,
+257
+],
+"halo": 0.0
+},
+"botas_22": {
+"file": "assets/equip/icones/botas/botas_22.webp",
+"w": 64,
+"h": 56,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357578396.jpg",
+"origem_pos": [
+315,
+35,
+267,
+233
+],
+"halo": 0.0
+},
+"botas_23": {
+"file": "assets/equip/icones/botas/botas_23.webp",
+"w": 63,
+"h": 64,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357578396.jpg",
+"origem_pos": [
+611,
+2,
+262,
+265
+],
+"halo": 0.0
+},
+"botas_24": {
+"file": "assets/equip/icones/botas/botas_24.webp",
+"w": 64,
+"h": 62,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357578396.jpg",
+"origem_pos": [
+938,
+31,
+243,
+237
+],
+"halo": 0.0
+},
+"botas_25": {
+"file": "assets/equip/icones/botas/botas_25.webp",
+"w": 64,
+"h": 60,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357578396.jpg",
+"origem_pos": [
+12,
+317,
+267,
+250
+],
+"halo": 0.0
+},
+"botas_26": {
+"file": "assets/equip/icones/botas/botas_26.webp",
+"w": 63,
+"h": 64,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357578396.jpg",
+"origem_pos": [
+337,
+326,
+236,
+240
+],
+"halo": 0.0
+},
+"botas_27": {
+"file": "assets/equip/icones/botas/botas_27.webp",
+"w": 64,
+"h": 64,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357578396.jpg",
+"origem_pos": [
+610,
+302,
+268,
+268
+],
+"halo": 0.0
+},
+"botas_28": {
+"file": "assets/equip/icones/botas/botas_28.webp",
+"w": 63,
+"h": 64,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357578396.jpg",
+"origem_pos": [
+941,
+321,
+240,
+243
+],
+"halo": 0.0
+},
+"botas_29": {
+"file": "assets/equip/icones/botas/botas_29.webp",
+"w": 64,
+"h": 64,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357578396.jpg",
+"origem_pos": [
+21,
+605,
+259,
+258
+],
+"halo": 0.0
+},
+"botas_30": {
+"file": "assets/equip/icones/botas/botas_30.webp",
+"w": 61,
+"h": 64,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357578396.jpg",
+"origem_pos": [
+349,
+621,
+231,
+242
+],
+"halo": 0.0
+},
+"botas_31": {
+"file": "assets/equip/icones/botas/botas_31.webp",
+"w": 64,
+"h": 59,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357578396.jpg",
+"origem_pos": [
+612,
+619,
+264,
+245
+],
+"halo": 0.0
+},
+"botas_32": {
+"file": "assets/equip/icones/botas/botas_32.webp",
+"w": 64,
+"h": 59,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357578396.jpg",
+"origem_pos": [
+928,
+634,
+250,
+230
+],
+"halo": 0.0
+},
+"botas_33": {
+"file": "assets/equip/icones/botas/botas_33.webp",
+"w": 64,
+"h": 63,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357630665.jpg",
+"origem_pos": [
+42,
+31,
+242,
+237
+],
+"halo": 0.0
+},
+"botas_34": {
+"file": "assets/equip/icones/botas/botas_34.webp",
+"w": 64,
+"h": 63,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357630665.jpg",
+"origem_pos": [
+344,
+34,
+237,
+234
+],
+"halo": 0.0
+},
+"botas_35": {
+"file": "assets/equip/icones/botas/botas_35.webp",
+"w": 64,
+"h": 64,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357630665.jpg",
+"origem_pos": [
+642,
+40,
+230,
+229
+],
+"halo": 0.0
+},
+"botas_36": {
+"file": "assets/equip/icones/botas/botas_36.webp",
+"w": 64,
+"h": 62,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357630665.jpg",
+"origem_pos": [
+936,
+31,
+244,
+237
+],
+"halo": 0.0
+},
+"botas_37": {
+"file": "assets/equip/icones/botas/botas_37.webp",
+"w": 64,
+"h": 61,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357630665.jpg",
+"origem_pos": [
+33,
+329,
+248,
+238
+],
+"halo": 0.0
+},
+"botas_38": {
+"file": "assets/equip/icones/botas/botas_38.webp",
+"w": 60,
+"h": 64,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357630665.jpg",
+"origem_pos": [
+347,
+324,
+228,
+242
+],
+"halo": 0.0
+},
+"botas_39": {
+"file": "assets/equip/icones/botas/botas_39.webp",
+"w": 64,
+"h": 64,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357630665.jpg",
+"origem_pos": [
+638,
+328,
+239,
+239
+],
+"halo": 0.0
+},
+"botas_40": {
+"file": "assets/equip/icones/botas/botas_40.webp",
+"w": 64,
+"h": 63,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357630665.jpg",
+"origem_pos": [
+935,
+323,
+246,
+243
+],
+"halo": 0.0
+},
+"botas_41": {
+"file": "assets/equip/icones/botas/botas_41.webp",
+"w": 64,
+"h": 61,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357630665.jpg",
+"origem_pos": [
+37,
+629,
+244,
+234
+],
+"halo": 0.0
+},
+"botas_42": {
+"file": "assets/equip/icones/botas/botas_42.webp",
+"w": 64,
+"h": 63,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357630665.jpg",
+"origem_pos": [
+343,
+627,
+240,
+238
+],
+"halo": 0.0
+},
+"botas_43": {
+"file": "assets/equip/icones/botas/botas_43.webp",
+"w": 64,
+"h": 63,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357630665.jpg",
+"origem_pos": [
+641,
+630,
+237,
+233
+],
+"halo": 0.0
+},
+"botas_44": {
+"file": "assets/equip/icones/botas/botas_44.webp",
+"w": 64,
+"h": 61,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357630665.jpg",
+"origem_pos": [
+939,
+633,
+242,
+232
+],
+"halo": 0.0
+},
+"botas_45": {
+"file": "assets/equip/icones/botas/botas_45.webp",
+"w": 64,
+"h": 54,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357686200.jpg",
+"origem_pos": [
+45,
+9,
+290,
+246
+],
+"halo": 0.0
+},
+"botas_46": {
+"file": "assets/equip/icones/botas/botas_46.webp",
+"w": 64,
+"h": 54,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357686200.jpg",
+"origem_pos": [
+385,
+10,
+296,
+252
+],
+"halo": 0.0
+},
+"botas_47": {
+"file": "assets/equip/icones/botas/botas_47.webp",
+"w": 64,
+"h": 55,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357686200.jpg",
+"origem_pos": [
+750,
+8,
+290,
+247
+],
+"halo": 0.0
+},
+"botas_48": {
+"file": "assets/equip/icones/botas/botas_48.webp",
+"w": 64,
+"h": 54,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357686200.jpg",
+"origem_pos": [
+1095,
+7,
+296,
+250
+],
+"halo": 0.0
+},
+"botas_49": {
+"file": "assets/equip/icones/botas/botas_49.webp",
+"w": 64,
+"h": 53,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357686200.jpg",
+"origem_pos": [
+36,
+262,
+299,
+248
+],
+"halo": 0.0
+},
+"botas_50": {
+"file": "assets/equip/icones/botas/botas_50.webp",
+"w": 64,
+"h": 53,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357686200.jpg",
+"origem_pos": [
+397,
+269,
+293,
+241
+],
+"halo": 0.0
+},
+"botas_51": {
+"file": "assets/equip/icones/botas/botas_51.webp",
+"w": 64,
+"h": 54,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357686200.jpg",
+"origem_pos": [
+751,
+271,
+292,
+246
+],
+"halo": 0.0
+},
+"botas_52": {
+"file": "assets/equip/icones/botas/botas_52.webp",
+"w": 64,
+"h": 53,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357686200.jpg",
+"origem_pos": [
+1104,
+270,
+289,
+240
+],
+"halo": 0.0
+},
+"botas_53": {
+"file": "assets/equip/icones/botas/botas_53.webp",
+"w": 64,
+"h": 54,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357686200.jpg",
+"origem_pos": [
+50,
+524,
+289,
+242
+],
+"halo": 0.0
+},
+"botas_54": {
+"file": "assets/equip/icones/botas/botas_54.webp",
+"w": 64,
+"h": 52,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357686200.jpg",
+"origem_pos": [
+396,
+527,
+292,
+239
+],
+"halo": 0.0
+},
+"botas_55": {
+"file": "assets/equip/icones/botas/botas_55.webp",
+"w": 64,
+"h": 51,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357686200.jpg",
+"origem_pos": [
+744,
+525,
+300,
+241
+],
+"halo": 0.0
+},
+"botas_56": {
+"file": "assets/equip/icones/botas/botas_56.webp",
+"w": 64,
+"h": 54,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357686200.jpg",
+"origem_pos": [
+1098,
+521,
+293,
+245
+],
+"halo": 0.0
+},
+"botas_57": {
+"file": "assets/equip/icones/botas/botas_57.webp",
+"w": 60,
+"h": 64,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357730403.jpg",
+"origem_pos": [
+21,
+6,
+273,
+290
+],
+"halo": 0.0
+},
+"botas_58": {
+"file": "assets/equip/icones/botas/botas_58.webp",
+"w": 61,
+"h": 64,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357730403.jpg",
+"origem_pos": [
+317,
+10,
+274,
+286
+],
+"halo": 0.0
+},
+"botas_59": {
+"file": "assets/equip/icones/botas/botas_59.webp",
+"w": 61,
+"h": 64,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357730403.jpg",
+"origem_pos": [
+621,
+10,
+267,
+282
+],
+"halo": 0.0093
+},
+"botas_60": {
+"file": "assets/equip/icones/botas/botas_60.webp",
+"w": 59,
+"h": 64,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357730403.jpg",
+"origem_pos": [
+923,
+7,
+265,
+286
+],
+"halo": 0.0
+},
+"botas_61": {
+"file": "assets/equip/icones/botas/botas_61.webp",
+"w": 61,
+"h": 64,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357730403.jpg",
+"origem_pos": [
+22,
+311,
+271,
+285
+],
+"halo": 0.0
+},
+"botas_62": {
+"file": "assets/equip/icones/botas/botas_62.webp",
+"w": 58,
+"h": 64,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357730403.jpg",
+"origem_pos": [
+325,
+299,
+267,
+293
+],
+"halo": 0.0
+},
+"botas_63": {
+"file": "assets/equip/icones/botas/botas_63.webp",
+"w": 61,
+"h": 64,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357730403.jpg",
+"origem_pos": [
+627,
+317,
+263,
+275
+],
+"halo": 0.0
+},
+"botas_64": {
+"file": "assets/equip/icones/botas/botas_64.webp",
+"w": 59,
+"h": 64,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357730403.jpg",
+"origem_pos": [
+918,
+305,
+270,
+292
+],
+"halo": 0.0
+},
+"botas_65": {
+"file": "assets/equip/icones/botas/botas_65.webp",
+"w": 59,
+"h": 64,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357730403.jpg",
+"origem_pos": [
+24,
+605,
+267,
+289
+],
+"halo": 0.0
+},
+"botas_66": {
+"file": "assets/equip/icones/botas/botas_66.webp",
+"w": 64,
+"h": 61,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357730403.jpg",
+"origem_pos": [
+317,
+622,
+281,
+268
+],
+"halo": 0.0
+},
+"botas_67": {
+"file": "assets/equip/icones/botas/botas_67.webp",
+"w": 60,
+"h": 64,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357730403.jpg",
+"origem_pos": [
+615,
+602,
+273,
+291
+],
+"halo": 0.0
+},
+"botas_68": {
+"file": "assets/equip/icones/botas/botas_68.webp",
+"w": 61,
+"h": 64,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357730403.jpg",
+"origem_pos": [
+914,
+604,
+277,
+292
+],
+"halo": 0.0
+},
+"botas_69": {
+"file": "assets/equip/icones/botas/botas_69.webp",
+"w": 64,
+"h": 58,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357775468.jpg",
+"origem_pos": [
+60,
+13,
+256,
+234
+],
+"halo": 0.0
+},
+"botas_70": {
+"file": "assets/equip/icones/botas/botas_70.webp",
+"w": 64,
+"h": 55,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357775468.jpg",
+"origem_pos": [
+403,
+16,
+276,
+236
+],
+"halo": 0.0
+},
+"botas_71": {
+"file": "assets/equip/icones/botas/botas_71.webp",
+"w": 64,
+"h": 57,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357775468.jpg",
+"origem_pos": [
+753,
+7,
+276,
+245
+],
+"halo": 0.0
+},
+"botas_72": {
+"file": "assets/equip/icones/botas/botas_72.webp",
+"w": 64,
+"h": 53,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357775468.jpg",
+"origem_pos": [
+1108,
+21,
+276,
+229
+],
+"halo": 0.0
+},
+"botas_73": {
+"file": "assets/equip/icones/botas/botas_73.webp",
+"w": 64,
+"h": 57,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357775468.jpg",
+"origem_pos": [
+61,
+269,
+268,
+239
+],
+"halo": 0.0
+},
+"botas_74": {
+"file": "assets/equip/icones/botas/botas_74.webp",
+"w": 64,
+"h": 55,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357775468.jpg",
+"origem_pos": [
+407,
+274,
+274,
+235
+],
+"halo": 0.0
+},
+"botas_75": {
+"file": "assets/equip/icones/botas/botas_75.webp",
+"w": 64,
+"h": 57,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357775468.jpg",
+"origem_pos": [
+754,
+262,
+277,
+247
+],
+"halo": 0.0
+},
+"botas_76": {
+"file": "assets/equip/icones/botas/botas_76.webp",
+"w": 64,
+"h": 53,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357775468.jpg",
+"origem_pos": [
+1107,
+275,
+280,
+234
+],
+"halo": 0.0
+},
+"botas_77": {
+"file": "assets/equip/icones/botas/botas_77.webp",
+"w": 64,
+"h": 57,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357775468.jpg",
+"origem_pos": [
+55,
+522,
+276,
+244
+],
+"halo": 0.0
+},
+"botas_78": {
+"file": "assets/equip/icones/botas/botas_78.webp",
+"w": 64,
+"h": 57,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357775468.jpg",
+"origem_pos": [
+402,
+522,
+276,
+244
+],
+"halo": 0.0
+},
+"botas_79": {
+"file": "assets/equip/icones/botas/botas_79.webp",
+"w": 64,
+"h": 56,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357775468.jpg",
+"origem_pos": [
+759,
+523,
+276,
+243
+],
+"halo": 0.0
+},
+"botas_80": {
+"file": "assets/equip/icones/botas/botas_80.webp",
+"w": 64,
+"h": 53,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357775468.jpg",
+"origem_pos": [
+1107,
+534,
+281,
+232
+],
+"halo": 0.0
+},
+"botas_81": {
+"file": "assets/equip/icones/botas/botas_81.webp",
+"w": 64,
+"h": 57,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357891458.jpg",
+"origem_pos": [
+52,
+16,
+263,
+236
+],
+"halo": 0.0148
+},
+"botas_82": {
+"file": "assets/equip/icones/botas/botas_82.webp",
+"w": 64,
+"h": 54,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357891458.jpg",
+"origem_pos": [
+391,
+21,
+273,
+230
+],
+"halo": 0.0
+},
+"botas_83": {
+"file": "assets/equip/icones/botas/botas_83.webp",
+"w": 64,
+"h": 55,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357891458.jpg",
+"origem_pos": [
+733,
+17,
+274,
+235
+],
+"halo": 0.0
+},
+"botas_84": {
+"file": "assets/equip/icones/botas/botas_84.webp",
+"w": 64,
+"h": 54,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357891458.jpg",
+"origem_pos": [
+1082,
+22,
+269,
+229
+],
+"halo": 0.0
+},
+"botas_85": {
+"file": "assets/equip/icones/botas/botas_85.webp",
+"w": 64,
+"h": 55,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357891458.jpg",
+"origem_pos": [
+54,
+280,
+268,
+229
+],
+"halo": 0.0
+},
+"botas_86": {
+"file": "assets/equip/icones/botas/botas_86.webp",
+"w": 64,
+"h": 55,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357891458.jpg",
+"origem_pos": [
+403,
+280,
+263,
+228
+],
+"halo": 0.0
+},
+"botas_87": {
+"file": "assets/equip/icones/botas/botas_87.webp",
+"w": 64,
+"h": 55,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357891458.jpg",
+"origem_pos": [
+739,
+279,
+270,
+230
+],
+"halo": 0.0
+},
+"botas_88": {
+"file": "assets/equip/icones/botas/botas_88.webp",
+"w": 64,
+"h": 55,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357891458.jpg",
+"origem_pos": [
+1088,
+280,
+266,
+229
+],
+"halo": 0.0
+},
+"botas_89": {
+"file": "assets/equip/icones/botas/botas_89.webp",
+"w": 64,
+"h": 58,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357891458.jpg",
+"origem_pos": [
+55,
+523,
+270,
+243
+],
+"halo": 0.0045
+},
+"botas_90": {
+"file": "assets/equip/icones/botas/botas_90.webp",
+"w": 64,
+"h": 55,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357891458.jpg",
+"origem_pos": [
+395,
+537,
+268,
+229
+],
+"halo": 0.0
+},
+"botas_91": {
+"file": "assets/equip/icones/botas/botas_91.webp",
+"w": 64,
+"h": 56,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357891458.jpg",
+"origem_pos": [
+743,
+531,
+269,
+235
+],
+"halo": 0.0673
+},
+"botas_92": {
+"file": "assets/equip/icones/botas/botas_92.webp",
+"w": 64,
+"h": 52,
+"cat": "botas",
+"origem_arquivo": "Equipamentos/Botas/1794357891458.jpg",
+"origem_pos": [
+1072,
+532,
+287,
+234
+],
+"halo": 0.0
+},
+"calcas_01": {
+"file": "assets/equip/icones/calcas/calcas_01.webp",
+"w": 33,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354211766.jpg",
+"origem_pos": [
+51,
+6,
+151,
+289
+],
+"halo": 0.0
+},
+"calcas_02": {
+"file": "assets/equip/icones/calcas/calcas_02.webp",
+"w": 47,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354211766.jpg",
+"origem_pos": [
+312,
+6,
+211,
+289
+],
+"halo": 0.0
+},
+"calcas_03": {
+"file": "assets/equip/icones/calcas/calcas_03.webp",
+"w": 39,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354211766.jpg",
+"origem_pos": [
+603,
+6,
+174,
+289
+],
+"halo": 0.0
+},
+"calcas_04": {
+"file": "assets/equip/icones/calcas/calcas_04.webp",
+"w": 32,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354211766.jpg",
+"origem_pos": [
+804,
+6,
+143,
+289
+],
+"halo": 0.0
+},
+"calcas_05": {
+"file": "assets/equip/icones/calcas/calcas_05.webp",
+"w": 45,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354211766.jpg",
+"origem_pos": [
+988,
+5,
+202,
+290
+],
+"halo": 0.0
+},
+"calcas_06": {
+"file": "assets/equip/icones/calcas/calcas_06.webp",
+"w": 34,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354211766.jpg",
+"origem_pos": [
+49,
+304,
+152,
+288
+],
+"halo": 0.0
+},
+"calcas_07": {
+"file": "assets/equip/icones/calcas/calcas_07.webp",
+"w": 35,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354211766.jpg",
+"origem_pos": [
+254,
+304,
+158,
+288
+],
+"halo": 0.0
+},
+"calcas_08": {
+"file": "assets/equip/icones/calcas/calcas_08.webp",
+"w": 20,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354211766.jpg",
+"origem_pos": [
+427,
+305,
+88,
+285
+],
+"halo": 0.0
+},
+"calcas_09": {
+"file": "assets/equip/icones/calcas/calcas_09.webp",
+"w": 37,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354211766.jpg",
+"origem_pos": [
+600,
+304,
+168,
+288
+],
+"halo": 0.0
+},
+"calcas_10": {
+"file": "assets/equip/icones/calcas/calcas_10.webp",
+"w": 30,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354211766.jpg",
+"origem_pos": [
+805,
+304,
+137,
+288
+],
+"halo": 0.0
+},
+"calcas_11": {
+"file": "assets/equip/icones/calcas/calcas_11.webp",
+"w": 32,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354211766.jpg",
+"origem_pos": [
+1009,
+304,
+143,
+288
+],
+"halo": 0.0
+},
+"calcas_12": {
+"file": "assets/equip/icones/calcas/calcas_12.webp",
+"w": 45,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354211766.jpg",
+"origem_pos": [
+23,
+601,
+203,
+290
+],
+"halo": 0.0
+},
+"calcas_13": {
+"file": "assets/equip/icones/calcas/calcas_13.webp",
+"w": 37,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354211766.jpg",
+"origem_pos": [
+249,
+602,
+169,
+289
+],
+"halo": 0.0
+},
+"calcas_14": {
+"file": "assets/equip/icones/calcas/calcas_14.webp",
+"w": 31,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354211766.jpg",
+"origem_pos": [
+441,
+603,
+140,
+288
+],
+"halo": 0.0
+},
+"calcas_15": {
+"file": "assets/equip/icones/calcas/calcas_15.webp",
+"w": 37,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354211766.jpg",
+"origem_pos": [
+606,
+603,
+168,
+288
+],
+"halo": 0.0
+},
+"calcas_16": {
+"file": "assets/equip/icones/calcas/calcas_16.webp",
+"w": 31,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354211766.jpg",
+"origem_pos": [
+810,
+603,
+139,
+288
+],
+"halo": 0.0
+},
+"calcas_17": {
+"file": "assets/equip/icones/calcas/calcas_17.webp",
+"w": 42,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354211766.jpg",
+"origem_pos": [
+989,
+602,
+189,
+289
+],
+"halo": 0.0
+},
+"calcas_18": {
+"file": "assets/equip/icones/calcas/calcas_18.webp",
+"w": 32,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354386992.jpg",
+"origem_pos": [
+24,
+13,
+173,
+350
+],
+"halo": 0.0
+},
+"calcas_19": {
+"file": "assets/equip/icones/calcas/calcas_19.webp",
+"w": 36,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354386992.jpg",
+"origem_pos": [
+248,
+15,
+196,
+347
+],
+"halo": 0.0
+},
+"calcas_20": {
+"file": "assets/equip/icones/calcas/calcas_20.webp",
+"w": 32,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354386992.jpg",
+"origem_pos": [
+500,
+17,
+171,
+344
+],
+"halo": 0.0
+},
+"calcas_21": {
+"file": "assets/equip/icones/calcas/calcas_21.webp",
+"w": 38,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354386992.jpg",
+"origem_pos": [
+713,
+16,
+208,
+348
+],
+"halo": 0.0
+},
+"calcas_22": {
+"file": "assets/equip/icones/calcas/calcas_22.webp",
+"w": 39,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354386992.jpg",
+"origem_pos": [
+948,
+13,
+213,
+347
+],
+"halo": 0.0
+},
+"calcas_23": {
+"file": "assets/equip/icones/calcas/calcas_23.webp",
+"w": 37,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354386992.jpg",
+"origem_pos": [
+1190,
+17,
+197,
+344
+],
+"halo": 0.0
+},
+"calcas_24": {
+"file": "assets/equip/icones/calcas/calcas_24.webp",
+"w": 33,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354386992.jpg",
+"origem_pos": [
+23,
+399,
+180,
+348
+],
+"halo": 0.0
+},
+"calcas_25": {
+"file": "assets/equip/icones/calcas/calcas_25.webp",
+"w": 38,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354386992.jpg",
+"origem_pos": [
+243,
+399,
+209,
+348
+],
+"halo": 0.0
+},
+"calcas_26": {
+"file": "assets/equip/icones/calcas/calcas_26.webp",
+"w": 33,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354386992.jpg",
+"origem_pos": [
+497,
+399,
+180,
+349
+],
+"halo": 0.0
+},
+"calcas_27": {
+"file": "assets/equip/icones/calcas/calcas_27.webp",
+"w": 31,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354386992.jpg",
+"origem_pos": [
+736,
+399,
+168,
+350
+],
+"halo": 0.0
+},
+"calcas_28": {
+"file": "assets/equip/icones/calcas/calcas_28.webp",
+"w": 33,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354386992.jpg",
+"origem_pos": [
+967,
+398,
+178,
+350
+],
+"halo": 0.0
+},
+"calcas_29": {
+"file": "assets/equip/icones/calcas/calcas_29.webp",
+"w": 36,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354386992.jpg",
+"origem_pos": [
+1197,
+400,
+193,
+347
+],
+"halo": 0.0
+},
+"calcas_30": {
+"file": "assets/equip/icones/calcas/calcas_30.webp",
+"w": 41,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354517279.jpg",
+"origem_pos": [
+53,
+21,
+154,
+243
+],
+"halo": 0.0
+},
+"calcas_31": {
+"file": "assets/equip/icones/calcas/calcas_31.webp",
+"w": 41,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354517279.jpg",
+"origem_pos": [
+280,
+21,
+157,
+243
+],
+"halo": 0.0
+},
+"calcas_32": {
+"file": "assets/equip/icones/calcas/calcas_32.webp",
+"w": 40,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354517279.jpg",
+"origem_pos": [
+502,
+22,
+152,
+242
+],
+"halo": 0.0
+},
+"calcas_33": {
+"file": "assets/equip/icones/calcas/calcas_33.webp",
+"w": 39,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354517279.jpg",
+"origem_pos": [
+723,
+18,
+151,
+246
+],
+"halo": 0.0
+},
+"calcas_34": {
+"file": "assets/equip/icones/calcas/calcas_34.webp",
+"w": 41,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354517279.jpg",
+"origem_pos": [
+944,
+21,
+155,
+243
+],
+"halo": 0.0
+},
+"calcas_35": {
+"file": "assets/equip/icones/calcas/calcas_35.webp",
+"w": 40,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354517279.jpg",
+"origem_pos": [
+1168,
+21,
+152,
+244
+],
+"halo": 0.0
+},
+"calcas_36": {
+"file": "assets/equip/icones/calcas/calcas_36.webp",
+"w": 42,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354517279.jpg",
+"origem_pos": [
+54,
+272,
+157,
+238
+],
+"halo": 0.0
+},
+"calcas_37": {
+"file": "assets/equip/icones/calcas/calcas_37.webp",
+"w": 45,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354517279.jpg",
+"origem_pos": [
+273,
+271,
+170,
+240
+],
+"halo": 0.0
+},
+"calcas_38": {
+"file": "assets/equip/icones/calcas/calcas_38.webp",
+"w": 43,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354517279.jpg",
+"origem_pos": [
+499,
+272,
+159,
+238
+],
+"halo": 0.0
+},
+"calcas_39": {
+"file": "assets/equip/icones/calcas/calcas_39.webp",
+"w": 47,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354517279.jpg",
+"origem_pos": [
+709,
+271,
+176,
+240
+],
+"halo": 0.0
+},
+"calcas_40": {
+"file": "assets/equip/icones/calcas/calcas_40.webp",
+"w": 41,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354517279.jpg",
+"origem_pos": [
+943,
+272,
+154,
+238
+],
+"halo": 0.0
+},
+"calcas_41": {
+"file": "assets/equip/icones/calcas/calcas_41.webp",
+"w": 41,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354517279.jpg",
+"origem_pos": [
+1169,
+271,
+152,
+240
+],
+"halo": 0.0
+},
+"calcas_42": {
+"file": "assets/equip/icones/calcas/calcas_42.webp",
+"w": 43,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354517279.jpg",
+"origem_pos": [
+51,
+517,
+155,
+232
+],
+"halo": 0.0
+},
+"calcas_43": {
+"file": "assets/equip/icones/calcas/calcas_43.webp",
+"w": 42,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354517279.jpg",
+"origem_pos": [
+280,
+518,
+151,
+232
+],
+"halo": 0.0
+},
+"calcas_44": {
+"file": "assets/equip/icones/calcas/calcas_44.webp",
+"w": 43,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354517279.jpg",
+"origem_pos": [
+501,
+517,
+155,
+232
+],
+"halo": 0.0
+},
+"calcas_45": {
+"file": "assets/equip/icones/calcas/calcas_45.webp",
+"w": 43,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354517279.jpg",
+"origem_pos": [
+720,
+518,
+156,
+231
+],
+"halo": 0.0
+},
+"calcas_46": {
+"file": "assets/equip/icones/calcas/calcas_46.webp",
+"w": 42,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354517279.jpg",
+"origem_pos": [
+947,
+518,
+151,
+231
+],
+"halo": 0.0
+},
+"calcas_47": {
+"file": "assets/equip/icones/calcas/calcas_47.webp",
+"w": 42,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354517279.jpg",
+"origem_pos": [
+1171,
+517,
+152,
+232
+],
+"halo": 0.0
+},
+"calcas_48": {
+"file": "assets/equip/icones/calcas/calcas_48.webp",
+"w": 48,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354558713.jpg",
+"origem_pos": [
+73,
+11,
+175,
+233
+],
+"halo": 0.0
+},
+"calcas_49": {
+"file": "assets/equip/icones/calcas/calcas_49.webp",
+"w": 50,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354558713.jpg",
+"origem_pos": [
+330,
+10,
+187,
+239
+],
+"halo": 0.0
+},
+"calcas_50": {
+"file": "assets/equip/icones/calcas/calcas_50.webp",
+"w": 49,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354558713.jpg",
+"origem_pos": [
+597,
+10,
+182,
+240
+],
+"halo": 0.0
+},
+"calcas_51": {
+"file": "assets/equip/icones/calcas/calcas_51.webp",
+"w": 44,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354558713.jpg",
+"origem_pos": [
+867,
+9,
+166,
+240
+],
+"halo": 0.0
+},
+"calcas_52": {
+"file": "assets/equip/icones/calcas/calcas_52.webp",
+"w": 44,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354558713.jpg",
+"origem_pos": [
+1131,
+9,
+167,
+242
+],
+"halo": 0.0
+},
+"calcas_53": {
+"file": "assets/equip/icones/calcas/calcas_53.webp",
+"w": 42,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354558713.jpg",
+"origem_pos": [
+79,
+261,
+161,
+246
+],
+"halo": 0.0
+},
+"calcas_54": {
+"file": "assets/equip/icones/calcas/calcas_54.webp",
+"w": 47,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354558713.jpg",
+"origem_pos": [
+344,
+261,
+175,
+238
+],
+"halo": 0.0
+},
+"calcas_55": {
+"file": "assets/equip/icones/calcas/calcas_55.webp",
+"w": 45,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354558713.jpg",
+"origem_pos": [
+602,
+261,
+173,
+247
+],
+"halo": 0.0
+},
+"calcas_56": {
+"file": "assets/equip/icones/calcas/calcas_56.webp",
+"w": 49,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354558713.jpg",
+"origem_pos": [
+862,
+260,
+185,
+244
+],
+"halo": 0.0
+},
+"calcas_57": {
+"file": "assets/equip/icones/calcas/calcas_57.webp",
+"w": 45,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354558713.jpg",
+"origem_pos": [
+1132,
+263,
+170,
+244
+],
+"halo": 0.0
+},
+"calcas_58": {
+"file": "assets/equip/icones/calcas/calcas_58.webp",
+"w": 53,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354558713.jpg",
+"origem_pos": [
+76,
+520,
+179,
+215
+],
+"halo": 0.0
+},
+"calcas_59": {
+"file": "assets/equip/icones/calcas/calcas_59.webp",
+"w": 51,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354558713.jpg",
+"origem_pos": [
+330,
+517,
+195,
+244
+],
+"halo": 0.0
+},
+"calcas_60": {
+"file": "assets/equip/icones/calcas/calcas_60.webp",
+"w": 52,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354558713.jpg",
+"origem_pos": [
+605,
+517,
+176,
+216
+],
+"halo": 0.0
+},
+"calcas_61": {
+"file": "assets/equip/icones/calcas/calcas_61.webp",
+"w": 53,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354558713.jpg",
+"origem_pos": [
+869,
+518,
+184,
+221
+],
+"halo": 0.0
+},
+"calcas_62": {
+"file": "assets/equip/icones/calcas/calcas_62.webp",
+"w": 46,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354558713.jpg",
+"origem_pos": [
+1133,
+520,
+172,
+237
+],
+"halo": 0.0
+},
+"calcas_63": {
+"file": "assets/equip/icones/calcas/calcas_63.webp",
+"w": 44,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354632607.jpg",
+"origem_pos": [
+45,
+7,
+178,
+257
+],
+"halo": 0.0
+},
+"calcas_64": {
+"file": "assets/equip/icones/calcas/calcas_64.webp",
+"w": 53,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354632607.jpg",
+"origem_pos": [
+249,
+21,
+203,
+243
+],
+"halo": 0.0
+},
+"calcas_65": {
+"file": "assets/equip/icones/calcas/calcas_65.webp",
+"w": 44,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354632607.jpg",
+"origem_pos": [
+497,
+20,
+169,
+244
+],
+"halo": 0.0
+},
+"calcas_66": {
+"file": "assets/equip/icones/calcas/calcas_66.webp",
+"w": 43,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354632607.jpg",
+"origem_pos": [
+713,
+19,
+166,
+245
+],
+"halo": 0.0
+},
+"calcas_67": {
+"file": "assets/equip/icones/calcas/calcas_67.webp",
+"w": 41,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354632607.jpg",
+"origem_pos": [
+944,
+21,
+156,
+243
+],
+"halo": 0.0
+},
+"calcas_68": {
+"file": "assets/equip/icones/calcas/calcas_68.webp",
+"w": 40,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354632607.jpg",
+"origem_pos": [
+1168,
+21,
+154,
+244
+],
+"halo": 0.0
+},
+"calcas_69": {
+"file": "assets/equip/icones/calcas/calcas_69.webp",
+"w": 45,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354632607.jpg",
+"origem_pos": [
+49,
+272,
+166,
+238
+],
+"halo": 0.0
+},
+"calcas_70": {
+"file": "assets/equip/icones/calcas/calcas_70.webp",
+"w": 47,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354632607.jpg",
+"origem_pos": [
+264,
+270,
+177,
+241
+],
+"halo": 0.0
+},
+"calcas_71": {
+"file": "assets/equip/icones/calcas/calcas_71.webp",
+"w": 42,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354632607.jpg",
+"origem_pos": [
+499,
+266,
+161,
+244
+],
+"halo": 0.0
+},
+"calcas_72": {
+"file": "assets/equip/icones/calcas/calcas_72.webp",
+"w": 40,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354632607.jpg",
+"origem_pos": [
+721,
+266,
+153,
+244
+],
+"halo": 0.0
+},
+"calcas_73": {
+"file": "assets/equip/icones/calcas/calcas_73.webp",
+"w": 41,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354632607.jpg",
+"origem_pos": [
+942,
+272,
+154,
+238
+],
+"halo": 0.0
+},
+"calcas_74": {
+"file": "assets/equip/icones/calcas/calcas_74.webp",
+"w": 42,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354632607.jpg",
+"origem_pos": [
+1170,
+272,
+158,
+239
+],
+"halo": 0.0
+},
+"calcas_75": {
+"file": "assets/equip/icones/calcas/calcas_75.webp",
+"w": 46,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354632607.jpg",
+"origem_pos": [
+45,
+513,
+169,
+236
+],
+"halo": 0.0
+},
+"calcas_76": {
+"file": "assets/equip/icones/calcas/calcas_76.webp",
+"w": 42,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354632607.jpg",
+"origem_pos": [
+280,
+518,
+151,
+231
+],
+"halo": 0.0
+},
+"calcas_77": {
+"file": "assets/equip/icones/calcas/calcas_77.webp",
+"w": 43,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354632607.jpg",
+"origem_pos": [
+503,
+518,
+155,
+231
+],
+"halo": 0.0
+},
+"calcas_78": {
+"file": "assets/equip/icones/calcas/calcas_78.webp",
+"w": 43,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354632607.jpg",
+"origem_pos": [
+721,
+517,
+155,
+233
+],
+"halo": 0.0
+},
+"calcas_79": {
+"file": "assets/equip/icones/calcas/calcas_79.webp",
+"w": 48,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354632607.jpg",
+"origem_pos": [
+935,
+517,
+175,
+233
+],
+"halo": 0.0
+},
+"calcas_80": {
+"file": "assets/equip/icones/calcas/calcas_80.webp",
+"w": 46,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354632607.jpg",
+"origem_pos": [
+1163,
+512,
+172,
+238
+],
+"halo": 0.0
+},
+"calcas_81": {
+"file": "assets/equip/icones/calcas/calcas_81.webp",
+"w": 33,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354743300.jpg",
+"origem_pos": [
+23,
+16,
+185,
+355
+],
+"halo": 0.0
+},
+"calcas_82": {
+"file": "assets/equip/icones/calcas/calcas_82.webp",
+"w": 36,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354743300.jpg",
+"origem_pos": [
+246,
+16,
+197,
+354
+],
+"halo": 0.0
+},
+"calcas_83": {
+"file": "assets/equip/icones/calcas/calcas_83.webp",
+"w": 37,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354743300.jpg",
+"origem_pos": [
+472,
+16,
+204,
+354
+],
+"halo": 0.0
+},
+"calcas_84": {
+"file": "assets/equip/icones/calcas/calcas_84.webp",
+"w": 33,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354743300.jpg",
+"origem_pos": [
+710,
+16,
+185,
+355
+],
+"halo": 0.0
+},
+"calcas_85": {
+"file": "assets/equip/icones/calcas/calcas_85.webp",
+"w": 33,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354743300.jpg",
+"origem_pos": [
+941,
+16,
+181,
+355
+],
+"halo": 0.0
+},
+"calcas_86": {
+"file": "assets/equip/icones/calcas/calcas_86.webp",
+"w": 37,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354743300.jpg",
+"origem_pos": [
+1159,
+16,
+204,
+354
+],
+"halo": 0.0
+},
+"calcas_87": {
+"file": "assets/equip/icones/calcas/calcas_87.webp",
+"w": 33,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354743300.jpg",
+"origem_pos": [
+25,
+400,
+181,
+356
+],
+"halo": 0.0
+},
+"calcas_88": {
+"file": "assets/equip/icones/calcas/calcas_88.webp",
+"w": 39,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354743300.jpg",
+"origem_pos": [
+237,
+400,
+215,
+356
+],
+"halo": 0.0
+},
+"calcas_89": {
+"file": "assets/equip/icones/calcas/calcas_89.webp",
+"w": 33,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354743300.jpg",
+"origem_pos": [
+481,
+400,
+185,
+356
+],
+"halo": 0.0
+},
+"calcas_90": {
+"file": "assets/equip/icones/calcas/calcas_90.webp",
+"w": 34,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354743300.jpg",
+"origem_pos": [
+707,
+397,
+189,
+359
+],
+"halo": 0.0
+},
+"calcas_91": {
+"file": "assets/equip/icones/calcas/calcas_91.webp",
+"w": 37,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354743300.jpg",
+"origem_pos": [
+929,
+400,
+206,
+356
+],
+"halo": 0.0
+},
+"calcas_92": {
+"file": "assets/equip/icones/calcas/calcas_92.webp",
+"w": 33,
+"h": 64,
+"cat": "calcas",
+"origem_arquivo": "Equipamentos/Calças/1794354743300.jpg",
+"origem_pos": [
+1168,
+400,
+186,
+356
+],
+"halo": 0.0
+},
+"capacetes_01": {
+"file": "assets/equip/icones/capacetes/capacetes_01.webp",
+"w": 64,
+"h": 63,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229676771.jpg",
+"origem_pos": [
+22,
+105,
+254,
+251
+],
+"halo": 0.0
+},
+"capacetes_02": {
+"file": "assets/equip/icones/capacetes/capacetes_02.webp",
+"w": 47,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229676771.jpg",
+"origem_pos": [
+314,
+100,
+189,
+255
+],
+"halo": 0.0
+},
+"capacetes_03": {
+"file": "assets/equip/icones/capacetes/capacetes_03.webp",
+"w": 52,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229676771.jpg",
+"origem_pos": [
+555,
+99,
+210,
+256
+],
+"halo": 0.0
+},
+"capacetes_04": {
+"file": "assets/equip/icones/capacetes/capacetes_04.webp",
+"w": 58,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229676771.jpg",
+"origem_pos": [
+818,
+76,
+258,
+283
+],
+"halo": 0.0
+},
+"capacetes_05": {
+"file": "assets/equip/icones/capacetes/capacetes_05.webp",
+"w": 54,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229676771.jpg",
+"origem_pos": [
+1113,
+91,
+225,
+265
+],
+"halo": 0.0
+},
+"capacetes_06": {
+"file": "assets/equip/icones/capacetes/capacetes_06.webp",
+"w": 42,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229676771.jpg",
+"origem_pos": [
+75,
+404,
+173,
+266
+],
+"halo": 0.0
+},
+"capacetes_07": {
+"file": "assets/equip/icones/capacetes/capacetes_07.webp",
+"w": 64,
+"h": 63,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229676771.jpg",
+"origem_pos": [
+278,
+450,
+233,
+230
+],
+"halo": 0.0
+},
+"capacetes_08": {
+"file": "assets/equip/icones/capacetes/capacetes_08.webp",
+"w": 50,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229676771.jpg",
+"origem_pos": [
+578,
+409,
+201,
+259
+],
+"halo": 0.0
+},
+"capacetes_09": {
+"file": "assets/equip/icones/capacetes/capacetes_09.webp",
+"w": 60,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229676771.jpg",
+"origem_pos": [
+814,
+410,
+245,
+262
+],
+"halo": 0.0
+},
+"capacetes_10": {
+"file": "assets/equip/icones/capacetes/capacetes_10.webp",
+"w": 52,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229676771.jpg",
+"origem_pos": [
+1091,
+379,
+250,
+306
+],
+"halo": 0.0
+},
+"capacetes_11": {
+"file": "assets/equip/icones/capacetes/capacetes_11.webp",
+"w": 44,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229689023.jpg",
+"origem_pos": [
+6,
+146,
+319,
+467
+],
+"halo": 0.0
+},
+"capacetes_12": {
+"file": "assets/equip/icones/capacetes/capacetes_12.webp",
+"w": 41,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229689023.jpg",
+"origem_pos": [
+316,
+215,
+261,
+403
+],
+"halo": 0.0
+},
+"capacetes_13": {
+"file": "assets/equip/icones/capacetes/capacetes_13.webp",
+"w": 37,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229689023.jpg",
+"origem_pos": [
+558,
+135,
+268,
+463
+],
+"halo": 0.0
+},
+"capacetes_14": {
+"file": "assets/equip/icones/capacetes/capacetes_14.webp",
+"w": 50,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229689023.jpg",
+"origem_pos": [
+845,
+285,
+246,
+312
+],
+"halo": 0.0
+},
+"capacetes_15": {
+"file": "assets/equip/icones/capacetes/capacetes_15.webp",
+"w": 40,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229689023.jpg",
+"origem_pos": [
+1074,
+152,
+294,
+467
+],
+"halo": 0.0
+},
+"capacetes_16": {
+"file": "assets/equip/icones/capacetes/capacetes_16.webp",
+"w": 40,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229696319.jpg",
+"origem_pos": [
+27,
+138,
+236,
+374
+],
+"halo": 0.0
+},
+"capacetes_17": {
+"file": "assets/equip/icones/capacetes/capacetes_17.webp",
+"w": 62,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229696319.jpg",
+"origem_pos": [
+293,
+73,
+233,
+241
+],
+"halo": 0.0
+},
+"capacetes_18": {
+"file": "assets/equip/icones/capacetes/capacetes_18.webp",
+"w": 58,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229696319.jpg",
+"origem_pos": [
+548,
+76,
+280,
+309
+],
+"halo": 0.0
+},
+"capacetes_19": {
+"file": "assets/equip/icones/capacetes/capacetes_19.webp",
+"w": 50,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229696319.jpg",
+"origem_pos": [
+855,
+76,
+225,
+287
+],
+"halo": 0.0
+},
+"capacetes_20": {
+"file": "assets/equip/icones/capacetes/capacetes_20.webp",
+"w": 57,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229696319.jpg",
+"origem_pos": [
+1116,
+93,
+236,
+267
+],
+"halo": 0.0
+},
+"capacetes_21": {
+"file": "assets/equip/icones/capacetes/capacetes_21.webp",
+"w": 64,
+"h": 62,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229696319.jpg",
+"origem_pos": [
+259,
+465,
+262,
+253
+],
+"halo": 0.0
+},
+"capacetes_22": {
+"file": "assets/equip/icones/capacetes/capacetes_22.webp",
+"w": 60,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229696319.jpg",
+"origem_pos": [
+577,
+463,
+236,
+252
+],
+"halo": 0.0
+},
+"capacetes_23": {
+"file": "assets/equip/icones/capacetes/capacetes_23.webp",
+"w": 61,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229696319.jpg",
+"origem_pos": [
+892,
+466,
+227,
+238
+],
+"halo": 0.0
+},
+"capacetes_24": {
+"file": "assets/equip/icones/capacetes/capacetes_24.webp",
+"w": 50,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229703415.jpg",
+"origem_pos": [
+67,
+81,
+201,
+259
+],
+"halo": 0.0
+},
+"capacetes_25": {
+"file": "assets/equip/icones/capacetes/capacetes_25.webp",
+"w": 54,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229703415.jpg",
+"origem_pos": [
+282,
+21,
+284,
+338
+],
+"halo": 0.0
+},
+"capacetes_26": {
+"file": "assets/equip/icones/capacetes/capacetes_26.webp",
+"w": 55,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229703415.jpg",
+"origem_pos": [
+580,
+76,
+241,
+282
+],
+"halo": 0.0
+},
+"capacetes_27": {
+"file": "assets/equip/icones/capacetes/capacetes_27.webp",
+"w": 45,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229703415.jpg",
+"origem_pos": [
+860,
+25,
+229,
+324
+],
+"halo": 0.0
+},
+"capacetes_28": {
+"file": "assets/equip/icones/capacetes/capacetes_28.webp",
+"w": 46,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229703415.jpg",
+"origem_pos": [
+1122,
+69,
+204,
+285
+],
+"halo": 0.0
+},
+"capacetes_29": {
+"file": "assets/equip/icones/capacetes/capacetes_29.webp",
+"w": 52,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229703415.jpg",
+"origem_pos": [
+73,
+391,
+276,
+342
+],
+"halo": 0.0
+},
+"capacetes_30": {
+"file": "assets/equip/icones/capacetes/capacetes_30.webp",
+"w": 55,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229703415.jpg",
+"origem_pos": [
+386,
+382,
+307,
+360
+],
+"halo": 0.0
+},
+"capacetes_31": {
+"file": "assets/equip/icones/capacetes/capacetes_31.webp",
+"w": 57,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229703415.jpg",
+"origem_pos": [
+680,
+359,
+340,
+383
+],
+"halo": 0.0
+},
+"capacetes_32": {
+"file": "assets/equip/icones/capacetes/capacetes_32.webp",
+"w": 52,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229703415.jpg",
+"origem_pos": [
+1053,
+379,
+288,
+356
+],
+"halo": 0.0
+},
+"capacetes_33": {
+"file": "assets/equip/icones/capacetes/capacetes_33.webp",
+"w": 53,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229714850.jpg",
+"origem_pos": [
+33,
+82,
+229,
+275
+],
+"halo": 0.0
+},
+"capacetes_34": {
+"file": "assets/equip/icones/capacetes/capacetes_34.webp",
+"w": 54,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229714850.jpg",
+"origem_pos": [
+271,
+36,
+285,
+339
+],
+"halo": 0.0
+},
+"capacetes_35": {
+"file": "assets/equip/icones/capacetes/capacetes_35.webp",
+"w": 42,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229714850.jpg",
+"origem_pos": [
+589,
+30,
+221,
+337
+],
+"halo": 0.0
+},
+"capacetes_36": {
+"file": "assets/equip/icones/capacetes/capacetes_36.webp",
+"w": 53,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229714850.jpg",
+"origem_pos": [
+855,
+81,
+245,
+297
+],
+"halo": 0.0
+},
+"capacetes_37": {
+"file": "assets/equip/icones/capacetes/capacetes_37.webp",
+"w": 47,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229714850.jpg",
+"origem_pos": [
+1133,
+76,
+210,
+283
+],
+"halo": 0.0
+},
+"capacetes_38": {
+"file": "assets/equip/icones/capacetes/capacetes_38.webp",
+"w": 47,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229714850.jpg",
+"origem_pos": [
+29,
+431,
+220,
+299
+],
+"halo": 0.0
+},
+"capacetes_39": {
+"file": "assets/equip/icones/capacetes/capacetes_39.webp",
+"w": 48,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229714850.jpg",
+"origem_pos": [
+299,
+392,
+243,
+322
+],
+"halo": 0.0
+},
+"capacetes_40": {
+"file": "assets/equip/icones/capacetes/capacetes_40.webp",
+"w": 44,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229714850.jpg",
+"origem_pos": [
+601,
+400,
+229,
+333
+],
+"halo": 0.0
+},
+"capacetes_41": {
+"file": "assets/equip/icones/capacetes/capacetes_41.webp",
+"w": 48,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229714850.jpg",
+"origem_pos": [
+860,
+415,
+239,
+317
+],
+"halo": 0.0
+},
+"capacetes_42": {
+"file": "assets/equip/icones/capacetes/capacetes_42.webp",
+"w": 39,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229714850.jpg",
+"origem_pos": [
+1139,
+381,
+208,
+344
+],
+"halo": 0.0
+},
+"capacetes_43": {
+"file": "assets/equip/icones/capacetes/capacetes_43.webp",
+"w": 52,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229726136.jpg",
+"origem_pos": [
+20,
+73,
+249,
+304
+],
+"halo": 0.0
+},
+"capacetes_44": {
+"file": "assets/equip/icones/capacetes/capacetes_44.webp",
+"w": 48,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229726136.jpg",
+"origem_pos": [
+308,
+76,
+221,
+296
+],
+"halo": 0.0
+},
+"capacetes_45": {
+"file": "assets/equip/icones/capacetes/capacetes_45.webp",
+"w": 49,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229726136.jpg",
+"origem_pos": [
+568,
+100,
+204,
+265
+],
+"halo": 0.0
+},
+"capacetes_46": {
+"file": "assets/equip/icones/capacetes/capacetes_46.webp",
+"w": 51,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229726136.jpg",
+"origem_pos": [
+815,
+61,
+257,
+320
+],
+"halo": 0.0
+},
+"capacetes_47": {
+"file": "assets/equip/icones/capacetes/capacetes_47.webp",
+"w": 52,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229726136.jpg",
+"origem_pos": [
+1121,
+100,
+215,
+266
+],
+"halo": 0.0
+},
+"capacetes_48": {
+"file": "assets/equip/icones/capacetes/capacetes_48.webp",
+"w": 49,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229726136.jpg",
+"origem_pos": [
+61,
+423,
+201,
+262
+],
+"halo": 0.0
+},
+"capacetes_49": {
+"file": "assets/equip/icones/capacetes/capacetes_49.webp",
+"w": 44,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229726136.jpg",
+"origem_pos": [
+328,
+404,
+194,
+282
+],
+"halo": 0.0
+},
+"capacetes_50": {
+"file": "assets/equip/icones/capacetes/capacetes_50.webp",
+"w": 46,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229726136.jpg",
+"origem_pos": [
+569,
+405,
+199,
+274
+],
+"halo": 0.0
+},
+"capacetes_51": {
+"file": "assets/equip/icones/capacetes/capacetes_51.webp",
+"w": 46,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229726136.jpg",
+"origem_pos": [
+839,
+395,
+208,
+288
+],
+"halo": 0.0
+},
+"capacetes_52": {
+"file": "assets/equip/icones/capacetes/capacetes_52.webp",
+"w": 50,
+"h": 64,
+"cat": "capacetes",
+"origem_arquivo": "Equipamentos/Capacetes/1794229726136.jpg",
+"origem_pos": [
+1115,
+405,
+219,
+278
+],
+"halo": 0.0
+},
+"colares_01": {
+"file": "assets/equip/icones/colares/colares_01.webp",
+"w": 47,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355423936.jpg",
+"origem_pos": [
+44,
+0,
+211,
+286
+],
+"halo": 0.0
+},
+"colares_02": {
+"file": "assets/equip/icones/colares/colares_02.webp",
+"w": 41,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355423936.jpg",
+"origem_pos": [
+359,
+0,
+181,
+285
+],
+"halo": 0.0
+},
+"colares_03": {
+"file": "assets/equip/icones/colares/colares_03.webp",
+"w": 53,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355423936.jpg",
+"origem_pos": [
+633,
+0,
+236,
+286
+],
+"halo": 0.0
+},
+"colares_04": {
+"file": "assets/equip/icones/colares/colares_04.webp",
+"w": 54,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355423936.jpg",
+"origem_pos": [
+931,
+0,
+241,
+288
+],
+"halo": 0.0
+},
+"colares_05": {
+"file": "assets/equip/icones/colares/colares_05.webp",
+"w": 50,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355423936.jpg",
+"origem_pos": [
+39,
+302,
+225,
+287
+],
+"halo": 0.0
+},
+"colares_06": {
+"file": "assets/equip/icones/colares/colares_06.webp",
+"w": 39,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355423936.jpg",
+"origem_pos": [
+362,
+302,
+176,
+286
+],
+"halo": 0.0
+},
+"colares_07": {
+"file": "assets/equip/icones/colares/colares_07.webp",
+"w": 63,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355423936.jpg",
+"origem_pos": [
+621,
+327,
+259,
+262
+],
+"halo": 0.0
+},
+"colares_08": {
+"file": "assets/equip/icones/colares/colares_08.webp",
+"w": 57,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355423936.jpg",
+"origem_pos": [
+932,
+302,
+239,
+267
+],
+"halo": 0.0023
+},
+"colares_09": {
+"file": "assets/equip/icones/colares/colares_09.webp",
+"w": 47,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355423936.jpg",
+"origem_pos": [
+45,
+602,
+211,
+290
+],
+"halo": 0.0
+},
+"colares_10": {
+"file": "assets/equip/icones/colares/colares_10.webp",
+"w": 42,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355423936.jpg",
+"origem_pos": [
+355,
+602,
+190,
+287
+],
+"halo": 0.0
+},
+"colares_11": {
+"file": "assets/equip/icones/colares/colares_11.webp",
+"w": 49,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355423936.jpg",
+"origem_pos": [
+640,
+602,
+222,
+288
+],
+"halo": 0.0
+},
+"colares_12": {
+"file": "assets/equip/icones/colares/colares_12.webp",
+"w": 49,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355423936.jpg",
+"origem_pos": [
+941,
+602,
+221,
+287
+],
+"halo": 0.0
+},
+"colares_13": {
+"file": "assets/equip/icones/colares/colares_13.webp",
+"w": 50,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355450657.jpg",
+"origem_pos": [
+40,
+0,
+218,
+281
+],
+"halo": 0.0
+},
+"colares_14": {
+"file": "assets/equip/icones/colares/colares_14.webp",
+"w": 44,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355450657.jpg",
+"origem_pos": [
+353,
+0,
+193,
+280
+],
+"halo": 0.0
+},
+"colares_15": {
+"file": "assets/equip/icones/colares/colares_15.webp",
+"w": 53,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355450657.jpg",
+"origem_pos": [
+635,
+0,
+235,
+283
+],
+"halo": 0.0
+},
+"colares_16": {
+"file": "assets/equip/icones/colares/colares_16.webp",
+"w": 47,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355450657.jpg",
+"origem_pos": [
+948,
+0,
+204,
+277
+],
+"halo": 0.0
+},
+"colares_17": {
+"file": "assets/equip/icones/colares/colares_17.webp",
+"w": 45,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355450657.jpg",
+"origem_pos": [
+50,
+302,
+204,
+290
+],
+"halo": 0.0
+},
+"colares_18": {
+"file": "assets/equip/icones/colares/colares_18.webp",
+"w": 42,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355450657.jpg",
+"origem_pos": [
+359,
+302,
+182,
+277
+],
+"halo": 0.0
+},
+"colares_19": {
+"file": "assets/equip/icones/colares/colares_19.webp",
+"w": 64,
+"h": 56,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355450657.jpg",
+"origem_pos": [
+620,
+329,
+261,
+227
+],
+"halo": 0.0
+},
+"colares_20": {
+"file": "assets/equip/icones/colares/colares_20.webp",
+"w": 44,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355450657.jpg",
+"origem_pos": [
+955,
+302,
+192,
+281
+],
+"halo": 0.0
+},
+"colares_21": {
+"file": "assets/equip/icones/colares/colares_21.webp",
+"w": 49,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355450657.jpg",
+"origem_pos": [
+46,
+602,
+208,
+270
+],
+"halo": 0.0
+},
+"colares_22": {
+"file": "assets/equip/icones/colares/colares_22.webp",
+"w": 42,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355450657.jpg",
+"origem_pos": [
+355,
+602,
+189,
+285
+],
+"halo": 0.0
+},
+"colares_23": {
+"file": "assets/equip/icones/colares/colares_23.webp",
+"w": 57,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355450657.jpg",
+"origem_pos": [
+637,
+602,
+227,
+256
+],
+"halo": 0.0
+},
+"colares_24": {
+"file": "assets/equip/icones/colares/colares_24.webp",
+"w": 50,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355450657.jpg",
+"origem_pos": [
+942,
+602,
+219,
+280
+],
+"halo": 0.0
+},
+"colares_25": {
+"file": "assets/equip/icones/colares/colares_25.webp",
+"w": 64,
+"h": 63,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355456352.jpg",
+"origem_pos": [
+15,
+0,
+269,
+265
+],
+"halo": 0.0
+},
+"colares_26": {
+"file": "assets/equip/icones/colares/colares_26.webp",
+"w": 49,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355456352.jpg",
+"origem_pos": [
+344,
+0,
+212,
+279
+],
+"halo": 0.0
+},
+"colares_27": {
+"file": "assets/equip/icones/colares/colares_27.webp",
+"w": 61,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355456352.jpg",
+"origem_pos": [
+616,
+0,
+269,
+280
+],
+"halo": 0.0
+},
+"colares_28": {
+"file": "assets/equip/icones/colares/colares_28.webp",
+"w": 54,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355456352.jpg",
+"origem_pos": [
+937,
+0,
+228,
+271
+],
+"halo": 0.0
+},
+"colares_29": {
+"file": "assets/equip/icones/colares/colares_29.webp",
+"w": 38,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355456352.jpg",
+"origem_pos": [
+69,
+302,
+162,
+273
+],
+"halo": 0.0
+},
+"colares_30": {
+"file": "assets/equip/icones/colares/colares_30.webp",
+"w": 44,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355456352.jpg",
+"origem_pos": [
+352,
+302,
+196,
+284
+],
+"halo": 0.0
+},
+"colares_31": {
+"file": "assets/equip/icones/colares/colares_31.webp",
+"w": 39,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355456352.jpg",
+"origem_pos": [
+666,
+302,
+168,
+274
+],
+"halo": 0.0
+},
+"colares_32": {
+"file": "assets/equip/icones/colares/colares_32.webp",
+"w": 46,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355456352.jpg",
+"origem_pos": [
+957,
+302,
+186,
+260
+],
+"halo": 0.0
+},
+"colares_33": {
+"file": "assets/equip/icones/colares/colares_33.webp",
+"w": 50,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355456352.jpg",
+"origem_pos": [
+38,
+602,
+224,
+287
+],
+"halo": 0.0
+},
+"colares_34": {
+"file": "assets/equip/icones/colares/colares_34.webp",
+"w": 45,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355456352.jpg",
+"origem_pos": [
+355,
+602,
+189,
+271
+],
+"halo": 0.0
+},
+"colares_35": {
+"file": "assets/equip/icones/colares/colares_35.webp",
+"w": 53,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355456352.jpg",
+"origem_pos": [
+639,
+602,
+223,
+268
+],
+"halo": 0.0
+},
+"colares_36": {
+"file": "assets/equip/icones/colares/colares_36.webp",
+"w": 59,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355456352.jpg",
+"origem_pos": [
+939,
+602,
+222,
+241
+],
+"halo": 0.0
+},
+"colares_37": {
+"file": "assets/equip/icones/colares/colares_37.webp",
+"w": 64,
+"h": 59,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355467357.jpg",
+"origem_pos": [
+7,
+0,
+284,
+262
+],
+"halo": 0.0
+},
+"colares_38": {
+"file": "assets/equip/icones/colares/colares_38.webp",
+"w": 50,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355467357.jpg",
+"origem_pos": [
+335,
+0,
+229,
+294
+],
+"halo": 0.0
+},
+"colares_39": {
+"file": "assets/equip/icones/colares/colares_39.webp",
+"w": 59,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355467357.jpg",
+"origem_pos": [
+620,
+0,
+262,
+286
+],
+"halo": 0.004
+},
+"colares_40": {
+"file": "assets/equip/icones/colares/colares_40.webp",
+"w": 55,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355467357.jpg",
+"origem_pos": [
+926,
+0,
+250,
+289
+],
+"halo": 0.0
+},
+"colares_41": {
+"file": "assets/equip/icones/colares/colares_41.webp",
+"w": 47,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355467357.jpg",
+"origem_pos": [
+45,
+302,
+208,
+285
+],
+"halo": 0.0101
+},
+"colares_42": {
+"file": "assets/equip/icones/colares/colares_42.webp",
+"w": 44,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355467357.jpg",
+"origem_pos": [
+352,
+302,
+196,
+285
+],
+"halo": 0.0
+},
+"colares_43": {
+"file": "assets/equip/icones/colares/colares_43.webp",
+"w": 49,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355467357.jpg",
+"origem_pos": [
+641,
+302,
+219,
+284
+],
+"halo": 0.0081
+},
+"colares_44": {
+"file": "assets/equip/icones/colares/colares_44.webp",
+"w": 48,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355467357.jpg",
+"origem_pos": [
+942,
+302,
+217,
+290
+],
+"halo": 0.0019
+},
+"colares_45": {
+"file": "assets/equip/icones/colares/colares_45.webp",
+"w": 51,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355467357.jpg",
+"origem_pos": [
+36,
+602,
+227,
+287
+],
+"halo": 0.0
+},
+"colares_46": {
+"file": "assets/equip/icones/colares/colares_46.webp",
+"w": 56,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355467357.jpg",
+"origem_pos": [
+324,
+602,
+252,
+288
+],
+"halo": 0.0067
+},
+"colares_47": {
+"file": "assets/equip/icones/colares/colares_47.webp",
+"w": 53,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355467357.jpg",
+"origem_pos": [
+640,
+602,
+222,
+269
+],
+"halo": 0.092
+},
+"colares_48": {
+"file": "assets/equip/icones/colares/colares_48.webp",
+"w": 56,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355467357.jpg",
+"origem_pos": [
+925,
+602,
+251,
+285
+],
+"halo": 0.0104
+},
+"colares_49": {
+"file": "assets/equip/icones/colares/colares_49.webp",
+"w": 62,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355474862.jpg",
+"origem_pos": [
+16,
+0,
+267,
+275
+],
+"halo": 0.0
+},
+"colares_50": {
+"file": "assets/equip/icones/colares/colares_50.webp",
+"w": 48,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355474862.jpg",
+"origem_pos": [
+344,
+0,
+212,
+282
+],
+"halo": 0.0
+},
+"colares_51": {
+"file": "assets/equip/icones/colares/colares_51.webp",
+"w": 61,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355474862.jpg",
+"origem_pos": [
+616,
+0,
+270,
+283
+],
+"halo": 0.0
+},
+"colares_52": {
+"file": "assets/equip/icones/colares/colares_52.webp",
+"w": 51,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355474862.jpg",
+"origem_pos": [
+937,
+0,
+227,
+284
+],
+"halo": 0.0016
+},
+"colares_53": {
+"file": "assets/equip/icones/colares/colares_53.webp",
+"w": 46,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355474862.jpg",
+"origem_pos": [
+46,
+302,
+207,
+285
+],
+"halo": 0.0
+},
+"colares_54": {
+"file": "assets/equip/icones/colares/colares_54.webp",
+"w": 44,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355474862.jpg",
+"origem_pos": [
+352,
+302,
+196,
+284
+],
+"halo": 0.0
+},
+"colares_55": {
+"file": "assets/equip/icones/colares/colares_55.webp",
+"w": 50,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355474862.jpg",
+"origem_pos": [
+641,
+302,
+219,
+283
+],
+"halo": 0.0
+},
+"colares_56": {
+"file": "assets/equip/icones/colares/colares_56.webp",
+"w": 49,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355474862.jpg",
+"origem_pos": [
+942,
+302,
+217,
+283
+],
+"halo": 0.0028
+},
+"colares_57": {
+"file": "assets/equip/icones/colares/colares_57.webp",
+"w": 51,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355474862.jpg",
+"origem_pos": [
+36,
+602,
+226,
+285
+],
+"halo": 0.0
+},
+"colares_58": {
+"file": "assets/equip/icones/colares/colares_58.webp",
+"w": 56,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355474862.jpg",
+"origem_pos": [
+324,
+602,
+252,
+287
+],
+"halo": 0.0
+},
+"colares_59": {
+"file": "assets/equip/icones/colares/colares_59.webp",
+"w": 53,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355474862.jpg",
+"origem_pos": [
+640,
+602,
+222,
+268
+],
+"halo": 0.0
+},
+"colares_60": {
+"file": "assets/equip/icones/colares/colares_60.webp",
+"w": 54,
+"h": 64,
+"cat": "colares",
+"origem_arquivo": "Equipamentos/Colares e Amuletos/1794355474862.jpg",
+"origem_pos": [
+930,
+602,
+241,
+285
+],
+"halo": 0.0
+},
+"luvas_01": {
+"file": "assets/equip/icones/luvas/luvas_01.webp",
+"w": 60,
+"h": 64,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794230251874.jpg",
+"origem_pos": [
+43,
+212,
+307,
+327
+],
+"halo": 0.0
+},
+"luvas_02": {
+"file": "assets/equip/icones/luvas/luvas_02.webp",
+"w": 64,
+"h": 51,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794230251874.jpg",
+"origem_pos": [
+383,
+259,
+316,
+250
+],
+"halo": 0.0
+},
+"luvas_03": {
+"file": "assets/equip/icones/luvas/luvas_03.webp",
+"w": 57,
+"h": 64,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794230251874.jpg",
+"origem_pos": [
+729,
+212,
+303,
+341
+],
+"halo": 0.0
+},
+"luvas_04": {
+"file": "assets/equip/icones/luvas/luvas_04.webp",
+"w": 59,
+"h": 64,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794230251874.jpg",
+"origem_pos": [
+1063,
+211,
+309,
+333
+],
+"halo": 0.0
+},
+"luvas_05": {
+"file": "assets/equip/icones/luvas/luvas_05.webp",
+"w": 58,
+"h": 64,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794230282872.jpg",
+"origem_pos": [
+42,
+198,
+308,
+341
+],
+"halo": 0.0
+},
+"luvas_06": {
+"file": "assets/equip/icones/luvas/luvas_06.webp",
+"w": 64,
+"h": 51,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794230282872.jpg",
+"origem_pos": [
+379,
+256,
+323,
+258
+],
+"halo": 0.0
+},
+"luvas_07": {
+"file": "assets/equip/icones/luvas/luvas_07.webp",
+"w": 57,
+"h": 64,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794230282872.jpg",
+"origem_pos": [
+729,
+212,
+304,
+341
+],
+"halo": 0.0
+},
+"luvas_08": {
+"file": "assets/equip/icones/luvas/luvas_08.webp",
+"w": 64,
+"h": 64,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794230282872.jpg",
+"origem_pos": [
+1055,
+212,
+333,
+332
+],
+"halo": 0.0
+},
+"luvas_09": {
+"file": "assets/equip/icones/luvas/luvas_09.webp",
+"w": 64,
+"h": 62,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794230450406.jpg",
+"origem_pos": [
+33,
+13,
+327,
+315
+],
+"halo": 0.0
+},
+"luvas_10": {
+"file": "assets/equip/icones/luvas/luvas_10.webp",
+"w": 64,
+"h": 62,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794230450406.jpg",
+"origem_pos": [
+377,
+13,
+327,
+315
+],
+"halo": 0.0
+},
+"luvas_11": {
+"file": "assets/equip/icones/luvas/luvas_11.webp",
+"w": 64,
+"h": 64,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794230450406.jpg",
+"origem_pos": [
+733,
+29,
+297,
+299
+],
+"halo": 0.0
+},
+"luvas_12": {
+"file": "assets/equip/icones/luvas/luvas_12.webp",
+"w": 62,
+"h": 64,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794230450406.jpg",
+"origem_pos": [
+1067,
+16,
+300,
+312
+],
+"halo": 0.0
+},
+"luvas_13": {
+"file": "assets/equip/icones/luvas/luvas_13.webp",
+"w": 62,
+"h": 64,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794230450406.jpg",
+"origem_pos": [
+41,
+394,
+310,
+322
+],
+"halo": 0.0
+},
+"luvas_14": {
+"file": "assets/equip/icones/luvas/luvas_14.webp",
+"w": 64,
+"h": 64,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794230450406.jpg",
+"origem_pos": [
+381,
+400,
+318,
+316
+],
+"halo": 0.0
+},
+"luvas_15": {
+"file": "assets/equip/icones/luvas/luvas_15.webp",
+"w": 64,
+"h": 62,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794230450406.jpg",
+"origem_pos": [
+723,
+409,
+316,
+307
+],
+"halo": 0.0
+},
+"luvas_16": {
+"file": "assets/equip/icones/luvas/luvas_16.webp",
+"w": 60,
+"h": 64,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794230450406.jpg",
+"origem_pos": [
+1067,
+395,
+302,
+321
+],
+"halo": 0.0
+},
+"luvas_17": {
+"file": "assets/equip/icones/luvas/luvas_17.webp",
+"w": 64,
+"h": 47,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356499471.jpg",
+"origem_pos": [
+21,
+14,
+306,
+226
+],
+"halo": 0.0
+},
+"luvas_18": {
+"file": "assets/equip/icones/luvas/luvas_18.webp",
+"w": 64,
+"h": 49,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356499471.jpg",
+"origem_pos": [
+379,
+13,
+300,
+229
+],
+"halo": 0.0
+},
+"luvas_19": {
+"file": "assets/equip/icones/luvas/luvas_19.webp",
+"w": 64,
+"h": 49,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356499471.jpg",
+"origem_pos": [
+737,
+13,
+296,
+228
+],
+"halo": 0.0
+},
+"luvas_20": {
+"file": "assets/equip/icones/luvas/luvas_20.webp",
+"w": 64,
+"h": 49,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356499471.jpg",
+"origem_pos": [
+1093,
+13,
+297,
+227
+],
+"halo": 0.0
+},
+"luvas_21": {
+"file": "assets/equip/icones/luvas/luvas_21.webp",
+"w": 64,
+"h": 45,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356499471.jpg",
+"origem_pos": [
+22,
+280,
+304,
+214
+],
+"halo": 0.0
+},
+"luvas_22": {
+"file": "assets/equip/icones/luvas/luvas_22.webp",
+"w": 64,
+"h": 48,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356499471.jpg",
+"origem_pos": [
+383,
+277,
+292,
+217
+],
+"halo": 0.0
+},
+"luvas_23": {
+"file": "assets/equip/icones/luvas/luvas_23.webp",
+"w": 64,
+"h": 47,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356499471.jpg",
+"origem_pos": [
+738,
+277,
+295,
+217
+],
+"halo": 0.0
+},
+"luvas_24": {
+"file": "assets/equip/icones/luvas/luvas_24.webp",
+"w": 64,
+"h": 48,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356499471.jpg",
+"origem_pos": [
+1096,
+276,
+292,
+220
+],
+"halo": 0.0
+},
+"luvas_25": {
+"file": "assets/equip/icones/luvas/luvas_25.webp",
+"w": 64,
+"h": 48,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356499471.jpg",
+"origem_pos": [
+29,
+531,
+290,
+219
+],
+"halo": 0.0
+},
+"luvas_26": {
+"file": "assets/equip/icones/luvas/luvas_26.webp",
+"w": 64,
+"h": 48,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356499471.jpg",
+"origem_pos": [
+385,
+532,
+288,
+217
+],
+"halo": 0.0
+},
+"luvas_27": {
+"file": "assets/equip/icones/luvas/luvas_27.webp",
+"w": 64,
+"h": 48,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356499471.jpg",
+"origem_pos": [
+741,
+531,
+289,
+218
+],
+"halo": 0.0
+},
+"luvas_28": {
+"file": "assets/equip/icones/luvas/luvas_28.webp",
+"w": 64,
+"h": 51,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356499471.jpg",
+"origem_pos": [
+1101,
+531,
+283,
+225
+],
+"halo": 0.0
+},
+"luvas_29": {
+"file": "assets/equip/icones/luvas/luvas_29.webp",
+"w": 64,
+"h": 55,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356524861.jpg",
+"origem_pos": [
+31,
+3,
+291,
+249
+],
+"halo": 0.0
+},
+"luvas_30": {
+"file": "assets/equip/icones/luvas/luvas_30.webp",
+"w": 64,
+"h": 57,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356524861.jpg",
+"origem_pos": [
+387,
+1,
+283,
+251
+],
+"halo": 0.0
+},
+"luvas_31": {
+"file": "assets/equip/icones/luvas/luvas_31.webp",
+"w": 64,
+"h": 56,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356524861.jpg",
+"origem_pos": [
+738,
+5,
+283,
+247
+],
+"halo": 0.0
+},
+"luvas_32": {
+"file": "assets/equip/icones/luvas/luvas_32.webp",
+"w": 64,
+"h": 57,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356524861.jpg",
+"origem_pos": [
+1093,
+5,
+277,
+247
+],
+"halo": 0.0
+},
+"luvas_33": {
+"file": "assets/equip/icones/luvas/luvas_33.webp",
+"w": 64,
+"h": 54,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356524861.jpg",
+"origem_pos": [
+28,
+259,
+297,
+249
+],
+"halo": 0.0
+},
+"luvas_34": {
+"file": "assets/equip/icones/luvas/luvas_34.webp",
+"w": 64,
+"h": 56,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356524861.jpg",
+"origem_pos": [
+386,
+260,
+285,
+249
+],
+"halo": 0.0008
+},
+"luvas_35": {
+"file": "assets/equip/icones/luvas/luvas_35.webp",
+"w": 64,
+"h": 51,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356524861.jpg",
+"origem_pos": [
+725,
+260,
+310,
+249
+],
+"halo": 0.0
+},
+"luvas_36": {
+"file": "assets/equip/icones/luvas/luvas_36.webp",
+"w": 64,
+"h": 57,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356524861.jpg",
+"origem_pos": [
+1090,
+259,
+281,
+250
+],
+"halo": 0.0
+},
+"luvas_37": {
+"file": "assets/equip/icones/luvas/luvas_37.webp",
+"w": 64,
+"h": 54,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356524861.jpg",
+"origem_pos": [
+28,
+518,
+297,
+250
+],
+"halo": 0.1083
+},
+"luvas_38": {
+"file": "assets/equip/icones/luvas/luvas_38.webp",
+"w": 64,
+"h": 55,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356524861.jpg",
+"origem_pos": [
+385,
+517,
+286,
+248
+],
+"halo": 0.0
+},
+"luvas_39": {
+"file": "assets/equip/icones/luvas/luvas_39.webp",
+"w": 64,
+"h": 55,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356524861.jpg",
+"origem_pos": [
+734,
+519,
+292,
+249
+],
+"halo": 0.0
+},
+"luvas_40": {
+"file": "assets/equip/icones/luvas/luvas_40.webp",
+"w": 64,
+"h": 59,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356524861.jpg",
+"origem_pos": [
+1098,
+519,
+268,
+249
+],
+"halo": 0.0
+},
+"luvas_41": {
+"file": "assets/equip/icones/luvas/luvas_41.webp",
+"w": 64,
+"h": 54,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356531757.jpg",
+"origem_pos": [
+29,
+3,
+296,
+248
+],
+"halo": 0.0009
+},
+"luvas_42": {
+"file": "assets/equip/icones/luvas/luvas_42.webp",
+"w": 64,
+"h": 56,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356531757.jpg",
+"origem_pos": [
+388,
+5,
+280,
+247
+],
+"halo": 0.002
+},
+"luvas_43": {
+"file": "assets/equip/icones/luvas/luvas_43.webp",
+"w": 64,
+"h": 50,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356531757.jpg",
+"origem_pos": [
+722,
+5,
+315,
+247
+],
+"halo": 0.0
+},
+"luvas_44": {
+"file": "assets/equip/icones/luvas/luvas_44.webp",
+"w": 64,
+"h": 58,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356531757.jpg",
+"origem_pos": [
+1095,
+5,
+272,
+246
+],
+"halo": 0.0031
+},
+"luvas_45": {
+"file": "assets/equip/icones/luvas/luvas_45.webp",
+"w": 64,
+"h": 56,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356531757.jpg",
+"origem_pos": [
+33,
+259,
+287,
+250
+],
+"halo": 0.0
+},
+"luvas_46": {
+"file": "assets/equip/icones/luvas/luvas_46.webp",
+"w": 64,
+"h": 56,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356531757.jpg",
+"origem_pos": [
+387,
+261,
+282,
+248
+],
+"halo": 0.0
+},
+"luvas_47": {
+"file": "assets/equip/icones/luvas/luvas_47.webp",
+"w": 64,
+"h": 58,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356531757.jpg",
+"origem_pos": [
+742,
+261,
+275,
+248
+],
+"halo": 0.0004
+},
+"luvas_48": {
+"file": "assets/equip/icones/luvas/luvas_48.webp",
+"w": 64,
+"h": 57,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356531757.jpg",
+"origem_pos": [
+1091,
+260,
+280,
+250
+],
+"halo": 0.0
+},
+"luvas_49": {
+"file": "assets/equip/icones/luvas/luvas_49.webp",
+"w": 64,
+"h": 53,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356531757.jpg",
+"origem_pos": [
+26,
+518,
+300,
+249
+],
+"halo": 0.0009
+},
+"luvas_50": {
+"file": "assets/equip/icones/luvas/luvas_50.webp",
+"w": 64,
+"h": 52,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356531757.jpg",
+"origem_pos": [
+375,
+518,
+307,
+250
+],
+"halo": 0.0
+},
+"luvas_51": {
+"file": "assets/equip/icones/luvas/luvas_51.webp",
+"w": 64,
+"h": 57,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356531757.jpg",
+"origem_pos": [
+740,
+521,
+279,
+247
+],
+"halo": 0.0012
+},
+"luvas_52": {
+"file": "assets/equip/icones/luvas/luvas_52.webp",
+"w": 64,
+"h": 47,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356531757.jpg",
+"origem_pos": [
+1062,
+519,
+338,
+249
+],
+"halo": 0.0
+},
+"luvas_53": {
+"file": "assets/equip/icones/luvas/luvas_53.webp",
+"w": 64,
+"h": 55,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356540888.jpg",
+"origem_pos": [
+39,
+11,
+274,
+236
+],
+"halo": 0.0
+},
+"luvas_54": {
+"file": "assets/equip/icones/luvas/luvas_54.webp",
+"w": 64,
+"h": 49,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356540888.jpg",
+"origem_pos": [
+387,
+19,
+282,
+218
+],
+"halo": 0.0
+},
+"luvas_55": {
+"file": "assets/equip/icones/luvas/luvas_55.webp",
+"w": 64,
+"h": 54,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356540888.jpg",
+"origem_pos": [
+745,
+18,
+270,
+229
+],
+"halo": 0.0
+},
+"luvas_56": {
+"file": "assets/equip/icones/luvas/luvas_56.webp",
+"w": 64,
+"h": 52,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356540888.jpg",
+"origem_pos": [
+1086,
+12,
+292,
+237
+],
+"halo": 0.0
+},
+"luvas_57": {
+"file": "assets/equip/icones/luvas/luvas_57.webp",
+"w": 64,
+"h": 53,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356540888.jpg",
+"origem_pos": [
+39,
+274,
+274,
+225
+],
+"halo": 0.0
+},
+"luvas_58": {
+"file": "assets/equip/icones/luvas/luvas_58.webp",
+"w": 64,
+"h": 53,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356540888.jpg",
+"origem_pos": [
+394,
+279,
+267,
+221
+],
+"halo": 0.0
+},
+"luvas_59": {
+"file": "assets/equip/icones/luvas/luvas_59.webp",
+"w": 64,
+"h": 53,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356540888.jpg",
+"origem_pos": [
+745,
+279,
+270,
+225
+],
+"halo": 0.0
+},
+"luvas_60": {
+"file": "assets/equip/icones/luvas/luvas_60.webp",
+"w": 64,
+"h": 51,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356540888.jpg",
+"origem_pos": [
+1085,
+269,
+294,
+236
+],
+"halo": 0.0
+},
+"luvas_61": {
+"file": "assets/equip/icones/luvas/luvas_61.webp",
+"w": 64,
+"h": 54,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356540888.jpg",
+"origem_pos": [
+39,
+529,
+274,
+230
+],
+"halo": 0.0
+},
+"luvas_62": {
+"file": "assets/equip/icones/luvas/luvas_62.webp",
+"w": 64,
+"h": 52,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356540888.jpg",
+"origem_pos": [
+392,
+532,
+272,
+223
+],
+"halo": 0.0
+},
+"luvas_63": {
+"file": "assets/equip/icones/luvas/luvas_63.webp",
+"w": 64,
+"h": 53,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356540888.jpg",
+"origem_pos": [
+745,
+537,
+270,
+224
+],
+"halo": 0.0
+},
+"luvas_64": {
+"file": "assets/equip/icones/luvas/luvas_64.webp",
+"w": 64,
+"h": 54,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356540888.jpg",
+"origem_pos": [
+1095,
+529,
+274,
+232
+],
+"halo": 0.0
+},
+"luvas_65": {
+"file": "assets/equip/icones/luvas/luvas_65.webp",
+"w": 64,
+"h": 49,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356603859.jpg",
+"origem_pos": [
+20,
+10,
+309,
+235
+],
+"halo": 0.0
+},
+"luvas_66": {
+"file": "assets/equip/icones/luvas/luvas_66.webp",
+"w": 64,
+"h": 47,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356603859.jpg",
+"origem_pos": [
+381,
+13,
+296,
+219
+],
+"halo": 0.0
+},
+"luvas_67": {
+"file": "assets/equip/icones/luvas/luvas_67.webp",
+"w": 64,
+"h": 49,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356603859.jpg",
+"origem_pos": [
+735,
+11,
+301,
+231
+],
+"halo": 0.0
+},
+"luvas_68": {
+"file": "assets/equip/icones/luvas/luvas_68.webp",
+"w": 64,
+"h": 50,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356603859.jpg",
+"origem_pos": [
+1092,
+7,
+299,
+233
+],
+"halo": 0.0
+},
+"luvas_69": {
+"file": "assets/equip/icones/luvas/luvas_69.webp",
+"w": 64,
+"h": 43,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356603859.jpg",
+"origem_pos": [
+13,
+280,
+322,
+214
+],
+"halo": 0.0
+},
+"luvas_70": {
+"file": "assets/equip/icones/luvas/luvas_70.webp",
+"w": 64,
+"h": 48,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356603859.jpg",
+"origem_pos": [
+379,
+277,
+302,
+226
+],
+"halo": 0.0
+},
+"luvas_71": {
+"file": "assets/equip/icones/luvas/luvas_71.webp",
+"w": 64,
+"h": 47,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356603859.jpg",
+"origem_pos": [
+738,
+277,
+295,
+217
+],
+"halo": 0.0
+},
+"luvas_72": {
+"file": "assets/equip/icones/luvas/luvas_72.webp",
+"w": 64,
+"h": 51,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356603859.jpg",
+"origem_pos": [
+1094,
+269,
+296,
+236
+],
+"halo": 0.0
+},
+"luvas_73": {
+"file": "assets/equip/icones/luvas/luvas_73.webp",
+"w": 64,
+"h": 53,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356603859.jpg",
+"origem_pos": [
+27,
+521,
+293,
+241
+],
+"halo": 0.0
+},
+"luvas_74": {
+"file": "assets/equip/icones/luvas/luvas_74.webp",
+"w": 64,
+"h": 51,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356603859.jpg",
+"origem_pos": [
+384,
+528,
+291,
+230
+],
+"halo": 0.0
+},
+"luvas_75": {
+"file": "assets/equip/icones/luvas/luvas_75.webp",
+"w": 64,
+"h": 51,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356603859.jpg",
+"origem_pos": [
+740,
+526,
+291,
+231
+],
+"halo": 0.0
+},
+"luvas_76": {
+"file": "assets/equip/icones/luvas/luvas_76.webp",
+"w": 64,
+"h": 52,
+"cat": "luvas",
+"origem_arquivo": "Equipamentos/Luvas/1794356603859.jpg",
+"origem_pos": [
+1098,
+523,
+289,
+234
+],
+"halo": 0.0
+}
+}
