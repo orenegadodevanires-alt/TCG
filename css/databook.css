@@ -612,3 +612,27 @@ body:not(.dl-jogando) .dl-toast.on-toast { display: block; }
 .avulsas-cab > div { flex: 1 1 260px; min-width: 0; }
 .avulsas-cab h3 { margin-top: 0; }
 
+
+/* ---------- campanha, pré-lançamento e admin ---------- */
+.cp-contagem { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; border-color: var(--ouro-esc); }
+.cp-contagem .numero b { font-size: 2.2rem; font-family: var(--fonte-titulo); color: var(--ouro-claro); display: block; }
+.cp-contagem .numero span { color: var(--texto2); font-size: .85rem; }
+.cp-form { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+.cp-form input { flex: 1 1 220px; min-width: 0; padding: 8px 10px; background: rgba(0, 0, 0, .4); border: 1px solid var(--linha); border-radius: 8px; color: var(--texto); }
+.cp-cartas { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 6px; margin: 8px 0; }
+.cp-cartas img { width: 100%; border-radius: 6px; display: block; }
+.cp-barra { height: 8px; background: rgba(0, 0, 0, .5); border: 1px solid var(--linha); border-radius: 6px; overflow: hidden; margin: 6px 0; }
+.cp-barra i { display: block; height: 100%; background: linear-gradient(90deg, var(--ouro-esc), var(--ouro)); }
+.cp-atos { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+.cp-ato { padding: 12px; border: 1px solid var(--linha); border-radius: var(--raio); background: rgba(0, 0, 0, .3); display: flex; flex-direction: column; gap: 4px; }
+.cp-ato.atual { border-color: var(--ouro); }
+.cp-ato b { font-family: var(--fonte-titulo); color: var(--ouro-claro); }
+.cp-ato small { color: var(--texto2); }
+.cp-missoes { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.cp-missoes li { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 8px 10px; border: 1px solid var(--linha); border-radius: 8px; background: rgba(0, 0, 0, .25); }
+.cp-missoes li > div { flex: 1 1 240px; min-width: 0; }
+.cp-missoes li small { display: block; color: var(--texto2); }
+.cp-missoes li.feita { border-color: var(--ouro-esc); opacity: .8; }
+.cp-numeros { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.cp-numeros .numero b { display: block; font-size: 1.3rem; color: var(--ouro-claro); }
+.cp-numeros .numero span { font-size: .8rem; color: var(--texto2); }

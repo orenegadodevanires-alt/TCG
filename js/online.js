@@ -18,7 +18,9 @@
   const MODOS = {
     free: { nome: 'PvP Free', icone: '🎲', desc: 'Jogue com qualquer carta do jogo (deck pronto ou o seu deck montado). Não conta para o ranking nem para o Hall da Fama.' },
     rankeado: { nome: 'PvP Rankeado', icone: '🏆', desc: 'Vale ELO, ranking da temporada e recompensas. Só deck pronto ou deck montado com cartas da sua coleção.' },
+    ia: { nome: 'Contra a IA (online)', icone: '🤖', desc: 'Duelo contra a IA jogado no servidor: conta para as missões da campanha. Qualquer deck, sem ELO.' },
   };
+  const NIVEIS_IA = { facil: 'Fácil', normal: 'Normal', expert: 'Expert' };
 
   let sb = null, sessao = null, perfil = null, iniciando = null;
 
@@ -115,7 +117,8 @@
   // ------------------------------------------------------------------ HUB
   U.rota(/^\/online$/, async (main) => {
     const cards = [
-      ['#/pvp', '⚔', 'Jogar PvP', 'Enfrente outros jogadores no Free ou no Rankeado.'],
+      ['#/campanha', '📜', 'Campanha e missões', 'A Guerra entre Fozag e Minaga: missões, Mochila do Novato e decks gratuitos.'],
+      ['#/pvp', '⚔', 'Jogar online', 'Enfrente outros jogadores (Free ou Rankeado) ou a IA no servidor.'],
       ['#/minhas-cartas', '🂠', 'Minhas cartas', 'Sua coleção oficial, usada no PvP Rankeado.'],
       ['#/loja', '🛒', 'Loja', 'Boosters, decks e cartas com pagamento por Pix.'],
       ['#/hall-da-fama', '👑', 'Hall da Fama', 'Ranking da temporada e campeões.'],
@@ -151,7 +154,7 @@
             <div class="numero"><b>${P ? P.rank_vitorias : 0}<small>/${P ? P.rank_vitorias + P.rank_derrotas : 0}</small></b><span>vitórias rankeadas</span></div>
             <div class="numero"><b>${P ? P.vitorias : 0}<small>/${P ? P.vitorias + P.derrotas : 0}</small></b><span>vitórias no total</span></div>
           </div>
-          <p><a class="btn" href="#/pvp">⚔ Jogar PvP</a> <a class="btn sec" href="#/minhas-cartas">Minhas cartas</a></p>
+          <p><a class="btn" href="#/pvp">⚔ Jogar online</a> <a class="btn sec" href="#/campanha">📜 Campanha</a> <a class="btn sec" href="#/minhas-cartas">Minhas cartas</a>${P && P.admin ? ' <a class="btn sec" href="#/admin">⚙ Painel admin</a>' : ''}</p>
         </section>
       </div>
       <section class="painel"><h2>Seus dados</h2><p class="mini">Guardamos só o necessário para o jogo: e-mail de login, apelido, coleção, partidas e pedidos. Para corrigir ou excluir sua conta, veja a <a href="#/privacidade">Política de Privacidade</a>.</p></section>`;
@@ -430,7 +433,8 @@
     const P = await meuPerfil();
     const st = await chamar('pvp', { acao: 'status' });
     if (st.status === 'partida') { location.hash = '#/pvp/partida/' + st.partida; return; }
-    const cfg = Object.assign({ modo: 'free', origem: 'pronto', deckId: 'zero' }, ler(KEY_PVP, {}));
+    const cfg = Object.assign({ modo: 'free', origem: 'pronto', deckId: 'zero', nivel: 'normal' }, ler(KEY_PVP, {}));
+    if (!MODOS[cfg.modo]) cfg.modo = 'free';
     const meuDeck = ler(KEY_DECK, []);
     let colecao = null, procurando = st.status === 'fila';
     const desenhar = async () => {
@@ -444,6 +448,7 @@
       main.innerHTML = `${cabecalho('Jogar PvP', `Duelo no modo Clássico (20 PE, deck de 30 a 40 cartas) contra outro jogador. ${P ? `Seu ELO: <b>${P.elo}</b>.` : ''}`)}
         ${procurando ? `<section class="painel on-fila"><h2>🔎 Procurando oponente…</h2><p>${esc(MODOS[cfg.modo].nome)} · deixe esta página aberta. A partida começa sozinha quando alguém for encontrado.</p><p class="mini" id="filaTempo"></p><p><button class="btn sec" type="button" id="cancelar">Cancelar busca</button></p></section>` : `
         <section class="painel"><h2>1. Modo</h2><div class="dl-opcoes">${Object.entries(MODOS).map(([k, m]) => `<button type="button" class="dl-opcao" data-modo="${k}" aria-pressed="${cfg.modo === k}"><b>${m.icone} ${m.nome}</b><span>${esc(m.desc)}</span></button>`).join('')}</div></section>
+        ${cfg.modo === 'ia' ? `<section class="painel"><h2>Nível da IA</h2><div class="chips">${Object.entries(NIVEIS_IA).map(([k, n]) => `<button type="button" class="btn ${cfg.nivel === k ? '' : 'sec'}" data-nivel="${k}">${n}</button>`).join('')}</div><p class="mini">O oponente usa um deck pronto sorteado. Contam até 10 partidas por dia nas missões; partidas com menos de 6 turnos não contam.</p></section>` : ''}
         <section class="painel"><h2>2. Deck</h2>
           <div class="chips"><button type="button" class="btn ${cfg.origem === 'pronto' ? '' : 'sec'}" data-origem="pronto">Deck pronto</button><button type="button" class="btn ${cfg.origem === 'meu' ? '' : 'sec'}" data-origem="meu">Meu deck (${meuDeck.length} cartas)</button><a class="btn sec" href="#/duelo/montar">✎ Montar meu deck</a></div>
           ${cfg.origem === 'pronto' ? `<div class="dl-decks">${DB.D.decks.filter((d) => !d.avulsa).map((d) => `<button type="button" class="dl-deck" data-deck="${d.id}" aria-pressed="${cfg.deckId === d.id}"><img src="${esc((d.caixa && d.caixa.img) || 'assets/caixas/' + d.id + '.webp')}" alt="" loading="lazy"><b>${esc(d.nome)}</b></button>`).join('')}</div>` : ''}
@@ -451,7 +456,7 @@
           ${erros.length ? `<ul class="dl-erros">${erros.slice(0, 12).map((e) => `<li>${esc(e)}</li>`).join('')}${erros.length > 12 ? `<li>… e mais ${erros.length - 12}.</li>` : ''}</ul>` : ''}
           ${cfg.modo === 'rankeado' && cfg.origem === 'meu' ? '<p class="mini">No Rankeado, o deck próprio só pode usar cartas da sua coleção (<a href="#/minhas-cartas">Minhas cartas</a>). Os decks prontos estão sempre liberados.</p>' : ''}
         </section>
-        <p><button type="button" class="btn dl-grande" id="procurar" ${erros.length ? 'disabled' : ''}>⚔ Procurar partida</button></p>`}
+        <p><button type="button" class="btn dl-grande" id="procurar" ${erros.length ? 'disabled' : ''}>${cfg.modo === 'ia' ? '🤖 Começar duelo' : '⚔ Procurar partida'}</button></p>`}
         <section class="painel"><h2>Regras do PvP</h2><ul>
           <li>As regras são as mesmas do Duelo contra a IA. O servidor confere cada jogada: ninguém vê a sua mão nem as suas cartas viradas.</li>
           <li>Quando o oponente ataca, usa uma técnica ou invoca, você decide na hora se ativa uma armadilha.</li>
@@ -461,12 +466,15 @@
       $$('[data-modo]', main).forEach((b) => b.addEventListener('click', () => { cfg.modo = b.dataset.modo; gravar(KEY_PVP, cfg); desenhar(); }));
       $$('[data-origem]', main).forEach((b) => b.addEventListener('click', () => { cfg.origem = b.dataset.origem; gravar(KEY_PVP, cfg); desenhar(); }));
       $$('[data-deck]', main).forEach((b) => b.addEventListener('click', () => { cfg.deckId = b.dataset.deck; gravar(KEY_PVP, cfg); desenhar(); }));
+      $$('[data-nivel]', main).forEach((b) => b.addEventListener('click', () => { cfg.nivel = b.dataset.nivel; gravar(KEY_PVP, cfg); desenhar(); }));
       const bp = $('#procurar', main);
       bp && bp.addEventListener('click', async () => {
         bp.disabled = true;
         const spec = cfg.origem === 'meu' ? { tipo: 'meu', cartas: meuDeck } : { tipo: 'pronto', id: cfg.deckId };
         try {
-          const r = await chamar('pvp', { acao: 'entrar', modo: cfg.modo, deck: spec });
+          const r = cfg.modo === 'ia'
+            ? await chamar('pvp', { acao: 'ia', nivel: cfg.nivel, deck: spec })
+            : await chamar('pvp', { acao: 'entrar', modo: cfg.modo, deck: spec });
           if (r.status === 'partida') { location.hash = '#/pvp/partida/' + r.partida; return; }
           if (r.status === 'deck_invalido') { aviso(r.erros[0], 'erro'); bp.disabled = false; return; }
           procurando = true; desenhar();
@@ -533,7 +541,7 @@
         <button class="modal-fechar" type="button" aria-label="Fechar">×</button>
         <h2>${empate ? 'Empate' : venceu ? '🏆 Vitória!' : 'Derrota'}</h2><p>${esc(V.fim ? V.fim.motivo : '')}</p>
         <p>${esc(MODOS[partida.modo].nome)}${d != null ? ` · ELO <b>${d >= 0 ? '+' : ''}${d}</b>` : ''}</p>
-        <p class="dl-acoes"><a class="btn" href="#/pvp">Jogar de novo</a><a class="btn sec" href="#/hall-da-fama">Hall da Fama</a></p></div>`);
+        <p class="dl-acoes"><a class="btn" href="#/pvp">Jogar de novo</a><a class="btn sec" href="#/campanha">Missões</a><a class="btn sec" href="#/hall-da-fama">Hall da Fama</a></p></div>`);
     };
     const quemAge = () => V.quemAge;
     const remoto = {
@@ -568,6 +576,168 @@
       else el.innerHTML = `${base} · vez do oponente (${s} s)`;
     }, 1000);
   }, { login: 'Entre na sua conta para voltar à partida.' }));
+
+  // ------------------------------------------------------------------ CAMPANHA, PRÉ-LANÇAMENTO E ADMIN
+  // Tudo que vale (pontos, resgates, datas) é decidido no servidor; a página só mostra e pede.
+  async function rpc(nome, args) {
+    await cliente();
+    const { data, error } = await sb.rpc(nome, args || {});
+    if (error) throw new Error(error.message);
+    return data;
+  }
+  const dataBR = (iso) => new Date(iso).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', dateStyle: 'long', timeStyle: 'short' });
+  let contagemTimer = null;
+  function contagem(el, alvoISO, agoraServidorISO, aoChegar) {
+    clearInterval(contagemTimer);
+    const desvio = new Date(agoraServidorISO).getTime() - Date.now(); // usa a hora do servidor, não a do aparelho
+    const alvo = new Date(alvoISO).getTime();
+    const passo = () => {
+      if (!el.isConnected) return clearInterval(contagemTimer);
+      let s = Math.max(0, Math.floor((alvo - (Date.now() + desvio)) / 1000));
+      if (!s) { clearInterval(contagemTimer); if (aoChegar) aoChegar(); }
+      const d = Math.floor(s / 86400); s -= d * 86400; const h = Math.floor(s / 3600); s -= h * 3600; const m = Math.floor(s / 60); s -= m * 60;
+      el.innerHTML = [[d, 'dias'], [h, 'horas'], [m, 'min'], [s, 's']].map(([v, r]) => `<div class="numero"><b>${String(v).padStart(2, '0')}</b><span>${r}</span></div>`).join('');
+    };
+    passo(); contagemTimer = setInterval(passo, 1000);
+  }
+  const miniCartas = (ids) => `<div class="cp-cartas">${ids.map((id) => `<a href="#/carta/${esc(id)}" title="${esc(nome(id))}"><img src="${esc(thumb(id))}" alt="${esc(nome(id))}" loading="lazy"></a>`).join('')}</div>`;
+  const barra = (v, max) => `<div class="cp-barra"><i style="width:${Math.min(100, Math.round((100 * v) / Math.max(1, max)))}%"></i></div>`;
+
+  // vitrine do pré-lançamento (também é a página #/lancamento)
+  function teaser(main, R) {
+    const L = R.lancamento, atos = R.atos || [];
+    const marcado = L.estado === 'pre_lancamento' && L.abertura_em;
+    main.innerHTML = `
+      <section class="dl-heroi" style="background-image:linear-gradient(90deg,rgba(10,7,4,.94),rgba(10,7,4,.5)),url(assets/arenas/arena-1.webp)">
+        <div><p class="mini">Campanha 1 · 90 dias · 3 atos</p><h1>A Guerra entre Fozag e Minaga</h1>
+        <p>Antes do Renegado, houve uma guerra. Reviva a noite em que o Clã Minaga caiu, ganhe cartas jogando e complete os três decks gratuitos da campanha.</p>
+        ${marcado ? `<p class="chip ouro">Abertura: ${esc(dataBR(L.abertura_em))} (horário de Brasília)</p>` : '<p class="chip ouro">Data de abertura em breve</p>'}</div>
+      </section>
+      ${marcado ? '<section class="painel cp-contagem" id="cpContagem"></section>' : ''}
+      <section class="painel"><h2>Avise-me na abertura</h2>
+        <p>Deixe seu e-mail para receber o aviso da abertura oficial. Sem spam; você pode pedir a remoção quando quiser (<a href="#/privacidade">Privacidade</a>).</p>
+        <form id="cpInteresse" class="cp-form"><input type="email" required maxlength="254" placeholder="seu@email.com" autocomplete="email" aria-label="E-mail"><button class="btn" type="submit">Quero ser avisado</button></form></section>
+      <section class="painel"><h2>Mochila do Novato</h2><p>Toda conta nova recebe as mesmas 10 cartas, prontas para começar o deck do Ato I.</p>
+        ${R.mochila && R.mochila.cartas ? miniCartas(R.mochila.cartas) : ''}</section>
+      ${atos.map((a) => `<section class="painel"><h2>${esc(a.nome)}</h2><p>${esc(a.resumo || '')}</p><p class="mini">Deck gratuito: <b>${esc(a.deck_nome)}</b> · ${a.etapas.reduce((n, e) => n + e.cartas.length, 0)} cartas liberadas por missões${a.ato === 1 ? ' (+ as 10 da Mochila)' : ''}.</p></section>`).join('')}
+      <p class="mini">Enquanto isso, o <a href="#/duelo">Duelo contra a IA</a> e o <a href="#/">Databook</a> continuam abertos para todos.</p>`;
+    if (marcado) contagem($('#cpContagem', main), L.abertura_em, L.agora, () => setTimeout(() => U.navegar(), 1500));
+    $('#cpInteresse', main).addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const inp = $('input', ev.target), b = $('button', ev.target);
+      b.disabled = true;
+      try { await rpc('registrar_interesse', { p_email: inp.value, p_origem: 'site' }); aviso('Pronto! Avisaremos você na abertura.', 'ok'); inp.value = ''; } catch (e) { aviso(e.message, 'erro'); }
+      b.disabled = false;
+    });
+  }
+
+  U.rota(/^\/lancamento$/, pagina(async (main) => { teaser(main, await rpc('minha_campanha')); }));
+
+  U.rota(/^\/campanha$/, pagina(async (main) => {
+    const R = await rpc('minha_campanha');
+    if (!R.lancamento.liberado) return teaser(main, R);
+    const C = R.campanha || {}, ato = C.ato || 1;
+    const fimISO = C.inicio ? new Date(new Date(C.inicio).getTime() + C.dias * 864e5).toISOString() : null;
+    const M = R.missoes || [];
+    const grupo = (titulo, lista, nota) => !lista.length ? '' : `<section class="painel"><h2>${titulo}</h2>${nota ? `<p class="mini">${nota}</p>` : ''}<ul class="cp-missoes">${lista.map((m) => `
+      <li class="${m.concluida ? 'feita' : ''}"><div><b>${m.concluida ? '✔ ' : ''}${esc(m.titulo)}</b><small>${esc(m.descricao)}</small>${barra(m.contagem, m.alvo)}</div>
+      <span class="chip">${m.contagem}/${m.alvo}</span><span class="chip ouro">+${m.pontos}</span>${m.titulo_premio ? `<span class="chip">título: ${esc(m.titulo_premio)}</span>` : ''}</li>`).join('')}</ul></section>`;
+    const jornadaAberta = R.jornada_ate && new Date(R.jornada_ate) > new Date(R.lancamento.agora);
+    const eventos = M.filter((m) => m.tipo === 'especial');
+    const ativos = eventos.filter((m) => C.dia >= m.dia_inicio && C.dia <= m.dia_fim), proximos = eventos.filter((m) => C.dia < m.dia_inicio);
+    const diaEm = (d) => dataBR(new Date(new Date(C.inicio).getTime() + (d - 1) * 864e5).toISOString()).replace(/ às.*/, '');
+    main.innerHTML = `${cabecalho(esc(C.nome || 'Campanha'), C.em_andamento ? `Dia <b>${C.dia}</b> de ${C.dias} · <b>Ato ${ato}</b>${fimISO ? ` · termina em ${esc(dataBR(fimISO))}` : ''}` : C.dia > C.dias ? 'Campanha encerrada. As etapas já conquistadas podem ser resgatadas até ' + esc(dataBR(C.resgate_ate)) + '.' : 'A campanha começa em breve.')}
+      ${!sessao ? `<section class="painel on-aviso"><p>Entre na sua conta para fazer missões, ganhar pontos e resgatar cartas.</p><p><a class="btn" href="#/conta?volta=${encodeURIComponent('/campanha')}">Entrar ou criar conta</a></p></section>` : ''}
+      ${R.mochila ? `<section class="painel"><h2>🎒 Mochila do Novato</h2><p>10 cartas iguais para todos, do deck do Ato I. Uma por conta.</p>${miniCartas(R.mochila.cartas || [])}
+        <p>${R.mochila.resgatada ? '<span class="chip ok">Resgatada</span>' : sessao ? '<button class="btn" type="button" id="cpMochila">Abrir a Mochila</button>' : ''}</p></section>` : ''}
+      <section class="painel"><h2>Decks gratuitos da campanha</h2><p class="mini">Cada missão concluída dá Pontos de Ato ao ato em andamento. Com pontos, você libera as etapas do deck (5 cartas cada).</p>
+        <div class="cp-atos">${(R.atos || []).map((a) => {
+          const prox = a.etapas[a.etapas_resgatadas], total = a.etapas.length, aberto = a.ato <= ato && C.dia >= 1;
+          return `<div class="cp-ato ${a.ato === ato ? 'atual' : ''}"><b>${esc(a.nome)}</b><small>${esc(a.deck_nome)}</small>
+            <p>${a.pontos} pontos · etapas ${a.etapas_resgatadas}/${total}</p>${prox ? barra(a.pontos, prox.pontos) : barra(1, 1)}
+            ${!aberto ? '<span class="chip">Ainda não começou</span>' : !prox ? '<span class="chip ok">Deck completo</span>'
+              : sessao && a.pontos >= prox.pontos ? `<button class="btn" type="button" data-etapa="${a.ato}">Resgatar etapa ${a.etapas_resgatadas + 1}</button>`
+              : `<span class="chip">Próxima etapa: ${prox.pontos} pontos</span>`}
+            ${prox && aberto ? `<details><summary>Cartas da próxima etapa</summary>${miniCartas(prox.cartas)}</details>` : ''}</div>`;
+        }).join('')}</div></section>
+      ${jornadaAberta ? grupo('🧭 Jornada do Novato', M.filter((m) => m.tipo === 'jornada'), `Para contas novas, até ${esc(dataBR(R.jornada_ate))}. Cada passo vale pontos no ato em andamento.`) : ''}
+      ${C.em_andamento ? grupo('☀ Missões diárias', M.filter((m) => m.tipo === 'diaria'), 'Renovam à meia-noite (horário de Brasília). Contam partidas online e contra a IA online (até 10 por dia), com 6 turnos ou mais.') : ''}
+      ${C.em_andamento ? grupo('📅 Missões semanais', M.filter((m) => m.tipo === 'semanal'), 'Renovam toda segunda-feira. Ajudam a recuperar dias em que você não jogou.') : ''}
+      ${C.em_andamento ? grupo(`📖 Missões narrativas — Ato ${ato}`, M.filter((m) => m.tipo === 'narrativa' && m.ato === ato), 'Ficam abertas durante todo o ato.') : ''}
+      ${C.em_andamento ? grupo('⭐ Evento em andamento', ativos) : ''}
+      ${proximos.length ? `<section class="painel"><h2>Próximos eventos</h2><ul>${proximos.map((m) => `<li><b>${esc(m.titulo)}</b> — ${C.inicio ? esc(diaEm(m.dia_inicio)) + ' a ' + esc(diaEm(m.dia_fim)) : `dias ${m.dia_inicio} a ${m.dia_fim}`}</li>`).join('')}</ul></section>` : ''}
+      ${sessao ? `<section class="painel"><h2>🏅 Títulos e conquistas</h2>
+        ${(R.titulos || []).length ? `<p><label>Título exibido: <select id="cpTitulo"><option value="">(nenhum)</option>${R.titulos.map((t) => `<option ${t === R.titulo ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label></p>` : '<p>Conclua missões e eventos para ganhar títulos.</p>'}
+        <p class="mini">Conquistas: ${(R.conquistas || []).length}. Títulos e insígnias são só cosméticos.</p></section>
+      <section class="painel"><h2>🤝 Convide um amigo</h2><p>Quando o amigo concluir a Jornada do Novato, vocês dois ganham 1 Booster (até 10 convites recompensados).</p>
+        <p><button class="btn sec" type="button" id="cpMeuCodigo">Ver meu código</button> <span id="cpCodigo" class="chip ouro" hidden></span></p>
+        <form id="cpUsar" class="cp-form"><input maxlength="12" placeholder="Código de quem te convidou" aria-label="Código de convite"><button class="btn sec" type="submit">Usar convite</button></form>
+        <p class="mini">O código só vale para contas criadas nos últimos 7 dias.</p></section>` : ''}
+      <p><a class="btn dl-grande" href="#/pvp">⚔ Jogar e cumprir missões</a></p>`;
+    const acao = (sel, fn) => { const el = $(sel, main); el && el.addEventListener('click', async () => { el.disabled = true; try { await fn(el); } catch (e) { aviso(e.message, 'erro'); el.disabled = false; } }); };
+    acao('#cpMochila', async () => { await rpc('resgatar_mochila'); aviso('Mochila aberta! As 10 cartas estão em Minhas cartas.', 'ok'); U.navegar(); });
+    $$('[data-etapa]', main).forEach((b) => b.addEventListener('click', async () => {
+      b.disabled = true;
+      try { const c = await rpc('resgatar_etapa', { p_ato: +b.dataset.etapa }); aviso(`Etapa resgatada: ${c.length} cartas foram para a sua coleção.`, 'ok'); U.navegar(); } catch (e) { aviso(e.message, 'erro'); b.disabled = false; }
+    }));
+    acao('#cpMeuCodigo', async (b) => { const c = await rpc('meu_convite'); const el = $('#cpCodigo', main); el.textContent = c; el.hidden = false; b.hidden = true; });
+    const fu = $('#cpUsar', main);
+    fu && fu.addEventListener('submit', async (ev) => { ev.preventDefault(); try { aviso(await rpc('usar_convite', { p_codigo: $('input', fu).value }), 'ok'); fu.hidden = true; } catch (e) { aviso(e.message, 'erro'); } });
+    const st = $('#cpTitulo', main);
+    st && st.addEventListener('change', async () => { try { await rpc('escolher_titulo', { p_titulo: st.value || null }); aviso('Título atualizado.', 'ok'); } catch (e) { aviso(e.message, 'erro'); } });
+  }));
+
+  U.rota(/^\/admin$/, pagina(async (main) => {
+    const P = await meuPerfil();
+    if (!P || !P.admin) { main.innerHTML = '<section class="painel"><h1>Área restrita</h1><p>Somente administradores.</p></section>'; return; }
+    const I = await rpc('painel_indicadores');
+    const L = I.lancamento, C = I.campanha || {};
+    const n = (v) => `<b>${esc(String(v))}</b>`;
+    const num = (v, r) => `<div class="numero">${n(v)}<span>${esc(r)}</span></div>`;
+    const { data: missoes } = await sb.from('missoes').select('id,tipo,titulo,ativa,ato').order('ordem');
+    const ESTADOS = { preparacao: 'Preparação (fechado)', pre_lancamento: 'Pré-lançamento (contagem regressiva)', lancamento: 'Lançamento (aberto)' };
+    main.innerHTML = `${cabecalho('Painel administrativo', 'Indicadores e controles do lançamento. Toda alteração fica registrada.')}
+      <section class="painel"><h2>Abertura</h2>
+        <p>Estado: ${n(ESTADOS[L.estado] || L.estado)}${L.abertura_em ? ` · abertura marcada: ${n(dataBR(L.abertura_em))}` : ' · nenhuma data marcada'}</p>
+        <p>Loja e PvP: ${L.travar_loja_pvp ? n('fechados até a abertura') : n('abertos como hoje')} <button class="btn sec" type="button" id="adTrava">${L.travar_loja_pvp ? 'Liberar loja e PvP' : 'Fechar loja e PvP até a abertura'}</button></p>
+        <form id="adData" class="cp-form"><label>Data e hora da abertura (Brasília) <input type="datetime-local" required></label><button class="btn" type="submit">Marcar abertura</button></form>
+        <p class="chips"><button class="btn sec" type="button" data-estado="preparacao">Voltar para preparação</button><button class="btn sec" type="button" data-estado="lancamento">Abrir agora</button></p>
+        <form id="adTestador" class="cp-form"><input type="email" required placeholder="e-mail do testador" aria-label="E-mail do testador"><button class="btn sec" type="submit">Liberar testador</button></form>
+      </section>
+      <section class="painel"><h2>Indicadores</h2><div class="cp-numeros">
+        ${num(I.contas, 'contas')}${num(I.contas_7d, 'contas novas (7 dias)')}${num(I.interessados, 'interessados')}${num(I.testadores, 'testadores')}
+        ${num(I.ativos_dia, 'ativos hoje')}${num(I.ativos_semana, 'ativos 7 dias')}${num(I.ativos_mes, 'ativos 30 dias')}
+        ${num(I.partidas_validas, 'partidas válidas')}${num(I.partidas_invalidas, 'partidas não contadas')}
+        ${num(I.mochilas, 'mochilas')}${num(I.etapas, 'etapas resgatadas')}${num(I.cartas_distribuidas, 'cartas de recompensa')}
+        ${num(I.indicacoes, 'convites usados')}${num(I.indicacoes_recompensadas, 'convites recompensados')}
+        ${num(I.pedidos_pagos, 'pedidos pagos')}${num(reais(I.receita_centavos), 'receita total')}${num(reais(I.receita_7d_centavos), 'receita 7 dias')}
+      </div>
+      <p class="mini">Campanha: ${esc(C.nome || '—')} · dia ${C.dia || 0} · ato ${C.ato || '—'} · partidas por modo: ${esc(JSON.stringify(I.partidas_por_modo))} · missões concluídas: ${esc(JSON.stringify(I.missoes_concluidas))} · decks completos: ${esc(JSON.stringify(I.decks_completos))}</p></section>
+      <section class="painel"><h2>Missões</h2><ul class="cp-missoes">${(missoes || []).map((m) => `<li><div><b>${esc(m.titulo)}</b><small>${esc(m.tipo)}${m.ato ? ' · ato ' + m.ato : ''} · ${esc(m.id)}</small></div><button class="btn ${m.ativa ? 'sec' : ''}" type="button" data-missao="${esc(m.id)}" data-ativa="${!m.ativa}">${m.ativa ? 'Desativar' : 'Ativar'}</button></li>`).join('')}</ul></section>
+      <section class="painel"><h2>Registro administrativo</h2><ul>${(I.log || []).map((l) => `<li>${esc(dataBR(l.em))} — ${esc(l.acao)} ${esc(JSON.stringify(l.dados))}</li>`).join('') || '<li>Nada ainda.</li>'}</ul></section>`;
+    const feito = (m) => { aviso(m || 'Feito.', 'ok'); U.navegar(); };
+    $('#adTrava', main).addEventListener('click', async () => {
+      if (!confirm(L.travar_loja_pvp ? 'Liberar a loja e o PvP para todos agora?' : 'Fechar a loja e o PvP para quem não é admin/testador até a abertura?')) return;
+      try { await rpc('definir_trava_loja_pvp', { p_travar: !L.travar_loja_pvp }); feito(); } catch (e) { aviso(e.message, 'erro'); }
+    });
+    $('#adData', main).addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const v = $('input', ev.target).value; if (!v) return;
+      if (!confirm(`Marcar a abertura oficial para ${v.replace('T', ' às ')} (horário de Brasília)? A contagem regressiva fica pública e tudo abre sozinho nessa hora.`)) return;
+      try { await rpc('definir_abertura', { p_quando: v.replace('T', ' ') + ':00', p_fuso: 'America/Sao_Paulo' }); feito('Abertura marcada.'); } catch (e) { aviso(e.message, 'erro'); }
+    });
+    $$('[data-estado]', main).forEach((b) => b.addEventListener('click', async () => {
+      if (!confirm(`Mudar o estado para "${ESTADOS[b.dataset.estado]}" agora?`)) return;
+      try { await rpc('definir_estado_lancamento', { p_estado: b.dataset.estado }); feito(); } catch (e) { aviso(e.message, 'erro'); }
+    }));
+    $('#adTestador', main).addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      try { aviso(await rpc('adicionar_testador', { p_email: $('input', ev.target).value }), 'ok'); ev.target.reset(); } catch (e) { aviso(e.message, 'erro'); }
+    });
+    $$('[data-missao]', main).forEach((b) => b.addEventListener('click', async () => {
+      try { await rpc('admin_missao', { p_id: b.dataset.missao, p_ativa: b.dataset.ativa === 'true' }); feito(); } catch (e) { aviso(e.message, 'erro'); }
+    }));
+  }, { login: 'Entre com a conta de administrador.' }));
 
   // ------------------------------------------------------------------ HALL DA FAMA
   U.rota(/^\/hall-da-fama$/, pagina(async (main) => {
