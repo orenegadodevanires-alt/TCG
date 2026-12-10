@@ -680,5 +680,6 @@
     if (t.i >= t.passos.length) { const f = ler(KEY_TUT, {}); f[t.id] = true; gravar(KEY_TUT, f); }
   }
 
-  window.DueloUI = { novaPartida, get partida() { return J; }, LICOES, iniciarTreino, calcularPontos, cfg: () => cfg, setCfg: (o) => { Object.assign(cfg, o); salvarCfg(); } };
+  // acrescenta ao DueloUI (sem apagar remoto/atualizar/ativo, usados pela mesa online)
+  Object.defineProperties(window.DueloUI = window.DueloUI || {}, Object.getOwnPropertyDescriptors({ novaPartida, get partida() { return J; }, LICOES, iniciarTreino, calcularPontos, cfg: () => cfg, setCfg: (o) => { Object.assign(cfg, o); salvarCfg(); } }));
 })();
