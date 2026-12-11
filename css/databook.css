@@ -700,3 +700,51 @@ html.ag-travado, html.ag-travado body { overflow: hidden; }
 .lb-ponto.erro { background: var(--perigo); }
 #navLobby { color: var(--ouro-claro); }
 @media (max-width: 640px) { .lb-conta { margin-left: 0; } .lb-links { justify-content: flex-start; } .lb-jogo { min-height: 400px; } }
+
+/* ---------- Loja: escolha, Diamantes, Origin Survivor (11/12/2026) ---------- */
+.lj-saldo { font-size: 1rem; padding: 6px 12px; }
+.lj-saldo b { color: #9fe3ff; }
+.lj-escolha { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin: 18px 0 28px; }
+.lj-loja { position: relative; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; min-height: 260px; padding: 22px; border-radius: 14px; overflow: hidden; text-decoration: none; color: var(--texto); border: 1px solid var(--linha); background: linear-gradient(180deg, rgba(10, 7, 4, .25), rgba(10, 7, 4, .92) 70%), var(--fundo) center / cover; box-shadow: var(--sombra); transition: transform .15s, border-color .15s; }
+.lj-loja:hover { transform: translateY(-3px); border-color: var(--ouro); }
+.lj-loja img { max-height: 90px; max-width: 70%; object-fit: contain; margin-bottom: auto; filter: drop-shadow(0 4px 10px #000); }
+.lj-loja b { font-family: var(--fonte-titulo); font-size: 1.4rem; color: var(--ouro-claro); }
+.lj-loja small { color: var(--texto2); font-size: .95rem; }
+.lj-diamantes { margin-top: 10px; }
+.lj-pacotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin: 14px 0; }
+.lj-pacote { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; border-color: #2f5d73; background: radial-gradient(circle at 50% 0, rgba(80, 180, 230, .18), transparent 60%), var(--painel); }
+.lj-pacote h3 { margin: 0; font-size: 1.05rem; }
+.lj-gema { font-size: 2.6rem; filter: drop-shadow(0 0 10px rgba(110, 200, 255, .7)); }
+.lj-p-diamantes-110 .lj-gema { font-size: 3rem; } .lj-p-diamantes-240 .lj-gema { font-size: 3.4rem; }
+.lj-p-diamantes-650 .lj-gema { font-size: 3.8rem; } .lj-p-diamantes-1400 .lj-gema { font-size: 4.2rem; }
+.lj-p-diamantes-1400 { border-color: var(--ouro); }
+.lj-qtd { font-family: var(--fonte-titulo); font-size: 1.6rem; color: #bfeaff; margin: 0; }
+.lj-qtd small { font-size: .8rem; color: var(--texto2); }
+.lj-pacote .btn { margin-top: auto; }
+.lj-botoes { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.lj-conf { max-width: 440px; }
+.lj-conf .on-preco { font-size: 1.6rem; }
+.on-erro { color: var(--perigo); font-weight: 600; }
+.lj-origem-topo { display: flex; gap: 20px; align-items: center; padding: 20px; border-radius: 14px; margin-bottom: 16px; border: 1px solid var(--linha); background: linear-gradient(90deg, rgba(10, 7, 4, .93), rgba(10, 7, 4, .6)), var(--fundo) center / cover; }
+.lj-origem-topo > img { width: 150px; max-width: 30%; object-fit: contain; }
+.lj-origem-topo h1 { margin-bottom: .2em; }
+.lj-cats { flex-wrap: wrap; }
+.lj-cat-raro { border-color: var(--ouro) !important; }
+.lj-raro-aviso { border-color: var(--ouro); background: radial-gradient(circle at 0 0, rgba(217, 180, 90, .18), transparent 60%), var(--painel); }
+.lj-itens { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin: 14px 0; }
+.lj-item { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 12px; border-radius: var(--raio); background: var(--painel); border: 1px solid var(--linha); --cor: #6fa8dc; }
+.lj-item.grau-rara { --cor: #6fa8dc; } .lj-item.grau-especial { --cor: #b77fe0; } .lj-item.grau-lendaria { --cor: #f0a845; }
+.lj-item:hover { border-color: var(--cor); }
+.lj-item.raro { border-color: var(--ouro); box-shadow: 0 0 18px rgba(217, 180, 90, .25); }
+.lj-icone { width: 104px; height: 104px; display: grid; place-items: center; border-radius: 12px; background: radial-gradient(circle, color-mix(in srgb, var(--cor) 35%, transparent), transparent 70%), #120d08; border: 1px solid color-mix(in srgb, var(--cor) 50%, transparent); }
+.lj-icone img { width: 88px; height: 88px; object-fit: contain; image-rendering: auto; }
+.lj-item b { font-size: .98rem; line-height: 1.2; }
+.lj-grau { border-color: var(--cor); color: var(--cor); font-size: .75rem; }
+.lj-info { color: var(--texto2); }
+.lj-desc { color: var(--texto2); font-size: .78rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.lj-item .on-preco { margin: auto 0 4px; }
+.lj-compras { padding-left: 1.1em; }
+@media (max-width: 640px) { .lj-origem-topo { flex-direction: column; text-align: center; } .lj-itens { grid-template-columns: repeat(2, 1fr); } .lj-icone { width: 84px; height: 84px; } .lj-icone img { width: 72px; height: 72px; } }
+/* Lobby: botão do Passe da Temporada em cada jogo */
+.lb-passe { margin-top: 8px; font: 600 .9rem var(--fonte-titulo); letter-spacing: .04em; cursor: pointer; border-radius: 8px; padding: 7px 14px; border: 1px solid #c99a3e; background: linear-gradient(180deg, rgba(240, 199, 90, .22), rgba(240, 199, 90, .06)); color: #ffe08a; }
+.lb-passe:hover { background: rgba(240, 199, 90, .3); }

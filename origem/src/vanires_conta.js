@@ -179,12 +179,103 @@
     setTimeout(() => f.email.focus(), 30);
   };
 
+  // ---------- entregas da Loja do Origin Survivor ----------
+  // O servidor guarda o que foi comprado (já pago em Diamantes). O jogo:
+  //  1) busca as entregas pendentes; 2) põe no save (arma → Arsenal, resto → Depósito) e anota o id em S.entregas,
+  //     para nunca receber duas vezes; 3) salva no último espaço usado; 4) só depois de salvo confirma ao servidor.
+  // Se o jogo fechar antes de salvar, o save antigo não tem o item nem o id: na próxima vez ele chega de novo.
+  let buscando = false, pend = [];          // ids já no save em memória, ainda não confirmados
+  function confirma(ids) {
+    ids = ids.slice(0, 200);
+    if (!ids.length || !C.logado()) return;
+    C.rpc('origem_confirmar_entregas', { p_ids: ids }).then(() => { pend = pend.filter((x) => !ids.includes(x)); }).catch(() => { /* tenta no próximo save */ });
+  }
+  function ligaSave() {                     // qualquer save (fogueira, cama, compra) confirma o que já está guardado nele
+    const G = V.game; if (!G || !G.saveSlot || G.saveSlot.__entregas) return;
+    const orig = G.saveSlot;
+    G.saveSlot = function () {
+      const ok = orig.apply(this, arguments);
+      if (ok && G.S && !G.S.teste && Array.isArray(G.S.entregas)) confirma(pend.filter((id) => G.S.entregas.includes(id)));
+      return ok;
+    };
+    G.saveSlot.__entregas = true;
+  }
+  C.recebeEntregas = function () {
+    const G = V.game;
+    ligaSave();
+    if (buscando || !C.logado() || !G || G.scene !== 'play' || !G.S || G.S.teste || G.menu) return;
+    buscando = true;
+    C.rpc('origem_entregas').then((lista) => {
+      if (!Array.isArray(lista) || !lista.length || G.scene !== 'play' || !G.S || G.S.teste) return;
+      const S = G.S; S.entregas = Array.isArray(S.entregas) ? S.entregas : [];
+      const EC = V.economia, nomes = [], jaSalvos = [];
+      if (EC && EC.registraCatalogo) EC.registraCatalogo();             // armas do catálogo (idempotente)
+      let cheios = 0;
+      for (const e of lista) {
+        if (!e || !e.id || !e.item) continue;
+        if (S.entregas.includes(e.id)) { if (!pend.includes(e.id)) jaSalvos.push(e.id); continue; }   // veio no save carregado
+        const w = V.WEAPONS && V.WEAPONS[e.item], d = V.itemDef ? V.itemDef(e.item) : null;
+        if (w && V.isWeapon && V.isWeapon(e.item)) {
+          S.arsenal = S.arsenal || { armas: [] }; S.arsenal.armas = S.arsenal.armas || [];
+          S.arsenal.armas.push({ id: e.item, dur: w.dur, apr: 0 }); S.flags.arsenal = true;
+        } else if (d && EC && EC.guardaNoArmazem) {
+          if (!EC.guardaNoArmazem(G, e.item, 1)) { cheios++; continue; }   // Depósito cheio: continua pendente no servidor
+        } else continue;                                                    // item que esta versão não conhece: espera atualizar o jogo
+        S.entregas.push(e.id); pend.push(e.id);
+        nomes.push((w && w.name) || (d && d.name) || e.item);
+      }
+      if (S.entregas.length > 600) S.entregas = S.entregas.slice(-600);
+      if (jaSalvos.length) confirma(jaSalvos);
+      if (nomes.length) {
+        if (G.lastSlot && G.saveSlot) { try { const t = G.toast; G.toast = () => {}; G.saveSlot(G.lastSlot); G.toast = t; } catch (e) { /* sem armazenamento */ } }
+        G.toast('Loja: ' + (nomes.length > 2 ? nomes.length + ' itens chegaram' : nomes.join(' e ') + (nomes.length > 1 ? ' chegaram' : ' chegou')) + ' (Depósito / Arsenal).');
+        if (V.audio) V.audio.play('save');
+      }
+      if (cheios) setTimeout(() => G.toast('Depósito cheio: libere espaço para receber ' + cheios + (cheios > 1 ? ' itens' : ' item') + ' da Loja.'), 2800);
+    }).catch(() => { /* sem rede: tenta depois */ }).then(() => { buscando = false; });
+  };
+
+  // ---------- Passe da Temporada (Coroa do Rei Okoda) ----------
+  // abre uma página do site já logado (mesmo passe de uso único do Lobby)
+  C.abreSite = function (rota) {
+    if (noSite()) { const w = window.open('../#' + rota, '_blank'); if (!w) location.href = '../#' + rota; return; }
+    C.passeLobby().then((passe) => {
+      const u = C.SITE + '#' + rota + '?app=' + C.plataforma() + (passe ? '&th=' + encodeURIComponent(passe) : '');
+      if (window.native && window.native.abrirLobby) window.native.abrirLobby(u);
+      else { const w = window.open(u, '_blank'); if (!w) location.href = u; }
+    });
+  };
+  C.passe = function () {
+    const G = V.game;
+    if (!window.PassePainel) return;
+    if (!C.logado()) { C.abreLogin(() => C.passe()); return; }
+    if (G && G.scene === 'play' && !G.menu && V.ui && V.ui.openPause) V.ui.openPause();   // o mundo para enquanto o painel está aberto
+    window.PassePainel.abrir({
+      jogo: 'origem', rpc: C.rpc, base: C.SITE,
+      aoComprar: () => C.abreSite('/passe/origem'),
+      aoFechar: () => { try { G && G.canvas && G.canvas.focus(); } catch (e) { /* */ } setTimeout(C.recebeEntregas, 600); },
+    });
+  };
+  function coroa() {
+    if (!window.PassePainel) return;
+    const b = window.PassePainel.coroa({ titulo: 'Passe da Temporada — Origin Survivor', aoClicar: C.passe });
+    b.id = 'coroaPasse'; b.style.top = '10px'; b.style.right = '12px'; b.style.width = b.style.height = '50px';
+    document.body.append(b);
+    setInterval(() => {                      // só no título e no jogo; some em cenas e quando um painel está aberto
+      const G = V.game, cena = G && G.scene;
+      b.hidden = !(cena === 'title' || cena === 'play') || window.PassePainel.aberto() || !!document.querySelector('#vaniresLogin');
+    }, 400);
+  }
+
   // ---------- início: tenta conectar em segundo plano (nunca bloqueia a entrada) ----------
   C.instala = function () {
     if (!V.rede) return;
     const pref = (V.storage && V.storage.get('rede')) || {};
     if (C.logado() && pref.modo !== 'offline') V.rede.conectar();
     if (V.rede.instala) V.rede.instala();
+    ligaSave(); coroa();
+    setTimeout(C.recebeEntregas, 6000);
+    setInterval(C.recebeEntregas, 45000);   // pega compras feitas no site com o jogo aberto
   };
   if (typeof window !== 'undefined') window.addEventListener('load', () => setTimeout(C.instala, 1500));
 })((window.V = window.V || {}));

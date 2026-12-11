@@ -14,6 +14,7 @@
   const carta = (id) => DB.carta[id] || {};
   const thumb = (id) => (carta(id).arte || {}).thumb || 'assets/ui/verso.webp';
   const nome = (id) => U.tituloCarta(carta(id));
+  const absUrl = (p) => new URL(p, location.href).href;   // url() dentro de variável CSS resolve a partir do .css: usa endereço completo
   const reais = (c) => (c / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
   const MODOS = {
     free: { nome: 'PvP Free', icone: '🎲', desc: 'Jogue com qualquer carta do jogo (deck pronto ou o seu deck montado). Não conta para o ranking nem para o Hall da Fama.' },
@@ -147,7 +148,7 @@
       ['#/campanha', '📜', 'Campanha e missões', 'A Guerra entre Fozag e Minaga: missões, Mochila do Novato e decks gratuitos.'],
       ['#/pvp', '⚔', 'Jogar online', 'Enfrente outros jogadores (Free ou Rankeado) ou a IA no servidor.'],
       ['#/minhas-cartas', '🂠', 'Minhas cartas', 'Sua coleção oficial, usada no PvP Rankeado.'],
-      ['#/loja', '🛒', 'Loja', 'Boosters, decks e cartas com pagamento por Pix.'],
+      ['#/loja', '🛒', 'Loja', 'Loja do TCG, loja do Origin Survivor e Diamantes.'],
       ['#/hall-da-fama', '👑', 'Hall da Fama', 'Ranking da temporada e campeões.'],
       ['#/conta', '👤', 'Minha conta', 'Entrar, criar conta, apelido e estatísticas.'],
     ];
@@ -274,17 +275,80 @@
   }, { login: 'Entre para ver as cartas da sua conta.' }));
 
   // ------------------------------------------------------------------ LOJA
+  // #/loja → escolha da loja (TCG ou Origin Survivor) e pacotes de Diamantes; #/loja/tcg e #/loja/origem.
+  // Preço, saldo e entrega são sempre decididos no servidor (funções loja_tcg_comprar / loja_origem_comprar).
+  const meuSaldo = async () => { if (!sessao) return null; try { return (await rpc('minha_carteira')).saldo; } catch (e) { return null; } };
+  const diam = (n) => `💎 ${Number(n).toLocaleString('pt-BR')}`;
+  const novaChave = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 14)).toLowerCase();
+  const pacoteCard = (p) => `<article class="painel lj-pacote lj-p-${esc(p.id)}">
+      <span class="lj-gema" aria-hidden="true">💎</span><h3>${esc(p.nome)}</h3>
+      <p class="lj-qtd">${Number(p.diamantes).toLocaleString('pt-BR')} <small>Diamantes</small></p><p class="mini">${esc(p.descricao || '')}</p>
+      <p class="on-preco">${reais(p.preco_centavos)}</p>
+      <button class="btn dl-grande" type="button" data-comprar="${esc(p.id)}">Comprar com Pix</button></article>`;
+  const saldoChip = (s) => (s == null ? '' : `<span class="chip ouro lj-saldo" title="Saldo da Conta Vaníres">Seu saldo: <b>${diam(s)}</b></span>`);
+
+  // confirmação de compra com Diamantes: uma chave por confirmação → clique duplo ou rede instável nunca cobra duas vezes
+  function confirmarDiamantes({ titulo, preco, saldo, nota, fazer }) {
+    const chave = novaChave();
+    const falta = saldo != null && saldo < preco;
+    U.abrirModal(`<div class="modal-caixa lj-conf" role="dialog" aria-modal="true" aria-label="Confirmar compra">
+      <button class="modal-fechar" type="button" aria-label="Fechar">×</button>
+      <h2>Comprar com Diamantes</h2><p><b>${esc(titulo)}</b></p>
+      <p class="on-preco">${diam(preco)}</p>
+      <p class="mini">Seu saldo: ${saldo == null ? '—' : diam(saldo)}${saldo != null && !falta ? ` · depois da compra: ${diam(saldo - preco)}` : ''}</p>
+      ${nota ? `<p class="mini">${nota}</p>` : ''}
+      <div id="ljCorpo">${falta ? `<p class="on-erro">Diamantes insuficientes.</p><p><a class="btn dl-grande" href="#/loja">💎 Comprar Diamantes</a></p>`
+        : `<p><button class="btn dl-grande" type="button" id="ljOk">Confirmar compra</button> <button class="btn sec" type="button" id="ljNao">Cancelar</button></p>`}</div></div>`);
+    const nao = $('#ljNao'); nao && nao.addEventListener('click', () => U.fecharModal());
+    const ok = $('#ljOk');
+    ok && ok.addEventListener('click', async () => {
+      ok.disabled = true; ok.textContent = 'Comprando…';
+      try { await fazer(chave, $('#ljCorpo')); }
+      catch (e) {
+        const msg = /insuficiente/i.test(e.message) ? 'Diamantes insuficientes.' : e.message;
+        const c = $('#ljCorpo'); if (c) c.innerHTML = `<p class="on-erro">${esc(msg)}</p>${/insuficiente/i.test(e.message) ? '<p><a class="btn" href="#/loja">💎 Comprar Diamantes</a></p>' : ''}`;
+      }
+    });
+  }
+
   U.rota(/^\/loja$/, pagina(async (main, _p, query) => {
-    const { data: prods, error } = await sb.from('produtos').select('*').eq('ativo', true).order('ordem');
+    if (query.aba) return lojaTCG(main, query);          // links antigos (#/loja?aba=…) continuam indo para a loja do TCG
+    const [{ data: pacotes, error }, saldo] = await Promise.all([sb.from('produtos').select('*').eq('ativo', true).eq('tipo', 'diamantes').order('ordem'), meuSaldo()]);
     if (error) throw error;
+    main.innerHTML = `${cabecalho('Loja', 'Escolha a loja. Os Diamantes da sua Conta Vaníres valem nas duas.')}
+      ${saldoChip(saldo)}
+      <div class="lj-escolha">
+        <a class="lj-loja" href="#/loja/tcg" style="--fundo:url('${absUrl('assets/arenas/arena-2.webp')}')"><img src="assets/ui/logo.webp" alt="" loading="lazy">
+          <b>Loja do TCG</b><small>Boosters, decks e cartas avulsas. Pague com Pix ou com Diamantes.</small><span class="btn">Entrar na loja do TCG</span></a>
+        <a class="lj-loja" href="#/loja/origem" style="--fundo:url('${absUrl('assets/lobby/origem_fundo.jpg')}')"><img src="assets/lobby/origem_logo.png" alt="" loading="lazy">
+          <b>Loja do Origin Survivor</b><small>Equipamentos, armas e bolsas da temporada, e o Item Raro, que só sai nesta temporada.</small><span class="btn">Entrar na loja do Origin Survivor</span></a>
+      </div>
+      <section class="lj-diamantes" id="diamantes"><h2>💎 Diamantes</h2>
+        <p>Compre Diamantes com Pix e use nas duas lojas. Eles entram na sua conta assim que o pagamento é confirmado. Quanto maior o pacote, maior o bônus.</p>
+        <div class="lj-pacotes">${(pacotes || []).map(pacoteCard).join('')}</div>
+        <p class="mini">O mesmo saldo vale no TCG e em A Origem. Compras por menores de 18 anos precisam da autorização do responsável. Direito de arrependimento: veja os <a href="#/termos">Termos de Uso</a>.</p>
+      </section>`;
+    $$('[data-comprar]', main).forEach((b) => b.addEventListener('click', () => {
+      if (!sessao) { location.hash = '#/conta?volta=' + encodeURIComponent('/loja'); return; }
+      comprar(pacotes.find((p) => p.id === b.dataset.comprar), b);
+    }));
+  }));
+  U.rota(/^\/loja\/tcg$/, pagina((main, _p, query) => lojaTCG(main, query)));
+
+  async function lojaTCG(main, query) {
+    const [{ data: prods, error }, saldo0] = await Promise.all([sb.from('produtos').select('*').eq('ativo', true).order('ordem'), meuSaldo()]);
+    if (error) throw error;
+    let saldo = saldo0;
     let pedidos = [];
-    if (sessao) { const r = await sb.from('pedidos').select('id, produto_id, valor_centavos, status, criado_em, cartas_recebidas').order('criado_em', { ascending: false }).limit(10); pedidos = r.data || []; }
+    if (sessao) { const r = await sb.from('pedidos').select('id, produto_id, valor_centavos, status, criado_em, cartas_recebidas, metodo, diamantes').order('criado_em', { ascending: false }).limit(10); pedidos = r.data || []; }
     const STATUS = { pendente: 'Aguardando pagamento', pago: 'Pago', cancelado: 'Cancelado', expirado: 'Expirado' };
+    const pacotes = prods.filter((p) => p.tipo === 'diamantes');
     const boosters = prods.filter((p) => p.tipo === 'booster');
-    const decks = prods.filter((p) => p.tipo !== 'carta' && p.tipo !== 'booster');
+    const decks = prods.filter((p) => p.tipo !== 'carta' && p.tipo !== 'booster' && p.tipo !== 'diamantes' && p.tipo !== 'passe');
+    const botaoDiam = (p, cls) => (p.preco_diamantes ? `<button class="btn sec ${cls || ''}" type="button" data-diam="${esc(p.id)}" title="Pagar com Diamantes">${diam(p.preco_diamantes)}</button>` : '');
     const avulsas = prods.filter((p) => p.tipo === 'carta' && (p.cartas || []).length === 1).map((p) => ({ p, id: p.cartas[0], c: carta(p.cartas[0]) }));
     const RAR = { UL: 'Ultra Lendária', U: 'Única', UR: 'Ultra Rara', SR: 'Super Rara', R: 'Rara', C: 'Comum' };
-    const ABAS = ['boosters', 'decks', 'cartas'].filter((a) => a === 'cartas' || (a === 'boosters' ? boosters : decks).length);
+    const ABAS = ['boosters', 'decks', 'cartas', 'diamantes'].filter((a) => a === 'cartas' || (a === 'boosters' ? boosters : a === 'decks' ? decks : pacotes).length);
     const f = { aba: ABAS.includes(query.aba) ? query.aba : ABAS[0], q: query.q || '', rar: query.rar || '', cla: query.cla || '', ord: query.ord || 'preco-desc', n: 60 };
     const col = sessao ? await minhaColecao().catch(() => ({})) : {};
     const filtrar = () => {
@@ -300,25 +364,30 @@
     const desenhar = () => {
       U.setQuery({ aba: f.aba, q: f.q, rar: f.rar, cla: f.cla, ord: f.ord === 'preco-desc' ? '' : f.ord });
       const lista = f.aba === 'cartas' ? filtrar() : [];
-      main.innerHTML = `${cabecalho('Loja', 'Pagamento por Pix. As cartas entram na sua conta assim que o pagamento é confirmado. Decks e cartas avulsas têm conteúdo fixo; os Boosters são sorteados, com as chances informadas antes da compra.')}
+      main.innerHTML = `<p class="mini"><a href="#/loja">← Lojas</a></p><h1>Loja do TCG</h1>
+      <p>Pague com Pix ou com os Diamantes da sua Conta Vaníres. As cartas entram na sua conta assim que a compra é confirmada. Decks e cartas avulsas têm conteúdo fixo; os Boosters são sorteados, com as chances informadas antes da compra.</p>
+      ${saldoChip(saldo)}
       <div class="chips on-abas" role="tablist">
         ${boosters.length ? `<button type="button" class="btn ${f.aba === 'boosters' ? '' : 'sec'}" data-aba="boosters">✨ Boosters (${boosters.length})</button>` : ''}
         ${decks.length ? `<button type="button" class="btn ${f.aba === 'decks' ? '' : 'sec'}" data-aba="decks">📦 Decks (${decks.length})</button>` : ''}
         <button type="button" class="btn ${f.aba === 'cartas' ? '' : 'sec'}" data-aba="cartas">🂠 Cartas avulsas (${avulsas.length})</button>
+        ${pacotes.length ? `<button type="button" class="btn ${f.aba === 'diamantes' ? '' : 'sec'}" data-aba="diamantes">💎 Diamantes</button>` : ''}
       </div>
-      ${f.aba === 'boosters' ? `<div class="on-boosters">${boosters.map((p) => `<article class="painel on-booster ${p.id.includes('gold') ? 'gold' : ''}">
+      ${f.aba === 'diamantes' ? `<p>Diamantes comprados com Pix valem nesta loja e na loja do Origin Survivor. Quanto maior o pacote, maior o bônus.</p>
+        <div class="lj-pacotes">${pacotes.map(pacoteCard).join('')}</div>`
+      : f.aba === 'boosters' ? `<div class="on-boosters">${boosters.map((p) => `<article class="painel on-booster ${p.id.includes('gold') ? 'gold' : ''}">
         <img src="${esc(p.imagem)}" alt="Pacote ${esc(p.nome)}" loading="lazy">
         <div class="on-booster-txt"><h3>${esc(p.nome)}</h3><p>${esc(p.descricao || '')}</p>
-        <p class="on-preco">${reais(p.preco_centavos)} <small>· 6 cartas</small></p>
-        <button class="btn dl-grande" type="button" data-comprar="${esc(p.id)}">Comprar com Pix</button>
+        <p class="on-preco">${reais(p.preco_centavos)}${p.preco_diamantes ? ` <small>ou</small> ${diam(p.preco_diamantes)}` : ''} <small>· 6 cartas</small></p>
+        <p class="lj-botoes"><button class="btn dl-grande" type="button" data-comprar="${esc(p.id)}">Comprar com Pix</button> ${botaoDiam(p, 'dl-grande')}</p>
         ${tabelaChances(p, RAR)}</div></article>`).join('')}</div>
-        <p class="mini">Cada pacote é sorteado no servidor no momento em que o Pix é confirmado. Cartas que você já tem somam cópias na sua coleção.</p>`
+        <p class="mini">Cada pacote é sorteado no servidor no momento em que a compra é confirmada (Pix ou Diamantes), com as mesmas chances. Cartas que você já tem somam cópias na sua coleção.</p>`
       : f.aba === 'decks' ? `<div class="on-loja">${decks.map((p) => `<article class="painel on-prod">
         ${p.imagem ? `<img src="${esc(p.imagem)}" alt="" loading="lazy">` : ''}
         <h3>${esc(p.nome)}</h3><p>${esc(p.descricao || '')}</p>
         <details><summary>Ver as ${(p.cartas || []).length} cartas</summary><ul class="dl-lista">${Object.entries((p.cartas || []).reduce((a, id) => { a[id] = (a[id] || 0) + 1; return a; }, {})).map(([id, n]) => `<li><span>${n}×</span> ${U.L.carta(id)}</li>`).join('')}</ul></details>
-        <p class="on-preco">${reais(p.preco_centavos)}</p>
-        <button class="btn dl-grande" type="button" data-comprar="${esc(p.id)}">Comprar com Pix</button></article>`).join('')}</div>` : `
+        <p class="on-preco">${reais(p.preco_centavos)}${p.preco_diamantes ? ` <small>ou</small> ${diam(p.preco_diamantes)}` : ''}</p>
+        <p class="lj-botoes"><button class="btn dl-grande" type="button" data-comprar="${esc(p.id)}">Comprar com Pix</button> ${botaoDiam(p, 'dl-grande')}</p></article>`).join('')}</div>` : `
       <div class="filtros dl-filtros on-filtros">
         <input type="search" id="lq" placeholder="Buscar carta…" value="${esc(f.q)}">
         <select id="lrar"><option value="">Todas as raridades</option>${Object.entries(RAR).map(([k, v]) => `<option value="${k}" ${f.rar === k ? 'selected' : ''}>${v}</option>`).join('')}<option value="-" ${f.rar === '-' ? 'selected' : ''}>Sem raridade</option></select>
@@ -329,23 +398,153 @@
       <div class="on-avulsas">${lista.slice(0, f.n).map(({ p, id, c }) => `<article class="on-av">
         <a href="#/carta/${esc(id)}" class="on-av-img"><img src="${esc(p.imagem || thumb(id))}" alt="" loading="lazy">${col[id] ? `<span class="dl-qtd" title="Você tem">${col[id]}</span>` : ''}</a>
         <div class="on-av-txt"><b>${esc(p.nome)}</b><span class="chip">${esc(RAR[c.raridade] || 'Sem raridade')}</span></div>
-        <p class="on-preco">${reais(p.preco_centavos)}</p>
-        <button class="btn" type="button" data-comprar="${esc(p.id)}">Comprar</button></article>`).join('') || '<p class="muted">Nenhuma carta com esses filtros.</p>'}</div>
+        <p class="on-preco">${reais(p.preco_centavos)}${p.preco_diamantes ? ` <small>ou ${diam(p.preco_diamantes)}</small>` : ''}</p>
+        <p class="lj-botoes"><button class="btn" type="button" data-comprar="${esc(p.id)}">Pix</button> ${botaoDiam(p)}</p></article>`).join('') || '<p class="muted">Nenhuma carta com esses filtros.</p>'}</div>
       ${lista.length > f.n ? `<p style="text-align:center"><button class="btn sec" type="button" id="lmais">Mostrar mais (${lista.length - f.n})</button></p>` : ''}`}
       ${pedidos.length ? `<section class="painel"><h2>Meus pedidos</h2><table class="tabela"><thead><tr><th>Data</th><th>Produto</th><th>Valor</th><th>Situação</th></tr></thead><tbody>
-        ${pedidos.map((x) => `<tr><td>${new Date(x.criado_em).toLocaleString('pt-BR')}</td><td>${esc((prods.find((p) => p.id === x.produto_id) || {}).nome || x.produto_id)}</td><td>${reais(x.valor_centavos)}</td><td>${x.status === 'pago' ? '<span class="chip ok">Pago</span>' : esc(STATUS[x.status] || x.status)}${x.status === 'pago' && (x.cartas_recebidas || []).length ? ` <button class="btn mini-btn" type="button" data-abrir="${esc(x.id)}">${abertos().includes(x.id) ? 'Ver cartas' : '✨ Abrir pacote'}</button>` : ''}</td></tr>`).join('')}</tbody></table></section>` : ''}
+        ${pedidos.map((x) => `<tr><td>${new Date(x.criado_em).toLocaleString('pt-BR')}</td><td>${esc((prods.find((p) => p.id === x.produto_id) || {}).nome || x.produto_id)}</td><td>${x.metodo === 'diamantes' ? diam(x.diamantes) : reais(x.valor_centavos)}</td><td>${x.status === 'pago' ? '<span class="chip ok">Pago</span>' : esc(STATUS[x.status] || x.status)}${x.status === 'pago' && (x.cartas_recebidas || []).length ? ` <button class="btn mini-btn" type="button" data-abrir="${esc(x.id)}">${abertos().includes(x.id) ? 'Ver cartas' : '✨ Abrir pacote'}</button>` : ''}</td></tr>`).join('')}</tbody></table></section>` : ''}
       <p class="mini">Compras por menores de 18 anos precisam da autorização do responsável. Direito de arrependimento: veja os <a href="#/termos">Termos de Uso</a>.</p>`;
       $$('[data-aba]', main).forEach((b) => b.addEventListener('click', () => { f.aba = b.dataset.aba; f.n = 60; desenhar(); }));
       const mudar = (sel, k, foco) => { const el = $(sel, main); el && el.addEventListener('input', () => { f[k] = el.value; f.n = 60; desenhar(); if (foco) { const n = $(sel, main); n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }); };
       mudar('#lq', 'q', true); mudar('#lrar', 'rar'); mudar('#lcla', 'cla'); mudar('#lord', 'ord');
       const mais = $('#lmais', main); mais && mais.addEventListener('click', () => { f.n += 60; desenhar(); });
       $$('[data-comprar]', main).forEach((b) => b.addEventListener('click', () => {
-        if (!sessao) { location.hash = '#/conta?volta=' + encodeURIComponent('/loja?aba=' + f.aba); return; }
+        if (!sessao) { location.hash = '#/conta?volta=' + encodeURIComponent('/loja/tcg?aba=' + f.aba); return; }
         comprar(prods.find((p) => p.id === b.dataset.comprar), b);
+      }));
+      $$('[data-diam]', main).forEach((b) => b.addEventListener('click', () => {
+        if (!sessao) { location.hash = '#/conta?volta=' + encodeURIComponent('/loja/tcg?aba=' + f.aba); return; }
+        const p = prods.find((x) => x.id === b.dataset.diam);
+        confirmarDiamantes({ titulo: p.nome, preco: p.preco_diamantes, saldo,
+          nota: p.tipo === 'booster' ? 'O pacote é sorteado no servidor, com as mesmas chances do Pix.' : '',
+          fazer: async (chave, corpo) => {
+            const r = await rpc('loja_tcg_comprar', { p_produto: p.id, p_chave: chave });
+            if (r.saldo != null) saldo = Number(r.saldo);
+            if (p.tipo === 'booster' && (r.cartas || []).length) {
+              corpo.innerHTML = `<p class="on-ok">✔ Compra confirmada!</p><p>Seu <b>${esc(p.nome)}</b> chegou. Saldo agora: ${diam(saldo)}.</p><p><button class="btn dl-grande" type="button" id="ljAbrir">✨ Abrir pacote</button></p>`;
+              $('#ljAbrir').addEventListener('click', () => abrirBooster(p, r.cartas, r.pedido));
+            } else {
+              corpo.innerHTML = `<p class="on-ok">✔ Compra confirmada!</p><p>As cartas de <b>${esc(p.nome)}</b> já estão na sua conta. Saldo agora: ${diam(saldo)}.</p><p><a class="btn" href="#/minhas-cartas">Ver minhas cartas</a></p>`;
+            }
+          } });
       }));
       $$('[data-abrir]', main).forEach((b) => b.addEventListener('click', () => {
         const x = pedidos.find((p) => p.id === b.dataset.abrir);
         abrirBooster(prods.find((p) => p.id === x.produto_id) || { id: x.produto_id, nome: 'Booster' }, x.cartas_recebidas, x.id);
+      }));
+    };
+    desenhar();
+  }
+
+  // ------------------------------------------------------------------ PASSE DA TEMPORADA (Coroa do Rei Okoda)
+  async function abrirPasse(jogo, aoFechar) {
+    if (!window.PassePainel) { aviso('Não foi possível carregar o Passe.', 'erro'); return; }
+    await cliente();
+    window.PassePainel.abrir({
+      jogo, rpc, base: '', aoFechar,
+      aoBooster: async (cartas, prodId) => {
+        const { data: p } = await sb.from('produtos').select('*').eq('id', prodId || 'booster').maybeSingle();
+        window.PassePainel.fechar();
+        abrirBooster(p || { id: prodId, nome: 'Booster' }, cartas, 'passe-' + Date.now().toString(36));
+      },
+      aoComprar: async (plano, meio) => {
+        if (!sessao) { window.PassePainel.fechar(); location.hash = '#/conta?volta=' + encodeURIComponent('/passe/' + jogo); return; }
+        window.PassePainel.fechar();
+        if (meio === 'pix') { comprar({ id: plano.id, nome: plano.nome, tipo: 'passe', jogo }, document.createElement('button')); return; }
+        confirmarDiamantes({ titulo: plano.nome, preco: plano.preco_diamantes, saldo: await meuSaldo(), nota: 'Vale por 30 dias, sem renovação automática.',
+          fazer: async (chave, corpo) => {
+            const r = await rpc('passe_comprar', { p_tipo: plano.tipo, p_chave: chave });
+            corpo.innerHTML = `<p class="on-ok">✔ Passe Premium ativo!</p><p>A trilha 👑 Premium está liberada.${r.saldo != null ? ` Saldo agora: ${diam(r.saldo)}.` : ''}</p><p><button class="btn dl-grande" type="button" id="ljPasse">👑 Abrir o Passe</button></p>`;
+            $('#ljPasse').addEventListener('click', () => { U.fecharModal(); abrirPasse(jogo); });
+          } });
+      },
+    });
+  }
+  window.abrirPasseVanires = abrirPasse;
+  U.rota(/^\/passe\/(tcg|origem)$/, pagina(async (main, [jogo]) => {
+    main.innerHTML = `${cabecalho('Passe da Temporada')}<p>O painel do Passe ${jogo === 'tcg' ? 'do TCG' : 'do Origin Survivor'} está aberto.</p><p><button class="btn" type="button" id="reabrirPasse">👑 Abrir o Passe</button></p>`;
+    $('#reabrirPasse', main).addEventListener('click', () => abrirPasse(jogo));
+    abrirPasse(jogo, () => { if (location.hash.startsWith('#/passe/')) location.hash = jogo === 'tcg' ? '#/online' : '#/lobby'; });
+  }));
+  // Coroa flutuante nas telas do TCG online
+  const ROTAS_TCG = /^#\/(online|pvp|campanha|minhas-cartas|loja\/tcg|hall-da-fama|duelo)(\/|\?|$)/;
+  function coroaTCG() {
+    let b = $('#coroaPasse');
+    const ver = CONFIGURADO && window.PassePainel && ROTAS_TCG.test(location.hash) && !/^#\/(pvp\/partida|duelo\/jogo)/.test(location.hash);
+    if (!ver) { if (b) b.hidden = true; return; }
+    if (!b) {
+      b = window.PassePainel.coroa({ titulo: 'Passe da Temporada — TCG', aoClicar: () => abrirPasse('tcg') });
+      b.id = 'coroaPasse'; b.style.right = '18px'; b.style.bottom = '22px';
+      document.body.append(b);
+    }
+    b.hidden = false;
+  }
+  window.addEventListener('hashchange', coroaTCG);
+  document.addEventListener('DOMContentLoaded', () => setTimeout(coroaTCG, 300));
+
+  // ------------------------------------------------------------------ LOJA DO ORIGIN SURVIVOR
+  const ORIGEM_CATS = [['raro', '👑', 'Item Raro'], ['cabeca', '🪖', 'Cabeça'], ['armadura', '🛡', 'Armadura'], ['calcas', '👖', 'Calças'], ['luvas', '🧤', 'Luvas'],
+    ['botas', '👢', 'Botas'], ['anel', '💍', 'Anéis'], ['amuleto', '📿', 'Amuletos'], ['cinto', '🎗', 'Cintos'], ['arma', '⚔', 'Armas'], ['bolsa', '🎒', 'Bolsas']];
+  const GRAU = { comum: 'Comum', incomum: 'Incomum', rara: 'Rara', especial: 'Especial', lendaria: 'Lendária' };
+  let catOrigem = null;
+  U.rota(/^\/loja\/origem$/, pagina(async (main, _p, query) => {
+    if (!catOrigem) catOrigem = await (await fetch('data/loja-origem.json?v=202612111200')).json();
+    const [{ data: precos, error }, { data: temps }, saldo0, compras0] = await Promise.all([
+      sb.from('origem_loja').select('id, preco_diamantes, raro, limite, temporada_id'),
+      sb.from('vanires_temporadas').select('*').eq('jogo', 'origem').eq('ativa', true).order('inicio', { ascending: false }).limit(1),
+      meuSaldo(),
+      sessao ? sb.from('origem_compras').select('id, produto_id, criado_em, entregue_em').eq('user_id', sessao.user.id).order('criado_em', { ascending: false }).limit(200) : Promise.resolve({ data: [] }),
+    ]);
+    if (error) throw error;
+    let saldo = saldo0, compras = compras0.data || [];
+    const temp = (temps || [])[0];
+    const P = Object.fromEntries((precos || []).filter((x) => temp && x.temporada_id === temp.id).map((x) => [x.id, x]));   // vale o que o servidor diz
+    const itens = catOrigem.itens.filter((i) => P[i.id]).map((i) => ({ ...i, preco: P[i.id].preco_diamantes, limite: P[i.id].limite }));
+    const f = { cat: ORIGEM_CATS.some((c) => c[0] === query.cat) ? query.cat : 'raro', grau: query.grau || '', q: query.q || '', ord: query.ord || 'preco-desc' };
+    const comprados = (id) => compras.filter((c) => c.produto_id === id).length;
+    const desenhar = () => {
+      U.setQuery({ cat: f.cat, grau: f.grau, q: f.q, ord: f.ord === 'preco-desc' ? '' : f.ord });
+      let lista = itens.filter((i) => i.categoria === f.cat && (!f.grau || i.grau === f.grau) && (!f.q || U.norm(i.nome).includes(U.norm(f.q))));
+      lista = lista.sort({ 'preco-desc': (a, b) => b.preco - a.preco || b.nivel - a.nivel, 'preco-asc': (a, b) => a.preco - b.preco, nivel: (a, b) => a.nivel - b.nivel, nome: (a, b) => a.nome.localeCompare(b.nome, 'pt-BR') }[f.ord] || (() => 0));
+      const pend = compras.filter((c) => !c.entregue_em).length;
+      main.innerHTML = `<p class="mini"><a href="#/loja">← Lojas</a></p>
+        <section class="lj-origem-topo" style="--fundo:url('${absUrl('assets/lobby/origem_fundo.jpg')}')"><img src="assets/lobby/origem_logo.png" alt="" loading="lazy">
+          <div><h1>Loja do Origin Survivor</h1><p>${temp ? `<b>${esc(temp.nome)}</b> · ` : ''}Pague com os Diamantes da sua Conta Vaníres. O item vai para o <b>Depósito</b> do seu jogo na próxima vez que você entrar conectado à conta.</p>${saldoChip(saldo)} <a class="btn sec" href="#/loja">💎 Comprar Diamantes</a></div></section>
+        ${!temp ? '<section class="painel"><p>A loja abre na próxima temporada.</p></section>' : `
+        <div class="chips on-abas lj-cats" role="tablist">${ORIGEM_CATS.map(([id, ic, nm]) => { const n = itens.filter((i) => i.categoria === id).length; return n ? `<button type="button" class="btn ${f.cat === id ? '' : 'sec'} ${id === 'raro' ? 'lj-cat-raro' : ''}" data-cat="${id}">${ic} ${nm} (${n})</button>` : ''; }).join('')}</div>
+        ${f.cat === 'raro' ? `<section class="painel lj-raro-aviso"><h2>👑 Item Raro da ${esc(temp.nome)}</h2><p>Só está à venda nesta temporada. Quando ela acabar, sai da loja. Limite de 1 por conta.</p></section>` : `
+        <div class="filtros dl-filtros on-filtros">
+          <input type="search" id="oq" placeholder="Buscar item…" value="${esc(f.q)}">
+          <select id="ograu"><option value="">Todas as raridades</option>${['rara', 'especial', 'lendaria'].map((g) => `<option value="${g}" ${f.grau === g ? 'selected' : ''}>${GRAU[g]}</option>`).join('')}</select>
+          <select id="oord"><option value="preco-desc" ${f.ord === 'preco-desc' ? 'selected' : ''}>Maior preço</option><option value="preco-asc" ${f.ord === 'preco-asc' ? 'selected' : ''}>Menor preço</option><option value="nivel" ${f.ord === 'nivel' ? 'selected' : ''}>Nível exigido</option><option value="nome" ${f.ord === 'nome' ? 'selected' : ''}>Nome</option></select>
+        </div>`}
+        <div class="lj-itens">${lista.map((i) => { const ja = comprados(i.id) >= i.limite; return `<article class="lj-item grau-${esc(i.grau)}${i.raro ? ' raro' : ''}">
+          <div class="lj-icone"><img src="assets/loja-origem/${esc(i.item)}.webp" alt="" loading="lazy" width="96" height="96"></div>
+          <b>${esc(i.nome)}</b><span class="chip lj-grau">${esc(GRAU[i.grau] || i.grau)}</span>
+          <small class="lj-info">Nível ${i.nivel}${i.tipo === 'arma' && i.extra.dano ? ` · dano ${i.extra.dano}` : ''}${i.tipo === 'bolsa' && i.extra.espacos ? ` · ${i.extra.espacos} espaços` : ''}</small>
+          ${i.desc ? `<small class="lj-desc">${esc(i.desc)}</small>` : ''}
+          <p class="on-preco">${diam(i.preco)}</p>
+          ${ja ? '<span class="chip ok">✔ Comprado</span>' : `<button class="btn" type="button" data-item="${esc(i.id)}">Comprar</button>`}</article>`; }).join('') || '<p class="muted">Nenhum item com esses filtros.</p>'}</div>`}
+        ${sessao && compras.length ? `<section class="painel"><h2>Minhas compras no Origin Survivor</h2>
+          ${pend ? `<p>${pend} ${pend > 1 ? 'itens esperam' : 'item espera'} entrega. Abra A Origem conectado à sua Conta Vaníres (menu Conexão) e ${pend > 1 ? 'eles vão' : 'ele vai'} para o Depósito.</p>` : ''}
+          <ul class="lj-compras">${compras.slice(0, 20).map((c) => { const i = catOrigem.itens.find((x) => x.id === c.produto_id) || { nome: c.produto_id }; return `<li>${esc(i.nome)} · ${new Date(c.criado_em).toLocaleString('pt-BR')} · ${c.entregue_em ? '<span class="chip ok">No jogo</span>' : '<span class="chip">Aguardando o jogo</span>'}</li>`; }).join('')}</ul></section>` : ''}
+        <p class="mini">Os itens têm o mesmo nível exigido do jogo: um equipamento de nível 20 só pode ser usado no nível 20. Itens comprados não podem ser trocados entre contas.</p>`;
+      $$('[data-cat]', main).forEach((b) => b.addEventListener('click', () => { f.cat = b.dataset.cat; f.grau = ''; f.q = ''; desenhar(); }));
+      const mudar = (sel, k, foco) => { const el = $(sel, main); el && el.addEventListener('input', () => { f[k] = el.value; desenhar(); if (foco) { const n = $(sel, main); n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }); };
+      mudar('#oq', 'q', true); mudar('#ograu', 'grau'); mudar('#oord', 'ord');
+      $$('[data-item]', main).forEach((b) => b.addEventListener('click', () => {
+        if (!sessao) { location.hash = '#/conta?volta=' + encodeURIComponent('/loja/origem?cat=' + f.cat); return; }
+        const i = itens.find((x) => x.id === b.dataset.item);
+        confirmarDiamantes({ titulo: i.nome, preco: i.preco, saldo,
+          nota: `Vai para o Depósito do Origin Survivor. Exige nível ${i.nivel} para usar.`,
+          fazer: async (chave, corpo) => {
+            const r = await rpc('loja_origem_comprar', { p_produto: i.id, p_chave: chave });
+            if (r.saldo != null) saldo = Number(r.saldo);
+            if (!r.repetida) compras = [{ id: r.compra, produto_id: i.id, criado_em: new Date().toISOString(), entregue_em: null }, ...compras];
+            corpo.innerHTML = `<p class="on-ok">✔ Compra confirmada!</p><p><b>${esc(i.nome)}</b> chega ao Depósito na próxima vez que você abrir A Origem conectado à conta. Saldo agora: ${diam(saldo)}.</p><p><button class="btn" type="button" id="ljFechar">Continuar comprando</button></p>`;
+            $('#ljFechar').addEventListener('click', () => U.fecharModal());
+            desenhar();
+          } });
       }));
     };
     desenhar();
@@ -434,6 +633,15 @@
       try { st = (await chamar('pix', { acao: 'verificar', pedido: r.pedido })).status; } catch (e) { continue; }
       if (st === 'pago') {
         const c = $('#pixCorpo');
+        if (prod.tipo === 'passe') {
+          if (c) c.innerHTML = `<p class="on-ok">✔ Pagamento confirmado!</p><p>O <b>${esc(prod.nome)}</b> está ativo: a trilha 👑 Premium do Passe foi liberada.</p><p><button class="btn dl-grande" type="button" id="pixPasse">👑 Abrir o Passe</button></p>`;
+          const bp = $('#pixPasse'); if (bp) bp.addEventListener('click', () => { vivo = false; U.fecharModal(); abrirPasse(prod.jogo || 'tcg'); });
+          break;
+        }
+        if (prod.tipo === 'diamantes') {
+          if (c) c.innerHTML = `<p class="on-ok">✔ Pagamento confirmado!</p><p><b>${Number(prod.diamantes).toLocaleString('pt-BR')} Diamantes</b> entraram na sua Conta Vaníres. Use na loja do TCG ou do Origin Survivor.</p><p><a class="btn" href="#/loja/tcg">Loja do TCG</a> <a class="btn" href="#/loja/origem">Loja do Origin Survivor</a></p>`;
+          break;
+        }
         if (prod.tipo === 'booster') {
           const { data: ped } = await sb.from('pedidos').select('cartas_recebidas').eq('id', r.pedido).maybeSingle();
           if (c) c.innerHTML = `<p class="on-ok">✔ Pagamento confirmado!</p><p>Seu <b>${esc(prod.nome)}</b> chegou. As cartas já estão na sua conta.</p><p><button class="btn dl-grande" type="button" id="pixAbrir">✨ Abrir pacote</button></p>`;
@@ -821,11 +1029,12 @@
     const cartao = (id, cls, fundo, logo, titulo, desc, botao, extra) => {
       const s = serv[id] || { estado: 'operacional' }, [rot, tom] = ESTADO_SERV[s.estado] || ESTADO_SERV.operacional;
       const fechado = s.estado === 'manutencao' || s.estado === 'indisponivel';
-      return `<article class="lb-jogo ${cls}${fechado ? ' fechado' : ''}" style="--fundo:url('${fundo}')">
+      return `<article class="lb-jogo ${cls}${fechado ? ' fechado' : ''}" style="--fundo:url('${absUrl(fundo)}')">
         <div class="lb-arte"><img src="${logo}" alt="" loading="lazy"></div>
         <div class="lb-corpo"><h2>${titulo}</h2>
           <p class="lb-status" data-servico="${id}"><span class="lb-ponto ${tom}"></span>${rot}${s.mensagem ? ' · ' + esc(s.mensagem) : ''}</p>
-          <button class="lb-entrar" type="button" data-jogo="${id}"${fechado ? ' disabled' : ''}>${botao}</button>
+          <button class="lb-entrar" type="button" data-jogo="${id}"${id === 'tcg' ? ' data-tela-cheia' : ''}${fechado ? ' disabled' : ''}>${botao}</button>
+          <button class="lb-passe" type="button" data-passe="${id}" title="Passe da Temporada">👑 Passe da Temporada</button>
           <p class="lb-desc">${desc}</p>${extra || ''}</div></article>`;
     };
     const baixar = (rot, url, icone) => (url ? `<a class="btn sec" href="${esc(url)}" rel="noopener">${icone} ${rot}</a>` : `<span class="btn sec lb-embreve" title="Link de download em preparação">${icone} ${rot} · em breve</span>`);
@@ -838,7 +1047,7 @@
           <button type="button" class="lb-diam" id="lbDiam" title="Ver extrato de Diamantes">💎 <b>${P.carteira.saldo}</b></button>
           <span class="lb-premium" title="Passes Premium em preparação">${P.assinaturas && P.assinaturas.length ? '⭐ Premium' : 'Sem passe Premium'}</span>
         </div>
-        <nav class="lb-links" aria-label="Conta Vaníres"><a href="#/conta">Perfil, compras e configurações</a><a href="#/minhas-cartas">Minhas cartas</a><button type="button" id="lbSair">Sair da conta</button></nav>
+        <nav class="lb-links" aria-label="Conta Vaníres"><a href="#/conta">Perfil, compras e configurações</a><a href="#/minhas-cartas">Minhas cartas</a><a href="#/loja">🛒 Loja</a><button type="button" id="lbSair">Sair da conta</button></nav>
       </header>
       <p class="lb-ola">Bem-vindo, ${esc(nome)}. A mesma conta vale nos dois jogos: escolha seu destino.</p>
       <div class="lb-jogos">
@@ -881,6 +1090,7 @@
       else if (doApp) { window.close(); aviso('O Origin Survivor continua aberto no seu ' + (doApp === 'android' ? 'celular' : 'PC') + '. Pode voltar para ele.', 'ok'); }
       else location.href = 'origem/index.html';
     }));
+    $$('[data-passe]', main).forEach((b) => b.addEventListener('click', () => abrirPasse(b.dataset.passe)));
     $('#lbSair', main).addEventListener('click', async () => {
       if (!confirm('Sair da Conta Vaníres neste aparelho?')) return;
       await sb.auth.signOut(); location.hash = '#/';
