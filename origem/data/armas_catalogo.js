@@ -166,6 +166,9 @@ V.ARMAS_CATALOGO = [
 // Arte sugerida para armas de história existentes (id em V.WEAPONS -> id em V.ARMAS_ATLAS).
 // Só a aparência; dano, nível etc. continuam vindo de data/weapons.js.
 V.ARMAS_HISTORIA_ARTE = {"adaga_descarte": "adaga_01", "osso_afiado": "adaga_24", "adaga_garra": "adaga_25", "katares_rayden": "katar_21", "katana_rubi": "katana_09", "espada_ferro": "espada_01"};
+// Ícones das armas da história que não tinham arte (folha "Assets que estavam faltando substituir_", 25-11-2026).
+// Só o ícone de inventário, loja e baú; o desenho da arma em combate não muda.
+V.ARMAS_ICONES_HISTORIA = Object.fromEntries(['faca_deserto', 'katana_ossos', 'espada_guarda', 'adaga_sombra', 'lamina_coliseu', 'adaga_treino_aron', 'gancho_telhadeiro'].map((id) => [id, 'assets/armas/historia/' + id + '.png']));
 
 // Materiais usados nas receitas que ainda não existem em V.MATS (proposta).
 V.ARMAS_MATS_PROPOSTOS = {"gema_rubra": "Gema Rubra", "po_sombrio": "Pó Sombrio", "peca_ferro": "Peça de Ferro Forjado"};

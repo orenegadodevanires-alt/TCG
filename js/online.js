@@ -287,6 +287,11 @@
       <button class="btn dl-grande" type="button" data-comprar="${esc(p.id)}">Comprar com Pix</button></article>`;
   const saldoChip = (s) => (s == null ? '' : `<span class="chip ouro lj-saldo" title="Saldo da Conta Vaníres">Seu saldo: <b>${diam(s)}</b></span>`);
 
+  // aviso de saldo curto, com atalho para os pacotes de Diamantes (seção #diamantes da página de lojas)
+  const semDiamantes = (falta) => `<div class="lj-sem"><p class="on-erro"><b>Seus Diamantes são insuficientes.</b>${falta ? ` Faltam ${diam(falta)}.` : ''}</p>
+    <p>Compre um pacote de Diamantes com Pix e volte para concluir a compra.</p>
+    <p><a class="btn dl-grande" href="#/loja?ver=diamantes" data-ir-diamantes>💎 Ir para a loja de Diamantes</a></p></div>`;
+
   // confirmação de compra com Diamantes: uma chave por confirmação → clique duplo ou rede instável nunca cobra duas vezes
   function confirmarDiamantes({ titulo, preco, saldo, nota, fazer }) {
     const chave = novaChave();
@@ -297,16 +302,18 @@
       <p class="on-preco">${diam(preco)}</p>
       <p class="mini">Seu saldo: ${saldo == null ? '—' : diam(saldo)}${saldo != null && !falta ? ` · depois da compra: ${diam(saldo - preco)}` : ''}</p>
       ${nota ? `<p class="mini">${nota}</p>` : ''}
-      <div id="ljCorpo">${falta ? `<p class="on-erro">Diamantes insuficientes.</p><p><a class="btn dl-grande" href="#/loja">💎 Comprar Diamantes</a></p>`
+      <div id="ljCorpo">${falta ? semDiamantes(preco - saldo)
         : `<p><button class="btn dl-grande" type="button" id="ljOk">Confirmar compra</button> <button class="btn sec" type="button" id="ljNao">Cancelar</button></p>`}</div></div>`);
     const nao = $('#ljNao'); nao && nao.addEventListener('click', () => U.fecharModal());
+    const fecharAoIr = () => $$('[data-ir-diamantes]').forEach((a) => a.addEventListener('click', () => U.fecharModal()));
+    fecharAoIr();
     const ok = $('#ljOk');
     ok && ok.addEventListener('click', async () => {
       ok.disabled = true; ok.textContent = 'Comprando…';
       try { await fazer(chave, $('#ljCorpo')); }
       catch (e) {
-        const msg = /insuficiente/i.test(e.message) ? 'Diamantes insuficientes.' : e.message;
-        const c = $('#ljCorpo'); if (c) c.innerHTML = `<p class="on-erro">${esc(msg)}</p>${/insuficiente/i.test(e.message) ? '<p><a class="btn" href="#/loja">💎 Comprar Diamantes</a></p>' : ''}`;
+        const c = $('#ljCorpo'); if (c) c.innerHTML = /insuficiente/i.test(e.message) ? semDiamantes() : `<p class="on-erro">${esc(e.message)}</p>`;
+        fecharAoIr();
       }
     });
   }
@@ -332,6 +339,7 @@
       if (!sessao) { location.hash = '#/conta?volta=' + encodeURIComponent('/loja'); return; }
       comprar(pacotes.find((p) => p.id === b.dataset.comprar), b);
     }));
+    if (query.ver === 'diamantes') setTimeout(() => { const d = $('#diamantes', main); d && d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
   }));
   U.rota(/^\/loja\/tcg$/, pagina((main, _p, query) => lojaTCG(main, query)));
 
@@ -365,7 +373,7 @@
       U.setQuery({ aba: f.aba, q: f.q, rar: f.rar, cla: f.cla, ord: f.ord === 'preco-desc' ? '' : f.ord });
       const lista = f.aba === 'cartas' ? filtrar() : [];
       main.innerHTML = `<p class="mini"><a href="#/loja">← Lojas</a></p><h1>Loja do TCG</h1>
-      <p>Pague com Pix ou com os Diamantes da sua Conta Vaníres. As cartas entram na sua conta assim que a compra é confirmada. Decks e cartas avulsas têm conteúdo fixo; os Boosters são sorteados, com as chances informadas antes da compra.</p>
+      <p>Boosters e decks: pague com Pix ou com Diamantes. Cartas avulsas: só com os Diamantes da sua Conta Vaníres. As cartas entram na sua conta assim que a compra é confirmada. Decks e cartas avulsas têm conteúdo fixo; os Boosters são sorteados, com as chances informadas antes da compra.</p>
       ${saldoChip(saldo)}
       <div class="chips on-abas" role="tablist">
         ${boosters.length ? `<button type="button" class="btn ${f.aba === 'boosters' ? '' : 'sec'}" data-aba="boosters">✨ Boosters (${boosters.length})</button>` : ''}
@@ -398,8 +406,7 @@
       <div class="on-avulsas">${lista.slice(0, f.n).map(({ p, id, c }) => `<article class="on-av">
         <a href="#/carta/${esc(id)}" class="on-av-img"><img src="${esc(p.imagem || thumb(id))}" alt="" loading="lazy">${col[id] ? `<span class="dl-qtd" title="Você tem">${col[id]}</span>` : ''}</a>
         <div class="on-av-txt"><b>${esc(p.nome)}</b><span class="chip">${esc(RAR[c.raridade] || 'Sem raridade')}</span></div>
-        <p class="on-preco">${reais(p.preco_centavos)}${p.preco_diamantes ? ` <small>ou ${diam(p.preco_diamantes)}</small>` : ''}</p>
-        <p class="lj-botoes"><button class="btn" type="button" data-comprar="${esc(p.id)}">Pix</button> ${botaoDiam(p)}</p></article>`).join('') || '<p class="muted">Nenhuma carta com esses filtros.</p>'}</div>
+        <p class="lj-botoes">${p.preco_diamantes ? `<button class="btn" type="button" data-diam="${esc(p.id)}" title="Comprar com Diamantes">${diam(p.preco_diamantes)}</button>` : '<span class="chip">Indisponível</span>'}</p></article>`).join('') || '<p class="muted">Nenhuma carta com esses filtros.</p>'}</div>
       ${lista.length > f.n ? `<p style="text-align:center"><button class="btn sec" type="button" id="lmais">Mostrar mais (${lista.length - f.n})</button></p>` : ''}`}
       ${pedidos.length ? `<section class="painel"><h2>Meus pedidos</h2><table class="tabela"><thead><tr><th>Data</th><th>Produto</th><th>Valor</th><th>Situação</th></tr></thead><tbody>
         ${pedidos.map((x) => `<tr><td>${new Date(x.criado_em).toLocaleString('pt-BR')}</td><td>${esc((prods.find((p) => p.id === x.produto_id) || {}).nome || x.produto_id)}</td><td>${x.metodo === 'diamantes' ? diam(x.diamantes) : reais(x.valor_centavos)}</td><td>${x.status === 'pago' ? '<span class="chip ok">Pago</span>' : esc(STATUS[x.status] || x.status)}${x.status === 'pago' && (x.cartas_recebidas || []).length ? ` <button class="btn mini-btn" type="button" data-abrir="${esc(x.id)}">${abertos().includes(x.id) ? 'Ver cartas' : '✨ Abrir pacote'}</button>` : ''}</td></tr>`).join('')}</tbody></table></section>` : ''}
@@ -487,8 +494,87 @@
     ['botas', '👢', 'Botas'], ['anel', '💍', 'Anéis'], ['amuleto', '📿', 'Amuletos'], ['cinto', '🎗', 'Cintos'], ['arma', '⚔', 'Armas'], ['bolsa', '🎒', 'Bolsas']];
   const GRAU = { comum: 'Comum', incomum: 'Incomum', rara: 'Rara', especial: 'Especial', lendaria: 'Lendária' };
   let catOrigem = null;
+  const AT_NOME = { dano: 'Dano', def: 'Defesa', vida: 'Vida', vel: 'Velocidade', certeiro: 'Golpe certeiro' };
+  const ARMA_CAT = { espada: 'Espada', espada2m: 'Espada de duas mãos', espada_curta: 'Espada curta', adaga: 'Adaga', dagger: 'Adaga', katana: 'Katana', katana_curta: 'Wakizashi', machado: 'Machado', lanca: 'Lança', arco: 'Arco', katar: 'Katar' };
+
+  // Tela cheia do item: arte original grande, giro com mouse/toque, atributos, descrição e história.
+  function verItemOrigem(i, { ja, aoComprar }) {
+    const cat = (ORIGEM_CATS.find((c) => c[0] === i.categoria) || [, '', ''])[2];
+    const x = i.extra || {};
+    const stats = [];
+    if (i.tipo === 'arma') { if (x.cat) stats.push(['Tipo', ARMA_CAT[x.cat] || x.cat]); if (x.dano) stats.push(['Dano', x.dano]); if (x.dur) stats.push(['Durabilidade', x.dur]); }
+    if (i.tipo === 'bolsa' && x.espacos) stats.push(['Espaços', x.espacos]);
+    Object.entries(x.at || {}).forEach(([k, v]) => stats.push([AT_NOME[k] || k, '+' + v]));
+    const src = `assets/loja-origem/g/${esc(i.item)}.webp`;
+    const camadas = [3, 2, 1].map((z) => `<img class="lj-v-esp" src="${src}" alt="" style="transform:translateZ(-${z}px)">`).join('');
+    const el = document.createElement('div');
+    el.className = `lj-ver grau-${esc(i.grau)}${i.raro ? ' raro' : ''}`;
+    el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', i.nome);
+    el.innerHTML = `<button class="lj-ver-fechar" type="button" aria-label="Fechar">×</button>
+      <div class="lj-ver-palco" title="Arraste para girar · roda do mouse ou pinça para aproximar · toque duplo para voltar">
+        <div class="lj-ver-giro">${camadas}<img class="lj-v-frente" src="${src}" alt="${esc(i.nome)}" draggable="false"><img class="lj-v-verso" src="${src}" alt="" draggable="false"></div>
+        <div class="lj-ver-ctrl"><button type="button" data-g="esq" aria-label="Girar para a esquerda">⟲</button><button type="button" data-g="auto" aria-label="Girar sozinho">▶</button><button type="button" data-g="dir" aria-label="Girar para a direita">⟳</button><button type="button" data-g="zero" aria-label="Voltar à posição inicial">↺</button></div>
+        <p class="lj-ver-dica">Arraste para girar · pinça ou roda do mouse para aproximar</p>
+      </div>
+      <div class="lj-ver-txt">
+        <p class="lj-ver-tags"><span class="chip lj-grau">${esc(GRAU[i.grau] || i.grau)}</span> <span class="chip">${esc(cat)}</span> <span class="chip">Nível ${i.nivel}</span></p>
+        <h2>${esc(i.nome)}</h2>
+        ${stats.length ? `<dl class="lj-ver-stats">${stats.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(String(v))}</dd></div>`).join('')}</dl>` : ''}
+        ${i.desc ? `<p class="lj-ver-desc">${esc(i.desc)}</p>` : ''}
+        ${i.historia ? `<h3>História</h3><p class="lj-ver-hist">${esc(i.historia)}</p>` : ''}
+        <p class="mini">Exige nível ${i.nivel} para usar. Vai para o Depósito do Origin Survivor na próxima vez que você abrir o jogo conectado à Conta Vaníres.</p>
+        <div class="lj-ver-compra"><span class="on-preco">${diam(i.preco)}</span>${ja ? '<span class="chip ok">✔ Comprado</span>' : '<button class="btn dl-grande" type="button" data-ver-comprar>Comprar</button>'}</div>
+      </div>`;
+    document.body.append(el);
+    document.documentElement.classList.add('lj-ver-aberto');
+    const giro = $('.lj-ver-giro', el), palco = $('.lj-ver-palco', el);
+    const g = { rx: -8, ry: -18, rz: 0, s: 1, vx: 0, vy: 0, auto: false };
+    const pintar = () => { giro.style.transform = `scale(${g.s}) rotateX(${g.rx}deg) rotateY(${g.ry}deg) rotateZ(${g.rz}deg)`; };
+    pintar();
+    const ptrs = new Map(); let dist0 = 0, s0 = 1, ultimo = 0, raf = 0;
+    const loop = () => {
+      if (!ptrs.size) {
+        if (g.auto) g.ry += 0.6;
+        else if (Math.abs(g.vx) > 0.02 || Math.abs(g.vy) > 0.02) { g.ry += g.vx; g.rx = Math.max(-70, Math.min(70, g.rx - g.vy)); g.vx *= 0.94; g.vy *= 0.94; }
+        pintar();
+      }
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    palco.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.lj-ver-ctrl')) return;
+      palco.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); g.vx = g.vy = 0; g.auto = false;
+      if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; dist0 = Math.hypot(a.x - b.x, a.y - b.y); s0 = g.s; }
+      const agora = Date.now(); if (agora - ultimo < 300 && ptrs.size === 1) { Object.assign(g, { rx: -8, ry: -18, rz: 0, s: 1 }); pintar(); } ultimo = agora;
+    });
+    palco.addEventListener('pointermove', (e) => {
+      const p = ptrs.get(e.pointerId); if (!p) return;
+      const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+      if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; g.s = Math.max(0.6, Math.min(2.6, s0 * Math.hypot(a.x - b.x, a.y - b.y) / (dist0 || 1))); }
+      else { g.vx = dx * 0.45; g.vy = dy * 0.45; g.ry += g.vx; g.rx = Math.max(-70, Math.min(70, g.rx - g.vy)); }
+      pintar();
+    });
+    const solta = (e) => { ptrs.delete(e.pointerId); };
+    palco.addEventListener('pointerup', solta); palco.addEventListener('pointercancel', solta);
+    palco.addEventListener('wheel', (e) => { e.preventDefault(); g.s = Math.max(0.6, Math.min(2.6, g.s * (e.deltaY < 0 ? 1.1 : 0.9))); pintar(); }, { passive: false });
+    $$('[data-g]', el).forEach((b) => b.addEventListener('click', () => {
+      const k = b.dataset.g;
+      if (k === 'esq') g.rz -= 45; else if (k === 'dir') g.rz += 45;
+      else if (k === 'zero') Object.assign(g, { rx: -8, ry: -18, rz: 0, s: 1, vx: 0, vy: 0, auto: false });
+      else if (k === 'auto') g.auto = !g.auto;
+      $('[data-g="auto"]', el).textContent = g.auto ? '⏸' : '▶';
+      giro.style.transition = 'transform .35s ease'; pintar(); setTimeout(() => { giro.style.transition = ''; }, 360);
+    }));
+    const fechar = () => { cancelAnimationFrame(raf); el.remove(); document.documentElement.classList.remove('lj-ver-aberto'); document.removeEventListener('keydown', tecla); };
+    const tecla = (e) => { if (e.key === 'Escape') fechar(); else if (e.key === 'ArrowLeft') { g.ry -= 20; pintar(); } else if (e.key === 'ArrowRight') { g.ry += 20; pintar(); } };
+    document.addEventListener('keydown', tecla);
+    $('.lj-ver-fechar', el).addEventListener('click', fechar);
+    const bc = $('[data-ver-comprar]', el); bc && bc.addEventListener('click', () => { fechar(); aoComprar(); });
+    $('.lj-ver-fechar', el).focus();
+  }
+
   U.rota(/^\/loja\/origem$/, pagina(async (main, _p, query) => {
-    if (!catOrigem) catOrigem = await (await fetch('data/loja-origem.json?v=202612111200')).json();
+    if (!catOrigem) catOrigem = await (await fetch('data/loja-origem.json?v=202612111800')).json();
     const [{ data: precos, error }, { data: temps }, saldo0, compras0] = await Promise.all([
       sb.from('origem_loja').select('id, preco_diamantes, raro, limite, temporada_id'),
       sb.from('vanires_temporadas').select('*').eq('jogo', 'origem').eq('ativa', true).order('inicio', { ascending: false }).limit(1),
@@ -519,8 +605,8 @@
           <select id="oord"><option value="preco-desc" ${f.ord === 'preco-desc' ? 'selected' : ''}>Maior preço</option><option value="preco-asc" ${f.ord === 'preco-asc' ? 'selected' : ''}>Menor preço</option><option value="nivel" ${f.ord === 'nivel' ? 'selected' : ''}>Nível exigido</option><option value="nome" ${f.ord === 'nome' ? 'selected' : ''}>Nome</option></select>
         </div>`}
         <div class="lj-itens">${lista.map((i) => { const ja = comprados(i.id) >= i.limite; return `<article class="lj-item grau-${esc(i.grau)}${i.raro ? ' raro' : ''}">
-          <div class="lj-icone"><img src="assets/loja-origem/${esc(i.item)}.webp" alt="" loading="lazy" width="96" height="96"></div>
-          <b>${esc(i.nome)}</b><span class="chip lj-grau">${esc(GRAU[i.grau] || i.grau)}</span>
+          <button class="lj-icone" type="button" data-ver="${esc(i.id)}" title="Ver em tela cheia"><img src="assets/loja-origem/${esc(i.item)}.webp" alt="" loading="lazy" width="96" height="96"><span class="lj-lupa" aria-hidden="true">⤢</span></button>
+          <b class="lj-nome" data-ver="${esc(i.id)}">${esc(i.nome)}</b><span class="chip lj-grau">${esc(GRAU[i.grau] || i.grau)}</span>
           <small class="lj-info">Nível ${i.nivel}${i.tipo === 'arma' && i.extra.dano ? ` · dano ${i.extra.dano}` : ''}${i.tipo === 'bolsa' && i.extra.espacos ? ` · ${i.extra.espacos} espaços` : ''}</small>
           ${i.desc ? `<small class="lj-desc">${esc(i.desc)}</small>` : ''}
           <p class="on-preco">${diam(i.preco)}</p>
@@ -532,9 +618,14 @@
       $$('[data-cat]', main).forEach((b) => b.addEventListener('click', () => { f.cat = b.dataset.cat; f.grau = ''; f.q = ''; desenhar(); }));
       const mudar = (sel, k, foco) => { const el = $(sel, main); el && el.addEventListener('input', () => { f[k] = el.value; desenhar(); if (foco) { const n = $(sel, main); n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }); };
       mudar('#oq', 'q', true); mudar('#ograu', 'grau'); mudar('#oord', 'ord');
-      $$('[data-item]', main).forEach((b) => b.addEventListener('click', () => {
+      $$('[data-item]', main).forEach((b) => b.addEventListener('click', () => comprarItem(itens.find((x) => x.id === b.dataset.item))));
+      $$('[data-ver]', main).forEach((b) => b.addEventListener('click', () => {
+        const i = itens.find((x) => x.id === b.dataset.ver);
+        verItemOrigem(i, { ja: comprados(i.id) >= i.limite, aoComprar: () => comprarItem(i) });
+      }));
+    };
+    const comprarItem = (i) => {
         if (!sessao) { location.hash = '#/conta?volta=' + encodeURIComponent('/loja/origem?cat=' + f.cat); return; }
-        const i = itens.find((x) => x.id === b.dataset.item);
         confirmarDiamantes({ titulo: i.nome, preco: i.preco, saldo,
           nota: `Vai para o Depósito do Origin Survivor. Exige nível ${i.nivel} para usar.`,
           fazer: async (chave, corpo) => {
@@ -545,7 +636,6 @@
             $('#ljFechar').addEventListener('click', () => U.fecharModal());
             desenhar();
           } });
-      }));
     };
     desenhar();
   }));
@@ -594,11 +684,15 @@
     try {
       await cliente();
       const { data: p } = await sb.from('produtos').select('*').eq('id', 'carta-' + id).eq('ativo', true).maybeSingle();
-      if (!p || !slot.isConnected) return;
-      slot.innerHTML = `<div class="painel on-ficha-loja"><span>Na loja oficial</span><b class="on-preco">${reais(p.preco_centavos)}</b><button class="btn" type="button" id="fichaComprar">Comprar com Pix</button></div>`;
-      $('#fichaComprar', slot).addEventListener('click', (e) => {
+      if (!p || !p.preco_diamantes || !slot.isConnected) return;   // carta avulsa: só com Diamantes
+      slot.innerHTML = `<div class="painel on-ficha-loja"><span>Na loja oficial</span><b class="on-preco">${diam(p.preco_diamantes)}</b><button class="btn" type="button" id="fichaComprar">Comprar com Diamantes</button></div>`;
+      $('#fichaComprar', slot).addEventListener('click', async () => {
         if (!sessao) { location.hash = '#/conta?volta=' + encodeURIComponent('/carta/' + id); return; }
-        comprar(p, e.currentTarget);
+        confirmarDiamantes({ titulo: p.nome, preco: p.preco_diamantes, saldo: await meuSaldo(),
+          fazer: async (chave, corpo) => {
+            const r = await rpc('loja_tcg_comprar', { p_produto: p.id, p_chave: chave });
+            corpo.innerHTML = `<p class="on-ok">✔ Compra confirmada!</p><p><b>${esc(p.nome)}</b> já está na sua conta.${r.saldo != null ? ` Saldo agora: ${diam(r.saldo)}.` : ''}</p><p><a class="btn" href="#/minhas-cartas">Ver minhas cartas</a></p>`;
+          } });
       });
     } catch (e) { /* loja indisponível: a ficha continua normal */ }
   }

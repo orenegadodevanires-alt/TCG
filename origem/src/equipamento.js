@@ -214,13 +214,18 @@
   EQ.srcArco = (id) => (V.ARCOS_ICONES && V.ARCOS_ICONES[id]) || (V.WEAPONS[id] && V.WEAPONS[id].icone) || null;
   EQ.srcFlecha = (id) => (V.FLECHAS && V.FLECHAS[id] && V.FLECHAS[id].icone) || null;
   EQ.iconeFlecha = (id) => { const f = EQ.srcFlecha(id); return f ? img(f) : null; };
+  // armas da história com ícone próprio (assets/armas/historia, tools/arte_loja_origem.py): só o ícone muda,
+  // o desenho da arma na mão do Zero continua o mesmo (não entram em V.ARMAS_ATLAS)
+  EQ.srcHistoria = (id) => (V.ARMAS_ICONES_HISTORIA && V.ARMAS_ICONES_HISTORIA[id]) || null;
   EQ.iconeArma = function (id) {
     const ar = EQ.srcArco(id); if (ar) return img(ar);
+    const hi = EQ.srcHistoria(id); if (hi) return img(hi);
     const a = EQ.assetArma(id); if (!a || !V.ARMAS_ATLAS || !V.ARMAS_ATLAS[a]) return null;
     return img(V.ARMAS_ATLAS[a].icon || V.ARMAS_ATLAS[a].file);
   };
   EQ.srcIcone = function (id) {        // caminho da imagem original do item (ou null): o mesmo em todo contexto
     if (V.isWeapon(id) && EQ.srcArco(id)) return EQ.srcArco(id);
+    if (V.isWeapon(id) && EQ.srcHistoria(id)) return EQ.srcHistoria(id);
     if (!V.isWeapon(id) && EQ.srcFlecha(id)) return EQ.srcFlecha(id);
     if (V.isWeapon(id)) { const a = EQ.assetArma(id); return a && V.ARMAS_ATLAS && V.ARMAS_ATLAS[a] ? V.ARMAS_ATLAS[a].icon || V.ARMAS_ATLAS[a].file : null; }
     const a = V.EQUIP_ATLAS && V.EQUIP_ATLAS[id]; return a ? a.file || a : null;
