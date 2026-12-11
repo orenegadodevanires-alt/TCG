@@ -519,7 +519,7 @@
     G.resolveCombat();
 
     // interação
-    G.prompt = null;
+    G.prompt = null; G.alvoE = null;
     if (I.pressed('interact') && !G.dialog && !G.menu) G.interBuf = 0.3;     // aperto durante um golpe não se perde
     G.interBuf = Math.max(0, (G.interBuf || 0) - dt);
     if (!P.dead && !P.atk && P.hurtT <= 0) {
@@ -533,7 +533,7 @@
         if (d < bd) { bd = d; best = e; }
       }
       if (best) {
-        G.prompt = best.prompt(G);
+        G.prompt = best.prompt(G); G.alvoE = best;
         const passagem = best.kind === 'exit' || best.kind === 'door' || (best.kind === 'casa' && best.to) || (best.kind === 'grade' && best.to);
         if (I.pressed('interact') || G.interBuf > 0 || (passagem && I.pressed('up'))) { I.consume('interact'); G.interBuf = 0; best.interact(G); }
       }
@@ -581,7 +581,7 @@
   G.updateParticles = function (dt) {
     const wind = G.room.wind || 0;
     const storm = G.room.stormRoom && G.stormActive;
-    const n = (storm ? 14 : 0) * dt * 60 * 0.5;
+    const n = (storm ? 14 : 0) * dt * 60 * 0.5 * (V.graficos ? V.graficos.mult() : 1);
     for (let i = 0; i < n; i++) {
       if (G.parts.length > 260) break;
       G.parts.push({ x: Math.random() * (W + 200), y: Math.random() * H, vx: -(80 + wind * 160 + (storm ? 520 : 0)) * (0.6 + Math.random() * 0.8), vy: 12 + Math.random() * 30, life: 1.2 + Math.random(), l: 4 + Math.random() * (storm ? 22 : 8) });
@@ -605,13 +605,14 @@
     if (G.shakeT > 0) { cam.x += (Math.random() - 0.5) * G.shakeA; cam.y += (Math.random() - 0.5) * G.shakeA; }
     for (const L of G.bg) {
       if (L.fixed) ctx.drawImage(L.canvas, 0, 0);
-      else { const ox = -cam.x * L.f; ctx.drawImage(L.canvas, Math.round(ox), 0); }
+      else if (!(V.graficos && V.graficos.camada(ctx, L, cam, G))) { const ox = -cam.x * L.f; ctx.drawImage(L.canvas, Math.round(ox), 0); }   // camada viva conforme o modo gráfico (src/graficos.js)
       if (L === G.bg[0] && V.ciclo) V.ciclo.ceu(ctx, cam, G);      // estrelas, sol e lua atrás das camadas da frente
       if (L.vista) {                 // o que vive na vista distante: tochas e a patrulha sobre a ponte
         V.vistas.depois(L, ctx, cam, G);
         for (const e of G.ents) if (e.drawVista) e.drawVista(ctx, cam, G, L);
       }
     }
+    if (V.graficos) V.graficos.fundo(ctx, cam, G);   // vida do fundo: brasas, gotas, cristais, bichos, fumaça, feixes
     V.fx.drawFog(ctx, cam, G, false);
     if (V.cenario) V.cenario.fundo(ctx, cam, G);
     V.World.drawTiles(ctx, G.room, cam);
@@ -626,6 +627,7 @@
     }
     if (V.sangue) V.sangue.drawChao(ctx, cam, G);   // manchas e poças de sangue
     for (const e of G.ents) if (e.draw && e.type !== 'enemy') e.draw(ctx, cam, G);
+    if (V.brilho) V.brilho.desenha(ctx, cam, G);      // halo no que é interativo (src/brilho.js)
     for (const e of G.ents) if (e.type === 'enemy') e.draw(ctx, cam);
     G.player.draw(ctx, cam);
     G.drawWeapon(ctx, cam);
@@ -634,6 +636,7 @@
     V.fx.drawParts(ctx, cam, false); V.fx.drawParts(ctx, cam, true);
     if (V.sangue) V.sangue.drawAr(ctx, cam);         // jatos e pedaços
     V.fx.drawFog(ctx, cam, G, true);
+    if (V.graficos) V.graficos.frente(ctx, cam, G);   // areia rente ao chão e folhas perto da câmera
     if (V.climaVisual) V.climaVisual.draw(ctx, cam, G);      // chuva, neblina e vento do relógio do mundo
     // areia
     if (G.parts.length) {

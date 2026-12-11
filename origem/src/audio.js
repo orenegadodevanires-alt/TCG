@@ -73,7 +73,7 @@
 
   // abafa o ambiente (silêncio antes do susto): 0..1
   // (com o som desligado na pausa o volume fica em zero: a troca de sala chama duck(0) e religava o som)
-  A.duck = function (v) { const c = ensure(); if (!c || !A.master) return; A.master.gain.cancelScheduledValues(c.currentTime); A.master.gain.linearRampToValueAtTime(A.muted ? 0 : v >= 1 ? 0.5 : 0.5 * (1 - v * 0.85), c.currentTime + 0.4); };
+  A.duck = function (v) { const c = ensure(); if (!c || !A.master) return; A.master.gain.cancelScheduledValues(c.currentTime); const b = A.baseGain == null ? 0.5 : A.baseGain; A.master.gain.linearRampToValueAtTime(A.muted ? 0 : v >= 1 ? b : b * (1 - v * 0.85), c.currentTime + 0.4); };   // baseGain: volume geral × efeitos (src/trilha.js)
   // volta ao título: o som do mundo (vento, zumbido das cavernas, tensão) para; não cria o contexto de áudio
   A.calaMundo = function () {
     const c = A.ctx; if (!c) return;

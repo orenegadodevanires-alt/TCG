@@ -25,7 +25,10 @@
   CR.MINIMO = 0.7;                              // segundos mínimos da tela numa troca de mapa
   CR.TETO = 15;                                 // segurança: nunca prende o jogo mais que isso
   CR.SAIDA = 0.4;                               // segundos da transição de saída
-  CR.PAPEIS = ['assets/loading/papel_1.webp', 'assets/loading/papel_2.webp', 'assets/loading/papel_3.webp', 'assets/loading/papel_4.webp', 'assets/loading/papel_5.webp'];
+  CR.PAPEIS = ['assets/loading/papel_1.webp', 'assets/loading/papel_2.webp', 'assets/loading/papel_3.webp', 'assets/loading/papel_4.webp', 'assets/loading/papel_5.webp',
+    // repaginada 11/12/2026: telas novas com os personagens e monstros do jogo
+    'assets/loading/papel_6.webp', 'assets/loading/papel_7.webp', 'assets/loading/papel_8.webp', 'assets/loading/papel_9.webp',
+    'assets/loading/papel_10.webp', 'assets/loading/papel_11.webp', 'assets/loading/papel_12.webp', 'assets/loading/papel_13.webp'];
   CR.relogio = () => performance.now() / 1000; // os testes trocam por um relógio próprio
   const Orig = window.Image;                    // as imagens da própria tela não entram na conta do progresso
   let st = null;                                // carregamento atual: { tipo, t0, prog, fim, papel, papelOk, idx, brasas }

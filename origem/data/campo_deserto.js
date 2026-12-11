@@ -12,4 +12,6 @@ window.V = window.V || {};
   };
   V.TILESET_POR_SALA = V.TILESET_POR_SALA || {}; V.TILESET_POR_SALA.campo = 'campo';
   V.BGS = V.BGS || {}; V.BGS.campo = [{"file": "campo_0.webp", "w": 3370, "h": 420, "f": 0.04, "hf": 0.4, "yf": 0.8, "solid": false, "unico": true}, {"file": "campo_1.webp", "w": 3538, "h": 420, "f": 0.12, "hf": 0.42, "yf": 0.89, "solid": false, "unico": true}, {"file": "campo_2.webp", "w": 3370, "h": 420, "f": 0.24, "hf": 0.5, "yf": 0.97, "solid": false, "unico": true}];
+  // repaginada 11/12: o Campo abre o jogo com o deserto pintado (a Valkyria caída ao fundo). campo_0..2 ficam na pasta.
+  if (V.BGS.deserto && V.BGS.deserto[0] && V.BGS.deserto[0].nitido) V.BGS.campo = V.BGS.deserto.map((d) => Object.assign({}, d));
 })();

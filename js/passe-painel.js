@@ -130,6 +130,13 @@
   }
   const img = (src) => (!src ? '' : /^(https?:|data:)/.test(src) ? src : (aberto.o.base || '') + src);
   const dataBR = (iso) => new Date(iso).toLocaleDateString('pt-BR');
+  // raridade da carta do passe (C, R, SR, UR, UL), pelos dados do databook quando estão carregados
+  const NOME_RAR = { C: 'Comum', U: 'Incomum', R: 'Rara', SR: 'Super Rara', UR: 'Ultra Rara', UL: 'Ultra Lendária' };
+  function raridade(id) {
+    const D = window.DATABOOK || window.DB || {}, L = D.cartas || [];
+    const c = Array.isArray(L) ? L.find((x) => x.id === id) : L[id];
+    return c && c.raridade ? NOME_RAR[c.raridade] || c.raridade : '';
+  }
 
   async function carregar() {
     if (!aberto) return;
@@ -147,7 +154,7 @@
       if (!r) return `<div class="pp-cel ${trilha} vazia"></div>`;
       const alc = n <= nv, bloq = trilha === 'premium' && !P.premium;
       const vis = r.tipo === 'diamantes' ? '<span class="pp-gema">💎</span>' : `<img src="${esc(img(r.imagem))}" alt="" loading="lazy">`;
-      const sub = r.tipo === 'diamantes' ? '' : r.tipo === 'booster' ? (r.qtd > 1 ? `<em>${r.qtd} pacotes</em>` : '<em>6 cartas</em>') : `<em>${esc(GRAU[r.grau] || '')} · vai para o Depósito</em>`;
+      const sub = r.tipo === 'diamantes' ? '' : r.tipo === 'carta' ? `<em>Carta${raridade(r.ref) ? ' ' + esc(raridade(r.ref)) : ''} · tema da temporada</em>` : r.tipo === 'booster' ? (r.qtd > 1 ? `<em>${r.qtd} pacotes</em>` : '<em>6 cartas</em>') : `<em>${esc(GRAU[r.grau] || '')} · vai para o Depósito</em>`;
       return `<div class="pp-cel ${trilha}${r.resgatado ? ' feito' : pode(r) ? ' pode' : ''}${bloq ? ' bloq' : ''}">${bloq ? '<span class="pp-cad" title="Passe Premium">🔒</span>' : ''}
         ${vis}<small>${esc(r.nome)}</small>${sub}
         ${pode(r) ? `<button type="button" class="pp-btn" data-resgatar="${n}:${trilha}">Resgatar</button>` : !r.resgatado && !alc ? `<em>Nível ${n}</em>` : ''}</div>`;

@@ -26,6 +26,7 @@
     iniciar() { if (!this.ctx) { const C = window.AudioContext || window.webkitAudioContext; if (C) this.ctx = new C(); } if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume(); },
     tom(f, t, dur, tipo, vol, f2) {
       const c = this.ctx; if (!c || !this.ligado) return;
+      const fx = window.TCGSom ? window.TCGSom.fx() : 1; if (!fx) return; vol = (vol || 0.15) * fx;   // canal de efeitos (js/som.js)
       const o = c.createOscillator(), g = c.createGain(), t0 = c.currentTime + t;
       o.type = tipo || 'sine'; o.frequency.setValueAtTime(f, t0); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t0 + dur);
       g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol || 0.15, t0 + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
@@ -33,6 +34,7 @@
     },
     ruido(t, dur, f1, f2, vol, q) {
       const c = this.ctx; if (!c || !this.ligado) return;
+      const fx = window.TCGSom ? window.TCGSom.fx() : 1; if (!fx) return; vol = (vol || 0.3) * fx;
       const n = Math.floor(c.sampleRate * dur), buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);
       for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
       const s = c.createBufferSource(), bp = c.createBiquadFilter(), g = c.createGain(), t0 = c.currentTime + t;

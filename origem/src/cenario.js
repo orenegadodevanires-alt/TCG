@@ -586,8 +586,18 @@
       while (xa - 6 > 0 && V.World.rampaY(room, xa - 6) != null && V.World.rampaY(room, xa - 6) < base - 0.5) xa -= 6;
       while (V.World.rampaY(room, xb + 6) != null && V.World.rampaY(room, xb + 6) < base - 0.5) xb += 6;
       xa -= 6; xb += 6;
-      const P = []; for (let x = xa; x <= xb; x += 6) P.push([x, Math.min(base, chao(x))]);
-      const Q = P.map((p, i) => (i === 0 || i === P.length - 1) ? [p[0], base] : [p[0], Math.min(base, (P[i - 1][1] + 2 * p[1] + P[i + 1][1]) / 4)]);
+      // 11/12: contorno de duna. Envelope de parábolas sobre o chão da física: nunca fica ABAIXO dele (Zero não flutua),
+      // fica no máximo ~7 px acima (o pé afunda na areia); as quinas viram cristas arredondadas e o alto ganha montinhos
+      // de areia soprada, em vez do trapézio de régua.
+      xa -= 18; xb += 18;
+      const P = []; for (let x = xa; x <= xb; x += 3) P.push([x, Math.min(base, chao(x))]);
+      const cc = 1 / 60, rx = 14;
+      const Q = P.map((p, i) => {
+        if (i === 0 || i === P.length - 1) return [p[0], base];
+        let y = p[1]; for (let j = Math.max(0, i - rx); j <= Math.min(P.length - 1, i + rx); j++) { const dx = P[j][0] - p[0]; y = Math.min(y, P[j][1] + cc * dx * dx); }
+        if (base - y > 10) y -= 1.6 + 1.4 * Math.sin(p[0] * 0.071 + a) + 1.1 * Math.sin(p[0] * 0.23 + a * 3);
+        return [p[0], Math.min(base, y)];
+      });
       const topoMin = Math.min.apply(null, Q.map((q) => q[1]));
       ctx.save(); ctx.beginPath(); ctx.moveTo(Q[0][0] - cam.x, base + 10 - cam.y);
       for (const q of Q) ctx.lineTo(q[0] - cam.x, q[1] - cam.y);
@@ -600,6 +610,46 @@
       const g = ctx.createLinearGradient(0, topoMin - cam.y, 0, base + 10 - cam.y);
       g.addColorStop(0, 'rgba(255,225,170,0.14)'); g.addColorStop(0.6, 'rgba(60,30,10,0.04)'); g.addColorStop(1, 'rgba(40,18,6,0.24)');
       ctx.fillStyle = g; ctx.fill();
+      // repaginada 11/12 (o autor: "essa montanha de areia é muito mal feita"): mesma silhueta, mais vida dentro.
+      // Tudo preso ao contorno (clip): faces por inclinação, ondas de vento e restos meio enterrados.
+      ctx.save(); ctx.clip();
+      // a areia do monte puxa para o ocre-avermelhado do deserto pintado (antes: bege pálido, recortado do fundo)
+      ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = 'rgb(232,150,104)'; ctx.fillRect(xa - cam.x, topoMin - 4 - cam.y, xb - xa, base + 14 - topoMin);
+      ctx.globalCompositeOperation = 'source-over';
+      for (let i = 0; i < Q.length - 1; i++) {        // face voltada para a direita pega o poente; a da esquerda fica na sombra
+        const d = (Q[i + 1][1] - Q[i][1]) / 3; if (Math.abs(d) < 0.15) continue;
+        const a = Math.min(0.5, Math.abs(d) * 0.35);
+        ctx.fillStyle = d > 0 ? 'rgba(255,190,110,' + a * 0.7 + ')' : 'rgba(40,14,4,' + a + ')';
+        ctx.fillRect(Q[i][0] - cam.x, Math.min(Q[i][1], Q[i + 1][1]) - cam.y, 3.5, base + 10 - Math.min(Q[i][1], Q[i + 1][1]));
+      }
+      const rr = V.rng(a * 131 + 7);
+      // ondas de vento: marcas curtas e curvas espalhadas, seguindo a inclinação do lugar (linhas contínuas viravam listras)
+      ctx.lineCap = 'round';
+      for (let i = 0, n = Math.round((xb - xa) * (base - topoMin) / 260); i < n; i++) {
+        const mx = xa + 10 + rr() * (xb - xa - 20), top = Math.min(base, chao(mx)), prof = base - top; if (prof < 10) continue;
+        const my = top + 6 + rr() * (prof - 4), L = 10 + rr() * 18, inc = (chao(mx + 6) - chao(mx - 6)) / 12 * 0.6, cv = 2 + rr() * 2;
+        ctx.beginPath(); ctx.moveTo(mx - L / 2 - cam.x, my - inc * L / 2 - cam.y); ctx.quadraticCurveTo(mx - cam.x, my - cv - cam.y, mx + L / 2 - cam.x, my + inc * L / 2 - cam.y);
+        ctx.strokeStyle = 'rgba(60,22,8,0.38)'; ctx.lineWidth = 1.6; ctx.stroke();
+        ctx.translate(0, -1.6); ctx.strokeStyle = 'rgba(255,214,150,0.32)'; ctx.lineWidth = 1; ctx.stroke(); ctx.translate(0, 1.6);
+      }
+      for (let i = 0; i < (xb - xa) * 0.6; i++) {      // grão: pontinhos claros e escuros
+        const gx = xa + rr() * (xb - xa), gy = Math.min(base, chao(gx)) + 3 + rr() * (base - Math.min(base, chao(gx)) + 6);
+        ctx.fillStyle = rr() < 0.5 ? 'rgba(255,220,170,0.35)' : 'rgba(50,18,6,0.35)'; ctx.fillRect(Math.round(gx - cam.x), Math.round(gy - cam.y), 1, 1);
+      }
+      const pe = ctx.createLinearGradient(0, base - 26 - cam.y, 0, base + 10 - cam.y);   // pé escuro: o monte pesa no chão
+      pe.addColorStop(0, 'rgba(30,10,2,0)'); pe.addColorStop(1, 'rgba(30,10,2,0.55)');
+      ctx.fillStyle = pe; ctx.fillRect(xa - cam.x, base - 26 - cam.y, xb - xa, 36);
+      ctx.restore();
+      const PD = ((COMUM().kit_pedras) || []).filter(ok), DC = ((s.S.props && s.S.props.deco) || []).filter((q) => ok(q) && q.h < 80);
+      const nRest = Math.max(1, Math.round((xb - xa) / 170));
+      for (let i = 0; i < nRest; i++) {                // pedras e ossadas pousadas na areia, o pé afundado alguns pixels
+        const L = (DC.length && rr() < 0.5) ? DC : PD; if (!L.length) break;
+        const q = L[Math.floor(rr() * L.length)], qx = xa + 40 + rr() * (xb - xa - 80), qy = Math.min(chao(qx - 12), chao(qx + 12));
+        const h = Math.min(q.h, 22 + rr() * 16), w = q.w * h / q.h;
+        contato(ctx, qx - cam.x, qy - 1 - cam.y, w * 1.1, 0.45);
+        ctx.save(); ctx.filter = 'sepia(0.5) brightness(0.8)';
+        ctx.drawImage(q.img, Math.round(qx - w / 2 - cam.x), Math.round(qy + 5 - h - cam.y), w, h); ctx.restore();
+      }
       // crista: sombra fina por baixo e o fio claro da areia soprada
       ctx.beginPath(); for (let i = 1; i < Q.length - 1; i++) { const q = Q[i]; if (i === 1) ctx.moveTo(q[0] - cam.x, q[1] - cam.y); else ctx.lineTo(q[0] - cam.x, q[1] - cam.y); }
       ctx.lineJoin = 'round'; ctx.lineCap = 'round';
@@ -1055,7 +1105,7 @@
     }
     // poeira suspensa: grãos que flutuam e brilham pouco
     if (!s.poeira) {
-      const r = V.rng(hash(s.room.id) + 3), n = Math.round(s.room.w * (s.interno ? 0.9 : 0.5)), y0 = (s.interno ? s.lid : 1) * T, y1 = s.base * T;
+      const r = V.rng(hash(s.room.id) + 3), n = Math.round(s.room.w * (s.interno ? 0.9 : 0.5) * (V.graficos ? V.graficos.mult() : 1)), y0 = (s.interno ? s.lid : 1) * T, y1 = s.base * T;
       s.poeira = Array.from({ length: n }, () => ({ x: r() * s.room.w * T, y: y0 + r() * (y1 - y0), f: 0.3 + r() * 0.8, p: r() * 6.28, r: 0.8 + r() * 1.6 }));
     }
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = 'rgb(' + (s.luz || '200,180,150') + ')';

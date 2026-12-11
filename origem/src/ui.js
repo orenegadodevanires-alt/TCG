@@ -91,6 +91,8 @@
           else if (it === 'Continuar') { G.menu = { type: 'save', mode: 'load', idx: 0, prev: 'title' }; }
           else if (it === 'Controles') U.openControls('title');
           else if (it === 'Imagem' && V.imagem) V.imagem.abreAjuste('titulo');
+          else if (it === 'Gráficos' && V.graficos) V.graficos.abre('titulo');
+          else if (it === 'Som' && V.trilha) V.trilha.abre('titulo');
           else if (it === 'Conexão' && V.rede) V.rede.abreMenu('titulo');
           else if (it === 'Cutscenes' && V.arquivoCS) V.arquivoCS.abre('title');
           else if (it === 'Créditos') G.menu = { type: 'creditos', idx: 0, t: 0 };
@@ -107,17 +109,18 @@
         break;
       }
       case 'pause': {
-        nav(m, 8);
+        nav(m, 9);
         if (back()) { G.menu = null; I.consume('pause'); break; }
         if (confirm()) {
           I.consume('interact'); I.consume('jump');
           if (m.idx === 0) G.menu = null;
           else if (m.idx === 1) U.openControls('pause');
-          else if (m.idx === 2) { V.audio.muted = !V.audio.muted; if (V.audio.master) V.audio.master.gain.value = V.audio.muted ? 0 : 0.5; }
+          else if (m.idx === 2) { if (V.trilha && V.trilha.abre) V.trilha.abre('pausa'); else { V.audio.muted = !V.audio.muted; if (V.audio.master) V.audio.master.gain.value = V.audio.muted ? 0 : 0.5; } }   // Som e música (src/trilha.js)
           else if (m.idx === 3 && V.sangue) V.sangue.troca();
           else if (m.idx === 4 && V.imagem) V.imagem.abreAjuste('pausa');
-          else if (m.idx === 5 && V.rede) V.rede.abreMenu('pausa');
-          else if (m.idx === 6 && V.conta) V.conta.pedeLobby('pausa');   // Voltar para o Lobby (ao lado de Sair)
+          else if (m.idx === 5 && V.graficos) V.graficos.abre('pausa');   // modo gráfico (src/graficos.js)
+          else if (m.idx === 6 && V.rede) V.rede.abreMenu('pausa');
+          else if (m.idx === 7 && V.conta) V.conta.pedeLobby('pausa');   // Voltar para o Lobby (ao lado de Sair)
           else { G.menu = null; G.scene = 'title'; U.openTitle(); }
         }
         break;
@@ -219,7 +222,7 @@
   };
 
   // ---------- menu principal ----------
-  U.itensTitulo = () => ['Novo jogo', 'Continuar', 'Controles', 'Imagem', 'Conexão', 'Cutscenes', 'Créditos'].concat(V.CONFIG && V.CONFIG.teste ? ['Fogueiras de teste'] : []).concat(V.conta ? ['Voltar para o Lobby'] : []);
+  U.itensTitulo = () => ['Novo jogo', 'Continuar', 'Controles', 'Imagem'].concat(V.trilha ? ['Som'] : []).concat(V.graficos ? ['Gráficos'] : []).concat(['Conexão', 'Cutscenes', 'Créditos']).concat(V.CONFIG && V.CONFIG.teste ? ['Fogueiras de teste'] : []).concat(V.conta ? ['Voltar para o Lobby'] : []);
   U.CREDITOS = [
     ['', 'O RENEGADO DE VANÍRES'],
     ['', 'Alien Gang. Games ®'],
@@ -559,9 +562,9 @@
       case 'pause': {
         panel(ctx, W / 2 - 190, H / 2 - 200, 380, 400);
         ctx.fillStyle = '#d9c9a3'; ctx.font = font(26, 'bold'); ctx.textAlign = 'center'; ctx.fillText('PAUSA', W / 2, H / 2 - 156);
-        ['Continuar', 'Controles', 'Som: ' + (V.audio.muted ? 'desligado' : 'ligado'), 'Sangue: ' + (V.sangue ? V.sangue.nome() : 'alto'), 'Imagem', 'Conexão: ' + (V.rede ? V.rede.nomeEstado() : 'Offline'), 'Voltar para o Lobby', 'Sair para o menu'].forEach((t, i) => {
-          ctx.fillStyle = m.idx === i ? '#f0d9a0' : '#8a7a5c'; ctx.font = font(21, m.idx === i ? 'bold' : ''); ctx.fillText((m.idx === i ? '▸ ' : '') + t, W / 2, H / 2 - 108 + i * 34);
-          U.kit.linha(m, 'idx', i, W / 2 - 170, H / 2 - 108 + i * 34 - 24, 340, 32);
+        ['Continuar', 'Controles', (V.trilha ? 'Som e música' + (V.audio.muted ? ' (mudo)' : '') : 'Som: ' + (V.audio.muted ? 'desligado' : 'ligado')), 'Sangue: ' + (V.sangue ? V.sangue.nome() : 'alto'), 'Imagem', 'Gráficos: ' + (V.graficos ? V.graficos.nome() : 'Alto'), 'Conexão: ' + (V.rede ? V.rede.nomeEstado() : 'Offline'), 'Voltar para o Lobby', 'Sair para o menu'].forEach((t, i) => {
+          ctx.fillStyle = m.idx === i ? '#f0d9a0' : '#8a7a5c'; ctx.font = font(21, m.idx === i ? 'bold' : ''); ctx.fillText((m.idx === i ? '▸ ' : '') + t, W / 2, H / 2 - 112 + i * 31);
+          U.kit.linha(m, 'idx', i, W / 2 - 170, H / 2 - 112 + i * 31 - 23, 340, 30);
         });
         if (toque()) { ctx.fillStyle = '#7a6a4c'; ctx.font = font(12); ctx.fillText('toque na linha e de novo para confirmar · ☰ volta ao jogo', W / 2, H / 2 + 188); }
         break;

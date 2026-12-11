@@ -42,6 +42,7 @@
 
   CV.draw = function (ctx, cam, G) {
     if (!G.room || G.room.theme === 'interior') return;      // interior não tem tempo
+    const GM = V.graficos ? V.graficos.mult() : 1;   // densidade conforme o modo gráfico
     const kc = CV.k.chuva, kn = CV.k.neblina, kv = CV.k.vento, ku = CV.k.nuvem, ka = CV.k.areia;
     if (kc < 0.01 && kn < 0.01 && kv < 0.01 && ku < 0.01 && ka < 0.01 && CV.flash <= 0) return;
     const t = (G.S && G.S.playtime) || G.time || 0, w = W(), h = H();
@@ -55,7 +56,7 @@
     if (ka > 0.01) {        // tempestade de areia: o ar fica laranja e a areia corre de lado
       ctx.save(); ctx.fillStyle = 'rgba(170,110,50,' + (0.32 * ka).toFixed(3) + ')'; ctx.fillRect(0, 0, w, h);
       ctx.strokeStyle = 'rgba(225,180,120,' + (0.5 * ka).toFixed(3) + ')'; ctx.lineWidth = 1.4; ctx.beginPath();
-      for (let i = 0; i < Math.floor(140 * ka); i++) { const y = hash(i * 29) * h, x = ((hash(i * 31) * w * 2 + t * (700 + hash(i) * 400) - cam.x * 0.9) % (w + 120) + w + 120) % (w + 120) - 60; ctx.moveTo(x, y); ctx.lineTo(x - 26 - hash(i * 37) * 22, y + 2); }
+      for (let i = 0; i < Math.floor(140 * ka * GM); i++) { const y = hash(i * 29) * h, x = ((hash(i * 31) * w * 2 + t * (700 + hash(i) * 400) - cam.x * 0.9) % (w + 120) + w + 120) % (w + 120) - 60; ctx.moveTo(x, y); ctx.lineTo(x - 26 - hash(i * 37) * 22, y + 2); }
       ctx.stroke(); ctx.restore();
     }
     const vento = ((G.room && G.room.wind) || 0.05) + kv * 0.6;
@@ -72,7 +73,7 @@
     if (kc > 0.01) {
       ctx.save();
       ctx.fillStyle = 'rgba(10,18,30,' + 0.22 * kc + ')'; ctx.fillRect(0, 0, w, h);
-      const n = Math.floor(170 * kc), incl = 0.25 + vento * 0.8;
+      const n = Math.floor(170 * kc * GM), incl = 0.25 + vento * 0.8;
       ctx.strokeStyle = 'rgba(175,195,215,0.42)'; ctx.lineWidth = 1.2; ctx.beginPath();
       for (let i = 0; i < n; i++) {
         const vel = 620 + hash(i * 3) * 260, par = 0.6 + hash(i * 7) * 0.5;
@@ -84,7 +85,7 @@
       // respingos no chão (linha do piso da sala)
       const chao = 10 * V.TILE - cam.y;
       ctx.fillStyle = 'rgba(190,205,220,0.5)';
-      for (let i = 0; i < Math.floor(26 * kc); i++) {
+      for (let i = 0; i < Math.floor(26 * kc * GM); i++) {
         const fase = (t * 2.3 + hash(i * 5)) % 1, x = ((hash(i * 13) * w * 3 - cam.x) % w + w) % w;
         if (fase < 0.25) { const r = fase * 18; ctx.fillRect(x - r, chao - 2 - fase * 6, 2, 2); ctx.fillRect(x + r, chao - 2 - fase * 6, 2, 2); }
       }
@@ -92,7 +93,7 @@
     }
     if (kv > 0.01) {
       ctx.save(); ctx.strokeStyle = 'rgba(190,170,130,' + 0.35 * kv + ')'; ctx.lineWidth = 1; ctx.beginPath();
-      for (let i = 0; i < Math.floor(40 * kv); i++) {
+      for (let i = 0; i < Math.floor(40 * kv * GM); i++) {
         const y = hash(i * 17) * h * 0.9 + Math.sin(t * 2 + i) * 6, x = ((hash(i * 19) * w * 2 + t * (380 + hash(i) * 200) - cam.x * 0.8) % (w + 100) + w + 100) % (w + 100) - 50;
         ctx.moveTo(x, y); ctx.lineTo(x - 14 - hash(i * 23) * 10, y + 1);
       }

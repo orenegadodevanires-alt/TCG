@@ -352,7 +352,7 @@
       }
     },
     update(dt) { this.t += dt; },
-    draw(ctx, cam, G) { V.art.drawStake(ctx, this.x - cam.x, this.y - cam.y, this.pressed(G), this.t); },
+    draw(ctx, cam, G) { (V.brilho && V.brilho.estaca ? V.brilho.estaca : V.art.drawStake)(ctx, this.x - cam.x, this.y - cam.y, this.pressed(G), this.t); },
   };
 
   // ---------- porta ----------

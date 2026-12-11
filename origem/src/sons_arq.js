@@ -37,7 +37,9 @@
   function toca(ref, v) {
     if (A.muted || !ref) return false;
     const x = el(ref); if (!x) return false;
-    try { x.a.currentTime = 0; x.a.volume = V.clamp((x.d.vol || 1) * (v == null ? 1 : v) * vol.sfx, 0, 1); const p = x.a.play(); if (p && p.catch) p.catch(() => {}); } catch (e) { return false; }
+    // canal: interface (ui/), voz (zero/, voz/) ou efeitos; os volumes vêm das configurações de som (src/trilha.js)
+    const canal = /^ui\//.test(ref) ? (vol.ui == null ? vol.sfx : vol.ui) : /^(zero|voz)\//.test(ref) ? (vol.voz == null ? vol.sfx : vol.voz) : vol.sfx;
+    try { x.a.currentTime = 0; x.a.volume = V.clamp((x.d.vol || 1) * (v == null ? 1 : v) * canal, 0, 1); const p = x.a.play(); if (p && p.catch) p.catch(() => {}); } catch (e) { return false; }
     return true;
   }
   const ultima = {};
@@ -69,16 +71,21 @@
   A.pico = (ref) => { const d = caminho(ref); return d && d.pico ? d.pico : 0; };
 
   // ---------- música e ambiente ----------
+  A._pos = {};     // ponto em que cada música parou (retomada)
   function solta(a) { try { a.pause(); a.removeAttribute('src'); a.load(); } catch (e) {} }
   const faixa = { musica: null, amb: null };
+  A.tocando = () => ({ musica: faixa.musica && faixa.musica.ref, amb: faixa.amb && faixa.amb.ref });   // para testes e depuração
   function laco(tipo, ref, alvoVol) {
     const atual = faixa[tipo];
     if (atual && atual.ref === ref) { atual.alvo = alvoVol; return; }
-    if (atual) { atual.alvo = 0; atual.morre = true; }
+    if (atual) { atual.alvo = 0; atual.morre = true; try { A._pos[atual.ref] = { t: atual.a.currentTime, quando: Date.now() }; } catch (e) { /* */ } }
     if (!ref) { faixa[tipo] = null; A._saindo = (A._saindo || []).concat(atual ? [atual] : []); while (A._saindo.length > 3) solta(A._saindo.shift().a); return; }
     const d = caminho(ref); if (!d) { faixa[tipo] = null; return; }
     const a = new Audio(d.file); a.preload = 'auto'; a.volume = 0; a.loop = !d.loopEnd;
-    const f = { ref, a, d, alvo: alvoVol, v: 0 };
+    // volta da luta / do mapa: a música da região continua de onde parou (até 3 minutos depois), sem recomeçar
+    const pos = A._pos[ref];
+    if (pos && Date.now() - pos.quando < 180000 && pos.t > 1) a.addEventListener('loadedmetadata', () => { try { a.currentTime = Math.min(pos.t, (d.loopEnd || a.duration || pos.t) - 1); } catch (e) { /* */ } }, { once: true });
+    const f = { ref, a, d, alvo: alvoVol, v: 0, mus: tipo === 'musica' || /^c_m_/.test(tipo) };   // camadas 'm_*' usam o volume da música
     try { const p = a.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
     A._saindo = (A._saindo || []).concat(atual ? [atual] : []);
     // troca rápida de sala: no máximo 3 faixas sumindo ao mesmo tempo; as mais antigas são soltas na hora
@@ -89,10 +96,11 @@
   A.passo = function (dt) {
     const vivos = Object.values(faixa).filter(Boolean).concat(A._saindo || []);
     for (const f of vivos) {
-      const base = f === faixa.musica ? vol.musica : vol.amb;
+      const base = f.mus ? vol.musica : vol.amb;
       f.v += (f.alvo - f.v) * Math.min(1, dt * 1.6);
       try {
-        f.a.volume = V.clamp(A.muted ? 0 : f.v * base * (f.d.vol || 1) * (A.abafado == null ? 1 : A.abafado), 0, 1);
+        const fala = f.mus && A.abaixaMusica != null ? A.abaixaMusica : 1;     // voz falando: só a música abaixa
+        f.a.volume = V.clamp(A.muted ? 0 : f.v * base * (f.d.vol || 1) * (A.abafado == null ? 1 : A.abafado) * fala, 0, 1);
         if (f.d.loopEnd && f.a.currentTime >= f.d.loopEnd - 0.03) f.a.currentTime = f.d.loopStart || 0;
         // o navegador recusa tocar antes do primeiro toque/tecla: tenta de novo a cada segundo
         if (f.a.paused && f.alvo > 0 && !f.morre && !A.muted) { f.tenta = (f.tenta || 0) - dt; if (f.tenta <= 0) { f.tenta = 1; const p = f.a.play(); if (p && p.catch) p.catch(() => {}); } }
@@ -119,6 +127,8 @@
     laco(k, ref, v);
   };
   A.abafa = (v) => { A.abafado = v; };
+  // posição da faixa de uma camada (trilha de chefe: troca de música quando a atual termina a volta)
+  A.faixaInfo = (nome) => { const f = faixa['c_' + nome]; if (!f) return null; try { return { ref: f.ref, t: f.a.currentTime, fim: f.d.loopEnd || f.a.duration || f.d.dur || 0 }; } catch (e) { return null; } };
 
   // qual região de áudio cada sala usa (pelo cenário, conjunto e clima)
   A.regiaoDaSala = function (room, G) {

@@ -450,7 +450,7 @@
     window.PassePainel.abrir({
       jogo, rpc, base: '', aoFechar,
       aoBooster: async (cartas, prodId) => {
-        const { data: p } = await sb.from('produtos').select('*').eq('id', prodId || 'booster').maybeSingle();
+        const { data: p } = prodId === 'passe-carta' ? { data: { id: 'passe-carta', nome: 'Carta do Passe' } } : await sb.from('produtos').select('*').eq('id', prodId || 'booster').maybeSingle();
         window.PassePainel.fechar();
         abrirBooster(p || { id: prodId, nome: 'Booster' }, cartas, 'passe-' + Date.now().toString(36));
       },

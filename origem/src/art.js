@@ -640,8 +640,10 @@
         fade.addColorStop(0, 'rgba(0,0,0,1)'); fade.addColorStop(0.35, 'rgba(0,0,0,0.72)'); fade.addColorStop(0.7, 'rgba(0,0,0,0.3)'); fade.addColorStop(1, 'rgba(0,0,0,0)');
         g.fillStyle = fade; g.fillRect(0, topo, cw, alt); g.restore();
       }
-      out.push({ canvas: c, f: d.f, fixed: false });
+      out.push({ canvas: c, f: d.f, fixed: false, nitido: !!d.nitido, pintada: true, solid: !!d.solid, d });
     }
+    // marcas para o cenário vivo (src/graficos.js): ordem de profundidade e qual é a camada da frente
+    out.forEach((L, i) => { L.ordem = i; L.perto = i === out.length - 1 && out.length > 1; });
     return out;
   }
 
@@ -693,6 +695,9 @@
       // pareciam pendurados no céu.
       img.forEach((L0, i) => {
         const g = L0.canvas.getContext('2d');
+        // camadas da repaginada (d.nitido): pintura com luz e silhueta próprias; a bruma só assenta o pé,
+        // sem lavar a camada inteira (a lavagem chapava tudo num laranja só)
+        if (L0.nitido) { A.bruma(g, L0.canvas.width, h * 0.7, h, P[3], 0.16 + 0.06 * (img.length - 1 - i)); return; }
         if (!i) { g.save(); g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(' + P[3] + ',0.3)'; g.fillRect(0, 0, L0.canvas.width, h); g.restore(); A.bruma(g, L0.canvas.width, h * 0.62, h, P[3], 0.28); }
         else A.bruma(g, L0.canvas.width, h * 0.62, h, P[3], 0.42);
       });
@@ -738,7 +743,7 @@
       g.fillStyle = gd; g.save(); g.translate(x, yy + rh * 0.6); g.scale(1, rh / rw * 0.7); g.translate(-x, -yy - rh * 0.6); g.fillRect(x - rw, yy - rw, rw * 2, rw * 2); g.restore();
     }
     g.restore();
-    return { canvas: c, f, fixed: false };
+    return { canvas: c, f, fixed: false, nuvem: true };     // nuvem: deriva com o tempo no modo gráfico (src/graficos.js)
   };
 
   // ---------- Criaturas ----------
@@ -1099,17 +1104,24 @@
     // estacas de madeira pintadas pelo autor, lado a lado na largura da armadilha
     const K = V.TILESETS && V.TILESETS._comum && (V.TILESETS._comum.kit_estacas || []).filter((q) => q.img && q.img.naturalWidth);
     if (K && K.length) {
-      const q = K[0], h = 52, pw = Math.round(q.w * h / q.h);
-      const n = Math.max(1, Math.round(w / (pw * 0.7)));
+      const q = K[0], h = 56, pw = Math.round(q.w * h / q.h);
+      const n = Math.max(2, Math.round(w / (pw * 0.6)));
+      // fosso escuro embaixo: separa a armadilha do chão claro (sem isso ela some entre os ossos)
+      ctx.save(); ctx.fillStyle = 'rgba(8,4,2,0.75)'; ctx.beginPath(); ctx.ellipse(x + w / 2, y + 2, w * 0.62, 9, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(90,10,6,0.55)'; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.ellipse(x + w * (0.2 + i * 0.2), y + 1, 7 + (i % 2) * 5, 2.5, 0, 0, Math.PI * 2); ctx.fill(); }
+      ctx.restore();
+      const t = performance.now() / 1000;
       for (let i = 0; i < n; i++) {
-        const cx = x + (i + 0.5) * w / n;
-        ctx.save(); ctx.translate(Math.round(cx), Math.round(y + 4)); if (i % 2) ctx.scale(-1, 1);
-        ctx.filter = 'brightness(1.5) contrast(1.15)';      // perigo tem que se ler: as pontas mais claras que o chão
-        ctx.drawImage(q.img, -pw / 2, -h, pw, h); ctx.restore();
+        const cx = x + (i + 0.5) * w / n, hh = h * (i % 2 ? 0.82 : 1);
+        ctx.save(); ctx.translate(Math.round(cx), Math.round(y + 4)); if (i % 2) ctx.scale(-1, 1); ctx.rotate((i % 3 - 1) * 0.08);
+        ctx.filter = 'brightness(1.55) contrast(1.3)';      // perigo tem que se ler: as pontas mais claras que o chão
+        ctx.drawImage(q.img, -pw / 2, -hh, pw, hh); ctx.restore();
+        // ponta de ferro com brilho frio e sangue seco: lê como "machuca"
+        ctx.save(); ctx.fillStyle = '#d9d4cc'; ctx.fillRect(Math.round(cx - 1), Math.round(y + 4 - hh), 2, 7);
+        ctx.fillStyle = '#7a120c'; ctx.fillRect(Math.round(cx - 2), Math.round(y + 11 - hh), 4, 5);
+        ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.35 + 0.3 * Math.sin(t * 2 + i * 1.7);
+        ctx.fillStyle = '#fff2d8'; ctx.fillRect(Math.round(cx - 1), Math.round(y + 3 - hh), 2, 2); ctx.restore();
       }
-      const g = ctx.createRadialGradient(x + w / 2, y, 2, x + w / 2, y, w * 0.7);
-      g.addColorStop(0, 'rgba(0,0,0,0.45)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.save(); ctx.translate(x + w / 2, y); ctx.scale(1, 0.18); ctx.translate(-x - w / 2, -y); ctx.fillStyle = g; ctx.fillRect(x - w * 0.2, y - w, w * 1.4, w * 2); ctx.restore();
       return;
     }
     ctx.save(); ctx.translate(x, y);
