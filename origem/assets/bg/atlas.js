@@ -57,3 +57,14 @@ V.BGS.floresta = V.BGS.estrada_floresta.slice();
 V.BGS.fazenda_campos = [{"file": "fazenda_longe.webp", "w": 1335, "h": 420, "f": 0.09, "hf": 0.62, "yf": 0.97, "solid": false, "nitido": true}, {"file": "floresta_perto.webp", "w": 843, "h": 420, "f": 0.24, "hf": 0.9, "yf": 1.03, "solid": false, "nitido": true}];
 // repaginada 11/12: ruínas do coliseu (arquibancadas desabadas, portões, estátuas); na frente as silhuetas góticas
 V.BGS.coliseu_ruinas = [{"file": "coliseu_longe.webp", "w": 1226, "h": 420, "f": 0.1, "hf": 0.8, "yf": 0.96, "solid": false, "nitido": true}, {"file": "cidade_perto.webp", "w": 1117, "h": 420, "f": 0.24, "hf": 0.46, "yf": 1.03, "solid": false, "nitido": true}];
+
+// repaginada 11/12: interiores por tipo de cômodo (casa, mansão, taverna, forja/loja, salão, arquivo, templo, laboratório, celeiro).
+V.BGS.int_casa = [{"file": "int_casa_longe.webp", "w": 1160, "h": 420, "f": 0.32, "hf": 0.86, "yf": 0.98, "solid": true, "nitido": true}];
+V.BGS.int_mansao = [{"file": "int_mansao_longe.webp", "w": 1160, "h": 420, "f": 0.32, "hf": 0.86, "yf": 0.98, "solid": true, "nitido": true}];
+V.BGS.int_taverna = [{"file": "int_taverna_longe.webp", "w": 1160, "h": 420, "f": 0.32, "hf": 0.86, "yf": 0.98, "solid": true, "nitido": true}];
+V.BGS.int_oficina = [{"file": "int_oficina_longe.webp", "w": 1160, "h": 420, "f": 0.32, "hf": 0.86, "yf": 0.98, "solid": true, "nitido": true}];
+V.BGS.int_salao = [{"file": "int_salao_longe.webp", "w": 1160, "h": 420, "f": 0.32, "hf": 0.86, "yf": 0.98, "solid": true, "nitido": true}];
+V.BGS.int_biblioteca = [{"file": "int_biblioteca_longe.webp", "w": 1160, "h": 420, "f": 0.32, "hf": 0.86, "yf": 0.98, "solid": true, "nitido": true}];
+V.BGS.int_templo = [{"file": "int_templo_longe.webp", "w": 1160, "h": 420, "f": 0.32, "hf": 0.86, "yf": 0.98, "solid": true, "nitido": true}];
+V.BGS.int_laboratorio = [{"file": "int_laboratorio_longe.webp", "w": 1160, "h": 420, "f": 0.32, "hf": 0.86, "yf": 0.98, "solid": true, "nitido": true}];
+V.BGS.int_celeiro = [{"file": "int_celeiro_longe.webp", "w": 1160, "h": 420, "f": 0.32, "hf": 0.86, "yf": 0.98, "solid": true, "nitido": true}];

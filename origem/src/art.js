@@ -610,15 +610,34 @@
     for (const k in (V.BGS || {})) A.bgImg[k] = V.BGS[k].map((d) => { const i = new Image(); jobs.push(new Promise((r) => { i.onload = r; i.onerror = r; })); i.src = 'assets/bg/' + d.file; return { d, img: i }; });
     return Promise.all(jobs);
   };
+  // Interiores: escolhe o fundo pelo tipo de cômodo (nome/id). Masmorras, celas e ruínas continuam na masmorra de pedra.
+  const INTERIOR = [
+    ['int_laboratorio', /laborat|bancada|conten|cela aberta|observa|sem luz|n[uú]cleo|lab_/i],
+    ['int_templo', /catedral|templo|claustro|orat[oó]rio|sil[eê]ncio|rel[ií]quia|selos|cura|v[eé]u branco|lit[uú]rg/i],
+    ['int_biblioteca', /arquivo|biblioteca|registros|sussurros|gabinete|inscri|c[aâ]mara do fundador/i],
+    ['int_celeiro', /celeiro|est[aá]bulo|armaz[eé]m|moinho|toras|estufa|barrac[aã]o/i],
+    ['int_taverna', /taverna|estalagem|quarto/i],
+    ['int_salao', /sal[aã]o|trono|galeria|audi[eê]ncia|hall|c[aâ]mara real|juramento|comando|sombras|espera/i],
+    ['int_oficina', /forja|armaria|arsenal|selaria|balan[cç]a|loja|botica|padaria|forno|armas|cordoeiro|tecel|ferreira|tintureira|armeiro/i],
+    ['int_mansao', /mans[aã]o|solar|pal[aá]cio|palacete|casar[aã]o|resid[eê]ncia|casa-torre|sobrado|nobre/i],
+    ['int_casa', /casa|casebre|cabana|casinha|abrigo|quartel|posto|ala |doentes|torreta/i],
+  ];
+  A.interiorSet = function (room) {
+    const s = (room.name || '') + ' ' + room.id;
+    if (/porta de sangue|arena do guardi|lacrada|cofre|masmorra|cripta/i.test(s)) return 'masmorra';
+    for (const [k, re] of INTERIOR) if (re.test(s) && V.BGS && V.BGS[k]) return k;
+    return 'masmorra';
+  };
   A.bgSet = function (room) {
-    if (!room) return null; if (room.bg !== undefined) return room.bg;
+    if (!room) return null;
+    if (room.bg !== undefined) return (room.bg === 'masmorra' && room.theme === 'interior') ? A.interiorSet(room) : room.bg;
     const id = room.id;
     if (/^caverna_|^campo_oculto/.test(id)) return 'caverna';
     if (/^galerias|^cisterna/.test(id)) return 'esgoto';
     if (/^sub_/.test(id)) return 'subsolo';
     if (/^(val_a|val_c|val_d|col_a|col_b|col_d)$/.test(id)) return 'cidade';
     if (/^(fort_a|fort_b|prov_d|posto_leste|desf_d|desf_b)$/.test(id)) return 'fortaleza';
-    if (room.theme === 'interior') return 'masmorra';
+    if (room.theme === 'interior') return A.interiorSet(room);
     if (room.theme === 'verde') return 'floresta';
     return room.tileset === 'sand' ? 'deserto' : 'rochas';
   };

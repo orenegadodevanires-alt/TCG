@@ -64,6 +64,8 @@
     P.caverna = /^caverna|cavernas_/.test(set || '');
     P.esgoto = /^esgoto/.test(set || '');
     P.masmorra = /^masmorra|^subsolo/.test(set || '');
+    P.lar = /^int_/.test(set || '');                   // interiores pintados (casa, taverna, salão...): poeira na luz e chama tremendo
+    P.forja = set === 'int_oficina';
     P.seed = (String(r.id || '').split('').reduce((a, c) => a * 31 + c.charCodeAt(0), 7) >>> 0) % 100000;
     perfil = P; return P;
   }
@@ -225,6 +227,13 @@
     }
     ctx.restore();
   }
+  function chama(ctx, t, P) {              // Alto/Ultra: a luz quente das tochas e lareiras pintadas respira (nunca pisca forte)
+    const W = V.W, H = V.H, a = 0.035 + 0.02 * Math.sin(t * 7.3 + P.seed) * Math.sin(t * 3.1) + 0.012 * Math.sin(t * 17 + 1);
+    if (a <= 0) return;
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    const g = ctx.createLinearGradient(0, H * 0.25, 0, H); g.addColorStop(0, 'rgba(255,150,60,0)'); g.addColorStop(0.6, 'rgba(255,150,60,' + a.toFixed(3) + ')'); g.addColorStop(1, 'rgba(255,120,40,' + (a * 0.6).toFixed(3) + ')');
+    ctx.fillStyle = g; ctx.fillRect(0, H * 0.25, W, H * 0.75); ctx.restore();
+  }
   function feixes(ctx, t, cam, P) {          // Ultra: feixes de luz (sol lá fora, bueiros e janelas lá dentro)
     const W = V.W, H = V.H, n = P.interno ? 3 : 4, cor = P.interno ? (P.esgoto || P.caverna ? '150,190,170' : '255,190,120') : '255,200,140';
     ctx.save(); ctx.globalCompositeOperation = 'lighter';
@@ -247,6 +256,7 @@
     if (P.caverna || P.esgoto) gotas(ctx, t, cam, Math.round(9 * k));
     if (P.masmorra || P.forte) brasas(ctx, t, cam, Math.round((P.interno ? 26 : 14) * k), 0.5);
     if (!P.interno) poeira(ctx, t, cam, Math.round(40 * k), P.verde ? 'rgb(225,230,170)' : 'rgb(230,190,140)', 0.5, P.verde ? 4 : 2);
+    if (P.lar) { poeira(ctx, t, cam, Math.round(30 * k), 'rgb(255,214,160)', 0.4, 1.2); if (P.forja) brasas(ctx, t, cam, Math.round(18 * k), 0.4); if (C.ondula) chama(ctx, t, P); }
     if (C.raios) feixes(ctx, t, cam, P);
   };
   // na frente de tudo (antes do clima): areia rente ao chão e folhas passando perto da câmera

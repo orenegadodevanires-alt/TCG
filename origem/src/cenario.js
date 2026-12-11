@@ -85,6 +85,8 @@
     const rng = V.rng(hash(room.id));
     const pick = (L) => L[Math.floor(rng() * L.length)];
     const interno = room.theme === 'interior';
+    // interior com pintura nova (V.BGS.int_*): a parede do fundo é a própria pintura, sem painéis, pilastras nem janelas por cima
+    const pintado = interno && !!(V.art && V.art.bgSet && /^int_/.test(V.art.bgSet(room) || ''));
     const lid = tampa(room);
     const base = linhaChao(room, Math.max(1, lid));
     const AR = {     // névoa da parede, cor da luz que entra, cor da fumaça do teto
@@ -106,7 +108,7 @@
 
     // parede do fundo: painéis lado a lado, na altura do vão
     const topoVao = Math.max(lid, 0), alturaVao = (base - topoVao) * T;
-    if (interno && S.parede && S.parede.length && lid > 0) {
+    if (interno && !pintado && S.parede && S.parede.length && lid > 0) {
       const y = topoVao * T - 24, h = alturaVao + 44;
       let ant = null;
       for (let x = -40; x < room.w * T + 40;) {
@@ -137,7 +139,7 @@
     const tot = disp.reduce((a, [, w]) => a + w, 0);
     let ultimo = null;
     for (let tx = 4 + Math.floor(rng() * 4); tx < room.w - 3; tx += 6 + Math.floor(rng() * (interno ? 6 : 12))) {
-      if (!tot || !livre(tx, 2.5)) continue;
+      if (!tot || pintado || !livre(tx, 2.5)) continue;
       const ty = chaoEm(room, tx, Math.max(1, lid)); if (ty < 0) continue;
       let r = rng() * tot, f = disp[0][0]; for (const [n, w] of disp) { r -= w; if (r <= 0) { f = n; break; } }
       if (f === ultimo && disp.length > 1) f = disp[(disp.findIndex(([n]) => n === f) + 1) % disp.length][0];
