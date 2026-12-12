@@ -677,6 +677,9 @@ html.ag-travado, html.ag-travado body { overflow: hidden; }
 .lb-jogo.fechado { filter: grayscale(.7); }
 .lb-arte { flex: 1; display: grid; place-items: center; padding: 26px 26px 0; }
 .lb-arte img { max-width: 78%; max-height: 190px; object-fit: contain; filter: drop-shadow(0 6px 18px rgba(0,0,0,.8)); }
+.lb-tcg .lb-arte { padding-top: 18px; }
+.lb-tcg .lb-arte img { max-width: 94%; max-height: 340px; }   /* capa do TCG: logo + leque de cartas */
+@media (max-width: 640px) { .lb-tcg .lb-arte img { max-height: 240px; } }
 .lb-corpo { padding: 14px 24px 22px; text-align: center; }
 .lb-corpo h2 { font-family: var(--fonte-titulo); color: var(--ouro-claro); font-size: 1.3rem; margin: 0 0 6px; text-shadow: 0 2px 6px #000; }
 .lb-status { margin: 0 0 12px; font-size: .9rem; color: #c8b892; }

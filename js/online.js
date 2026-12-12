@@ -1175,7 +1175,7 @@
       </header>
       <p class="lb-ola">Bem-vindo, ${esc(nome)}. A mesma conta vale nos dois jogos: escolha seu destino.</p>
       <div class="lb-jogos">
-        ${cartao('tcg', 'lb-tcg', 'assets/arenas/arena-2.webp', 'assets/ui/logo.webp', 'O Renegado de Vaníres — TCG',
+        ${cartao('tcg', 'lb-tcg', 'assets/lobby/tcg_fundo.jpg', 'assets/lobby/tcg_capa.webp', 'O Renegado de Vaníres — TCG',
           'Construa seu deck, descubra cartas dos clãs de Vaníres, enfrente adversários, desenvolva suas estratégias e dispute seu lugar nos rankings.',
           'ENTRAR NO TCG ONLINE', `<p class="lb-versao">${esc(window.DB ? window.DB.D.meta.totais.cartas + ' cartas · base de ' + window.DB.D.meta.gerado_em.slice(0, 10) : '')}</p>`)}
         ${cartao('origem', 'lb-origem', 'assets/lobby/origem_fundo.jpg', 'assets/lobby/origem_logo.png', 'O Renegado de Vaníres: A Origem',
