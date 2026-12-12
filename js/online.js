@@ -672,10 +672,10 @@
     try { col = await minhaColecao(); } catch (e) { /* sem coleção: só não marca as novas */ }
     const vistas = {};
     const proximo = (i) => {
-      if (i >= lista.length) { aviso('Presente aberto! As cartas estão em Minhas cartas e são só suas: não podem ser trocadas.', 'ok'); U.navegar(); return; }
+      if (i >= lista.length) { aviso('Presente aberto! As cartas estão em Minhas cartas e são só suas: não podem ser trocadas.', 'ok'); location.hash = '#/minhas-cartas'; return; }
       const b = lista[i], p = prods.find((x) => x.id === b.produto) || { id: b.produto, nome: b.nome || 'Booster' };
       const novas = b.cartas.filter((id) => { vistas[id] = (vistas[id] || 0) + 1; return (col[id] || 0) <= vistas[id]; });
-      window.BoosterFX.abrir({ produto: { ...p, nome: `${p.nome || 'Booster'} de presente (${i + 1}/${lista.length})` }, cartas: b.cartas, novas, jaAberto: false, onFechar: () => setTimeout(() => proximo(i + 1), 250) });
+      window.BoosterFX.abrir({ produto: { ...p, nome: `${p.nome || 'Booster'} de presente (${i + 1}/${lista.length})` }, cartas: b.cartas, novas, jaAberto: false, proximo: i + 1 < lista.length ? `Abrir o próximo (${i + 2}/${lista.length})` : 'Ver minhas cartas', onFechar: () => setTimeout(() => proximo(i + 1), 250) });
     };
     proximo(0);
   }

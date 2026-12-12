@@ -134,7 +134,8 @@
   const CLIP_CORPO = `polygon(${serra.map(([x, y]) => `${x}% ${y}%`).join(', ')}, 100% 100%, 0 100%)`;
 
   // ------------------------------------------------------------------ abertura
-  function abrir({ produto, cartas, novas, jaAberto, onFechar }) {
+  // proximo (opcional): texto do único botão do resumo, para aberturas em sequência (Presente de Boas-vindas)
+  function abrir({ produto, cartas, novas, jaAberto, onFechar, proximo }) {
     const gold = /gold/.test(produto.id || '');
     const imgPacote = `assets/boosters/${gold ? 'gold' : 'booster'}-pacote.webp`;
     const lista = [...cartas].sort((a, b) => ORDEM[rarDe(a)] - ORDEM[rarDe(b)]); // a melhor por último
@@ -371,12 +372,14 @@
       const box = $('.bx-resumo'); box.hidden = false;
       box.innerHTML = `<h2>Seu ${esc(produto.nome || 'Booster')}</h2>
         <p class="bx-sub">${lista.length} cartas${nNovas ? ` · <b>${nNovas} nova${nNovas > 1 ? 's' : ''}</b> na coleção` : ''} · melhor: <span class="rar rar-${esc(melhor)}">${esc(RAR_NOME[melhor] || melhor)}</span></p>
-        <div class="bx-grade">${lista.map((id, i) => `<a class="bx-mini rar-${esc(rarDe(id))}" href="#/carta/${esc(id)}" style="--i:${i}" title="${esc(nomeDe(id))}">
+        <div class="bx-grade">${lista.map((id, i) => `<a class="bx-mini rar-${esc(rarDe(id))}"${proximo ? '' : ` href="#/carta/${esc(id)}"`} style="--i:${i}" title="${esc(nomeDe(id))}">
           <img src="${esc(thumb(id))}" alt="${esc(nomeDe(id))}">${novasSet.has(id) ? '<span class="bx-nova">NOVA!</span>' : ''}
           <small><span class="rar rar-${esc(rarDe(id))}">${esc(rarDe(id))}</span> ${esc(nomeDe(id))}</small></a>`).join('')}</div>
-        <p class="bx-acoes"><a class="btn" href="#/minhas-cartas" data-sair>Ver minhas cartas</a> <a class="btn sec" href="#/loja?aba=boosters" data-sair>Abrir outro pacote</a> <button class="btn sec" type="button" data-a="fechar">Fechar</button></p>`;
+        <p class="bx-acoes">${proximo
+          ? `<button class="btn" type="button" data-a="fechar">${esc(proximo)}</button>`
+          : `<a class="btn" href="#/minhas-cartas" data-sair>Ver minhas cartas</a> <a class="btn sec" href="#/loja?aba=boosters" data-sair>Abrir outro pacote</a> <button class="btn sec" type="button" data-a="fechar">Fechar</button>`}</p>`;
       box.querySelectorAll('[data-sair]').forEach((a) => a.addEventListener('click', () => { fechar(); }));
-      box.querySelectorAll('.bx-mini').forEach((a) => a.addEventListener('click', () => fechar()));
+      if (!proximo) box.querySelectorAll('.bx-mini').forEach((a) => a.addEventListener('click', () => fechar()));
       const [cx, cy] = centro(box);
       if (!jaAberto) { fx.explosao(cx, cy - 60, [COR[melhor], '#fff'], 50, 380); if (melhor === 'UL') fx.confete(cx, cy, 90); }
       fx.ambiente(corAmb);
