@@ -10,7 +10,7 @@ window.ONLINE = {
   // links de download de A Origem mostrados no Vaníres Lobby (vazios = "em breve"); arquivos grandes ficam fora do site
   downloads: {
     windows: 'https://drive.google.com/file/d/1_8FBFWuIPkHk89oQXEa6tgO1o1bR-1p4/view?usp=sharing',
-    android: 'https://drive.google.com/file/d/16Tk7PEduHCgUnxuaIslETdnkqrTasg2r/view?usp=sharing',
+    android: 'https://drive.google.com/file/d/1PyWK93P-RvAxpe3ETSNO02_7F2nH8Dj3/view?usp=sharing',
   },
   contato: '', // opcional: e-mail ou página oficial de atendimento, mostrado nos Termos e na Privacidade
 };
