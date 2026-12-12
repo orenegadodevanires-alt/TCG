@@ -37,7 +37,7 @@
     e.def = Object.assign({}, b, { attack: Object.assign({}, at, { windup: at.windup * f.ritmo, recover: (at.recover || 0.6) * f.ritmo, cooldown: (at.cooldown || 0.5) * f.ritmo }),
       chaseSpeed: (b.chaseSpeed || 100) * (1 + (1 - f.ritmo) * 0.6) });
     e.spMul = f.recarga; e.invMvp = 1.0; e.poiseT = 0;
-    G.toast(f.texto); G.shake(0.6); if (V.audio) V.audio.play('growl');
+    G.toast(f.texto); G.shake(0.6); if (V.audio) V.audio.play('growl', { ent: e });
     if (V.fx) { V.fx.emit('dust', e.cx(), e.feetY(), { n: 24, spread: e.w }); V.fx.emit('spark', e.cx(), e.y + e.h * 0.4, { n: 10, c: '255,90,60' }); }
     const P = G.player, dx = P.x + P.w / 2 - e.cx();
     if (Math.abs(dx) < 160 && !P.dead) { P.vx = Math.sign(dx || 1) * 420; P.vy = -220; P.onGround = false; }   // o rugido empurra

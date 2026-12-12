@@ -82,6 +82,8 @@
     V.audio.play(atk && atk.def && atk.def.anim === 'kick' ? 'kick' : 'punch');
     const dir = this.cx() < fromX ? -1 : 1;
     if (this.hp <= 0) { this.die(G); return true; }
+    // voz de dor da espécie (src/vozes_monstros.js): não a cada golpe de um combo, para não virar ruído
+    { const t = G.time || 0; if (t - (this.dorT || -9) > 0.9 && Math.random() < 0.65) { this.dorT = t; V.audio.play('hurt_monstro', { ent: this, vol: 0.85 }); } }
     const phs = this.phase || d.phase; if (phs && !this.phased && this.hp / this.maxHp <= phs.at) { this.phased = true; if (V.EVENTS[phs.event]) V.EVENTS[phs.event](G, this); }
     if (this.state === 'esp' && this.espInst && !this.espInst.fim && V.especiais) {
       // durante um especial: chefes e duelistas aguentam o golpe sem parar (o dano entra); monstros comuns
@@ -102,6 +104,7 @@
     this.dead = true; this.state = 'dead'; this.deadT = 0; this.vx *= 0.3;
     if (V.especiais) V.especiais.paraDoAtor(G, this);     // nada que ele lançou continua ferindo
     const gig = this.def.gigante;
+    V.audio.play('death_monstro', { ent: this });          // grito de morte da espécie
     V.fx.emit('dust', this.cx(), this.feetY(), { n: gig ? 30 : 9, spread: gig ? this.w : 30 }); V.fx.emit('blood', this.cx(), this.y + this.h * 0.5, { n: gig ? 26 : 8 });
     G.shake(gig ? 1.1 : 0.25); V.fx.hitStop = Math.max(V.fx.hitStop, gig ? 0.32 : 0.09);   // o gigante cai com peso: a tela para e treme
     G.onKill(this);
@@ -167,7 +170,7 @@
     switch (this.state) {
       case 'dormant':
         this.vx = 0;
-        if (!this.passive && adx < d.wakeRange && Math.abs(P.y + P.h - this.feetY()) < 150 && !P.dead) { this.face = dir; this.go('notice'); V.audio.play('growl'); }
+        if (!this.passive && adx < d.wakeRange && Math.abs(P.y + P.h - this.feetY()) < 150 && !P.dead) { this.face = dir; this.go('notice'); V.audio.play('growl', { ent: this }); }
         break;
       case 'notice':
         this.vx = 0; this.face = dir;
@@ -175,7 +178,7 @@
         break;
       case 'patrol': {
         this.perseguiu = 0; this.folego = null;
-        if (sees) { this.face = dir; this.go('notice'); V.audio.play('growl'); break; }
+        if (sees) { this.face = dir; this.go('notice'); V.audio.play('growl', { ent: this }); break; }
         const target = this.home + this.patrolDir * d.patrol;
         if (this.st > 6 || Math.abs(this.cx() - target) < 8) { this.patrolDir *= -1; this.st = 0; this.vx = 0; this.pause = 1.2; }
         if (this.pause > 0) { this.pause -= dt; this.vx = 0; }
@@ -196,7 +199,7 @@
         else { this.vx *= Math.pow(0.1, dt); if (Math.random() < dt * 0.5) V.audio.play('growl_far'); }
         const escuro = G.room.torchMode && (G.S.tocha || 0) <= 0;
         if (this.espT <= 0 || (escuro && P.face === dir && adx < 300)) {    // a paciência acabou
-          this.espreitar = false; this.go('chase'); V.audio.play('growl'); G.shake(0.25);
+          this.espreitar = false; this.go('chase'); V.audio.play('growl', { ent: this }); G.shake(0.25);
           if (V.medo) V.medo.sinal = Math.min(V.medo.sinal, 6);
         }
         break;
@@ -213,13 +216,13 @@
         }
         if (d.sp && this.spCool <= 0 && this.onGround && Math.abs(P.y + P.h - this.feetY()) < 110) {    // habilidade de Origami
           const sp = d.sp[this.spI % d.sp.length];
-          if (adx >= sp.min && adx <= sp.max) { this.espGap = Math.max(this.espGap || 0, 1.2); this.curSp = sp; this.spI++; this.vx = 0; this.face = dir; this.go('sp_wind'); this.auraT = sp.windup + 0.7; V.audio.play('growl'); break; }
+          if (adx >= sp.min && adx <= sp.max) { this.espGap = Math.max(this.espGap || 0, 1.2); this.curSp = sp; this.spI++; this.vx = 0; this.face = dir; this.go('sp_wind'); this.auraT = sp.windup + 0.7; V.audio.play('growl', { ent: this }); break; }
         }
         if (d.kite && adx < d.kite && this.kiteOff <= 0 && !this.edgeAhead(G, -dir)) {   // mantém distância (conjuradora); se encurralada ou cansada de recuar, luta de perto
           this.kiteT += dt; if (this.kiteT > 2.2) { this.kiteT = 0; this.kiteOff = 3; }
           this.walk(G, -dir, d.chaseSpeed * 0.85); break;
         }
-        if (adx < at.range && Math.abs(P.y + P.h - this.feetY()) < 90 && this.cool <= 0 && this.onGround) { this.vx = 0; this.go('windup'); V.audio.play('growl'); break; }
+        if (adx < at.range && Math.abs(P.y + P.h - this.feetY()) < 90 && this.cool <= 0 && this.onGround) { this.vx = 0; this.go('windup'); V.audio.play('growl', { ent: this }); break; }
         {   // perseguir de verdade: se Zero está num nível abaixo, a criatura desce a beirada
           const rumo = this.lastSeenX == null ? dir : V.sign(this.lastSeenX - this.cx()) || dir;
           // o bicho cansa: depois de muito tempo correndo atrás, perde fôlego e para para respirar.
@@ -249,7 +252,7 @@
           if (adx < 260) G.shake(0.06);
         }
         if (this.st >= at.windup) {
-          this.telado = false; this.go('strike'); this.hitDone = false; this.allyHit = false; this.vx = this.face * at.lunge; this.vy = -180; this.onGround = false; V.audio.play('bite'); }
+          this.telado = false; this.go('strike'); this.hitDone = false; this.allyHit = false; this.vx = this.face * at.lunge; this.vy = -180; this.onGround = false; V.audio.play('bite', { ent: this }); }
         break;
       case 'strike':
         if (!this.hitDone && !P.dead) {
@@ -272,9 +275,9 @@
           const low = sp.type === 'quake';
           const b = V.makeEntity({ type: 'bolt', x: this.cx() + this.face * 30, y: this.feetY() - (low ? 0 : this.h * 0.55), vx: this.face * sp.speed, dmg: sp.dmg, aura: d.aura, low, poison: sp.poison, dono: this }, G); G.ents.push(b);
           if (low) G.shake(0.4);
-          V.audio.play('bite'); this.go('recover'); this.st = at.recover * 0.4;
+          V.audio.play('bite', { ent: this }); this.go('recover'); this.st = at.recover * 0.4;
         } else if (sp.type === 'dash') {
-          this.go('sp_act'); this.hitDone = false; this.vx = this.face * sp.speed; this.vy = -60; this.onGround = false; V.audio.play('bite');
+          this.go('sp_act'); this.hitDone = false; this.vx = this.face * sp.speed; this.vy = -60; this.onGround = false; V.audio.play('bite', { ent: this });
         } else if (sp.type === 'tele') {
           const nx = P.x + P.w / 2 - dir * 54;
           if (V.World.groundAt(G.room, nx, this.feetY() + 2)) { this.x = nx - this.w / 2; this.vy = 0; }

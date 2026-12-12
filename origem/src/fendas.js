@@ -126,7 +126,7 @@
     G.ents.push(e); fenda.carga = 0.9; fenda.soltou++; F.stats.saiu++;
     if (F.visivel(fenda)) {
       if (V.fx) for (let i = 0; i < 14; i++) V.fx.emit('mote', fenda.x + (Math.random() - 0.5) * 90, CHAO - 60 - Math.random() * 150, { c: '200,140,255' });
-      if (V.audio) V.audio.play('growl');
+      if (V.audio) V.audio.play('growl', { ent: e });
     } else F.stats.foraDaTela++;
     return e;
   };

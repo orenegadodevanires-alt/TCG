@@ -34,12 +34,20 @@
     const a = p.els[p.i++ % p.els.length];
     return { a, d: p.d };
   }
-  function toca(ref, v) {
+  // rate: velocidade/tom (1 = original; < 1 mais grave, > 1 mais agudo); corte: segundos até parar (arquivos longos)
+  function toca(ref, v, rate, corte) {
     if (A.muted || !ref) return false;
     const x = el(ref); if (!x) return false;
     // canal: interface (ui/), voz (zero/, voz/) ou efeitos; os volumes vêm das configurações de som (src/trilha.js)
     const canal = /^ui\//.test(ref) ? (vol.ui == null ? vol.sfx : vol.ui) : /^(zero|voz)\//.test(ref) ? (vol.voz == null ? vol.sfx : vol.voz) : vol.sfx;
-    try { x.a.currentTime = 0; x.a.volume = V.clamp((x.d.vol || 1) * (v == null ? 1 : v) * canal, 0, 1); const p = x.a.play(); if (p && p.catch) p.catch(() => {}); } catch (e) { return false; }
+    try {
+      const a = x.a; clearTimeout(a._corte);
+      a.currentTime = 0; a.volume = V.clamp((x.d.vol || 1) * (v == null ? 1 : v) * canal, 0, 1);
+      const r = V.clamp(rate || 1, 0.5, 2); a.preservesPitch = r === 1; a.mozPreservesPitch = a.webkitPreservesPitch = r === 1; a.playbackRate = r;
+      const p = a.play(); if (p && p.catch) p.catch(() => {});
+      const c = corte || x.d.corte;
+      if (c) { const v0 = a.volume; a._corte = setTimeout(() => { let k = 0; const f = setInterval(() => { k++; try { a.volume = Math.max(0, v0 * (1 - k / 6)); } catch (e) { /* */ } if (k >= 6) { clearInterval(f); try { a.pause(); } catch (e) { /* */ } } }, 30); }, Math.max(50, c * 1000 / r - 180)); }
+    } catch (e) { return false; }
     return true;
   }
   const ultima = {};
@@ -67,7 +75,7 @@
     if (!ok) { try { sintese.call(A, nome); } catch (e) {} }
     return ok;
   };
-  A.som = (ref, v) => toca(ref, v);       // toca um arquivo direto ('sfx/porta_1')
+  A.som = (ref, v, rate, corte) => toca(ref, v, rate, corte);       // toca um arquivo direto ('sfx/porta_1')
   A.pico = (ref) => { const d = caminho(ref); return d && d.pico ? d.pico : 0; };
 
   // ---------- música e ambiente ----------

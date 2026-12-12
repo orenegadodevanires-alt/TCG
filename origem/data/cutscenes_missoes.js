@@ -7,7 +7,8 @@ window.V = window.V || {};
 V.CS_MISSOES = {
   // ---------- Capítulos I e II: o deserto, Rayden, a aldeia ----------
   N05: { fim: [
-    { p: 'Rayden (cabelo preto, olhos verdes, cachecol vermelho) agachado ao lado de Zero (10 anos, cabelo branco, olhos amarelos) no capim seco à beira de um lago do deserto ao entardecer, a presa abatida aos pés deles', texto: 'Rayden: "Agora a parte difícil: não desperdiçar."' },
+    // refeita 12/12/2026 (pedido do autor: a roupa de Rayden não batia com o jogo; referência: assets/actors/rayden/pose.png)
+    { p: 'Rayden como no sprite do jogo (cabelo preto longo com trancinha, olhos verdes, cachecol vinho, túnica vinho de manga curta sobre camisa preta, capa vermelha, calça escura, botas marrons; sem armadura) agachado ao lado de Zero (10 anos, cabelo branco, olhos amarelos) no capim seco à beira de um lago do deserto ao entardecer, a presa abatida aos pés deles', texto: 'Rayden: "Agora a parte difícil: não desperdiçar."' },
   ] },
   PG1: { ini: [
     { p: 'Pátio de terra batida de um quartel de aldeia no deserto, um oficial da guarda Fozag de armadura escura com um grande livro aberto, Zero (10 anos, cabelo branco, sem máscara) de pé diante dele, duas feras de treino acorrentadas ao fundo', texto: 'O Oficial do Quartel registra os exilados no Livro da Guarda. Sem o ingresso, nenhuma ordem é dada a Zero.' },

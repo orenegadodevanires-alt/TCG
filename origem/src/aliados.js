@@ -354,6 +354,7 @@
   function cenaDraw(ctx, G) {
     const C = G.cena; if (!C) return; const b = C.beats[C.i]; const W = V.W, H = V.H;
     if (b && b.preto) { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); }
+    if (b && b.desenha) b.desenha(ctx, G, C.c, C.t);          // plano desenhado à mão (close dos sustos: src/sustos_cena.js)
     if (b && b.vermelho) { const a = 0.18 + Math.sin(G.time * 7) * 0.08; const gr = ctx.createRadialGradient(W / 2, H / 2, H * 0.2, W / 2, H / 2, H * 0.8); gr.addColorStop(0, 'rgba(120,0,0,0)'); gr.addColorStop(1, 'rgba(160,10,10,' + a + ')'); ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H); }
     ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, 40); ctx.fillRect(0, H - 40, W, 40);
     if (b && b.txt) {

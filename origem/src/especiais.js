@@ -597,7 +597,7 @@
     if (n <= (e.espFase || 0)) return false;
     e.espFase = n; const f = cfg.fases[n];
     e.go('esp_fase'); e.vx = 0; e.auraT = Math.max(e.auraT || 0, 1.4); e.espGap = 0.5;
-    G.shake(0.5); som('esp_fase'); V.audio && V.audio.play('growl');
+    G.shake(0.5); som('esp_fase'); V.audio && V.audio.play('growl', { ent: e });
     if (f.aviso && G.toast) G.toast(f.aviso);
     if (V.estado) V.estado.emite(G, 'fase_chefe', { e, fase: n + 1 });
     return true;

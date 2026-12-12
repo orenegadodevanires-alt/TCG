@@ -118,10 +118,11 @@
     D.ultima = a.kind; D.ativos++; D.hist.push(a.modo + ':' + a.kind); if (D.hist.length > 40) D.hist.shift();
     const x = e.cx(), y = e.feetY();
     if (a.modo === 'chao') { V.fx.emit('dust', x, y, { n: 22, spread: 40, c: G.room.tileset === 'stone' ? '120,116,110' : '186,150,100' }); G.shake(0.4); V.audio.play('stake'); }
-    else if (a.modo === 'teto') { V.fx.emit('dust', x, y - 40, { n: 10, spread: 30 }); V.audio.play('bite'); }
-    else { V.fx.emit('smoke', x, y - 20, { n: 8, c: '20,16,20' }); V.audio.play('growl'); }
-    V.audio.play('growl');
+    else if (a.modo === 'teto') { V.fx.emit('dust', x, y - 40, { n: 10, spread: 30 }); V.audio.play('bite', { ent: e }); }
+    else { V.fx.emit('smoke', x, y - 20, { n: 8, c: '20,16,20' }); V.audio.play('growl', { ent: e }); }
+    V.audio.play('growl', { ent: e });
     G.toast(V.ENEMIES[a.kind].name + ': ' + MODOS[a.modo]);
+    if (V.sustoCena) V.sustoCena.emboscada(G, e, a.modo);      // às vezes a tela corta seco para o close da criatura
     // criatura pequena raramente vem sozinha: a matilha chega pelos dois lados
     const fraca = (POOL[ambiente(G.room)] || POOL.deserto).find(([k]) => k === a.kind);
     if (fraca && fraca[1] <= Math.max(1, G.S.level - 3) && Math.random() < 0.5) soltarMatilha(G, a.kind, e);
@@ -167,7 +168,7 @@
     e.hp = e.maxHp = Math.round(e.maxHp * 2.2);     // não é para ser morto agora: é para ser sobrevivido
     e.go('chase'); G.ents.push(e); D.cacador = e; D.ativos++;
     if (V.medo && V.medo.avisarLado) V.medo.avisarLado(e.cx() < G.player.x ? -1 : 1, 1.4);
-    V.audio.play('growl_far'); V.audio.play('growl'); G.shake(0.5); V.fx.flick += 0.8;
+    V.audio.play('growl_far'); V.audio.play('growl', { ent: e }); G.shake(0.5); V.fx.flick += 0.8;
     G.scareDark = Math.max(G.scareDark || 0, 0.3);
     G.card('ALGO ACORDOU', 'Correr também é lutar');
     V.fx.emit('smoke', e.cx(), e.feetY() - 20, { n: 14, c: '16,14,16' });

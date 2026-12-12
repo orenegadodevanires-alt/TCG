@@ -210,7 +210,7 @@
     if (V.rotinas && V.rotinas.golpeado) V.rotinas.golpeado(G, h, e, at.dmg);
     else { h.medoT = 6; }
     if (V.fx) V.fx.emit('hit', h.x, h.y - 50, { n: 4, dir: e.face });
-    if (V.audio) V.audio.play('bite');
+    if (V.audio) V.audio.play('bite', { ent: e });
   };
   // estados próprios da caça a humano (o resto da IA não sabe de humanos): h_caca, h_windup, h_strike, h_recover
   function cacaHumano(e, dt, G) {
@@ -223,7 +223,7 @@
     switch (e.state) {
       case 'h_caca':
         if (e.st > 7 || adx > 1100) { largar(); break; }             // não fica preso atrás de gente sem propósito
-        if (adx < at.range && Math.abs(h.y - e.feetY()) < 90 && e.cool <= 0 && e.onGround) { e.vx = 0; e.go('h_windup'); if (V.audio) V.audio.play('growl'); break; }
+        if (adx < at.range && Math.abs(h.y - e.feetY()) < 90 && e.cool <= 0 && e.onGround) { e.vx = 0; e.go('h_windup'); if (V.audio) V.audio.play('growl', { ent: e }); break; }
         if (!e.walk(G, dir, d.chaseSpeed * 0.92)) { largar(); }
         break;
       case 'h_windup':

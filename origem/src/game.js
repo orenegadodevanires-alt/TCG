@@ -232,7 +232,7 @@
   const cenDe = (k) => { const s = V.ROTEIRO && V.ROTEIRO.steps[k - 1]; return s ? s.scenario : 0; };
   G.avancaMundo = function (n) { if (n <= G.S.step + 1 || cenDe(n) === cenDe(G.S.step)) G.advance(n); };
   G.wakeEnemies = function (id) {
-    for (const e of G.ents) if (e.type === 'enemy' && e.id === id && e.state === 'dormant') { e.state = 'notice'; e.st = 0; V.audio.play('growl'); }
+    for (const e of G.ents) if (e.type === 'enemy' && e.id === id && e.state === 'dormant') { e.state = 'notice'; e.st = 0; V.audio.play('growl', { ent: e }); }
   };
 
   // ---------- XP, níveis, dano ----------
