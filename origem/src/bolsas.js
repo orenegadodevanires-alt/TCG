@@ -158,7 +158,7 @@ window.V = window.V || {};
   };
   BL.salva = function (G) {
     const slot = G.S.teste ? G.lastSlotTeste : G.lastSlot;
-    if (slot && G.saveSlot) { try { const t = G.toast; G.toast = () => {}; G.saveSlot(slot); G.toast = t; } catch (e) { /* sem armazenamento: fica na memória */ } }
+    if (slot && G.salvaSilencioso) G.salvaSilencioso(slot);   // progresso salvo; o lugar continua o do último save (fogueira/cama)
   };
 
   // menu da Costureira: [Aprimorar bolsa, Comprar bolsa, Conversar, Sair]

@@ -56,7 +56,7 @@ window.V = window.V || {};
   // salva no último espaço usado (o mesmo da Costureira): a compra não se perde se o jogo fechar
   CS.salva = function (G) {
     const slot = G.S.teste ? G.lastSlotTeste : G.lastSlot;
-    if (slot && G.saveSlot) { try { const t = G.toast; G.toast = () => {}; G.saveSlot(slot); G.toast = t; } catch (e) { /* sem armazenamento */ } }
+    if (slot && G.salvaSilencioso) G.salvaSilencioso(slot);   // progresso salvo; o lugar continua o do último save (fogueira/cama)
   };
 
   // ---------- mobília (peças do autor por tipo, sem as quebradas) ----------

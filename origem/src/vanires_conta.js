@@ -227,7 +227,7 @@
       if (S.entregas.length > 600) S.entregas = S.entregas.slice(-600);
       if (jaSalvos.length) confirma(jaSalvos);
       if (nomes.length) {
-        if (G.lastSlot && G.saveSlot) { try { const t = G.toast; G.toast = () => {}; G.saveSlot(G.lastSlot); G.toast = t; } catch (e) { /* sem armazenamento */ } }
+        if (G.lastSlot && G.salvaSilencioso) G.salvaSilencioso(G.lastSlot);   // itens salvos; o lugar continua o do último save
         G.toast('Loja: ' + (nomes.length > 2 ? nomes.length + ' itens chegaram' : nomes.join(' e ') + (nomes.length > 1 ? ' chegaram' : ' chegou')) + ' (Depósito / Arsenal).');
         if (V.audio) V.audio.play('save');
       }

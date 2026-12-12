@@ -31,6 +31,7 @@
   G.loadRoom = function (id, spawn, at) {
     const room = V.ROOMS[id];
     G.room = room; G.S.room = id;
+    G.restAt = null;   // o ponto da fogueira/cama vale só para a sala dela: trocar de sala o esquece (senão um save automático gravava a sala nova com a posição da fogueira antiga)
     G.ents = []; G.parts = []; G.stormT = 0; G.trail = [];
     // estado de luta e de Frenesi não atravessa uma troca de sala nem um recarregamento
     G.arenaFight = false; G.arenaFoe = null; G.arenaFrenzyUsed = false; G.frenzy = 0; G.exaust = 0;
@@ -426,6 +427,24 @@
     V.ui.openSave('rest');
   };
 
+  // save automático (Loja, compra de casa, Costureira): grava o progresso, mas o lugar continua o do último save que o
+  // jogador fez de verdade (fogueira ou cama). Antes ele gravava onde Zero estivesse e o jogo voltava de outro ponto.
+  G.salvaSilencioso = function (i) {
+    if (!i || !G.saveSlot) return false;
+    const antes = G.readSlot(i, G.S.teste), t = G.toast; G.toast = () => {};
+    let ok = false;
+    try {
+      ok = G.saveSlot(i);
+      const novo = G.readSlot(i, G.S.teste);
+      if (ok && novo && antes && antes.S && antes.room && V.ROOMS[antes.room]) {
+        novo.room = antes.room; novo.S.room = antes.room; novo.S.at = antes.S.at || null;
+        if (novo.summary && antes.summary) novo.summary.room = antes.summary.room;
+        ok = V.storage.set(G.chaveSlot(i, G.S.teste), novo);
+      }
+    } catch (e) { /* sem armazenamento: fica na memória */ }
+    G.toast = t;
+    return ok;
+  };
   G.saveSlot = function (i) {
     const S = G.S, P = G.player;
     if (G.room && G.room.id === 'val_e' && S.flags.kael_silencio && !S.flags.noite_ok && (S.flags.nome_livro || !(V.MISSOES && V.MISSOES.N90))) { S.flags.noite_ok = true; G.advance(146); }
