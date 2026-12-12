@@ -663,6 +663,23 @@
   }
 
   // abertura animada (js/booster-abrir.js). "Nova" = a cópia deste pacote é a primeira dessa carta na coleção.
+  // Presente de Boas-vindas: abre os boosters um depois do outro (as cartas já estão na coleção, vinculadas à conta)
+  async function abrirPresente(lista) {
+    if (!lista.length || !window.BoosterFX) { aviso('Presente aberto! As cartas já estão em Minhas cartas.', 'ok'); U.navegar(); return; }
+    let prods = [];
+    try { const { data } = await sb.from('produtos').select('*').in('id', [...new Set(lista.map((b) => b.produto))]); prods = data || []; } catch (e) { /* usa o nome que veio do servidor */ }
+    let col = {};
+    try { col = await minhaColecao(); } catch (e) { /* sem coleção: só não marca as novas */ }
+    const vistas = {};
+    const proximo = (i) => {
+      if (i >= lista.length) { aviso('Presente aberto! As cartas estão em Minhas cartas e são só suas: não podem ser trocadas.', 'ok'); U.navegar(); return; }
+      const b = lista[i], p = prods.find((x) => x.id === b.produto) || { id: b.produto, nome: b.nome || 'Booster' };
+      const novas = b.cartas.filter((id) => { vistas[id] = (vistas[id] || 0) + 1; return (col[id] || 0) <= vistas[id]; });
+      window.BoosterFX.abrir({ produto: { ...p, nome: `${p.nome || 'Booster'} de presente (${i + 1}/${lista.length})` }, cartas: b.cartas, novas, jaAberto: false, onFechar: () => setTimeout(() => proximo(i + 1), 250) });
+    };
+    proximo(0);
+  }
+
   async function abrirBooster(prod, cartas, pedidoId) {
     const jaAberto = abertos().includes(pedidoId);
     let novas = [];
@@ -946,9 +963,9 @@
       <section class="painel"><h2>Avise-me na abertura</h2>
         <p>Deixe seu e-mail para receber o aviso da abertura oficial. Sem spam; você pode pedir a remoção quando quiser (<a href="#/privacidade">Privacidade</a>).</p>
         <form id="cpInteresse" class="cp-form"><input type="email" required maxlength="254" placeholder="seu@email.com" autocomplete="email" aria-label="E-mail"><button class="btn" type="submit">Quero ser avisado</button></form></section>
-      <section class="painel"><h2>Mochila do Novato</h2><p>Toda conta nova recebe as mesmas 10 cartas, prontas para começar o deck do Ato I.</p>
-        ${R.mochila && R.mochila.cartas ? miniCartas(R.mochila.cartas) : ''}</section>
-      ${atos.map((a) => `<section class="painel"><h2>${esc(a.nome)}</h2><p>${esc(a.resumo || '')}</p><p class="mini">Deck gratuito: <b>${esc(a.deck_nome)}</b> · ${a.etapas.reduce((n, e) => n + e.cartas.length, 0)} cartas liberadas por missões${a.ato === 1 ? ' (+ as 10 da Mochila)' : ''}.</p></section>`).join('')}
+      <section class="painel"><h2>🎁 Presente de Boas-vindas</h2><p>Toda conta nova ganha <b>5 boosters de presente: 4 Booster e 1 Booster Gold</b>. As cartas saem por sorteio, com as mesmas chances da loja, então cada jogador começa com um deck diferente.</p>
+        <p class="mini">Presente vinculado à conta: os boosters e as cartas que saem deles não podem ser trocados entre contas.</p></section>
+      ${atos.map((a) => `<section class="painel"><h2>${esc(a.nome)}</h2><p>${esc(a.resumo || '')}</p><p class="mini">Deck gratuito: <b>${esc(a.deck_nome)}</b> · ${a.etapas.reduce((n, e) => n + e.cartas.length, 0)} cartas liberadas por missões.</p></section>`).join('')}
       <p class="mini">Enquanto isso, o <a href="#/duelo">Duelo contra a IA</a> e o <a href="#/">Databook</a> continuam abertos para todos.</p>`;
     if (marcado) contagem($('#cpContagem', main), L.abertura_em, L.agora, () => setTimeout(() => U.navegar(), 1500));
     $('#cpInteresse', main).addEventListener('submit', async (ev) => {
@@ -977,8 +994,9 @@
     const diaEm = (d) => dataBR(new Date(new Date(C.inicio).getTime() + (d - 1) * 864e5).toISOString()).replace(/ às.*/, '');
     main.innerHTML = `${cabecalho(esc(C.nome || 'Campanha'), C.em_andamento ? `Dia <b>${C.dia}</b> de ${C.dias} · <b>Ato ${ato}</b>${fimISO ? ` · termina em ${esc(dataBR(fimISO))}` : ''}` : C.dia > C.dias ? 'Campanha encerrada. As etapas já conquistadas podem ser resgatadas até ' + esc(dataBR(C.resgate_ate)) + '.' : 'A campanha começa em breve.')}
       ${!sessao ? `<section class="painel on-aviso"><p>Entre na sua conta para fazer missões, ganhar pontos e resgatar cartas.</p><p><a class="btn" href="#/conta?volta=${encodeURIComponent('/campanha')}">Entrar ou criar conta</a></p></section>` : ''}
-      ${R.mochila ? `<section class="painel"><h2>🎒 Mochila do Novato</h2><p>10 cartas iguais para todos, do deck do Ato I. Uma por conta.</p>${miniCartas(R.mochila.cartas || [])}
-        <p>${R.mochila.resgatada ? '<span class="chip ok">Resgatada</span>' : sessao ? '<button class="btn" type="button" id="cpMochila">Abrir a Mochila</button>' : ''}</p></section>` : ''}
+      ${R.mochila ? `<section class="painel"><h2>🎁 Presente de Boas-vindas</h2><p>5 boosters de presente para começar: <b>4 Booster e 1 Booster Gold</b>. As cartas são sorteadas com as mesmas chances da loja, então o seu deck inicial é só seu. Um presente por conta.</p>
+        <p class="mini">Vinculado à conta: os boosters e as cartas que saem deles não podem ser trocados entre contas.</p>${R.mochila.resgatada && (R.mochila.cartas || []).length ? `<details><summary>Cartas que saíram no seu presente (${R.mochila.cartas.length})</summary>${miniCartas(R.mochila.cartas)}</details>` : ''}
+        <p>${R.mochila.resgatada ? '<span class="chip ok">Aberto</span>' : sessao ? '<button class="btn" type="button" id="cpMochila">Abrir os 5 boosters</button>' : ''}</p></section>` : ''}
       <section class="painel"><h2>Decks gratuitos da campanha</h2><p class="mini">Cada missão concluída dá Pontos de Ato ao ato em andamento. Com pontos, você libera as etapas do deck (5 cartas cada).</p>
         <div class="cp-atos">${(R.atos || []).map((a) => {
           const prox = a.etapas[a.etapas_resgatadas], total = a.etapas.length, aberto = a.ato <= ato && C.dia >= 1;
@@ -1004,7 +1022,7 @@
         <p class="mini">O código só vale para contas criadas nos últimos 7 dias.</p></section>` : ''}
       <p><a class="btn dl-grande" href="#/pvp">⚔ Jogar e cumprir missões</a></p>`;
     const acao = (sel, fn) => { const el = $(sel, main); el && el.addEventListener('click', async () => { el.disabled = true; try { await fn(el); } catch (e) { aviso(e.message, 'erro'); el.disabled = false; } }); };
-    acao('#cpMochila', async () => { await rpc('resgatar_mochila'); aviso('Mochila aberta! As 10 cartas estão em Minhas cartas.', 'ok'); U.navegar(); });
+    acao('#cpMochila', async () => { const r = await rpc('resgatar_mochila'); abrirPresente((r && r.boosters) || []); });
     $$('[data-etapa]', main).forEach((b) => b.addEventListener('click', async () => {
       b.disabled = true;
       try { const c = await rpc('resgatar_etapa', { p_ato: +b.dataset.etapa }); aviso(`Etapa resgatada: ${c.length} cartas foram para a sua coleção.`, 'ok'); U.navegar(); } catch (e) { aviso(e.message, 'erro'); b.disabled = false; }
