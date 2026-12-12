@@ -8,9 +8,11 @@ window.ONLINE = {
   url: 'https://wntwyslxbosokhrhblgt.supabase.co',
   chave: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndudHd5c2x4Ym9zb2tocmhibGd0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxNjYzMjUsImV4cCI6MjExMTc0MjMyNX0.AZk-1YLKExZTGTJSoZ47lTTbv_UKyeYBoo38WJy-a9Q',
   // links de download de A Origem mostrados no Vaníres Lobby (vazios = "em breve"); arquivos grandes ficam fora do site
+  // link direto do Drive (baixa na hora, sem a página do Drive). Para atualizar o jogo, suba uma "nova versão" do mesmo
+  // arquivo no Drive (Gerenciar versões): o id não muda e o link continua valendo.
   downloads: {
-    windows: 'https://drive.google.com/file/d/1_8FBFWuIPkHk89oQXEa6tgO1o1bR-1p4/view?usp=sharing',
-    android: 'https://drive.google.com/file/d/1PyWK93P-RvAxpe3ETSNO02_7F2nH8Dj3/view?usp=sharing',
+    windows: 'https://drive.usercontent.google.com/download?id=1_8FBFWuIPkHk89oQXEa6tgO1o1bR-1p4&export=download&confirm=t',
+    android: 'https://drive.usercontent.google.com/download?id=1PyWK93P-RvAxpe3ETSNO02_7F2nH8Dj3&export=download&confirm=t',
   },
   contato: '', // opcional: e-mail ou página oficial de atendimento, mostrado nos Termos e na Privacidade
 };
