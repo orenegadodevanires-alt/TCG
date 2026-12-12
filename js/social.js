@@ -59,7 +59,7 @@
       }
     };
   }
-  const topoPag = (titulo, sub) => `<p class="mini"><a href="#/online">← Online</a> · <a href="#/amigos">👥 Amigos</a> · <a href="#/global">📣 Chat Global</a></p><h1>${titulo}</h1>${sub ? `<p>${sub}</p>` : ''}`;
+  const topoPag = (titulo, sub) => `<p class="mini"><a href="#/online">← Online</a> · <a href="#/amigos">👥 Amigos</a> · <a href="#/global">📣 Chat Global</a> · <a href="#/rei-do-x1">👑 Rei do X1</a></p><h1>${titulo}</h1>${sub ? `<p>${sub}</p>` : ''}`;
 
   // ------------------------------------------------------------------ AMIGOS
   U.rota(/^\/amigos$/, pagina(async (main) => {
@@ -70,21 +70,22 @@
     const enviados = (r.amigos || []).filter((a) => a.status === 'enviado');
     const linha = (a) => `<a class="so-amigo" href="#/amigos/${a.id}">
         <span class="so-av">${a.gm ? '🛡' : '👤'}</span>
-        <span class="so-amigo-nome">${nomeHTML(a)}<small>ID ${esc(a.idc)}</small></span>
+        <span class="so-amigo-nome"><span>${nomeHTML(a)}</span><small>ID ${esc(a.idc)}</small></span>
         ${a.nao_lidas ? `<span class="so-badge" title="mensagens novas">${a.nao_lidas}</span>` : ''}
         ${a.trocas ? `<span class="so-badge troca" title="propostas de troca">🔁 ${a.trocas}</span>` : ''}
       </a>`;
     main.innerHTML = `<section class="painel">${topoPag('👥 Amigos', 'Converse e troque cartas e Diamantes com seus amigos.')}
       <div class="so-eu">Você: ${nomeHTML(eu)} · <b>seu ID: <code id="soMeuId">${esc(eu.idc || '')}</code></b>
         <button class="btn mini-btn" type="button" id="soCopiar">Copiar ID</button> · 📣 Megafones: <b>${r.megafones || 0}</b></div>
-      <form class="so-add" id="soAdd"><label>Adicionar amigo por <b>nome</b> ou <b>ID</b>
+      <div id="soX1"></div>
+      <form class="so-add" id="soAdd"><label><span>Adicionar amigo por <b>nome</b> ou <b>ID</b></span>
         <input id="soAlvo" maxlength="40" placeholder="Ex.: Dorothy ou 8E3F7690" required></label>
         <button class="btn" type="submit">➕ Adicionar amigo</button></form>
-      ${recebidos.length ? `<h2>Pedidos recebidos</h2><div class="so-lista">${recebidos.map((a) => `<div class="so-amigo"><span class="so-av">👤</span><span class="so-amigo-nome">${nomeHTML(a)}<small>ID ${esc(a.idc)}</small></span>
+      ${recebidos.length ? `<h2>Pedidos recebidos</h2><div class="so-lista">${recebidos.map((a) => `<div class="so-amigo"><span class="so-av">👤</span><span class="so-amigo-nome"><span>${nomeHTML(a)}</span><small>ID ${esc(a.idc)}</small></span>
           <button class="btn" type="button" data-aceitar="${a.id}">Aceitar</button><button class="btn" type="button" data-recusar="${a.id}">Recusar</button></div>`).join('')}</div>` : ''}
       <h2>Ver amigos (${amigos.length})</h2>
       <div class="so-lista">${amigos.map(linha).join('') || '<p class="mini">Nenhum amigo ainda.</p>'}</div>
-      ${enviados.length ? `<h2>Pedidos enviados</h2><div class="so-lista">${enviados.map((a) => `<div class="so-amigo"><span class="so-av">⏳</span><span class="so-amigo-nome">${nomeHTML(a)}<small>aguardando resposta</small></span></div>`).join('')}</div>` : ''}
+      ${enviados.length ? `<h2>Pedidos enviados</h2><div class="so-lista">${enviados.map((a) => `<div class="so-amigo"><span class="so-av">⏳</span><span class="so-amigo-nome"><span>${nomeHTML(a)}</span><small>aguardando resposta</small></span></div>`).join('')}</div>` : ''}
       <p class="mini so-aviso-troca">⚠ ${esc(AVISO_TROCA)}</p>
       </section>${eu.gm ? painelGM() : ''}`;
     $('#soCopiar').onclick = () => { navigator.clipboard && navigator.clipboard.writeText(eu.idc || ''); aviso('ID copiado: ' + eu.idc, 'ok'); };
@@ -96,6 +97,7 @@
       try { await rpc('amigo_responder', { p_de: b.dataset.aceitar || b.dataset.recusar, p_aceitar: !!b.dataset.aceitar }); U.navegar(); } catch (er) { aviso(er.message, 'erro'); }
     });
     if (eu.gm) ligarGM(main);
+    const bx = $('#soX1'); caixaDesafio(bx); timers.push(setInterval(() => caixaDesafio(bx), 5000));
   }));
 
   // ------------------------------------------------------------------ CHAT PRIVADO + TROCAS
@@ -105,8 +107,9 @@
     const amigo = conv.amigo;
     const meuId = O.sessao().user.id;
     main.innerHTML = `<section class="painel so-chat-pag">${topoPag('💬 ' + nomeHTML(amigo))}
-      <div class="so-acoes"><button class="btn" type="button" id="soTrocar">🔁 Propor troca</button>
+      <div class="so-acoes"><button class="btn" type="button" id="soDesafiar">⚔ Desafiar X1</button><button class="btn" type="button" id="soTrocar">🔁 Propor troca</button>
         <button class="btn" type="button" id="soRemover">Desfazer amizade</button></div>
+      <div id="soX1"></div>
       <div id="soTrocas"></div>
       <div class="so-chat" id="soChat"></div>
       <form class="so-envio" id="soEnvio"><input id="soMsg" maxlength="500" placeholder="Escreva uma mensagem…" autocomplete="off"><button class="btn" type="submit">Enviar</button></form>
@@ -143,6 +146,12 @@
       try { await rpc('amigo_remover', { p_amigo: amigoId }); location.hash = '#/amigos'; } catch (er) { aviso(er.message, 'erro'); }
     };
     $('#soTrocar').onclick = () => montarTroca(amigo, () => { trocas(); atualizar(); });
+    $('#soDesafiar').onclick = async () => {
+      if (!confirm(`Desafiar ${amigo.nome} para um X1? Vale pelo Ranking Rei do X1 (fora do Rankeado). Ele tem 10 minutos para aceitar.`)) return;
+      try { await rpc('desafio_criar', { p_amigo: amigoId }); aviso('Desafio enviado!', 'ok'); x1(); atualizar(); } catch (er) { aviso(er.message, 'erro'); }
+    };
+    async function x1() { await caixaDesafio($('#soX1'), amigoId); }
+    x1(); timers.push(setInterval(x1, 5000));
 
     const lado = (l) => {
       const cs = Object.entries((l && l.cartas) || {});
@@ -177,7 +186,52 @@
     trocas();
   }));
 
-  // montador de proposta: suas cartas negociáveis + Diamantes  ⇄  cartas negociáveis do amigo + Diamantes
+  // ------------------------------------------------------------------ DESAFIO X1 (caixa reutilizada no chat e na lista de amigos)
+  async function caixaDesafio(box, soDeste) {
+    if (!box || !box.isConnected) return null;
+    let d = null;
+    try { d = await rpc('meu_desafio'); } catch (e) { return null; }
+    if (!d || (soDeste && d.oponente && d.oponente.id !== soDeste && d.de !== soDeste && d.para !== soDeste)) { box.innerHTML = ''; return d; }
+    const op = nomeHTML(d.oponente);
+    const seg = Math.max(0, Math.round((new Date(d.expira_em) - Date.now()) / 1000));
+    const prazo = `${Math.floor(seg / 60)}:${String(seg % 60).padStart(2, '0')}`;
+    let corpo = '';
+    if (d.status === 'pendente' && d.sou_desafiado) corpo = `<b>⚔ ${op} desafiou você para um X1!</b> <small>(expira em ${prazo})</small><br><button class="btn" data-x1="aceitar">✅ Aceitar</button> <button class="btn" data-x1="cancelar">Recusar</button>`;
+    else if (d.status === 'pendente') corpo = `<b>⚔ Desafio enviado a ${op}</b> · aguardando resposta <small>(expira em ${prazo})</small> <button class="btn" data-x1="cancelar">Cancelar</button>`;
+    else if (d.status === 'aceito') corpo = `<b>⚔ X1 contra ${op} confirmado!</b> Entre no PvP e clique em Procurar partida: vocês serão pareados um contra o outro <small>(prazo ${prazo})</small>.<br><a class="btn dl-grande" href="#/pvp">⚔ Ir para o PvP</a> <button class="btn" data-x1="cancelar">Cancelar</button>`;
+    else if (d.status === 'pareado' || d.status === 'jogando') corpo = `<b>⚔ X1 contra ${op} em andamento.</b> <a class="btn" href="#/pvp">Voltar à partida</a>`;
+    box.innerHTML = `<div class="so-x1">${corpo}</div>`;
+    box.querySelectorAll('[data-x1]').forEach((b) => b.onclick = async () => {
+      b.disabled = true;
+      try {
+        await rpc('desafio_responder', { p_id: d.id, p_acao: b.dataset.x1 });
+        if (b.dataset.x1 === 'aceitar') { aviso('Desafio aceito! Indo para o PvP…', 'ok'); setTimeout(() => { location.hash = '#/pvp'; }, 900); }
+      } catch (er) { aviso(er.message, 'erro'); }
+      caixaDesafio(box, soDeste);
+    });
+    return d;
+  }
+  window.SocialX1 = { caixaDesafio, nomeHTML };
+
+  // ------------------------------------------------------------------ RANKING REI DO X1
+  U.rota(/^\/rei-do-x1$/, pagina(async (main) => {
+    const lista = await rpc('ranking_x1');
+    const meuId = O.sessao().user.id;
+    const rei = lista[0];
+    main.innerHTML = `<section class="painel">${topoPag('👑 Rei do X1', 'Ranking dos desafios entre amigos. Separado do PvP Rankeado: não mexe no ELO nem no Hall da Fama da temporada.')}
+      ${rei ? `<div class="so-rei"><span>👑</span><div><small>Rei do X1 atual</small><b>${nomeHTML(rei)}</b><small>${rei.pontos} pontos · ${rei.vitorias} vitórias · melhor sequência ${rei.melhor_sequencia}</small></div></div>` : ''}
+      <table class="so-rank"><thead><tr><th>#</th><th>Jogador</th><th>Pontos</th><th>V</th><th>D</th><th>E</th><th>Melhor seq.</th></tr></thead><tbody>
+      ${lista.map((r) => `<tr class="${r.id === meuId ? 'eu' : ''}"><td>${r.posicao}</td><td>${nomeHTML(r)}</td><td><b>${r.pontos}</b></td><td>${r.vitorias}</td><td>${r.derrotas}</td><td>${r.empates}</td><td>${r.melhor_sequencia}</td></tr>`).join('') || '<tr><td colspan="7">Ninguém jogou um X1 ainda. Desafie um amigo!</td></tr>'}
+      </tbody></table>
+      <h2>Como funciona</h2><ul>
+        <li>Abra a conversa com um amigo em <a href="#/amigos">Amigos</a> e clique em <b>⚔ Desafiar X1</b>. Ele tem 10 minutos para aceitar.</li>
+        <li>Depois do aceite, os dois entram no <a href="#/pvp">PvP</a> e clicam em Procurar partida: o jogo pareia vocês dois, com qualquer deck.</li>
+        <li>Todos começam com 1000 pontos. Vencer quem tem mais pontos rende mais. Empate divide.</li>
+        <li>Contra o mesmo amigo, valem no máximo 3 X1 por dia no ranking; os outros contam como amistoso.</li>
+      </ul></section>`;
+  }));
+
+  // montador de proposta:suas cartas negociáveis + Diamantes  ⇄  cartas negociáveis do amigo + Diamantes
   async function montarTroca(amigo, aoEnviar) {
     const box = $('#soTrocaBox');
     box.innerHTML = '<div class="so-modal"><div class="so-modal-c"><p>Carregando coleções…</p></div></div>';
@@ -308,7 +362,9 @@
     try {
       const r = await rpc('meus_amigos');
       const n = (r.amigos || []).reduce((t, x) => t + (x.nao_lidas || 0) + (x.trocas || 0) + (x.status === 'recebido' ? 1 : 0), 0);
-      a.innerHTML = '👥 Amigos' + (n ? ` <span class="so-badge">${n}</span>` : '');
+      let x = null; try { x = await rpc('meu_desafio'); } catch (e) { /* sem desafio */ }
+      const alerta = x && ((x.status === 'pendente' && x.sou_desafiado) || x.status === 'aceito') ? 1 : 0;
+      a.innerHTML = '👥 Amigos' + (n + alerta ? ` <span class="so-badge">${alerta ? '⚔ ' : ''}${n + alerta}</span>` : '');
     } catch (e) { a.textContent = '👥 Amigos'; }
   }
   if (O.CONFIGURADO) {
@@ -372,6 +428,11 @@
   .so-gm-painel form{display:flex;flex-wrap:wrap;gap:.4em;align-items:center;margin:.5em 0;padding:.5em;border:1px solid rgba(79,216,255,.25);border-radius:8px}
   .so-gm-painel form b{width:100%}
   #navAmigos .so-badge{font-size:.65em;padding:0 6px}
+  .so-x1{margin:.6em 0;padding:.7em .9em;border:1px solid #c0392b;border-radius:8px;background:linear-gradient(90deg,rgba(120,20,10,.45),rgba(30,15,5,.4))}
+  .so-x1 small{opacity:.7}
+  .so-rei{display:flex;gap:.8em;align-items:center;margin:.6em 0 1em;padding:.8em 1em;border:1px solid var(--ouro);border-radius:10px;background:radial-gradient(circle at 10% 50%,rgba(217,180,90,.25),rgba(0,0,0,.3))}
+  .so-rei>span{font-size:2.4em}.so-rei div{display:flex;flex-direction:column}.so-rei b{font-size:1.3em}.so-rei small{opacity:.7}
+  .so-rank{width:100%;border-collapse:collapse}.so-rank th,.so-rank td{padding:.4em .5em;border-bottom:1px solid rgba(217,180,90,.15);text-align:left}.so-rank tr.eu{background:rgba(217,180,90,.1)}
   @media (max-width:700px){.so-troca-cols,.so-troca-lados{grid-template-columns:1fr}}`;
   document.head.append(css);
 })();

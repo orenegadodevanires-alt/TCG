@@ -151,6 +151,7 @@
       ['#/loja', '🛒', 'Loja', 'Loja do TCG, loja do Origin Survivor e Diamantes.'],
       ['#/hall-da-fama', '👑', 'Hall da Fama', 'Ranking da temporada e campeões.'],
       ['#/amigos', '👥', 'Amigos e trocas', 'Adicione amigos por nome ou ID, converse e troque cartas e Diamantes.'],
+      ['#/rei-do-x1', '⚔', 'Rei do X1', 'Desafie amigos para um X1 e dispute o ranking Rei do X1 (fora do Rankeado).'],
       ['#/global', '📣', 'Chat Global', 'Fale com todos os jogadores usando Megafones (1 Megafone = 1 💎).'],
       ['#/conta', '👤', 'Minha conta', 'Entrar, criar conta, apelido e estatísticas.'],
     ];
@@ -785,6 +786,11 @@
     if (!MODOS[cfg.modo]) cfg.modo = 'free';
     const meuDeck = ler(KEY_DECK, []);
     let colecao = null, procurando = st.status === 'fila';
+    // desafio X1 aceito com um amigo: a busca vai no modo Free e o servidor pareia só os dois
+    let x1 = null; try { x1 = await rpc('meu_desafio'); } catch (e) { /* sem desafio */ }
+    const x1ok = !!(x1 && ['aceito', 'pareado', 'jogando'].includes(x1.status));
+    if (x1ok) cfg.modo = 'free';
+    const faixaX1 = () => x1ok ? `<section class="painel so-x1">⚔ <b>Desafio X1 contra ${window.SocialX1 ? window.SocialX1.nomeHTML(x1.oponente) : esc(x1.oponente.nome)}</b>: escolha seu deck e clique em <b>Procurar partida</b>. Vocês serão pareados um contra o outro (qualquer deck). Vale pelo <a href="#/rei-do-x1">Ranking Rei do X1</a>, fora do Rankeado.</section>` : '';
     const desenhar = async () => {
       if (cfg.modo === 'rankeado' && cfg.origem === 'meu' && !colecao) colecao = await minhaColecao();
       const deck = cfg.origem === 'meu' ? meuDeck : M.deckPronto(cfg.deckId, 'classico');
@@ -794,6 +800,7 @@
         Object.entries(n).forEach(([id, k]) => { const tem = colecao[id] || 0; if (k > tem) erros.push(`${nome(id)}: o deck usa ${k}, você tem ${tem} na coleção.`); });
       }
       main.innerHTML = `${cabecalho('Jogar PvP', `Duelo no modo Clássico (20 PE, deck de 30 a 40 cartas) contra outro jogador. ${P ? `Seu ELO: <b>${P.elo}</b>.` : ''}`)}
+        ${faixaX1()}
         ${procurando ? `<section class="painel on-fila"><h2>🔎 Procurando oponente…</h2><p>${esc(MODOS[cfg.modo].nome)} · deixe esta página aberta. A partida começa sozinha quando alguém for encontrado.</p><p class="mini" id="filaTempo"></p><p><button class="btn sec" type="button" id="cancelar">Cancelar busca</button></p></section>` : `
         <section class="painel"><h2>1. Modo</h2><div class="dl-opcoes">${Object.entries(MODOS).map(([k, m]) => `<button type="button" class="dl-opcao" data-modo="${k}" aria-pressed="${cfg.modo === k}"><b>${m.icone} ${m.nome}</b><span>${esc(m.desc)}</span></button>`).join('')}</div></section>
         ${cfg.modo === 'ia' ? `<section class="painel"><h2>Nível da IA</h2><div class="chips">${Object.entries(NIVEIS_IA).map(([k, n]) => `<button type="button" class="btn ${cfg.nivel === k ? '' : 'sec'}" data-nivel="${k}">${n}</button>`).join('')}</div><p class="mini">O oponente usa um deck pronto sorteado. Contam até 10 partidas por dia nas missões; partidas com menos de 6 turnos não contam.</p></section>` : ''}
@@ -811,7 +818,10 @@
           <li>Se o oponente ficar ${2} minutos sem jogar, você pode reivindicar a vitória. Sair da página não encerra a partida.</li>
           <li>Rankeado: vitória e derrota mudam o ELO. No fim da temporada, o ranking vai para o <a href="#/hall-da-fama">Hall da Fama</a> e os melhores recebem recompensas.</li>
         </ul></section>`;
-      $$('[data-modo]', main).forEach((b) => b.addEventListener('click', () => { cfg.modo = b.dataset.modo; gravar(KEY_PVP, cfg); desenhar(); }));
+      $$('[data-modo]', main).forEach((b) => b.addEventListener('click', () => {
+        if (x1ok && b.dataset.modo !== 'free') { aviso('Você tem um desafio X1 aceito: ele é jogado no modo Free. Cancele o desafio para jogar outro modo.', 'erro'); return; }
+        cfg.modo = b.dataset.modo; gravar(KEY_PVP, cfg); desenhar();
+      }));
       $$('[data-origem]', main).forEach((b) => b.addEventListener('click', () => { cfg.origem = b.dataset.origem; gravar(KEY_PVP, cfg); desenhar(); }));
       $$('[data-deck]', main).forEach((b) => b.addEventListener('click', () => { cfg.deckId = b.dataset.deck; gravar(KEY_PVP, cfg); desenhar(); }));
       $$('[data-nivel]', main).forEach((b) => b.addEventListener('click', () => { cfg.nivel = b.dataset.nivel; gravar(KEY_PVP, cfg); desenhar(); }));
@@ -1248,7 +1258,7 @@
       <h2>2. Conta</h2><p>Você precisa de um e-mail válido e é responsável pela sua senha. Menores de 18 anos só podem usar a loja com autorização e acompanhamento do responsável legal. Uma pessoa pode ter uma conta; contas usadas para trapaça podem ser suspensas.</p>
       <h2>3. Cartas digitais</h2><p>As cartas da coleção online são uma licença de uso dentro do jogo, sem valor monetário e não conversível em dinheiro pelo jogo; só podem passar para outra conta pelas trocas entre amigos dentro do jogo (item 6). Cartas recebidas de presente (Presente de Boas-vindas) ficam vinculadas à conta e não podem ser trocadas. Elas não são as cartas físicas. Decks e cartas avulsas têm conteúdo fixo, informado antes da compra. Os <b>Boosters</b> trazem 6 cartas sorteadas pelo servidor no momento da confirmação do pagamento; as chances de cada raridade, por posição da carta no pacote, ficam publicadas na loja antes da compra e são as mesmas usadas no sorteio. Cartas repetidas somam cópias na coleção.</p>
       <h2>4. Pagamentos</h2><p>Os pagamentos são feitos por Pix, processados pelo Mercado Pago. As cartas são liberadas após a confirmação do pagamento. Você pode desistir da compra em até 7 dias (art. 49 do Código de Defesa do Consumidor); nesse caso o valor é devolvido e as cartas compradas são retiradas da coleção. Pedidos de reembolso ou problemas com pagamento: ${contato()}.</p>
-      <h2>5. PvP, ranking e recompensas</h2><p>O servidor confere todas as jogadas. É proibido usar programas, bugs ou combinação de resultados para ganhar vantagem; o resultado de partidas assim pode ser anulado e a conta, suspensa. O PvP Free não conta para o ranking. No fim de cada temporada, o ranking é registrado no Hall da Fama e as recompensas anunciadas são entregues na coleção dos jogadores premiados.</p>
+      <h2>5. PvP, ranking e recompensas</h2><p>O servidor confere todas as jogadas. É proibido usar programas, bugs ou combinação de resultados para ganhar vantagem; o resultado de partidas assim pode ser anulado e a conta, suspensa. O PvP Free não conta para o ranking. Os desafios X1 entre amigos valem só para o Ranking Rei do X1, separado do Rankeado (no máximo 3 partidas por dia contra o mesmo amigo contam; combinar resultados também é proibido aqui). No fim de cada temporada, o ranking é registrado no Hall da Fama e as recompensas anunciadas são entregues na coleção dos jogadores premiados.</p>
       <h2>6. Amigos, chat e trocas entre jogadores</h2><p>Jogadores amigos podem conversar e trocar cartas e Diamantes entre si. A troca só acontece quando as duas partes aceitam, e o servidor confere e move tudo de uma vez. <b>A Alien Gang Comics não se responsabiliza por trocas, vendas, acordos ou pagamentos combinados entre jogadores, dentro ou fora do jogo</b>, e troca concluída não é desfeita. Nunca passe sua senha ou dados pessoais a outro jogador. O chat Global usa Megafones (1 Megafone = 1 Diamante, gasto por mensagem). Mensagens ofensivas, golpes e propaganda podem ser apagados e o autor silenciado pelo GM.</p>
       <h2>6.1 Conduta e GM oficial</h2><p>Apelidos ofensivos, discriminatórios ou que imitem outras pessoas podem ser trocados ou removidos. O GM oficial do jogo aparece sempre com o selo <b>[GM]</b> e o símbolo de verificado, colocados pelo servidor; nenhum jogador pode usar "[GM]" no nome. Desconfie de quem se apresentar como GM sem esse selo.</p>
       <h2>7. Mudanças e disponibilidade</h2><p>O jogo pode receber ajustes de regras, cartas e equilíbrio. O serviço pode passar por manutenção. Mudanças relevantes nestes termos serão avisadas no site.</p>
