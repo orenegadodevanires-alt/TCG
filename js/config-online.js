@@ -11,8 +11,8 @@ window.ONLINE = {
   // link direto do Drive (baixa na hora, sem a página do Drive). Para atualizar o jogo, suba uma "nova versão" do mesmo
   // arquivo no Drive (Gerenciar versões): o id não muda e o link continua valendo.
   downloads: {
-    windows: 'https://drive.usercontent.google.com/download?id=1_8FBFWuIPkHk89oQXEa6tgO1o1bR-1p4&export=download&confirm=t',
-    android: 'https://drive.usercontent.google.com/download?id=1PyWK93P-RvAxpe3ETSNO02_7F2nH8Dj3&export=download&confirm=t',
+    windows: 'https://drive.usercontent.google.com/download?id=1ttx7x36iB3cNCM5mqYYC352Z8XEJKzyf&export=download&confirm=t',   // v2.9.1
+    android: 'https://drive.usercontent.google.com/download?id=1bJHhyM3ACO1iMjZodF-zWwgABrmTqPty&export=download&confirm=t',   // v2.9.1
   },
   contato: '', // opcional: e-mail ou página oficial de atendimento, mostrado nos Termos e na Privacidade
 };
