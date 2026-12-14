@@ -275,6 +275,22 @@
     aberto.timers.push(setInterval(conversa, 5000), setInterval(carregaAmigos, 30000));
   };
 
+  // ================================================================ QUESTS (databook do jogo dentro de um console)
+  // Pedido do autor (14/12/2026): quem quer fazer as missões ou procurar informações abre o databook (aba Quests)
+  // sem sair do jogo. O mundo fica pausado; fechar volta exatamente para onde parou.
+  LJ.DATABOOK = 'https://long-night-f344.orenegadodevanires.workers.dev/';
+  LJ.abrirQuests = function (aba) {
+    pausa();
+    const el = painel('ljQuests');
+    el.innerHTML = '<div class="lj-caixa" style="width:min(98vw,1180px);height:min(94vh,820px)"><div class="lj-topo"><h2>📜 Quests e Databook</h2>'
+      + '<button class="lj-b sec" data-aba="quests">Quests</button><button class="lj-b sec" data-aba="">Início</button>'
+      + '<button class="lj-b" data-fechar>Voltar ao jogo ✕</button></div>'
+      + '<iframe title="Databook do Origin Survivor" style="flex:1;border:0;width:100%;background:#0d0a07" src="' + esc(LJ.DATABOOK + '#' + (aba == null ? 'quests' : aba)) + '"></iframe></div>';
+    el.querySelector('[data-fechar]').onclick = fecha;
+    const fr = el.querySelector('iframe');
+    el.querySelectorAll('[data-aba]').forEach((b) => (b.onclick = () => { fr.src = LJ.DATABOOK + '#' + b.dataset.aba; }));
+  };
+
   // ================================================================ ícones (abaixo da Coroa do Passe)
   function icone(cls, emoji, rotulo, titulo, top, aoClicar) {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'lj-icone-btn ' + cls; b.title = titulo; b.style.top = top + 'px';
@@ -285,10 +301,11 @@
     if (LJ._ok) return; LJ._ok = true; estilo();
     const loja = icone('', '💎', 'LOJA', 'Loja de Diamantes — Origin Survivor', 76, LJ.abrirLoja);
     const chat = icone('chat', '💬', 'CHAT', 'Amigos e chat Global', 142, LJ.abrirSocial);
+    const quests = icone('chat', '📜', 'QUESTS', 'Quests e informações do jogo (Databook)', 208, () => LJ.abrirQuests());
     setInterval(() => {                        // mesmas regras da Coroa: só no título e no jogo, some com painéis abertos
       const G = V.game, cena = G && G.scene;
       const some = !(cena === 'title' || cena === 'play') || !!aberto || (window.PassePainel && window.PassePainel.aberto()) || !!document.querySelector('#vaniresLogin');
-      loja.hidden = chat.hidden = some;
+      loja.hidden = chat.hidden = quests.hidden = some;
     }, 400);
     const conta = () => {                      // aviso de mensagens/pedidos novos no ícone do chat
       if (!C.logado() || aberto) return;

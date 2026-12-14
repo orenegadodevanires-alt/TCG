@@ -3,12 +3,20 @@
   // Sustos: preparação (silêncio, luz tremendo, batimentos), escuridão total, o rosto da criatura sobre a tela, e o rescaldo.
   // Funciona sem arte nova: usa os sprites das criaturas, ampliados e deformados. Troque `creature` pelos sprites definitivos quando existirem.
   const W = V.W, H = V.H;
-  const S = (V.scare = { ph: 0, t: 0, def: null, freeze: false, cool: 0, hist: [] });
+  const S = (V.scare = { ph: 0, t: 0, def: null, freeze: false, cool: 0, hist: [], SEM_JUMPSCARE: true });
 
   S.run = function (def) {
     const G = V.game;
     // um susto por vez, nunca logo depois de outro, nunca com o jogo parado (diálogo, menu, morte)
     if (S.def || S.cool > 0 || !G || G.scene !== 'play' || G.dialog || G.menu || G.player.dead || (G.fade && G.fade.dir)) return false;
+    // 14/12/2026, pedido do autor: sem jump-scare (escuro + rosto + grito atrapalhavam a gameplay e não assustavam).
+    // A criatura continua aparecendo de verdade e o pensamento de Zero continua; só some a encenação.
+    if (S.SEM_JUMPSCARE) {
+      S.hist.push((def && def.id) || (def && def.creature));
+      if (def && def.spawn) { S.def = def; try { S.spawn(G); } catch (e) { /* */ } S.def = null; }
+      if (def && def.text) { if (V.medo && V.medo.sussurrar) V.medo.sussurrar(def.text); else G.toast(def.text); }
+      S.cool = 25; return true;
+    }
     S.def = Object.assign({ prep: 2.4, black: 0.7, face: 0.85, after: 1.2, creature: 'ceifador' }, def); S.ph = 1; S.t = 0; S.heart = 0; S.fired = false;
     try { S.face = new V.Enemy({ id: 'scare_face', kind: S.def.creature, tx: 0, ty: 0 }, G); S.face.state = 'windup'; } catch (e) { S.face = null; }
     S.hist.push(S.def.id || S.def.creature);

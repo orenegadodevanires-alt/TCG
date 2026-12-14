@@ -72,7 +72,7 @@
   }
   C.entrar = function (email, senha) {
     return pedido('/auth/v1/token?grant_type=password', { email: String(email || '').trim(), password: String(senha || '') })
-      .then(guardaSessao).then(() => true)
+      .then(guardaSessao).then(() => { setTimeout(() => C.puxaSaves(), 300); return true; })
       .catch((e) => { throw new Error(/invalid|credentials/i.test(e.message) ? 'E-mail ou senha incorretos.' : /confirm/i.test(e.message) ? 'Confirme o seu e-mail antes de entrar.' : 'Não foi possível entrar: ' + e.message); });
   };
   C.sair = function () {
@@ -296,6 +296,86 @@
     });
   };
 
+  // ---------- save online (supabase/origem_saves.sql) ----------
+  // Todo save de verdade (fogueira, cama, casa, save automático) vai também para a Conta Vaníres; ao abrir o jogo ou entrar
+  // na conta, cada espaço mais novo no servidor substitui o do aparelho (o antigo fica em slotN_antes_nuvem). Vale o mais
+  // novo pelo "at" do save: navegador, Windows e Android ficam com o mesmo progresso.
+  // Um save feito com outra conta neste aparelho (campo dono) nunca sobe para a sua.
+  const NUVEM = { fila: {}, timer: null, puxando: null, estado: '' };
+  C.meuId = () => (sessao && sessao.user && sessao.user.id) || null;
+  C.nuvemEstado = () => NUVEM.estado;
+  function sobe() {
+    NUVEM.timer = null;
+    if (!C.logado()) return;
+    const G = V.game, eu = C.meuId();
+    Object.keys(NUVEM.fila).forEach((k) => {
+      delete NUVEM.fila[k];
+      const d = G && G.readSlot ? G.readSlot(+k, false) : null;
+      if (!d || !d.S || (d.dono && d.dono !== eu)) return;
+      if (!d.dono && eu) { d.dono = eu; try { V.storage.set('slot' + k, d); } catch (e) { /* */ } }
+      NUVEM.estado = 'enviando';
+      C.rpc('origem_save_gravar', { p_slot: +k, p_dados: d, p_plataforma: C.plataforma() }).then((r) => {
+        NUVEM.estado = r && r.ok ? 'ok' : 'conflito';
+        if (r && r.conflito) C.puxaSaves(true);              // outro aparelho salvou depois: fica o mais novo
+      }).catch(() => { NUVEM.estado = 'pendente'; NUVEM.fila[k] = 1; setTimeout(agenda, 20000); });
+    });
+  }
+  function agenda() { if (!NUVEM.timer) NUVEM.timer = setTimeout(sobe, 1500); }
+  C.mandaSave = function (i) { if (!i) return; NUVEM.fila[i] = 1; agenda(); };
+  function ligaNuvem() {
+    const G = V.game; if (!G || !G.saveSlot || G.saveSlot.__nuvem) return;
+    const orig = G.saveSlot;
+    G.saveSlot = function (i) {
+      const ok = orig.apply(this, arguments);
+      if (ok && G.S && !G.S.teste) {
+        const d = G.readSlot(i, false), eu = C.meuId();
+        if (d && eu && !d.dono) { d.dono = eu; V.storage.set('slot' + i, d); }
+        if (C.logado()) C.mandaSave(i);
+      }
+      return ok;
+    };
+    G.saveSlot.__nuvem = true; G.saveSlot.__entregas = orig.__entregas;
+    if (G.salvaSilencioso && !G.salvaSilencioso.__nuvem) {          // o save automático reescreve o lugar depois: sobe a versão final
+      const so = G.salvaSilencioso;
+      G.salvaSilencioso = function (i) { const ok = so.apply(this, arguments); if (ok && G.S && !G.S.teste && C.logado()) C.mandaSave(i); return ok; };
+      G.salvaSilencioso.__nuvem = true;
+    }
+  }
+  // puxa do servidor tudo o que for mais novo que o do aparelho; sobe o que o aparelho tiver de mais novo
+  C.puxaSaves = function (silencioso) {
+    if (!C.logado()) return Promise.resolve(0);
+    if (NUVEM.puxando) return NUVEM.puxando;
+    const G = V.game, eu = C.meuId();
+    NUVEM.puxando = C.rpc('origem_saves_lista').then((lista) => {
+      const noServidor = {}; (lista || []).forEach((x) => { noServidor[x.slot] = x; });
+      const baixar = [];
+      for (let k = 1; k <= 9; k++) {
+        const loc = G && G.readSlot ? G.readSlot(k, false) : null, sv = noServidor[k];
+        const locAt = loc ? Number(loc.at || 0) : 0;
+        if (sv && Number(sv.at) > locAt) baixar.push(k);
+        else if (loc && loc.S && (!loc.dono || loc.dono === eu) && (!sv || locAt > Number(sv.at))) C.mandaSave(k);
+      }
+      return Promise.all(baixar.map((k) => C.rpc('origem_save_ler', { p_slot: k }).then((r) => {
+        if (!r || !r.dados || !r.dados.S) return 0;
+        // o jogo aberto neste espaço não é trocado no meio da partida: o save novo entra ao carregar
+        const loc = G.readSlot(k, false);
+        if (loc) V.storage.set('slot' + k + '_antes_nuvem', loc);
+        V.storage.set('slot' + k, r.dados);
+        return 1;
+      }))).then((ns) => {
+        const n = ns.reduce((a, b) => a + b, 0);
+        if (n) {                                                  // "Continuar" abre o save mais novo da conta
+          let melhor = 0, at = -1;
+          for (let k = 1; k <= 9; k++) { const d = G.readSlot(k, false); if (d && (!d.dono || d.dono === eu) && Number(d.at || 0) > at) { at = Number(d.at || 0); melhor = k; } }
+          if (melhor) V.storage.set('meta', Object.assign({}, V.storage.get('meta') || {}, { lastSlot: melhor }));
+          if (!silencioso && G && G.toast) G.toast('☁ Save online: ' + n + (n > 1 ? ' espaços atualizados' : ' espaço atualizado') + ' da sua conta.');
+        }
+        NUVEM.estado = 'ok'; return n;
+      });
+    }).catch(() => 0).then((n) => { NUVEM.puxando = null; return n; });
+    return NUVEM.puxando;
+  };
+
   // ---------- Passe da Temporada (Coroa do Rei Okoda) ----------
   // abre uma página do site já logado (mesmo passe de uso único do Lobby)
   C.abreSite = function (rota) {
@@ -334,7 +414,8 @@
     const pref = (V.storage && V.storage.get('rede')) || {};
     if (C.logado() && pref.modo !== 'offline') V.rede.conectar();
     if (V.rede.instala) V.rede.instala();
-    ligaSave(); coroa();
+    ligaSave(); ligaNuvem(); coroa();
+    if (C.logado()) C.puxaSaves();
     setTimeout(C.recebeEntregas, 6000);
     setInterval(C.recebeEntregas, 45000);   // pega compras feitas no site com o jogo aberto
   };

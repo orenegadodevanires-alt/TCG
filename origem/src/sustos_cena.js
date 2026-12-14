@@ -49,7 +49,11 @@
     if (V.audio) V.audio.play('heart');
   }
 
+  // 14/12/2026, pedido do autor: sem jump-scares de monstro ("não assustam e atrapalham a gameplay").
+  // Revelação e emboscada ficam desligadas; o monstro aparece e luta normalmente, sem cortar a tela.
+  SC.DESLIGADO = true;
   SC.revelacao = function (G, e) {
+    if (SC.DESLIGADO) return false;
     if (!livre(G) || SC.cool > 0 || !naTela(G, e) || humano(e)) return false;
     const f = G.S.flags, vistos = f.especiesVistas = f.especiesVistas || {}, sp = especie(e);
     if (vistos[sp]) return false;
@@ -68,6 +72,7 @@
   };
 
   SC.emboscada = function (G, e, modo) {
+    if (SC.DESLIGADO) return false;
     if (!livre(G) || SC.cool > 0 || humano(e) || Math.random() > 0.45) return false;
     SC.stats.emboscada++;
     const vistos = (G.S.flags.especiesVistas = G.S.flags.especiesVistas || {}); vistos[especie(e)] = 1;   // a emboscada já é a apresentação
