@@ -235,6 +235,67 @@
     }).catch(() => { /* sem rede: tenta depois */ }).then(() => { buscando = false; });
   };
 
+  // leitura de tabelas públicas/da própria conta (catálogo e preços da Loja: o servidor decide, RLS filtra)
+  C.ler = function (rota) {
+    const get = (tk) => fetch(URL + '/rest/v1/' + rota, { headers: { apikey: ANON, Authorization: 'Bearer ' + (tk || ANON) } })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('http ' + r.status))));
+    return C.logado() ? token().then(get) : get(null);
+  };
+
+  // entrega na hora de uma compra feita pela Loja dentro do jogo, no destino escolhido:
+  //  'usar'    → veste/equipa agora (bolsa substitui a atual; a que sai vai para o Armazém); sem espaço ou sem nível → Armazém
+  //  'armazem' → arma no Arsenal, o resto no Armazém
+  // Mesmo caminho seguro das entregas: anota o id no save, salva e só então confirma ao servidor.
+  C.entregaAgora = function (compraId, modo) {
+    const G = V.game;
+    if (!G || G.scene !== 'play' || !G.S || G.S.teste) return Promise.resolve({ msg: 'O item chega ao Depósito quando você estiver jogando.' });
+    return C.rpc('origem_entregas').then((lista) => {
+      const e = (lista || []).find((x) => x && x.id === compraId);
+      if (!e) return { msg: 'O item chega ao Depósito em instantes.' };
+      const S = G.S; S.entregas = Array.isArray(S.entregas) ? S.entregas : [];
+      if (S.entregas.includes(e.id)) return { msg: 'Já entregue.' };
+      const EC = V.economia, EQ = V.equipamento, BL = V.bolsas;
+      if (EC && EC.registraCatalogo) EC.registraCatalogo();
+      const w = V.WEAPONS && V.WEAPONS[e.item], d = V.itemDef ? V.itemDef(e.item) : null;
+      if (!d && !w) return { msg: 'Atualize o jogo para receber este item.' };
+      const nome = (w && w.name) || (d && d.name) || e.item;
+      const armazem = () => {
+        if (w && V.isWeapon(e.item)) { S.arsenal = S.arsenal || { armas: [] }; S.arsenal.armas = S.arsenal.armas || []; S.arsenal.armas.push({ id: e.item, dur: w.dur, apr: 0 }); S.flags.arsenal = true; return 'Arsenal'; }
+        return EC && EC.guardaNoArmazem(G, e.item, 1) ? 'Armazém' : null;
+      };
+      let onde = null, nota = '';
+      if (modo === 'usar') {
+        const nv = EQ ? EQ.nivel(e.item) : 1;
+        if (V.BOLSAS && V.BOLSAS[e.item]) {                     // bolsa: troca pela atual, a antiga vai para o Armazém
+          const nova = BL ? BL.capDe(e.item, 0) : 0, ocup = BL ? BL.ocupados(G) : 0, antes = S.hasBag && BL ? BL.equipada(S) : null;
+          if (nova >= ocup && (!antes || EC.guardaNoArmazem(G, antes.id, 1))) {
+            if (antes && antes.apr) { const ult = S.armazem.filter((x) => x.id === antes.id).pop(); if (ult) ult.apr = antes.apr; }
+            S.bolsa = { id: e.item, apr: 0 }; S.hasBag = true; onde = 'equipada';
+            nota = antes ? ' A ' + (V.itemDef(antes.id) || {}).name + ' foi para o Armazém.' : '';
+          } else nota = nova < ocup ? ' A bolsa nova é menor que o que você carrega.' : ' Armazém cheio.';
+        } else if (EQ && EQ.ehEquipavel(e.item) && S.level < nv) {
+          nota = ' Exige nível ' + nv + ' para usar.';
+        } else if (EQ && EQ.ehEquipavel(e.item) && !EQ.bolsaCheia(S) && G.giveItem(e.item, true, false)) {
+          const it = S.inv[S.inv.length - 1];
+          const r = it && it.id === e.item ? EQ.equipa(G, it.uid) : 'erro';
+          if (r && r.escolha) { const r2 = EQ.equipa(G, it.uid, r.escolha[0]); onde = r2 ? 'mochila' : 'equipada'; }
+          else onde = r ? 'mochila' : 'equipada';
+          // o que saiu do corpo foi para a mochila; se passou do limite, vai para o Armazém
+          while (EQ.naBolsa(S).length > EQ.cap(S)) { const sobra = S.inv[S.inv.length - 1]; if (!sobra || !EC.guardaNoArmazem(G, sobra.id, sobra.n || 1)) break; S.inv.pop(); }
+        } else if (!EQ || !EQ.ehEquipavel(e.item)) {
+          if (G.slots && S.inv.length < G.slots() && G.giveItem(e.item, true, false)) onde = 'mochila';
+        } else nota = ' Mochila cheia.';
+      }
+      if (!onde) { onde = armazem(); if (!onde) return { msg: 'Armazém cheio: libere espaço. O item fica guardado no servidor até lá.' }; }
+      S.entregas.push(e.id); pend.push(e.id);
+      if (G.lastSlot && G.salvaSilencioso && G.salvaSilencioso(G.lastSlot)) confirma([e.id]);   // sem save ainda: confirma no próximo save
+      if (V.audio) V.audio.play('save');
+      const txt = { equipada: 'Equipou: ' + nome + '.', mochila: nome + ' está na mochila.', Arsenal: nome + ' foi para o Arsenal.', 'Armazém': nome + ' foi para o Armazém.' }[onde];
+      G.toast('Loja: ' + txt);
+      return { ok: true, onde, msg: txt + nota };
+    });
+  };
+
   // ---------- Passe da Temporada (Coroa do Rei Okoda) ----------
   // abre uma página do site já logado (mesmo passe de uso único do Lobby)
   C.abreSite = function (rota) {
