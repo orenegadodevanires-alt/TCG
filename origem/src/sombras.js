@@ -349,21 +349,22 @@
   const GENTE = { npc: 1, conversa: 1, companion: 1, iniciado: 1, pessoa: 1, vigia: 1 };
 
   // desenhado no lugar das sombras antigas (src/game.js), antes dos corpos
-  SB.desenha = function (ctx, cam, G) {
+  // camA/ator (src/game.js): corpos que pisam são desenhados com a câmera deslocada; a sombra vai junto
+  SB.desenha = function (ctx, cam0, G, camA, ator) {
     instalaCtx(ctx); embrulhaArte();
     quadro++; orcamento = ORC;
-    preparaLuz(G, cam);
+    preparaLuz(G, cam0);
     ctx.save();
     for (const e of G.ents) {
       if (e.draw) embrulha(e);
-      const r = e._sv;
+      const r = e._sv, cam = camA && ator && ator(e) ? camA : cam0;
       if (r && r.q >= quadro - 3 && !e.removed && !e.gone) { if (sombraDe(ctx, cam, G, e, r)) continue; }
       if (e.type === 'enemy') { if (!e.dead || e.deadT < 0.4) contatoSimples(ctx, cam, e.cx(), e.feetY(), e.w); }
       else if (GENTE[e.kind] && !(r && r.q >= quadro - 3)) contatoSimples(ctx, cam, e.x, e.y, 36);
     }
     const P = G.player; embrulha(P);
     if (!P.dead) {
-      const r = P._sv;
+      const r = P._sv, cam = camA || cam0;
       if (!(r && r.q >= quadro - 3 && sombraDe(ctx, cam, G, P, r))) contatoSimples(ctx, cam, P.x + P.w / 2, P.y + P.h, P.w);
     }
     ctx.restore();

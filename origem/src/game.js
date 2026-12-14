@@ -9,6 +9,18 @@
     prompt: null, lastSlot: null, started: false,
   });
 
+  // ---------- pisada dos corpos ----------
+  if (V.PISA == null) V.PISA = 8;     // px que gente e monstros descem no desenho (o pé no meio da faixa de chão)
+  const GENTE_PISA = { npc: 1, conversa: 1, companion: 1, iniciado: 1, pessoa: 1, vigia: 1 };
+  // as funções de corpo de V.art avisam que desenharam (uma entidade que as usa é um corpo que pisa)
+  function instalaCorpo() {
+    const A = V.art; if (!A || A._pisa) return; A._pisa = true;
+    for (const k of ['drawSheetSprite', 'drawLoboSprite', 'drawActor', 'drawStatic', 'drawZero', 'drawZero2', 'drawZero3', 'drawPuppet', 'drawWolf']) {
+      const o = A[k]; if (typeof o !== 'function') continue;
+      A[k] = function () { V._corpo = true; return o.apply(this, arguments); };
+    }
+  }
+
   // ---------- estado ----------
   G.newState = function () {
     const B = V.BALANCE.player;
@@ -636,22 +648,31 @@
     if (V.cenario) V.cenario.fundo(ctx, cam, G);
     V.World.drawTiles(ctx, G.room, cam);
     if (V.cenario) V.cenario.atmosfera(ctx, cam, G, G.time);
-    if (V.sombras && V.sombras.ativo) V.sombras.desenha(ctx, cam, G);   // sombras de verdade: contato + silhueta do quadro projetada (src/sombras.js)
+    // Pisada: a linha de colisão é a borda de trás da faixa de chão pintada; gente e monstros são
+    // desenhados V.PISA px mais baixo (só o desenho, com a sombra junto) para o pé pousar no meio do piso.
+    instalaCorpo();
+    const camA = { x: cam.x, y: cam.y - (V.PISA || 0) };
+    const ator = (e) => e.type === 'enemy' || e._ator || GENTE_PISA[e.kind];
+    if (V.sombras && V.sombras.ativo) V.sombras.desenha(ctx, cam, G, camA, ator);   // sombras de verdade: contato + silhueta do quadro projetada (src/sombras.js)
     else {          // reserva: contato + alongada longe da luz
       for (const e of G.ents) {
-        if (e.type === 'enemy') { if (!e.dead || e.deadT < 0.4) V.fx.shadow(ctx, e.cx(), e.feetY(), e.w, cam, G); }
-        else if (e.kind === 'npc' || e.kind === 'conversa' || e.kind === 'companion' || e.kind === 'iniciado') V.fx.shadow(ctx, e.x, e.y, 36, cam, G);
+        if (e.type === 'enemy') { if (!e.dead || e.deadT < 0.4) V.fx.shadow(ctx, e.cx(), e.feetY(), e.w, camA, G); }
+        else if (e.kind === 'npc' || e.kind === 'conversa' || e.kind === 'companion' || e.kind === 'iniciado') V.fx.shadow(ctx, e.x, e.y, 36, camA, G);
       }
-      if (!G.player.dead) V.fx.shadow(ctx, G.player.x + G.player.w / 2, G.player.y + G.player.h, G.player.w, cam, G);
+      if (!G.player.dead) V.fx.shadow(ctx, G.player.x + G.player.w / 2, G.player.y + G.player.h, G.player.w, camA, G);
     }
     if (V.sangue) V.sangue.drawChao(ctx, cam, G);   // manchas e poças de sangue
-    for (const e of G.ents) if (e.draw && e.type !== 'enemy') e.draw(ctx, cam, G);
+    for (const e of G.ents) if (e.draw && e.type !== 'enemy') {
+      const a = ator(e); V._corpo = false;
+      e.draw(ctx, a ? camA : cam, G);
+      if (V._corpo && !a) e._ator = true;           // desenhou um corpo de sprite: do próximo quadro em diante pisa junto
+    }
     if (V.brilho) V.brilho.desenha(ctx, cam, G);      // halo no que é interativo (src/brilho.js)
-    for (const e of G.ents) if (e.type === 'enemy') e.draw(ctx, cam);
-    G.player.draw(ctx, cam);
-    G.drawWeapon(ctx, cam);
-    if (V.vida) V.vida.drawBaloes(ctx, cam, G);
-    if (G.room.torchMode && G.S.tocha > 0 && !G.player.dead) { const f = G.player.feet(); V.art.drawTorch(ctx, f.x - cam.x + G.player.face * 20, f.y - cam.y - 40, G.time * 1.3, 'held'); }
+    for (const e of G.ents) if (e.type === 'enemy') e.draw(ctx, camA);
+    G.player.draw(ctx, camA);
+    G.drawWeapon(ctx, camA);
+    if (V.vida) V.vida.drawBaloes(ctx, camA, G);
+    if (G.room.torchMode && G.S.tocha > 0 && !G.player.dead) { const f = G.player.feet(); V.art.drawTorch(ctx, f.x - camA.x + G.player.face * 20, f.y - camA.y - 40, G.time * 1.3, 'held'); }
     V.fx.drawParts(ctx, cam, false); V.fx.drawParts(ctx, cam, true);
     if (V.sangue) V.sangue.drawAr(ctx, cam);         // jatos e pedaços
     V.fx.drawFog(ctx, cam, G, true);
