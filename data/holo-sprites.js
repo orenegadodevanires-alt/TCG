@@ -18,4 +18,10 @@ window.TCG_HOLO = {
   'mn-002': { arquivo: 'assets/holo/mn-002.webp', n: 6, fw: 121, fh: 152, fps: 5, fonte: 'gemini' },
   'mn-006': { arquivo: 'assets/holo/mn-006.webp', n: 6, fw: 118, fh: 152, fps: 5, fonte: 'gemini' },
   'mn-007': { arquivo: 'assets/holo/mn-007.webp', n: 6, fw: 240, fh: 174, fps: 4, fonte: 'gemini' },
+  'ar-008': { arquivo: 'assets/holo/ar-008.webp', n: 6, fw: 118, fh: 152, fps: 5, fonte: 'gemini' },
+  'ec-001': { arquivo: 'assets/holo/ec-001.webp', n: 6, fw: 107, fh: 152, fps: 5, fonte: 'gemini' },
+  'ec-033': { arquivo: 'assets/holo/ec-033.webp', n: 6, fw: 117, fh: 152, fps: 5, fonte: 'gemini' },
+  'qm-008': { arquivo: 'assets/holo/qm-008.webp', n: 6, fw: 105, fh: 152, fps: 5, fonte: 'gemini' },
+  'qm-029': { arquivo: 'assets/holo/qm-029.webp', n: 6, fw: 82, fh: 152, fps: 5, fonte: 'gemini' },
+  'qm-040': { arquivo: 'assets/holo/qm-040.webp', n: 6, fw: 105, fh: 152, fps: 5, fonte: 'gemini' },
 };
