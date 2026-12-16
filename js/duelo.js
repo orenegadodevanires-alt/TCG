@@ -325,6 +325,7 @@
       }).join('') || '<p class="muted">Sem cartas na mão.</p>'}</div>
       <aside class="dl-log" id="dlLog" hidden><h3>Histórico</h3><ol>${S.log.slice(-60).reverse().map((l) => `<li class="${l.tipo}"><small>T${l.t}</small> ${esc(l.txt)}</li>`).join('')}</ol></aside>`;
     ligarEventos(mesa);
+    if (window.CombateHolo) window.CombateHolo.depoisDoRender(mesa, J);   // arena + holograma (só aparência, lê o histórico)
     const ult = S.log[S.log.length - 1];
     const toast = $('#dlToast') || Object.assign(document.createElement('div'), { id: 'dlToast', className: 'dl-toast' });
     if (!toast.isConnected) document.body.append(toast);

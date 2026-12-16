@@ -46,7 +46,16 @@
       ${c.cla ? `<img class="c3-emb" src="assets/ui/emblemas/${esc(c.cla)}.webp" alt="" draggable="false">` : ''}
       <div class="c3-t c3-codigo">${esc(c.codigo || 'S/ CÓDIGO')}</div>
       <div class="c3-t c3-rodape">O RENEGADO DE VANIRES · CONFRONTO DOS CLÃS</div>
-      <div class="c3-holo"></div><div class="c3-glare"></div>`;
+      ${faiscas(c.raridade)}<div class="c3-holo"></div><div class="c3-glare"></div>`;
+  }
+
+  // faíscas que sobem (só UL, UR e U; o CSS só mostra no Alto/Ultra). Posições fixas por carta: sem sorteio a cada desenho.
+  const COR_FA = { UL: '#ffd36b', UR: '#e8eef7', U: '#ffd9f2' };
+  function faiscas(rar) {
+    const cor = COR_FA[rar]; if (!cor) return '';
+    let h = '';
+    for (let i = 0; i < 9; i++) h += `<i style="left:${8 + i * 10.5}%;--d:${4 + (i * 7) % 5}s;--atr:${-(i * 1.3).toFixed(1)}s;--dx:${(i % 2 ? 1 : -1) * (1 + i % 3)}cqw"></i>`;
+    return `<div class="c3-faisca" style="--fa:${cor}">${h}</div>`;
   }
 
   function criar(c, opts = {}) {
@@ -90,11 +99,11 @@
       if (e.button && e.button !== 0) return;
       st.drag = true; st.sx = e.clientX; st.sy = e.clientY; st.sbase = st.base + st.ty; st.base = st.sbase; st.ty = 0;
       st.lastX = e.clientX; st.lastT = performance.now(); st.v = 0;
-      el.classList.add('livre', 'arrastando'); el.setPointerCapture(e.pointerId);
+      el.classList.add('livre', 'arrastando', 'inclinada'); el.setPointerCapture(e.pointerId);
     });
     const soltar = () => {
       if (!st.drag) return;
-      st.drag = false; el.classList.remove('arrastando');
+      st.drag = false; el.classList.remove('arrastando'); setTimeout(() => el.classList.remove('inclinada'), 600);
       st.base += st.v * 140; st.tx = 0; snap();
     };
     el.addEventListener('pointerup', soltar);
@@ -135,7 +144,11 @@
         const n = +s.dataset.n, fps = +s.dataset.fps || 10;
         if (n > 1) { const i = Math.floor(t * fps / 1000) % n; if (s._i !== i) { s._i = i; s.style.backgroundPositionX = (i / (n - 1) * 100) + '%'; } }
       }
-      if (k.st.auto && !reduz) { k.st.ty = Math.sin((t - k.st.t0) / 1400) * 14; k.st.tx = Math.cos((t - k.st.t0) / 1900) * 5; k.aplicar(); }
+      if (k.st.auto && !reduz) {
+        k.st.ty = Math.sin((t - k.st.t0) / 1400) * 14; k.st.tx = Math.cos((t - k.st.t0) / 1900) * 5; k.aplicar();
+        // o reflexo holográfico acompanha o giro automático
+        el.style.setProperty('--gx', (50 + k.st.ty * 2.6).toFixed(1) + '%'); el.style.setProperty('--gy', (40 - k.st.tx * 4).toFixed(1) + '%');
+      }
     }
     requestAnimationFrame(tick);
   }

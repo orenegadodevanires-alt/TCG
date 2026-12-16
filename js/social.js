@@ -146,10 +146,13 @@
       try { await rpc('amigo_remover', { p_amigo: amigoId }); location.hash = '#/amigos'; } catch (er) { aviso(er.message, 'erro'); }
     };
     $('#soTrocar').onclick = () => montarTroca(amigo, () => { trocas(); atualizar(); });
-    $('#soDesafiar').onclick = async () => {
-      if (!confirm(`Desafiar ${amigo.nome} para um X1? Vale pelo Ranking Rei do X1 (fora do Rankeado). Ele tem 10 minutos para aceitar.`)) return;
-      try { await rpc('desafio_criar', { p_amigo: amigoId }); aviso('Desafio enviado!', 'ok'); x1(); atualizar(); } catch (er) { aviso(er.message, 'erro'); }
-    };
+    $('#soDesafiar').onclick = () => escolherArena(amigo.nome, async (arena) => {
+      try {
+        const d = await rpc('desafio_criar', { p_amigo: amigoId });
+        if (arena && d && d.id) { try { await rpc('desafio_arena', { p_id: d.id, p_arena: arena }); } catch (e) { /* sem a coluna ainda: fica sorteada */ } }
+        aviso('Desafio enviado!', 'ok'); x1(); atualizar();
+      } catch (er) { aviso(er.message, 'erro'); }
+    });
     async function x1() { await caixaDesafio($('#soX1'), amigoId); }
     x1(); timers.push(setInterval(x1, 5000));
 
@@ -187,6 +190,27 @@
   }));
 
   // ------------------------------------------------------------------ DESAFIO X1 (caixa reutilizada no chat e na lista de amigos)
+  // Desafio X1: o desafiante escolhe a arena (ou deixa sortear). Só aparência; vale para os dois jogadores.
+  function escolherArena(nomeAmigo, aoConfirmar) {
+    const L = (window.Efeitos && window.Efeitos.ARENAS) || [];
+    let sel = '';
+    U.abrirModal(`<div class="modal-caixa x1-arena" role="dialog" aria-modal="true" aria-label="Desafio X1">
+      <button class="modal-fechar" type="button" aria-label="Fechar">×</button>
+      <h2>Desafiar ${esc(nomeAmigo)}</h2>
+      <p class="mini">Vale pelo Ranking Rei do X1 (fora do Rankeado). Ele tem 10 minutos para aceitar. Escolha onde vai ser o duelo:</p>
+      <div class="x1-arenas" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;max-height:46vh;overflow:auto;margin:10px 0">
+        <button type="button" class="x1-ar on" data-a="" style="aspect-ratio:16/9;border-radius:8px;border:2px solid #e8cf95;background:#1a130c;color:#e8cf95;font-weight:700">🎲 Sorteada</button>
+        ${L.map((a) => `<button type="button" class="x1-ar" data-a="${esc(a.id)}" title="${esc(a.nome)}" style="aspect-ratio:16/9;border-radius:8px;border:2px solid transparent;background:url('${esc(a.img)}') center/cover;position:relative;padding:0;overflow:hidden"><span style="position:absolute;left:0;right:0;bottom:0;background:#000a;color:#f0e0be;font-size:.72rem;padding:2px 4px">${esc(a.nome)}</span></button>`).join('')}
+      </div>
+      <p><button type="button" class="btn" id="x1Enviar">⚔ Enviar desafio</button> <button type="button" class="btn sec" id="x1Cancelar">Cancelar</button></p></div>`);
+    const caixa = document.querySelector('.x1-arena'); if (!caixa) return;
+    caixa.querySelectorAll('.x1-ar').forEach((b) => b.addEventListener('click', () => {
+      sel = b.dataset.a; caixa.querySelectorAll('.x1-ar').forEach((x) => { x.classList.toggle('on', x === b); x.style.borderColor = x === b ? '#e8cf95' : 'transparent'; });
+    }));
+    caixa.querySelector('#x1Cancelar').onclick = () => U.fecharModal();
+    caixa.querySelector('#x1Enviar').onclick = () => { U.fecharModal(); aoConfirmar(sel || null); };
+  }
+
   async function caixaDesafio(box, soDeste) {
     if (!box || !box.isConnected) return null;
     let d = null;

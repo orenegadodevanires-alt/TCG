@@ -14,7 +14,7 @@
   const BASE = 'origem/assets/audio/';
   const KEY = 'tcg_som';
   const embed = /[?&]embed/.test(location.search);
-  const PAD = { geral: 0.8, musica: 0.5, efeitos: 0.8, musicaOn: !embed, efeitosOn: true };
+  const PAD = { geral: 0.8, musica: 0.5, efeitos: 0.8, musicaOn: !embed, efeitosOn: true, holoCombate: true };
   const cfg = Object.assign({}, PAD);
   try { Object.assign(cfg, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* sem armazenamento */ }
   const guarda = () => { try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) { /* */ } };
@@ -142,7 +142,9 @@
     const faixa = (k, rot) => `<label>${rot}<input type="range" min="0" max="100" step="5" value="${Math.round(cfg[k] * 100)}" data-k="${k}" aria-label="${rot}"></label>`;
     const chave = (k, rot) => `<label>${rot}<input type="checkbox" data-k="${k}" ${cfg[k] ? 'checked' : ''}></label>`;
     painel.innerHTML = `<h3>Som e música</h3>${faixa('geral', 'Volume geral')}${chave('musicaOn', 'Música')}${faixa('musica', 'Volume da música')}${chave('efeitosOn', 'Efeitos')}${faixa('efeitos', 'Volume dos efeitos')}
-      <p class="som-nota">Fica salvo neste aparelho. Trilha: Pixabay (Pixabay Content License), a mesma de A Origem.</p>`;
+      ${window.Efeitos ? `<h3 style="margin-top:14px">Gráficos</h3><label>Qualidade<select data-fx="1" aria-label="Qualidade gráfica" style="background:#1a130c;color:#e8dcc0;border:1px solid #7a5a2a;border-radius:6px;padding:3px 6px">${window.Efeitos.NIVEIS.map((n) => `<option value="${n}" ${n === window.Efeitos.nivel ? 'selected' : ''}>${window.Efeitos.NOME[n]}</option>`).join('')}</select></label>${chave('holoCombate', 'Holograma de combate')}` : ''}
+      <p class="som-nota">Fica salvo neste aparelho. Trilha: Pixabay (Pixabay Content License), a mesma de A Origem.${window.Efeitos && window.Efeitos.reduz ? ' Seu aparelho pede menos movimento: os gráficos ficam no Básico.' : ''}</p>`;
+    painel.addEventListener('change', (e) => { if (e.target.dataset.fx) window.Efeitos.define(e.target.value); });
     painel.addEventListener('input', (e) => {
       const k = e.target.dataset.k; if (!k) return;
       cfg[k] = e.target.type === 'checkbox' ? e.target.checked : e.target.value / 100;
