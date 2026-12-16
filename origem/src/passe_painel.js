@@ -84,6 +84,10 @@
 .pp-coroa-btn .pp-svg-coroa{width:36px;height:30px}
 .pp-coroa-btn span{position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);font:700 .62rem Cinzel,serif;letter-spacing:.06em;color:#2a1a04;background:#f0c75a;border-radius:6px;padding:1px 5px;white-space:nowrap}
 @keyframes ppPulso{50%{box-shadow:0 4px 14px rgba(0,0,0,.7),0 0 26px rgba(255,210,100,.75)}}
+.pp-abas{display:flex;gap:6px;padding:8px 16px;border-bottom:1px solid #6b4f1d;overflow-x:auto;background:rgba(0,0,0,.25)}
+.pp-aba{font:600 .95rem Cinzel,"Palatino Linotype",serif;letter-spacing:.04em;cursor:pointer;border-radius:10px 10px 4px 4px;padding:8px 16px;border:1px solid #6b4f1d;background:rgba(0,0,0,.35);color:#cdb88a;white-space:nowrap}
+.pp-aba.ativa{background:linear-gradient(180deg,#f5d27a,#b8862b);color:#2a1a04;border-color:#fff1b8}
+.pp-aba:hover{filter:brightness(1.12)}
 @media (max-width:640px){.pp-resumo{grid-template-columns:auto 1fr}.pp-prem{grid-column:1/-1}.pp-col{width:100px}.pp-cel{min-height:124px}.pp-cel img{width:48px;height:48px}.pp-titulo b{font-size:1rem}.pp-trilho-caixa{padding-left:64px}.pp-rotulos{width:64px}.pp-rotulos span{font-size:.62rem}}
 `;
     document.head.append(s);
@@ -106,14 +110,25 @@
     const el = document.createElement('div');
     el.className = 'pp-fundo'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Passe da Temporada');
     el.innerHTML = `<header class="pp-topo">${COROA}<div class="pp-titulo"><b>PASSE DA TEMPORADA</b><small>${esc(NOME_JOGO[o.jogo] || '')}</small></div>
-      <button type="button" class="pp-x" aria-label="Fechar">×</button></header><div class="pp-corpo"><div class="pp-carregando">Abrindo o Passe…</div></div>`;
+      <button type="button" class="pp-x" aria-label="Fechar">×</button></header>${abasHTML(o, 'passe')}<div class="pp-corpo"><div class="pp-carregando">Abrindo o Passe…</div></div>`;
     document.body.append(el);
     // o painel por cima do jogo: teclas não passam para o jogo; Esc fecha
     const teclas = (e) => { if (!el.isConnected) return; e.stopPropagation(); if (e.key === 'Escape' && e.type === 'keydown') { e.preventDefault(); fechar(); } };
     window.addEventListener('keydown', teclas, true); window.addEventListener('keyup', teclas, true);
     aberto = { el, o, teclas };
     el.querySelector('.pp-x').addEventListener('click', fechar);
+    // abas extras (menu da Coroa): fecha o Passe e abre o painel da aba escolhida
+    el.querySelectorAll('[data-pp-aba]').forEach((b) => b.addEventListener('click', () => {
+      const id = b.dataset.ppAba; if (id === 'passe') return;
+      fechar(); if (o.aoAba) o.aoAba(id);
+    }));
     carregar();
+  }
+  // Menu da Coroa: o.abas = [{ id, rotulo }] (a 1ª é sempre o Passe). Sem o.abas, o painel fica como antes.
+  function abasHTML(o, atual) {
+    if (!o || !o.abas || !o.abas.length) return '';
+    const lista = [{ id: 'passe', rotulo: '👑 Passe' }].concat(o.abas.filter((a) => a.id !== 'passe'));
+    return '<nav class="pp-abas" role="tablist">' + lista.map((a) => `<button type="button" role="tab" class="pp-aba${a.id === atual ? ' ativa' : ''}" aria-selected="${a.id === atual}" data-pp-aba="${esc(a.id)}">${esc(a.rotulo)}</button>`).join('') + '</nav>';
   }
   function fechar() {
     if (!aberto) return;
@@ -216,5 +231,5 @@
     }));
   }
 
-  window.PassePainel = { abrir, fechar, coroa, recarregar: carregar, aviso, aberto: () => !!aberto };
+  window.PassePainel = { abrir, fechar, coroa, recarregar: carregar, aviso, aberto: () => !!aberto, abasHTML, estilo };
 })();

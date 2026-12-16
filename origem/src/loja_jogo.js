@@ -87,6 +87,17 @@
     setTimeout(() => C.recebeEntregas && C.recebeEntregas(), 600);
   }
   LJ.aberto = () => !!aberto;
+  // Menu da Coroa: as mesmas abas do painel do Passe no alto da Loja e das Quests
+  function navCoroa(el, atual) {
+    const PP = window.PassePainel; if (!PP || !PP.abasHTML || !C.ABAS_COROA) return;
+    PP.estilo && PP.estilo();
+    const caixa = el.querySelector('.lj-caixa'); if (!caixa) return;
+    caixa.insertAdjacentHTML('afterbegin', PP.abasHTML({ abas: C.ABAS_COROA }, atual));
+    caixa.querySelectorAll('[data-pp-aba]').forEach((b) => (b.onclick = () => {
+      if (b.dataset.ppAba === atual) return;
+      const id = b.dataset.ppAba; fecha(); C.abreAbaCoroa(id);
+    }));
+  }
   const erro = (e) => String((e && e.message) || e || 'Erro').replace(/^.*?exception:\s*/i, '');
   function modal(html) {
     const m = document.createElement('div'); m.className = 'lj-modal'; m.innerHTML = '<div>' + html + '</div>';
@@ -115,6 +126,7 @@
       + '<div class="lj-abas"><button class="lj-b" data-aba="oficial">Itens oficiais da Loja</button><button class="lj-b sec" data-aba="jogadores">Itens dos jogadores</button></div>'
       + '<div data-filtros></div><div class="lj-corpo" data-corpo><p>Carregando a loja…</p></div></div>';
     el.querySelector('[data-fechar]').onclick = fecha;
+    navCoroa(el, 'loja');
     el.querySelector('[data-comprar-diam]').onclick = comprarDiamantes;
     el.querySelectorAll('[data-aba]').forEach((b) => (b.onclick = () => { f.aba = b.dataset.aba; el.querySelectorAll('[data-aba]').forEach((x) => x.classList.toggle('sec', x !== b)); desenha(); }));
     const corpo = el.querySelector('[data-corpo]'), filtros = el.querySelector('[data-filtros]');
@@ -287,6 +299,7 @@
       + '<button class="lj-b" data-fechar>Voltar ao jogo ✕</button></div>'
       + '<iframe title="Databook do Origin Survival" style="flex:1;border:0;width:100%;background:#0d0a07" src="' + esc(LJ.DATABOOK + '#' + (aba == null ? 'quests' : aba)) + '"></iframe></div>';
     el.querySelector('[data-fechar]').onclick = fecha;
+    navCoroa(el, 'quests');
     const fr = el.querySelector('iframe');
     el.querySelectorAll('[data-aba]').forEach((b) => (b.onclick = () => { fr.src = LJ.DATABOOK + '#' + b.dataset.aba; }));
   };
@@ -299,13 +312,13 @@
   let naoLidas = 0;
   LJ.instala = function () {
     if (LJ._ok) return; LJ._ok = true; estilo();
-    const loja = icone('', '💎', 'LOJA', 'Loja de Diamantes — Origin Survival', 76, LJ.abrirLoja);
-    const chat = icone('chat', '💬', 'CHAT', 'Amigos e chat Global', 142, LJ.abrirSocial);
-    const quests = icone('chat', '📜', 'QUESTS', 'Quests e informações do jogo (Databook)', 208, () => LJ.abrirQuests());
+    // 16/12/2026: Loja e Quests viraram abas do Menu da Coroa (a lateral direita amontoava os botões de combate).
+    // Só o Chat fica de fora, ao lado da Coroa, na mesma linha do alto (longe de Técnica/Frenesi/Origami).
+    const chat = icone('chat', '💬', 'CHAT', 'Amigos e chat Global', 10, LJ.abrirSocial);
+    chat.style.right = '72px';
     setInterval(() => {                        // mesmas regras da Coroa: só no título e no jogo, some com painéis abertos
       const G = V.game, cena = G && G.scene;
-      const some = !(cena === 'title' || cena === 'play') || !!aberto || (window.PassePainel && window.PassePainel.aberto()) || !!document.querySelector('#vaniresLogin');
-      loja.hidden = chat.hidden = quests.hidden = some;
+      chat.hidden = !(cena === 'title' || cena === 'play') || !!aberto || (window.PassePainel && window.PassePainel.aberto()) || !!document.querySelector('#vaniresLogin');
     }, 400);
     const conta = () => {                      // aviso de mensagens/pedidos novos no ícone do chat
       if (!C.logado() || aberto) return;

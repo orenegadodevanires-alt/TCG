@@ -393,13 +393,25 @@
     if (G && G.scene === 'play' && !G.menu && V.ui && V.ui.openPause) V.ui.openPause();   // o mundo para enquanto o painel está aberto
     window.PassePainel.abrir({
       jogo: 'origem', rpc: C.rpc, base: C.SITE,
+      // Menu da Coroa (16/12/2026): Loja e Quests saíram da lateral e viraram abas aqui
+      abas: C.ABAS_COROA, aoAba: (id) => C.abreAbaCoroa(id),
       aoComprar: () => C.abreSite('/passe/origem'),
       aoFechar: () => { try { G && G.canvas && G.canvas.focus(); } catch (e) { /* */ } setTimeout(C.recebeEntregas, 600); },
     });
   };
+  // abas do Menu da Coroa: para incluir uma opção nova, é só somar aqui e tratar em abreAbaCoroa
+  C.ABAS_COROA = [{ id: 'loja', rotulo: '💎 Loja' }, { id: 'quests', rotulo: '📜 Quests' }];
+  C.abreAbaCoroa = function (id) {
+    const LJ = V.lojaJogo;
+    if (id === 'passe') return C.passe();
+    if (!LJ) return;
+    if (id === 'loja') return LJ.abrirLoja();
+    if (id === 'quests') return LJ.abrirQuests();
+  };
   function coroa() {
     if (!window.PassePainel) return;
-    const b = window.PassePainel.coroa({ titulo: 'Passe da Temporada — Origin Survival', aoClicar: C.passe });
+    // sem conta conectada o menu abre nas Quests (que não pedem login); a aba Passe pede o login
+    const b = window.PassePainel.coroa({ titulo: 'Menu: Passe, Loja e Quests — Origin Survival', aoClicar: () => (C.logado() || !V.lojaJogo ? C.passe() : V.lojaJogo.abrirQuests()) });
     b.id = 'coroaPasse'; b.style.top = '10px'; b.style.right = '12px'; b.style.width = b.style.height = '50px';
     document.body.append(b);
     setInterval(() => {                      // só no título e no jogo; some em cenas e quando um painel está aberto
