@@ -65,7 +65,12 @@
   function figuraHTML(c, nomeTxt) {
     const ar = (c && c.arte) || {};
     let fig;
-    if (ar.anim && ar.anim.arquivo) fig = `<div class="spr" data-n="${ar.anim.n}" data-fps="${ar.anim.fps || 10}" style="background-image:url('${esc(ar.anim.arquivo)}');background-size:${ar.anim.n * 100}% 100%;${ar.anim.pixel === false ? 'image-rendering:auto;' : ''}"></div>`;
+    const hs = c && window.TCG_HOLO && window.TCG_HOLO[c.id];
+    if (hs) {
+      // quadro com a proporção certa, pés no chão, centralizado (dragão é largo: ocupa a largura)
+      const larg = hs.fw / hs.fh > 1.1;
+      fig = `<div class="spr" data-n="${hs.n}" data-fps="${hs.fps || 6}" style="${larg ? 'width:150%;left:-25%;right:auto;height:auto' : 'left:0;right:0;margin:0 auto;height:100%;width:auto'};top:auto;bottom:0;aspect-ratio:${hs.fw}/${hs.fh};background-image:url('${esc(hs.arquivo)}');background-size:${hs.n * 100}% 100%"></div>`;
+    } else if (ar.anim && ar.anim.arquivo) fig = `<div class="spr" data-n="${ar.anim.n}" data-fps="${ar.anim.fps || 10}" style="background-image:url('${esc(ar.anim.arquivo)}');background-size:${ar.anim.n * 100}% 100%;${ar.anim.pixel === false ? 'image-rendering:auto;' : ''}"></div>`;
     else if (ar.cena || ar.full) fig = `<div class="ret" style="background-image:url('${esc(ar.cena || ar.full)}')"></div>`;
     else fig = `<div class="ret" style="background-image:url('assets/ui/emblema.webp');background-size:contain;background-repeat:no-repeat"></div>`;
     const selo = c ? `<div class="hc-selo" style="--rar:${COR_RAR[c.raridade] || '#8fb'}"><img src="${esc(ar.thumb || '')}" alt="">${esc(U.tituloCarta ? U.tituloCarta(c) : nomeTxt)}</div>`
