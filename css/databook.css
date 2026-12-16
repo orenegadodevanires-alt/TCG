@@ -704,7 +704,7 @@ html.ag-travado, html.ag-travado body { overflow: hidden; }
 #navLobby { color: var(--ouro-claro); }
 @media (max-width: 640px) { .lb-conta { margin-left: 0; } .lb-links { justify-content: flex-start; } .lb-jogo { min-height: 400px; } }
 
-/* ---------- Loja: escolha, Diamantes, Origin Survivor (11/12/2026) ---------- */
+/* ---------- Loja: escolha, Diamantes, Origin Survival (11/12/2026) ---------- */
 .lj-saldo { font-size: 1rem; padding: 6px 12px; }
 .lj-saldo b { color: #9fe3ff; }
 .lj-escolha { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin: 18px 0 28px; }
@@ -753,7 +753,7 @@ button.lj-icone:hover { transform: scale(1.05); }
 .lj-nome { cursor: pointer; }
 .lj-nome:hover { color: var(--cor); }
 .lj-sem .on-erro { font-size: 1.02rem; }
-/* tela cheia do item da loja do Origin Survivor */
+/* tela cheia do item da loja do Origin Survival */
 html.lj-ver-aberto { overflow: hidden; }
 .lj-ver { position: fixed; inset: 0; z-index: 9000; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(320px, 1fr); --cor: #6fa8dc;
   background: radial-gradient(ellipse at 32% 48%, color-mix(in srgb, var(--cor) 30%, #0b0806) 0%, #0b0806 62%), #0b0806; color: var(--texto); animation: ljVer .22s ease-out; }

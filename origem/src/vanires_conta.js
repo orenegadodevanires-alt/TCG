@@ -179,7 +179,7 @@
     setTimeout(() => f.email.focus(), 30);
   };
 
-  // ---------- entregas da Loja do Origin Survivor ----------
+  // ---------- entregas da Loja do Origin Survival ----------
   // O servidor guarda o que foi comprado (já pago em Diamantes). O jogo:
   //  1) busca as entregas pendentes; 2) põe no save (arma → Arsenal, resto → Depósito) e anota o id em S.entregas,
   //     para nunca receber duas vezes; 3) salva no último espaço usado; 4) só depois de salvo confirma ao servidor.
@@ -399,7 +399,7 @@
   };
   function coroa() {
     if (!window.PassePainel) return;
-    const b = window.PassePainel.coroa({ titulo: 'Passe da Temporada — Origin Survivor', aoClicar: C.passe });
+    const b = window.PassePainel.coroa({ titulo: 'Passe da Temporada — Origin Survival', aoClicar: C.passe });
     b.id = 'coroaPasse'; b.style.top = '10px'; b.style.right = '12px'; b.style.width = b.style.height = '50px';
     document.body.append(b);
     setInterval(() => {                      // só no título e no jogo; some em cenas e quando um painel está aberto

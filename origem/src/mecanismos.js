@@ -26,7 +26,7 @@
   MZ.carregaCatalogo = function () {
     if (catalogo() || MZ._pedindo || typeof document === 'undefined') return;
     MZ._pedindo = true;
-    const s = document.createElement('script'); s.src = 'assets/mecanismos/atlas.js'; s.onload = () => { MZ._pedindo = false; if (V.game && V.game.room) MZ.preparaSala(V.game.room); };
+    const s = document.createElement('script'); s.src = 'assets/mecanismos/atlas.js?v=202612161200'; s.onload = () => { MZ._pedindo = false; if (V.game && V.game.room) MZ.preparaSala(V.game.room); };
     document.head.appendChild(s);
   };
   MZ.pede = function (id) {
@@ -563,7 +563,7 @@
         if (!visivel(this, cam)) return;
         const x = this.x - cam.x, y = this.y - cam.y, ab = this.aberto(G);
         contato(ctx, x, y - 2, 80, 0.55);
-        peca(ctx, this.peca, x, y + 2, this.h, { alpha: ab ? 0.85 : 1 });
+        if (!peca(ctx, this.peca, x, y + 2, this.h, { alpha: ab ? 0.85 : 1 }) && this.peca !== 'bau_nobre') peca(ctx, 'bau_nobre', x, y + 2, this.h, { alpha: ab ? 0.85 : 1 });   // arte por ambiente ainda não chegou: o baú nobre
         if (ab) { ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.fillRect(Math.round(x - this.h * 0.75), Math.round(y - this.h * 0.98), Math.round(this.h * 1.5), 6); }
         else if (!this.se || V.cond(G, this.se)) brilho(ctx, x, y - this.h * 0.6, 26, '255,210,120', 0.12 + 0.06 * Math.sin(this.t * 3));
         if (this.abre > 0) brilho(ctx, x, y - this.h, 40, '255,220,150', this.abre * 0.5);

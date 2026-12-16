@@ -148,7 +148,7 @@
       ['#/campanha', '📜', 'Campanha e missões', 'A Guerra entre Fozag e Minaga: missões, Mochila do Novato e decks gratuitos.'],
       ['#/pvp', '⚔', 'Jogar online', 'Enfrente outros jogadores (Free ou Rankeado) ou a IA no servidor.'],
       ['#/minhas-cartas', '🂠', 'Minhas cartas', 'Sua coleção oficial, usada no PvP Rankeado.'],
-      ['#/loja', '🛒', 'Loja', 'Loja do TCG, loja do Origin Survivor e Diamantes.'],
+      ['#/loja', '🛒', 'Loja', 'Loja do TCG, loja do Origin Survival e Diamantes.'],
       ['#/hall-da-fama', '👑', 'Hall da Fama', 'Ranking da temporada e campeões.'],
       ['#/amigos', '👥', 'Amigos e trocas', 'Adicione amigos por nome ou ID, converse e troque cartas e Diamantes.'],
       ['#/rei-do-x1', '⚔', 'Rei do X1', 'Desafie amigos para um X1 e dispute o ranking Rei do X1 (fora do Rankeado).'],
@@ -278,7 +278,7 @@
   }, { login: 'Entre para ver as cartas da sua conta.' }));
 
   // ------------------------------------------------------------------ LOJA
-  // #/loja → escolha da loja (TCG ou Origin Survivor) e pacotes de Diamantes; #/loja/tcg e #/loja/origem.
+  // #/loja → escolha da loja (TCG ou Origin Survival) e pacotes de Diamantes; #/loja/tcg e #/loja/origem.
   // Preço, saldo e entrega são sempre decididos no servidor (funções loja_tcg_comprar / loja_origem_comprar).
   const meuSaldo = async () => { if (!sessao) return null; try { return (await rpc('minha_carteira')).saldo; } catch (e) { return null; } };
   const diam = (n) => `💎 ${Number(n).toLocaleString('pt-BR')}`;
@@ -331,7 +331,7 @@
         <a class="lj-loja" href="#/loja/tcg" style="--fundo:url('${absUrl('assets/arenas/arena-2.webp')}')"><img src="assets/ui/logo.webp" alt="" loading="lazy">
           <b>Loja do TCG</b><small>Boosters, decks e cartas avulsas. Pague com Pix ou com Diamantes.</small><span class="btn">Entrar na loja do TCG</span></a>
         <a class="lj-loja" href="#/loja/origem" style="--fundo:url('${absUrl('assets/lobby/origem_fundo.jpg')}')"><img src="assets/lobby/origem_logo.png" alt="" loading="lazy">
-          <b>Loja do Origin Survivor</b><small>Equipamentos, armas e bolsas da temporada, e o Item Raro, que só sai nesta temporada.</small><span class="btn">Entrar na loja do Origin Survivor</span></a>
+          <b>Loja do Origin Survival</b><small>Equipamentos, armas e bolsas da temporada, e o Item Raro, que só sai nesta temporada.</small><span class="btn">Entrar na loja do Origin Survival</span></a>
       </div>
       <section class="lj-diamantes" id="diamantes"><h2>💎 Diamantes</h2>
         <p>Compre Diamantes com Pix e use nas duas lojas. Eles entram na sua conta assim que o pagamento é confirmado. Quanto maior o pacote, maior o bônus.</p>
@@ -384,7 +384,7 @@
         <button type="button" class="btn ${f.aba === 'cartas' ? '' : 'sec'}" data-aba="cartas">🂠 Cartas avulsas (${avulsas.length})</button>
         ${pacotes.length ? `<button type="button" class="btn ${f.aba === 'diamantes' ? '' : 'sec'}" data-aba="diamantes">💎 Diamantes</button>` : ''}
       </div>
-      ${f.aba === 'diamantes' ? `<p>Diamantes comprados com Pix valem nesta loja e na loja do Origin Survivor. Quanto maior o pacote, maior o bônus.</p>
+      ${f.aba === 'diamantes' ? `<p>Diamantes comprados com Pix valem nesta loja e na loja do Origin Survival. Quanto maior o pacote, maior o bônus.</p>
         <div class="lj-pacotes">${pacotes.map(pacoteCard).join('')}</div>`
       : f.aba === 'boosters' ? `<div class="on-boosters">${boosters.map((p) => `<article class="painel on-booster ${p.id.includes('gold') ? 'gold' : ''}">
         <img src="${esc(p.imagem)}" alt="Pacote ${esc(p.nome)}" loading="lazy">
@@ -472,7 +472,7 @@
   }
   window.abrirPasseVanires = abrirPasse;
   U.rota(/^\/passe\/(tcg|origem)$/, pagina(async (main, [jogo]) => {
-    main.innerHTML = `${cabecalho('Passe da Temporada')}<p>O painel do Passe ${jogo === 'tcg' ? 'do TCG' : 'do Origin Survivor'} está aberto.</p><p><button class="btn" type="button" id="reabrirPasse">👑 Abrir o Passe</button></p>`;
+    main.innerHTML = `${cabecalho('Passe da Temporada')}<p>O painel do Passe ${jogo === 'tcg' ? 'do TCG' : 'do Origin Survival'} está aberto.</p><p><button class="btn" type="button" id="reabrirPasse">👑 Abrir o Passe</button></p>`;
     $('#reabrirPasse', main).addEventListener('click', () => abrirPasse(jogo));
     abrirPasse(jogo, () => { if (location.hash.startsWith('#/passe/')) location.hash = jogo === 'tcg' ? '#/online' : '#/lobby'; });
   }));
@@ -492,7 +492,7 @@
   window.addEventListener('hashchange', coroaTCG);
   document.addEventListener('DOMContentLoaded', () => setTimeout(coroaTCG, 300));
 
-  // ------------------------------------------------------------------ LOJA DO ORIGIN SURVIVOR
+  // ------------------------------------------------------------------ LOJA DO ORIGIN SURVIVAL
   const ORIGEM_CATS = [['raro', '👑', 'Item Raro'], ['cabeca', '🪖', 'Cabeça'], ['armadura', '🛡', 'Armadura'], ['calcas', '👖', 'Calças'], ['luvas', '🧤', 'Luvas'],
     ['botas', '👢', 'Botas'], ['anel', '💍', 'Anéis'], ['amuleto', '📿', 'Amuletos'], ['cinto', '🎗', 'Cintos'], ['arma', '⚔', 'Armas'], ['bolsa', '🎒', 'Bolsas']];
   const GRAU = { comum: 'Comum', incomum: 'Incomum', rara: 'Rara', especial: 'Especial', lendaria: 'Lendária' };
@@ -525,7 +525,7 @@
         ${stats.length ? `<dl class="lj-ver-stats">${stats.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(String(v))}</dd></div>`).join('')}</dl>` : ''}
         ${i.desc ? `<p class="lj-ver-desc">${esc(i.desc)}</p>` : ''}
         ${i.historia ? `<h3>História</h3><p class="lj-ver-hist">${esc(i.historia)}</p>` : ''}
-        <p class="mini">Exige nível ${i.nivel} para usar. Vai para o Depósito do Origin Survivor na próxima vez que você abrir o jogo conectado à Conta Vaníres.</p>
+        <p class="mini">Exige nível ${i.nivel} para usar. Vai para o Depósito do Origin Survival na próxima vez que você abrir o jogo conectado à Conta Vaníres.</p>
         <div class="lj-ver-compra"><span class="on-preco">${diam(i.preco)}</span>${ja ? '<span class="chip ok">✔ Comprado</span>' : '<button class="btn dl-grande" type="button" data-ver-comprar>Comprar</button>'}</div>
       </div>`;
     document.body.append(el);
@@ -598,7 +598,7 @@
       const pend = compras.filter((c) => !c.entregue_em).length;
       main.innerHTML = `<p class="mini"><a href="#/loja">← Lojas</a></p>
         <section class="lj-origem-topo" style="--fundo:url('${absUrl('assets/lobby/origem_fundo.jpg')}')"><img src="assets/lobby/origem_logo.png" alt="" loading="lazy">
-          <div><h1>Loja do Origin Survivor</h1><p>${temp ? `<b>${esc(temp.nome)}</b> · ` : ''}Pague com os Diamantes da sua Conta Vaníres. O item vai para o <b>Depósito</b> do seu jogo na próxima vez que você entrar conectado à conta.</p>${saldoChip(saldo)} <a class="btn sec" href="#/loja">💎 Comprar Diamantes</a></div></section>
+          <div><h1>Loja do Origin Survival</h1><p>${temp ? `<b>${esc(temp.nome)}</b> · ` : ''}Pague com os Diamantes da sua Conta Vaníres. O item vai para o <b>Depósito</b> do seu jogo na próxima vez que você entrar conectado à conta.</p>${saldoChip(saldo)} <a class="btn sec" href="#/loja">💎 Comprar Diamantes</a></div></section>
         ${!temp ? '<section class="painel"><p>A loja abre na próxima temporada.</p></section>' : `
         <div class="chips on-abas lj-cats" role="tablist">${ORIGEM_CATS.map(([id, ic, nm]) => { const n = itens.filter((i) => i.categoria === id).length; return n ? `<button type="button" class="btn ${f.cat === id ? '' : 'sec'} ${id === 'raro' ? 'lj-cat-raro' : ''}" data-cat="${id}">${ic} ${nm} (${n})</button>` : ''; }).join('')}</div>
         ${f.cat === 'raro' ? `<section class="painel lj-raro-aviso"><h2>👑 Item Raro da ${esc(temp.nome)}</h2><p>Só está à venda nesta temporada. Quando ela acabar, sai da loja. Limite de 1 por conta.</p></section>` : `
@@ -614,7 +614,7 @@
           ${i.desc ? `<small class="lj-desc">${esc(i.desc)}</small>` : ''}
           <p class="on-preco">${diam(i.preco)}</p>
           ${ja ? '<span class="chip ok">✔ Comprado</span>' : `<button class="btn" type="button" data-item="${esc(i.id)}">Comprar</button>`}</article>`; }).join('') || '<p class="muted">Nenhum item com esses filtros.</p>'}</div>`}
-        ${sessao && compras.length ? `<section class="painel"><h2>Minhas compras no Origin Survivor</h2>
+        ${sessao && compras.length ? `<section class="painel"><h2>Minhas compras no Origin Survival</h2>
           ${pend ? `<p>${pend} ${pend > 1 ? 'itens esperam' : 'item espera'} entrega. Abra A Origem conectado à sua Conta Vaníres (menu Conexão) e ${pend > 1 ? 'eles vão' : 'ele vai'} para o Depósito.</p>` : ''}
           <ul class="lj-compras">${compras.slice(0, 20).map((c) => { const i = catOrigem.itens.find((x) => x.id === c.produto_id) || { nome: c.produto_id }; return `<li>${esc(i.nome)} · ${new Date(c.criado_em).toLocaleString('pt-BR')} · ${c.entregue_em ? '<span class="chip ok">No jogo</span>' : '<span class="chip">Aguardando o jogo</span>'}</li>`; }).join('')}</ul></section>` : ''}
         <p class="mini">Os itens têm o mesmo nível exigido do jogo: um equipamento de nível 20 só pode ser usado no nível 20. Itens comprados não podem ser trocados entre contas.</p>`;
@@ -630,7 +630,7 @@
     const comprarItem = (i) => {
         if (!sessao) { location.hash = '#/conta?volta=' + encodeURIComponent('/loja/origem?cat=' + f.cat); return; }
         confirmarDiamantes({ titulo: i.nome, preco: i.preco, saldo,
-          nota: `Vai para o Depósito do Origin Survivor. Exige nível ${i.nivel} para usar.`,
+          nota: `Vai para o Depósito do Origin Survival. Exige nível ${i.nivel} para usar.`,
           fazer: async (chave, corpo) => {
             const r = await rpc('loja_origem_comprar', { p_produto: i.id, p_chave: chave });
             if (r.saldo != null) saldo = Number(r.saldo);
@@ -753,7 +753,7 @@
           break;
         }
         if (prod.tipo === 'diamantes') {
-          if (c) c.innerHTML = `<p class="on-ok">✔ Pagamento confirmado!</p><p><b>${Number(prod.diamantes).toLocaleString('pt-BR')} Diamantes</b> entraram na sua Conta Vaníres. Use na loja do TCG ou do Origin Survivor.</p><p><a class="btn" href="#/loja/tcg">Loja do TCG</a> <a class="btn" href="#/loja/origem">Loja do Origin Survivor</a></p>`;
+          if (c) c.innerHTML = `<p class="on-ok">✔ Pagamento confirmado!</p><p><b>${Number(prod.diamantes).toLocaleString('pt-BR')} Diamantes</b> entraram na sua Conta Vaníres. Use na loja do TCG ou do Origin Survival.</p><p><a class="btn" href="#/loja/tcg">Loja do TCG</a> <a class="btn" href="#/loja/origem">Loja do Origin Survival</a></p>`;
           break;
         }
         if (prod.tipo === 'booster') {
@@ -1180,7 +1180,7 @@
           'ENTRAR NO TCG ONLINE', `<p class="lb-versao">${esc(window.DB ? window.DB.D.meta.totais.cartas + ' cartas · base de ' + window.DB.D.meta.gerado_em.slice(0, 10) : '')}</p>`)}
         ${cartao('origem', 'lb-origem', 'assets/lobby/origem_fundo.jpg', 'assets/lobby/origem_logo.png', 'O Renegado de Vaníres: A Origem',
           'Entre no mundo de Vaníres, acompanhe a jornada de Zero Fozag, explore regiões perigosas, enfrente criaturas, descubra mistérios e sobreviva em uma aventura de RPG.',
-          doApp ? 'VOLTAR AO ORIGIN SURVIVOR' : 'ENTRAR NO ORIGIN SURVIVOR', `<div class="lb-baixar"><p><b>Melhor desempenho:</b> baixe o jogo. No navegador ele também funciona.</p>
+          doApp ? 'VOLTAR AO ORIGIN SURVIVAL' : 'ENTRAR NO ORIGIN SURVIVAL', `<div class="lb-baixar"><p><b>Melhor desempenho:</b> baixe o jogo. No navegador ele também funciona.</p>
             <p class="chips">${baixar('Windows (PC)', DL.windows, '🖥')}${baixar('Android (APK)', DL.android, '📱')}</p></div><p class="lb-versao" id="lbVerOrigem"></p>`)}
       </div>
       <section class="lb-servicos" aria-label="Status dos serviços"><h3>Status dos serviços</h3><ul id="lbServ">${(ST.servicos || []).map((s) => `<li data-id="${s.id}"><span class="lb-ponto"></span>${esc(s.nome)} <small>verificando…</small></li>`).join('')}</ul></section>
@@ -1211,7 +1211,7 @@
       const jogo = b.dataset.jogo;
       try { await rpc('registrar_acesso', { p_jogo: jogo, p_plataforma: plataforma() }); } catch (e) { /* não impede de jogar */ }
       if (jogo === 'tcg') location.hash = '#/online';
-      else if (doApp) { window.close(); aviso('O Origin Survivor continua aberto no seu ' + (doApp === 'android' ? 'celular' : 'PC') + '. Pode voltar para ele.', 'ok'); }
+      else if (doApp) { window.close(); aviso('O Origin Survival continua aberto no seu ' + (doApp === 'android' ? 'celular' : 'PC') + '. Pode voltar para ele.', 'ok'); }
       else location.href = 'origem/index.html';
     }));
     $$('[data-passe]', main).forEach((b) => b.addEventListener('click', () => abrirPasse(b.dataset.passe)));

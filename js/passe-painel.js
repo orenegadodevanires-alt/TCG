@@ -12,7 +12,7 @@
     + '<rect x="9" y="42" width="46" height="8" rx="2" fill="url(#ppOuro)" stroke="#5a3b0c" stroke-width="2.5"/>'
     + '<circle cx="32" cy="4.5" r="4" fill="#e0453a" stroke="#5a3b0c" stroke-width="2"/><circle cx="4" cy="16" r="3.5" fill="#4fb3e8" stroke="#5a3b0c" stroke-width="2"/><circle cx="60" cy="16" r="3.5" fill="#4fb3e8" stroke="#5a3b0c" stroke-width="2"/>'
     + '<circle cx="32" cy="34" r="4.5" fill="#e0453a" stroke="#5a3b0c" stroke-width="2"/><circle cx="19" cy="36" r="3" fill="#4fd18b" stroke="#5a3b0c" stroke-width="1.8"/><circle cx="45" cy="36" r="3" fill="#4fd18b" stroke="#5a3b0c" stroke-width="1.8"/></svg>';
-  const NOME_JOGO = { tcg: 'TCG — Confronto dos Clãs', origem: 'Origin Survivor' };
+  const NOME_JOGO = { tcg: 'TCG — Confronto dos Clãs', origem: 'Origin Survival' };
   const COMO_XP = {
     tcg: 'Cada partida válida (PvP ou contra a IA online) vale <b>40 XP</b>, mais <b>20 XP</b> se você vencer. Contam até 10 partidas por dia.',
     origem: 'Jogue conectado à sua Conta Vaníres: o primeiro progresso salvo do dia vale <b>150 XP</b> e cada novo progresso salvo vale <b>25 XP</b> (até 6 por dia).',

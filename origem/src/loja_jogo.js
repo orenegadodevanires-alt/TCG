@@ -1,6 +1,6 @@
 (function (V) {
   'use strict';
-  // Loja de Diamantes e Social dentro do Origin Survivor (pedido de 14/12/2026).
+  // Loja de Diamantes e Social dentro do Origin Survival (pedido de 14/12/2026).
   //  - 💎 abaixo da Coroa do Passe: a mesma Loja do site (mesmo catálogo, mesmos preços: quem decide é o servidor,
   //    função loja_origem_comprar). Na compra o jogador escolhe "Usar agora" ou "Mandar pro Armazém"
   //    (V.conta.entregaAgora). Sem Diamantes suficientes, abre a loja de Diamantes do site numa nova guia.
@@ -285,7 +285,7 @@
     el.innerHTML = '<div class="lj-caixa" style="width:min(98vw,1180px);height:min(94vh,820px)"><div class="lj-topo"><h2>📜 Quests e Databook</h2>'
       + '<button class="lj-b sec" data-aba="quests">Quests</button><button class="lj-b sec" data-aba="">Início</button>'
       + '<button class="lj-b" data-fechar>Voltar ao jogo ✕</button></div>'
-      + '<iframe title="Databook do Origin Survivor" style="flex:1;border:0;width:100%;background:#0d0a07" src="' + esc(LJ.DATABOOK + '#' + (aba == null ? 'quests' : aba)) + '"></iframe></div>';
+      + '<iframe title="Databook do Origin Survival" style="flex:1;border:0;width:100%;background:#0d0a07" src="' + esc(LJ.DATABOOK + '#' + (aba == null ? 'quests' : aba)) + '"></iframe></div>';
     el.querySelector('[data-fechar]').onclick = fecha;
     const fr = el.querySelector('iframe');
     el.querySelectorAll('[data-aba]').forEach((b) => (b.onclick = () => { fr.src = LJ.DATABOOK + '#' + b.dataset.aba; }));
@@ -299,7 +299,7 @@
   let naoLidas = 0;
   LJ.instala = function () {
     if (LJ._ok) return; LJ._ok = true; estilo();
-    const loja = icone('', '💎', 'LOJA', 'Loja de Diamantes — Origin Survivor', 76, LJ.abrirLoja);
+    const loja = icone('', '💎', 'LOJA', 'Loja de Diamantes — Origin Survival', 76, LJ.abrirLoja);
     const chat = icone('chat', '💬', 'CHAT', 'Amigos e chat Global', 142, LJ.abrirSocial);
     const quests = icone('chat', '📜', 'QUESTS', 'Quests e informações do jogo (Databook)', 208, () => LJ.abrirQuests());
     setInterval(() => {                        // mesmas regras da Coroa: só no título e no jogo, some com painéis abertos
