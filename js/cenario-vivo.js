@@ -12,20 +12,20 @@
   // ---------- zonas marcadas à mão por cenário (x, y, largura, altura em 0..1 da imagem) ----------
   // agua: ondula; queda: escorre para baixo; pano: balança (bandeiras/estandartes); fumaca: [x, y, tamanho]
   const ZONAS = {
-    deserto: { pano: [[.575, .56, .05, .14]], ceu: .42, fogo: 0 },
-    valfendra_dia: { agua: [[0, .92, .22, .08]], fumaca: [[.135, .55, .8], [.49, .62, .7], [.42, .87, .9], [.68, .67, .7], [.84, .86, .9], [.97, .55, .7], [.96, .78, .8]], ceu: .42 },
-    floresta: { ceu: 0 },
-    ruinas: { ceu: .36, fogo: 0 },
-    masmorra: { ceu: 0 },
-    caverna: { agua: [[.1, .6, .9, .2]], ceu: 0 },
-    coliseu: { pano: [[.72, .24, .04, .08]], ceu: .3, fogo: 0 },
-    fortaleza: { pano: [[.665, .1, .05, .08], [.815, .13, .045, .07], [.23, .23, .03, .04]], ceu: .38 },
-    valfendra_noite: { agua: [[0, .92, .22, .08]], fumaca: [[.135, .55, .8], [.49, .62, .7], [.42, .87, .9], [.68, .67, .7], [.84, .86, .9], [.97, .55, .7], [.96, .78, .8]], ceu: .42 },
-    catedral: { ceu: .5 },
-    penhascos: { queda: [[.362, .46, .06, .5]], pano: [[.47, .09, .04, .07], [.55, .09, .035, .06], [.77, .27, .035, .06]], ceu: .3 },
-    subsolo: { fumaca: [[.735, .42, 1], [.8, .3, .9], [.47, .58, .6], [.665, .58, .6]], ceu: 0 },
-    int_templo: { ceu: 0 },
-    acampamento: { pano: [[.42, .2, .03, .12], [.66, .33, .04, .14]], fumaca: [[.225, .4, 1.1], [.77, .3, .9], [.86, .35, .6], [.2, .13, 1.3]], ceu: .28 },
+    deserto: { chao: .85, pano: [[.575, .56, .05, .14]], ceu: .42, fogo: 0 },
+    valfendra_dia: { chao: .8, base: 'muralha', agua: [[0, .92, .22, .08]], fumaca: [[.135, .55, .8], [.49, .62, .7], [.42, .87, .9], [.68, .67, .7], [.84, .86, .9], [.97, .55, .7], [.96, .78, .8]], ceu: .42 },
+    floresta: { chao: .82, ceu: 0 },
+    ruinas: { chao: .85, ceu: .36, fogo: 0 },
+    masmorra: { chao: .64, ceu: 0 },
+    caverna: { chao: .93, agua: [[.1, .6, .9, .2]], ceu: 0 },
+    coliseu: { chao: .85, pano: [[.72, .24, .04, .08]], ceu: .3, fogo: 0 },
+    fortaleza: { chao: .85, pano: [[.665, .1, .05, .08], [.815, .13, .045, .07], [.23, .23, .03, .04]], ceu: .38 },
+    valfendra_noite: { chao: .8, base: 'muralha', agua: [[0, .92, .22, .08]], fumaca: [[.135, .55, .8], [.49, .62, .7], [.42, .87, .9], [.68, .67, .7], [.84, .86, .9], [.97, .55, .7], [.96, .78, .8]], ceu: .42 },
+    catedral: { chao: .92, ceu: .5 },
+    penhascos: { chao: .8, base: 'rocha', queda: [[.362, .46, .06, .5]], pano: [[.47, .09, .04, .07], [.55, .09, .035, .06], [.77, .27, .035, .06]], ceu: .3 },
+    subsolo: { chao: .84, fumaca: [[.735, .42, 1], [.8, .3, .9], [.47, .58, .6], [.665, .58, .6]], ceu: 0 },
+    int_templo: { chao: .88, ceu: 0 },
+    acampamento: { chao: .88, pano: [[.42, .2, .03, .12], [.66, .33, .04, .14]], fumaca: [[.225, .4, 1.1], [.77, .3, .9], [.86, .35, .6], [.2, .13, 1.3]], ceu: .28 },
   };
 
   const VS = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0.,1.);}';
@@ -152,7 +152,7 @@ void main(){
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     const ap = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 2, gl.FLOAT, false, 0, 0);
     const U = {}; ['img', 'msk', 'hal', 'esc', 'des', 'cam', 't', 'forca', 'campo'].forEach((k) => { U[k] = gl.getUniformLocation(prog, k); });
-    const z = (cena.campo ? null : ZONAS[cena.id]) || { ceu: cena.campo ? .3 : .35 };
+    const z = (cena.campo ? null : ZONAS[cena.id]) || { ceu: cena.campo ? .3 : .35, base: cena.campo ? 'rocha' : null };
     const V = { el, cv, gl, U, pronto: false, iw: 16, ih: 9, z, fumaca: [], nivel, posY: cena.campo ? .38 : .62, morto: false };
     const im = new Image();
     im.onload = () => {
@@ -170,6 +170,18 @@ void main(){
     vivos.add(V);
     return V;
   }
+  // pés das figuras ficam a ~77% da altura do fundo (.pl-bg passa 4% de cada lado; POS.y 19..33%)
+  function alinhaY(z, ey, posY) {
+    return z && z.chao ? Math.max(0, Math.min(1 - ey, z.chao - .77 * ey)) : (1 - ey) * posY;
+  }
+  // dados do chão para quem usa a imagem parada (Básico / sem WebGL): posição CSS e se precisa de plataforma
+  function chao(cena, W, H) {
+    const z = cena.campo ? null : ZONAS[cena.id];
+    const base = cena.campo ? 'rocha' : (z && z.base) || null;
+    if (!z || !z.chao || !W || !H) return { pos: null, base };
+    const ey = Math.min(1, (16 / 9) / (W / H)), dy = alinhaY(z, ey, .62);
+    return { pos: ey >= 1 ? 50 : Math.round(dy / (1 - ey) * 1000) / 10, base };
+  }
   function desenha(V, t) {
     if (!V.pronto || V.morto) return;
     const { cv, gl, U } = V, W = V.el.clientWidth, H = V.el.clientHeight;
@@ -180,7 +192,9 @@ void main(){
     // cover-fit com a posição vertical do CSS antigo (arena 62%, Campo 38%)
     const ra = W / H, ri = V.iw / V.ih;
     let ex = 1, ey = 1; if (ra > ri) ey = ri / ra; else ex = ra / ri;
-    V.ex = ex; V.ey = ey; V.dx = (1 - ex) / 2; V.dy = (1 - ey) * V.posY;
+    V.ex = ex; V.ey = ey; V.dx = (1 - ex) / 2;
+    // chão da pintura na linha dos pés (pés a ~76% da altura do palco; o fundo passa 4% de cada lado)
+    V.dy = alinhaY(V.z, ey, V.posY);
     const s = t / 1000;
     V.cam = [Math.sin(s * .11) * 1, Math.sin(s * .07 + 1) * .6];
     gl.uniform2f(U.esc, ex, ey); gl.uniform2f(U.des, V.dx, V.dy);
@@ -214,5 +228,5 @@ void main(){
     try { const ext = V.gl.getExtension('WEBGL_lose_context'); if (ext) ext.loseContext(); } catch (e) { /* nada */ }
   }
 
-  window.CenarioVivo = { cria, desenha, desenhaFumaca, solta, ZONAS, _mascaras: mascaras };
+  window.CenarioVivo = { cria, desenha, desenhaFumaca, solta, chao, ZONAS, _mascaras: mascaras };
 })();

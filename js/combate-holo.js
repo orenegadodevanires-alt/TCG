@@ -38,6 +38,11 @@
   .pl-bg.vivo,[data-fx] .pl-bg.vivo{animation:plCamV 40s ease-in-out infinite alternate}
   @keyframes plCamV{0%{transform:scale(1)}100%{transform:scale(1.03)}}
   @keyframes plCam{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.07) translate(-1.6%,-1%)}}
+  .pl-base .pl-fig::after{content:"";position:absolute;z-index:-1;bottom:-9%;left:-6%;right:-6%;height:20%;border-radius:50%;
+    background:radial-gradient(ellipse at 50% 38%,#8a7a68 0,#5e5143 38%,#3a3029 62%,rgba(28,22,18,.92) 74%,rgba(0,0,0,0) 76%);
+    box-shadow:inset 0 3px 0 rgba(255,236,200,.22),0 6px 10px rgba(0,0,0,.55)}
+  .pl-base[data-base=muralha] .pl-fig::after{background:radial-gradient(ellipse at 50% 38%,#7d7f86 0,#56585f 38%,#35363b 62%,rgba(22,22,26,.92) 74%,rgba(0,0,0,0) 76%)}
+  .pl-base .pl-fig.larga::after{left:4%;right:4%}
   .pl-chao{position:absolute;left:0;right:0;bottom:0;height:42%;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.42));pointer-events:none}
   .pl-luz{position:absolute;inset:0;z-index:3;pointer-events:none;mix-blend-mode:soft-light;opacity:.9;background:radial-gradient(ellipse 70% 90% at var(--lx,70%) var(--ly,8%),var(--lc,rgba(255,230,170,.9)),rgba(0,0,0,0) 70%)}
   .pl-luz.pisca{animation:plPisca 2.6s steps(12) infinite}
@@ -313,6 +318,10 @@
     const bgs = P.el.querySelectorAll('.pl-bg'), velho = bgs[bgs.length - 1], novo = document.createElement('div');
     novo.className = 'pl-bg' + (cena.campo ? ' campo' : ''); novo.style.backgroundImage = `url('${cena.img}')`;
     velho.after(novo);
+    // chão da pintura alinhado aos pés; sem chão visível, cada figura ganha uma plataforma de pedra
+    const CH = window.CenarioVivo ? window.CenarioVivo.chao(cena, P.el.clientWidth * 1.08, P.el.clientHeight * 1.08) : { pos: null, base: null };
+    if (CH.pos != null) novo.style.backgroundPosition = 'center ' + CH.pos + '%';
+    P.el.classList.toggle('pl-base', !!CH.base); P.el.dataset.base = CH.base || '';
     // cenário vivo (WebGL): água, folhas, fogo, céu, fumaça; sem ele fica a imagem parada
     const vAntigo = P.vivo;
     P.vivo = window.CenarioVivo ? window.CenarioVivo.cria(novo, cena, nivel()) : null;
