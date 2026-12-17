@@ -327,6 +327,7 @@
       }).join('') || '<p class="muted">Sem cartas na mão.</p>'}</div>
       <aside class="dl-log" id="dlLog" hidden><h3>Histórico</h3><ol>${S.log.slice(-60).reverse().map((l) => `<li class="${l.tipo}"><small>T${l.t}</small> ${esc(l.txt)}</li>`).join('')}</ol></aside>`;
     ligarEventos(mesa);
+    travaPartida();
     if (window.CombateHolo) window.CombateHolo.depoisDoRender(mesa, J);   // arena + holograma (só aparência, lê o histórico)
     const ult = S.log[S.log.length - 1];
     const toast = $('#dlToast') || Object.assign(document.createElement('div'), { id: 'dlToast', className: 'dl-toast' });
@@ -344,7 +345,11 @@
     on('#btResultado', () => (J.remoto ? J.remoto.resultado() : mostrarResultado()));
     if (J.remoto && J.remoto.ligar) J.remoto.ligar(mesa);
     on('#btLog', () => { const l = $('#dlLog', mesa); l.hidden = !l.hidden; });
-    on('#btDesistir', () => { if (confirm('Desistir desta partida? Conta como derrota.')) agir({ t: 'desistir' }); });
+    on('#btDesistir', async () => {
+      const T = window.TRAVA_PARTIDA;
+      const ok = T ? await T.perguntar('Desistir da partida?', 'Conta como derrota.', 'Desistir', 'Continuar jogando') : confirm('Desistir desta partida? Conta como derrota.');
+      if (ok) agir({ t: 'desistir' });
+    });
     $$('[data-cem]', mesa).forEach((b) => b.addEventListener('click', () => {
       const L = lado(+b.dataset.cem);
       U.abrirModal(`<div class="modal-caixa" role="dialog" aria-modal="true" aria-label="Cemitério"><button class="modal-fechar" type="button" aria-label="Fechar">×</button><h2>Cemitério de ${esc(L.nome)}</h2>
@@ -555,14 +560,7 @@
     return { venceu, linhas, total: linhas.reduce((a, l) => a + l[1], 0), op };
   }
 
-  function mostrarResultado() {
-    if (!J || !J.S.fim) return;
-    if (J.tutorial) {
-      U.abrirModal(`<div class="modal-caixa" role="dialog" aria-modal="true" aria-label="Fim do treino"><button class="modal-fechar" type="button" aria-label="Fechar">×</button>
-        <h2>${J.S.fim.vencedor === J.humano ? 'Você venceu o treino!' : 'Fim do treino'}</h2><p>${esc(J.S.fim.motivo)}</p>
-        <p>${J.tutorial.proxima ? `<a class="btn" href="#/duelo/tutorial/${J.tutorial.proxima}">Próxima lição →</a> ` : ''}<a class="btn sec" href="#/duelo/tutorial">Lições</a></p></div>`);
-      return;
-    }
+  function registrarPlacar() {
     const r = calcularPontos();
     if (!J.registrado) {
       J.registrado = true;
@@ -573,6 +571,47 @@
       placar.partidas = placar.partidas.slice(-50);
       salvarPlacar();
     }
+    return r;
+  }
+
+  // ======================================================================= TRAVA DE PARTIDA (sair = abandonar)
+  // Duelo contra a IA (neste aparelho): abandonar conta como derrota no placar e a partida some (ao voltar, começa outra).
+  function abandonarLocal(meu) {
+    if (!meu || meu.remoto || meu.tutorial) return;
+    if (!meu.S.fim) {
+      meu.S.fim = { vencedor: 1 - meu.humano, motivo: 'Você abandonou a partida.', turno: meu.S.turno };
+      const ant = J; J = meu;
+      try { registrarPlacar(); } finally { J = ant; }
+    }
+    if (J === meu) J = null;
+  }
+  function travaPartida() {
+    const T = window.TRAVA_PARTIDA; if (!T) return;
+    if (!J || J.S.fim || J.tutorial) { if (T.ativa && T.ativa.dono === 'duelo') T.limpar(); return; }
+    if (!J.trava) {
+      const meu = J, r = J.remoto;
+      J.trava = r ? {
+        dono: 'duelo', rota: /^#\/pvp\/partida\//, titulo: 'Abandonar a partida?',
+        texto: r.textoAbandono || 'Se sair agora, você perde esta partida. Quando voltar, começa uma partida nova.',
+        abandonar: () => (r.abandonar ? r.abandonar() : null), aoFechar: () => { if (r.abandonarAoFechar) r.abandonarAoFechar(); },
+      } : {
+        dono: 'duelo', rota: /^#\/duelo\/jogo/, titulo: 'Abandonar a partida?',
+        texto: 'Se sair agora, você perde esta partida (conta como derrota). Quando voltar, começa uma partida nova.',
+        abandonar: () => abandonarLocal(meu), aoFechar: () => abandonarLocal(meu),
+      };
+    }
+    if (T.ativa !== J.trava) T.registrar(J.trava);
+  }
+
+  function mostrarResultado() {
+    if (!J || !J.S.fim) return;
+    if (J.tutorial) {
+      U.abrirModal(`<div class="modal-caixa" role="dialog" aria-modal="true" aria-label="Fim do treino"><button class="modal-fechar" type="button" aria-label="Fechar">×</button>
+        <h2>${J.S.fim.vencedor === J.humano ? 'Você venceu o treino!' : 'Fim do treino'}</h2><p>${esc(J.S.fim.motivo)}</p>
+        <p>${J.tutorial.proxima ? `<a class="btn" href="#/duelo/tutorial/${J.tutorial.proxima}">Próxima lição →</a> ` : ''}<a class="btn sec" href="#/duelo/tutorial">Lições</a></p></div>`);
+      return;
+    }
+    const r = registrarPlacar();
     const cont = {}; J.deckIA.forEach((id) => { cont[id] = (cont[id] || 0) + 1; });
     U.abrirModal(`<div class="modal-caixa dl-final" role="dialog" aria-modal="true" aria-label="Resultado">
       <button class="modal-fechar" type="button" aria-label="Fechar">×</button>

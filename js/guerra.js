@@ -16,6 +16,11 @@
 
   let setup = { missao: 'c01', lado: 'reino', herois: [], deckId: 'liam', estilo: 'neutro' };
   let S = null, sel = null, modo = null; // modo: {tipo:'carta', inst, alvos:Set}
+  const travaGuerra = {
+    rota: /^#\/guerra\/jogo/, titulo: 'Abandonar a missão?', sim: 'Abandonar e sair',
+    texto: 'Se sair agora, você perde esta missão. Quando voltar, ela começa do zero.',
+    abandonar: () => { S = null; }, aoFechar: () => { S = null; },
+  };
 
   // ======================================================================= MENU / CAMPANHA
   U.rota(/^\/guerra$/, (main) => {
@@ -198,7 +203,14 @@
     on('#grFim', turnoMestre);
     on('#grCancelar', () => { modo = null; render(); });
     on('#grRes', resultado);
-    on('#grSair', () => { if (confirm('Abandonar a missão?')) { S = null; location.hash = '#/guerra/campanha'; } });
+    on('#grSair', () => {
+      const T = window.TRAVA_PARTIDA;
+      if (T && T.ativa === travaGuerra) T.pedirSaida(() => { location.hash = '#/guerra/campanha'; });
+      else if (T ? true : confirm('Abandonar a missão?')) { S = null; location.hash = '#/guerra/campanha'; }
+    });
+    // trava de partida: sair no meio da missão = abandonar (a missão recomeça do zero)
+    const T = window.TRAVA_PARTIDA;
+    if (T) { if (S && !S.fim) { if (T.ativa !== travaGuerra) T.registrar(travaGuerra); } else T.limpar(travaGuerra); }
   }
 
   function clicarHex(k) {

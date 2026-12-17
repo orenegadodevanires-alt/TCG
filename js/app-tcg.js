@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   const NO_APP = /VaniresTCG/.test(navigator.userAgent) && window.parent !== window;
-  const APP = (window.TCG_APP = { noApp: NO_APP, link: 'assets/apk/VaniresTCG.apk', versao: '1.0' });
+  const APP = (window.TCG_APP = { noApp: NO_APP, link: 'assets/apk/VaniresTCG.apk', versao: '1.0', build: 1 });   // build: versão do site (a trava de atualização compara com o servidor)
   const ANDROID = /Android/i.test(navigator.userAgent);
 
   // botão pronto para as páginas: <a> de download (some dentro do app)
@@ -16,7 +16,6 @@
   if (!NO_APP) return;
   document.documentElement.classList.add('no-app');
 
-  const EM_PARTIDA = /^#\/(duelo\/jogo|guerra\/jogo|pvp\/partida)/;
   window.addEventListener('message', (e) => {
     if (e.source !== window.parent || !e.data || e.data.tcgApk !== 'voltar') return;
     const modal = document.getElementById('modal');
@@ -26,7 +25,9 @@
     if (tinhaModal || ev.defaultPrevented) return;
     const h = location.hash || '#/';
     if (h === '#/' || h === '#') return;        // na tela inicial o voltar não faz nada
-    if (EM_PARTIDA.test(h) && !confirm('Sair da partida?')) return;
+    // no meio da partida: "Abandonar a partida?" (trava de partida); o confirm() não aparece dentro do app
+    const T = window.TRAVA_PARTIDA;
+    if (T && T.ativa) { T.pedirSaida(() => history.back()); return; }
     history.back();
   });
 })();

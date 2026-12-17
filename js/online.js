@@ -95,10 +95,7 @@
     if (!l) {
       l = Object.assign(document.createElement('a'), { id: 'navLobby', href: '#/lobby', textContent: '🏰 Lobby', title: 'Voltar para o Vaníres Lobby' });
       a.before(l);
-      l.addEventListener('click', (e) => {   // no meio de uma partida online: avisa antes de sair da mesa
-        if (/^#\/pvp\/partida\//.test(location.hash) && window.DueloUI && window.DueloUI.ativo && window.DueloUI.ativo()
-            && !confirm('Voltar para o Lobby? A partida continua no servidor e você pode retomá-la depois em Jogar online.')) e.preventDefault();
-      });
+      // no meio de uma partida, a trava de partida (js/trava-partida.js) pergunta "Abandonar a partida?"
     }
     l.hidden = !sessao;
   }
@@ -775,13 +772,35 @@
   }
 
   // ------------------------------------------------------------------ PvP: SALA
+  // Trava de partida (17/12/2026): partida online não é retomada. Só se joga a partida que começou nesta visita
+  // (o jogo abriu e foi pareado agora). Quem fechou o jogo, recarregou ou saiu no meio volta e encontra a antiga
+  // encerrada como abandono (a desistência é registrada no servidor, igual ao botão Desistir) e começa uma nova.
+  const partidasDestaVisita = new Set();
+  const irParaPartida = (id) => { partidasDestaVisita.add(id); location.hash = '#/pvp/partida/' + id; };
+  const abandonarOnline = (id) => chamar('pvp', { acao: 'jogar', partida: id, jogada: { t: 'desistir' } }).catch(() => null);
+  function abandonarAoFechar(id) {   // a página está fechando: pedido que sobrevive ao fechamento
+    try {
+      if (!sessao || !sessao.access_token) return;
+      fetch(CFG.url + '/functions/v1/pvp', {
+        method: 'POST', keepalive: true,
+        headers: { apikey: CFG.chave, Authorization: 'Bearer ' + sessao.access_token, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ acao: 'jogar', partida: id, jogada: { t: 'desistir' } }),
+      }).catch(() => {});
+    } catch (e) { /* sem rede */ }
+  }
+  const AVISO_ABANDONO = 'Sua partida anterior foi encerrada: você saiu sem terminar e ela contou como derrota (abandono).';
   let filaTimer = null;
   const pararFila = () => { clearTimeout(filaTimer); filaTimer = null; };
   U.rota(/^\/pvp$/, pagina(async (main) => {
     pararFila();
     const P = await meuPerfil();
-    const st = await chamar('pvp', { acao: 'status' });
-    if (st.status === 'partida') { location.hash = '#/pvp/partida/' + st.partida; return; }
+    let st = await chamar('pvp', { acao: 'status' });
+    if (st.status === 'partida') {   // ficou uma partida aberta (fechou o jogo no meio): conta como abandono
+      await abandonarOnline(st.partida);
+      aviso(AVISO_ABANDONO, 'erro');
+      st = await chamar('pvp', { acao: 'status' });
+      if (st.status === 'partida') { irParaPartida(st.partida); return; }   // o servidor não aceitou: mostra a mesa
+    }
     const cfg = Object.assign({ modo: 'free', origem: 'pronto', deckId: 'zero', nivel: 'normal' }, ler(KEY_PVP, {}));
     if (!MODOS[cfg.modo]) cfg.modo = 'free';
     const meuDeck = ler(KEY_DECK, []);
@@ -833,7 +852,7 @@
           const r = cfg.modo === 'ia'
             ? await chamar('pvp', { acao: 'ia', nivel: cfg.nivel, deck: spec })
             : await chamar('pvp', { acao: 'entrar', modo: cfg.modo, deck: spec });
-          if (r.status === 'partida') { location.hash = '#/pvp/partida/' + r.partida; return; }
+          if (r.status === 'partida') { irParaPartida(r.partida); return; }
           if (r.status === 'deck_invalido') { aviso(r.erros[0], 'erro'); bp.disabled = false; return; }
           procurando = true; desenhar();
         } catch (e) { aviso(e.message, 'erro'); bp.disabled = false; }
@@ -853,14 +872,14 @@
       const el = $('#filaTempo', main); if (el) el.textContent = `Procurando há ${Math.round((Date.now() - inicio) / 1000)} s.`;
       try {
         const st = await chamar('pvp', { acao: 'status' });
-        if (st.status === 'partida') { pararFila(); location.hash = '#/pvp/partida/' + st.partida; return; }
+        if (st.status === 'partida') { pararFila(); irParaPartida(st.partida); return; }
         if (st.status === 'livre') { pararFila(); aviso('A busca foi interrompida. Tente de novo.'); U.navegar(); return; }
       } catch (e) { /* rede instável: tenta no próximo ciclo */ }
       filaTimer = setTimeout(passo, 3000);
     };
     filaTimer = setTimeout(passo, 1500);
   }
-  window.addEventListener('hashchange', () => { if (!location.hash.startsWith('#/pvp')) pararFila(); });
+  window.addEventListener('hashchange', () => { if (!location.hash.startsWith('#/pvp') && filaTimer) { pararFila(); if (sb) chamar('pvp', { acao: 'sair' }).catch(() => {}); } });   // saiu da sala buscando: sai da fila
   // sair da aba durante a busca: tira da fila
   window.addEventListener('pagehide', () => { if (filaTimer && sb) { pararFila(); chamar('pvp', { acao: 'sair' }).catch(() => {}); } });
 
@@ -868,6 +887,13 @@
   U.rota(/^\/pvp\/partida\/([\w-]+)$/, pagina(async (main, [id]) => {
     if (!window.DueloUI) throw new Error('Mesa de jogo indisponível.');
     const r0 = await chamar('pvp', { acao: 'visao', partida: id });
+    // partida que não começou nesta visita (recarregou, fechou e voltou, link salvo): não retoma, conta como abandono
+    if (r0.partida && r0.partida.status === 'ativa' && !partidasDestaVisita.has(id)) {
+      await abandonarOnline(id);
+      aviso(AVISO_ABANDONO, 'erro');
+      location.hash = '#/pvp';
+      return;
+    }
     let versao = r0.versao, partida = r0.partida, V = r0.visao, vivo = true, canal = null, poll = null, relogio = null, mostrouFim = false;
     const meuId = sessao.user.id;
     const aplicar = (nova, ver) => {
@@ -918,6 +944,14 @@
         });
       },
       sair: () => { vivo = false; clearInterval(poll); clearInterval(relogio); if (canal) sb.removeChannel(canal); },
+      // trava de partida: sair no meio = desistir (derrota registrada no servidor)
+      textoAbandono: `Se sair agora, você perde esta partida${partida.modo === 'rankeado' ? ' e o ELO cai como numa derrota' : ''}. Quando voltar, começa uma partida nova.`,
+      abandonar: async () => {
+        vivo = false; partidasDestaVisita.delete(id);
+        await abandonarOnline(id);
+        aviso('Você abandonou a partida: ela contou como derrota.', 'erro');
+      },
+      abandonarAoFechar: () => { partidasDestaVisita.delete(id); abandonarAoFechar(id); },
     };
     window.DueloUI.remoto(main, V, remoto);
     if (V.fim) fimDeJogo();
