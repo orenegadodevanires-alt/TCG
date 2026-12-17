@@ -175,7 +175,34 @@
     desenhar();
   });
 
+  // Durante a partida, a carta abre numa ficha compacta (embaixo no celular, à direita no computador) que NÃO cobre
+  // o campo: dá para ler os atributos e olhar a mesa ao mesmo tempo. Tocar em outra carta troca a ficha na hora.
+  function fecharFicha() { const f = document.getElementById('dlFicha'); if (f) f.remove(); }
+  window.addEventListener('hashchange', fecharFicha);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.getElementById('dlFicha')) { e.preventDefault(); fecharFicha(); } });
+  function mostrarFicha(id, extra) {
+    const gc = G.cartas[id], c = carta(id);
+    let f = document.getElementById('dlFicha');
+    if (!f) {
+      f = Object.assign(document.createElement('aside'), { id: 'dlFicha', className: 'dl-ficha' });
+      f.setAttribute('aria-live', 'polite');
+      f.addEventListener('click', (e) => { if (e.target.closest('.dl-ficha-fechar')) fecharFicha(); });
+      document.body.append(f);
+    }
+    f.setAttribute('aria-label', nome(id));
+    f.innerHTML = `<button type="button" class="dl-ficha-fechar" aria-label="Fechar">×</button>
+      <div class="dl-ficha-topo"><img src="${esc(thumb(id))}" alt=""><div>
+        <h3>${esc(nome(id))}</h3>
+        <p class="chips"><span class="chip ouro">${TIPO_NOME[gc.tipo]}</span>${c.raridade ? `<span class="chip">${esc(c.raridade)}</span>` : ''}<span class="chip">Custo ${gc.custo}${gc.sacrificio ? ' + sacrifício' : ''}</span>${gc.tipo === 'unidade' ? `<span class="chip">P${gc.P}/R${gc.R}</span>` : ''}</p>
+      </div></div>
+      ${extra || ''}
+      <p class="dl-ficha-regra"><b>No jogo:</b> ${esc(gc.regra)}</p>
+      ${c.efeito && c.efeito !== gc.regra ? `<p class="mini"><b>Texto impresso:</b> ${esc(c.efeito)}</p>` : ''}`;
+    f.scrollTop = 0;
+  }
+
   function mostrarCarta(id, extra) {
+    if (J && document.getElementById('mesa')) { mostrarFicha(id, extra); return; }
     const gc = G.cartas[id], c = carta(id);
     U.abrirModal(`<div class="modal-caixa dl-modal" role="dialog" aria-modal="true" aria-label="${esc(nome(id))}">
       <button class="modal-fechar" type="button" aria-label="Fechar">×</button>
@@ -400,7 +427,7 @@
     const rotulo = { unidade: 'Invocar', tecnica: 'Usar', equipamento: 'Equipar', campo: 'Ativar Campo', suporte: 'Colocar em jogo', armadilha: 'Posicionar virada' }[gc.tipo];
     mostrarCarta(inst.id, motivo ? `<p class="dl-estado erro">${esc(motivo)}</p>` : `<p><button type="button" class="btn dl-grande" id="btJogar">${rotulo}</button></p>`);
     const b = $('#btJogar'); if (!b) return;
-    b.addEventListener('click', () => { U.fecharModal(); jogarDaMao(inst); });
+    b.addEventListener('click', () => { fecharFicha(); U.fecharModal(); jogarDaMao(inst); });
   }
 
   function jogarDaMao(inst) {
