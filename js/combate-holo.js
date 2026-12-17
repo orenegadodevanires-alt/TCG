@@ -35,6 +35,8 @@
   .pl-bg{position:absolute;inset:-4%;background:#120c06 center 62%/cover no-repeat;z-index:0;will-change:transform,opacity}
   .pl-bg.campo{background-position:center 38%}
   [data-fx=alto] .pl-bg,[data-fx=ultra] .pl-bg{animation:plCam 34s ease-in-out infinite alternate}
+  .pl-bg.vivo,[data-fx] .pl-bg.vivo{animation:plCamV 40s ease-in-out infinite alternate}
+  @keyframes plCamV{0%{transform:scale(1)}100%{transform:scale(1.03)}}
   @keyframes plCam{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.07) translate(-1.6%,-1%)}}
   .pl-chao{position:absolute;left:0;right:0;bottom:0;height:42%;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.42));pointer-events:none}
   .pl-luz{position:absolute;inset:0;z-index:3;pointer-events:none;mix-blend-mode:soft-light;opacity:.9;background:radial-gradient(ellipse 70% 90% at var(--lx,70%) var(--ly,8%),var(--lc,rgba(255,230,170,.9)),rgba(0,0,0,0) 70%)}
@@ -308,12 +310,16 @@
   // troca o cenário (arena ou Campo); com animação = clarão + troca suave
   function aplicaCena(cena, animado) {
     if (!P.el) return;
-    const velho = P.el.querySelector('.pl-bg'), novo = document.createElement('div');
+    const bgs = P.el.querySelectorAll('.pl-bg'), velho = bgs[bgs.length - 1], novo = document.createElement('div');
     novo.className = 'pl-bg' + (cena.campo ? ' campo' : ''); novo.style.backgroundImage = `url('${cena.img}')`;
     velho.after(novo);
+    // cenário vivo (WebGL): água, folhas, fogo, céu, fumaça; sem ele fica a imagem parada
+    const vAntigo = P.vivo;
+    P.vivo = window.CenarioVivo ? window.CenarioVivo.cria(novo, cena, nivel()) : null;
+    const tira = () => { velho.remove(); if (vAntigo && window.CenarioVivo) window.CenarioVivo.solta(vAntigo); };
     if (animado && novo.animate) {
-      novo.animate([{ opacity: 0, filter: 'brightness(2.2) blur(3px)' }, { opacity: 1, filter: 'brightness(1) blur(0)' }], { duration: basico() ? 300 : 1100, easing: 'ease-out' }).finished.catch(() => {}).then(() => velho.remove());
-    } else velho.remove();
+      novo.animate([{ opacity: 0, filter: 'brightness(2.2) blur(3px)' }, { opacity: 1, filter: 'brightness(1) blur(0)' }], { duration: basico() ? 300 : 1100, easing: 'ease-out' }).finished.catch(() => {}).then(tira);
+    } else tira();
     const cl = cena.clima || {};
     const luz = P.el.querySelector('.pl-luz');
     luz.style.setProperty('--lc', cl.luz || 'rgba(255,230,170,.85)'); luz.style.setProperty('--lx', cl.lx || '70%'); luz.style.setProperty('--ly', cl.ly || '8%');
@@ -421,10 +427,12 @@
       if (vis) {
         for (const s of P.el.querySelectorAll('.spr')) { const n = +s.dataset.n || 1; if (n > 1) s.style.backgroundPositionX = (Math.floor(t * (+s.dataset.fps || 10) / 1000) % n) / (n - 1) * 100 + '%'; }
         const W = P.el.clientWidth, H = P.el.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+        const CV = window.CenarioVivo;
+        if (CV && P.vivo) CV.desenha(P.vivo, t);
         for (const cv of P.el.querySelectorAll('.pl-cv')) {
           if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
           const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); ctx.imageSmoothingEnabled = false;
-          if (cv.classList.contains('fundo')) { desenhaAmb(ctx, W, H, dt); if (FX.atlas) desenhaFx(ctx, performance.now(), true); } else if (FX.atlas) desenhaFx(ctx, performance.now(), false);
+          if (cv.classList.contains('fundo')) { if (CV && P.vivo) CV.desenhaFumaca(P.vivo, ctx, W, H, dt); desenhaAmb(ctx, W, H, dt); if (FX.atlas) desenhaFx(ctx, performance.now(), true); } else if (FX.atlas) desenhaFx(ctx, performance.now(), false);
         }
       }
       ajustaAmb(vis && /duelo|pvp|x1|online|guerra|treino/.test(location.hash));
