@@ -1180,7 +1180,7 @@
       <div class="lb-jogos">
         ${cartao('tcg', 'lb-tcg', 'assets/lobby/tcg_fundo.jpg', 'assets/lobby/tcg_capa.webp', 'O Renegado de Vaníres — TCG',
           'Construa seu deck, descubra cartas dos clãs de Vaníres, enfrente adversários, desenvolva suas estratégias e dispute seu lugar nos rankings.',
-          'ENTRAR NO TCG ONLINE', `<p class="lb-versao">${esc(window.DB ? window.DB.D.meta.totais.cartas + ' cartas · base de ' + window.DB.D.meta.gerado_em.slice(0, 10) : '')}</p>`)}
+          'ENTRAR NO TCG ONLINE', `${window.TCG_APP && !window.TCG_APP.noApp ? `<div class="lb-baixar"><p><b>No celular:</b> baixe o app Android do TCG. Mesmo servidor e mesma conta.</p><p class="chips">${window.TCG_APP.botao('btn sec')}</p></div>` : ''}<p class="lb-versao">${esc(window.DB ? window.DB.D.meta.totais.cartas + ' cartas · base de ' + window.DB.D.meta.gerado_em.slice(0, 10) : '')}</p>`)}
         ${cartao('origem', 'lb-origem', 'assets/lobby/origem_fundo.jpg', 'assets/lobby/origem_logo.png', 'O Renegado de Vaníres: A Origem',
           'Entre no mundo de Vaníres, acompanhe a jornada de Zero Fozag, explore regiões perigosas, enfrente criaturas, descubra mistérios e sobreviva em uma aventura de RPG.',
           doApp ? 'VOLTAR AO ORIGIN SURVIVAL' : 'ENTRAR NO ORIGIN SURVIVAL', `<div class="lb-baixar"><p><b>Melhor desempenho:</b> baixe o jogo. No navegador ele também funciona.</p>

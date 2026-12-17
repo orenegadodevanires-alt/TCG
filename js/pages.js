@@ -95,7 +95,8 @@
             <div class="numero"><b>${D.personagens.length}</b><span>personagens</span></div>
             <div class="numero"><b>${D.clas.length}</b><span>clãs</span></div>
           </div>
-          <p><a class="btn" href="#/galeria">Abrir a Galeria</a> <a class="btn sec" href="#/manual">Como jogar</a></p>
+          <p><a class="btn" href="#/galeria">Abrir a Galeria</a> <a class="btn sec" href="#/manual">Como jogar</a> ${window.TCG_APP ? window.TCG_APP.botao() : ''}</p>
+          ${window.TCG_APP ? window.TCG_APP.dica() : ''}
         </div>
         <div class="cartas-heroi" id="heroiCartas"></div>
       </section>
