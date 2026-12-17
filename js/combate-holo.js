@@ -346,7 +346,9 @@
   }
   function cenaDoCampo(c) {
     const ar = c.arte || {};
-    return { id: 'campo:' + c.id, nome: c.nome, img: ar.cena || ar.full, campo: true, clima: climaDoCampo(c) };
+    // palco próprio 16:9 do Campo (data/palcos-campo.js); sem ele usa a arte da carta
+    const palco = (window.TCG_PALCO_CAMPO || {})[c.id];
+    return { id: 'campo:' + c.id, nome: c.nome, img: palco || ar.cena || ar.full, palco: !!palco, campo: true, clima: climaDoCampo(c) };
   }
   // qual Campo deve estar no cenário agora (o mais recente que ainda está ativo)
   function campoAtivo(S) {

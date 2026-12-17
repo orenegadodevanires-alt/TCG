@@ -14,7 +14,7 @@
   const ZONAS = {
     deserto: { chao: .85, pano: [[.575, .56, .05, .14]], ceu: .42, fogo: 0 },
     valfendra_dia: { chao: .8, base: 'muralha', agua: [[0, .92, .22, .08]], fumaca: [[.135, .55, .8], [.49, .62, .7], [.42, .87, .9], [.68, .67, .7], [.84, .86, .9], [.97, .55, .7], [.96, .78, .8]], ceu: .42 },
-    floresta: { chao: .82, ceu: 0 },
+    floresta: { chao: .86, ceu: 0 },
     ruinas: { chao: .85, ceu: .36, fogo: 0 },
     masmorra: { chao: .64, ceu: 0 },
     caverna: { chao: .93, agua: [[.1, .6, .9, .2]], ceu: 0 },
@@ -152,7 +152,7 @@ void main(){
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     const ap = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 2, gl.FLOAT, false, 0, 0);
     const U = {}; ['img', 'msk', 'hal', 'esc', 'des', 'cam', 't', 'forca', 'campo'].forEach((k) => { U[k] = gl.getUniformLocation(prog, k); });
-    const z = (cena.campo ? null : ZONAS[cena.id]) || { ceu: cena.campo ? .3 : .35, base: cena.campo ? 'rocha' : null };
+    const z = zonaDe(cena);
     const V = { el, cv, gl, U, pronto: false, iw: 16, ih: 9, z, fumaca: [], nivel, posY: cena.campo ? .38 : .62, morto: false };
     const im = new Image();
     im.onload = () => {
@@ -170,14 +170,18 @@ void main(){
     vivos.add(V);
     return V;
   }
+  // Campo com palco próprio: chão plano no terço de baixo; arte de carta: plataformas de pedra
+  function zonaDe(cena) {
+    if (cena.campo) return cena.palco ? { chao: .86, ceu: .3 } : { ceu: .3, base: 'rocha' };
+    return ZONAS[cena.id] || { ceu: .35 };
+  }
   // pés das figuras ficam a ~77% da altura do fundo (.pl-bg passa 4% de cada lado; POS.y 19..33%)
   function alinhaY(z, ey, posY) {
     return z && z.chao ? Math.max(0, Math.min(1 - ey, z.chao - .77 * ey)) : (1 - ey) * posY;
   }
   // dados do chão para quem usa a imagem parada (Básico / sem WebGL): posição CSS e se precisa de plataforma
   function chao(cena, W, H) {
-    const z = cena.campo ? null : ZONAS[cena.id];
-    const base = cena.campo ? 'rocha' : (z && z.base) || null;
+    const z = zonaDe(cena), base = z.base || null;
     if (!z || !z.chao || !W || !H) return { pos: null, base };
     const ey = Math.min(1, (16 / 9) / (W / H)), dy = alinhaY(z, ey, .62);
     return { pos: ey >= 1 ? 50 : Math.round(dy / (1 - ey) * 1000) / 10, base };
