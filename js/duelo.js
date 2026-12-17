@@ -300,10 +300,12 @@
     const tut = J.tutorial;
     const espera = J.remoto ? (S.pendente ? (S.pendente.minha ? 'Escolha se vai reagir…' : 'Aguardando a reação do oponente…') : 'Turno do oponente…') : 'Turno da IA…';
     const passo = tut ? tut.passos[tut.i] : null;
+    if (window.CombateHolo && window.CombateHolo.solta) window.CombateHolo.solta();   // a cena de batalha sobrevive ao redesenho
     mesa.innerHTML = `
       ${tut ? `<div class="dl-tutorial"><b>Tutorial · ${esc(tut.titulo)}</b> <span class="mini">passo ${Math.min(tut.i + 1, tut.passos.length)} de ${tut.passos.length}</span><p>${tut.i < tut.passos.length ? passo.texto : '✔ Lição concluída!'}</p>${tut.i >= tut.passos.length ? `<p>${tut.proxima ? `<a class="btn" href="#/duelo/tutorial/${tut.proxima}">Próxima lição →</a> ` : ''}<a class="btn sec" href="#/duelo/tutorial">Lições</a></p>` : ''}</div>` : ''}
       ${ladoHTML(1 - J.humano)}
       <div class="dl-centro">
+        <div class="dl-palco-slot"></div>
         <div class="dl-fases">${['compra', 'preparacao', 'batalha', 'encerramento'].map((f) => `<span class="${S.fase === f ? 'ativa' : ''}">${FASE_NOME[f]}</span>`).join('')}<span class="mini">Turno ${S.turno} · ${esc(S.M.nome)}</span></div>
         <p class="dl-dica">${J.alvo ? esc(J.alvo.msg) : S.fim ? esc(S.fim.motivo) : meuTurno ? esc(FASE_DICA[S.fase] || '') : espera}</p>
         ${J.remoto && J.remoto.extraHTML ? J.remoto.extraHTML() : ''}

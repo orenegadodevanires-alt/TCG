@@ -25,3 +25,45 @@ window.TCG_HOLO = {
   'qm-029': { arquivo: 'assets/holo/qm-029.webp', n: 6, fw: 82, fh: 152, fps: 5, fonte: 'gemini' },
   'qm-040': { arquivo: 'assets/holo/qm-040.webp', n: 6, fw: 105, fh: 152, fps: 5, fonte: 'gemini' },
 };
+// Mais sprites de A Origem (cena de batalha, 16/12/2026): mesmo personagem = mesmo sprite
+(function (H) {
+  const O = (arq, fw, fh) => ({ arquivo: 'assets/holo/' + arq + '.webp', n: 12, fw, fh, fps: 8, fonte: 'origem' });
+  const S = {
+    bento: O('bento', 66, 132), okoda: O('okoda', 80, 140), blade: O('blade', 63, 114), draven: O('draven', 66, 137),
+    gareth: O('gareth', 51, 131), isis: O('isis', 62, 120), kael: O('kael', 55, 124), liam: O('liam', 70, 124),
+    zero: { arquivo: 'assets/holo/zero.webp', n: 8, fw: 48, fh: 128, fps: 8, fonte: 'origem' },   // Zero criança (só cartas da infância)
+  };
+  const usa = (fonte, ids) => ids.forEach((id) => { H[id] = H[id] || Object.assign({}, typeof fonte === 'string' ? H[fonte] || S[fonte] : fonte); });
+  usa('bento', ['jv-011']);
+  usa('okoda', ['zl-007-okoda-vanires', 'zl-ex001', 'zl-ex003']);
+  usa('blade', ['zb-002', 'zb-003']);
+  usa('draven', ['bk-001', 'bk-002', 'bk-003']);
+  usa('gareth', ['ar-001', 'ar-002', 'ar-003']);
+  usa('isis', ['bk-008']);
+  usa('kael', ['kk-001', 'kk-002', 'kk-003']);
+  usa('liam', ['zl-001', 'zl-002', 'zl-007-liam-vanires']);
+  usa('zero', ['zr-leg01', 'mn-005']);
+  usa('qm-016', ['qm-017']);            // Ludo Fozag
+  usa('bk-004', ['bk-005']);            // Vex Boamek
+  // outras cartas do mesmo personagem reaproveitam o sprite já feito
+  usa('lo-003', ['lo-001', 'lo-002']);
+  usa('ko-003', ['ko-001', 'ko-002']);
+  usa('sk-032', ['sk-001', 'sk-002', 'sk-003', 'sk-005', 'sk-006', 'sk-020', 'sk-031']);
+  usa('mn-002', ['mn-001', 'qm-001', 'qm-002']);   // Asura Minaga
+  usa('qm-029', ['qm-030']);            // Goraka
+  usa(Object.assign({}, H['mn-007'], { filtro: 'grayscale(1) sepia(.25) brightness(.85)' }), ['mn-008']);   // Abyssol petrificado
+  // Gemini, lote 2 (cena de batalha): [id, largura do quadro, altura]
+  const G = (id, fw, fh) => { H[id] = { arquivo: 'assets/holo/' + id + '.webp', n: 6, fw, fh, fps: 5, fonte: 'gemini' }; };
+  [['zr-001', 99, 152], ['zr-ul02', 115, 152], ['ao-001', 87, 152], ['zl-009', 95, 152], ['zl-ex002', 133, 152], ['jv-002', 120, 152],
+   ['mn-003', 100, 152], ['mn-009', 158, 152], ['mn-010', 165, 152], ['ar-004', 106, 152], ['ar-006', 95, 152], ['ar-007', 143, 152],
+   ['ar-009', 98, 152], ['ar-010', 132, 152], ['bk-006', 132, 152], ['bk-009', 90, 152], ['bk-010', 79, 152], ['ec-002', 157, 152],
+   ['ec-007', 133, 152], ['ec-008', 97, 152], ['ec-013', 109, 152], ['ec-014', 119, 152], ['ec-019', 81, 152],
+  ].forEach((a) => G(a[0], a[1], a[2]));
+  usa('zr-001', ['zr-002', 'zr-003', 'zr-004-zero-fozag']);   // Zero Fozag
+  usa('ao-001', ['ao-002', 'ao-003', 'ao-004-origami']);      // Aryk Onsep
+  usa('zl-ex002', ['zl-ex004']);                              // Jade Vanires
+  usa('jv-002', ['jv-001', 'jv-003', 'jv-016']);              // John Vanberk
+  usa('mn-003', ['mn-004', 'qm-003']);                        // Tessy Minaga
+  usa('ar-004', ['ar-005']);                                  // Roger Aron
+  usa('bk-006', ['bk-007']);                                  // Lyra Boamek
+})(window.TCG_HOLO);

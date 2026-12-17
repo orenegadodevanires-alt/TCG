@@ -17,6 +17,14 @@
       `background-image:url('${a.arquivo}');background-size:${a.n * 100}% 100%;${filtro}${a.pixel ? '' : 'image-rendering:auto;'}"></div>`;
   }
 
+  // nome em arco: acompanha a curva da faixa da moldura (16/12/2026, pedido do autor).
+  // A faixa sobe no meio: no espaço do nome (620 x 99), o centro dela vai de y≈66 nas pontas a y≈39 no meio.
+  let nArco = 0;
+  function nomeArco(nome) {
+    const id = 'c3arc' + (++nArco), txt = esc(String(nome || '').toLocaleUpperCase('pt-BR'));
+    return `<svg class="c3-arco" viewBox="0 0 620 99" aria-hidden="true"><path id="${id}" d="M -10 68 Q 310 10 630 68" fill="none"/>` +
+      `<text font-size="53"><textPath href="#${id}" startOffset="50%" text-anchor="middle" dominant-baseline="central">${txt}</textPath></text></svg>`;
+  }
   function frenteHTML(c) {
     const ar = c.arte || {};
     const tipo = [CAT_NOME[c.categoria] || c.categoria, c.cla ? 'Clã ' + (CLA_NOME[c.cla] || c.cla) : ''].filter(Boolean).join(' · ');
@@ -32,7 +40,7 @@
       </div>
       ${c.pendente ? '<div class="c3-pend">CARTA PENDENTE</div>' : ''}
       <img class="c3-frame" src="assets/molduras/${esc(ar.moldura || 'dourada')}.webp" alt="" draggable="false">
-      <div class="c3-t c3-nome"><span>${esc(c.nome)}</span></div>
+      <div class="c3-t c3-nome">${nomeArco(c.nome)}</div>
       <img class="c3-icone" src="assets/ui/icones/${esc(ar.icone || 'elmo')}.webp" alt="" draggable="false">
       <div class="c3-t c3-txt">
         <div class="c3-tipo">${esc(tipo)}</div>
@@ -130,7 +138,11 @@
     ef.style.fontSize = s + 'cqw';
     while (box.scrollHeight > box.clientHeight + 1 && s > 1.3) { s -= 0.1; ef.style.fontSize = s.toFixed(2) + 'cqw'; }
     const nome = el.querySelector('.c3-nome'), sp = nome && nome.firstElementChild;
-    if (sp) { let n = 5.3; sp.style.fontSize = ''; nome.style.fontSize = n + 'cqw'; while (sp.scrollWidth > nome.clientWidth && n > 2.4) { n -= 0.15; nome.style.fontSize = n.toFixed(2) + 'cqw'; } }
+    if (sp && sp.tagName.toLowerCase() === 'svg') {
+      // cabe na faixa: a fonte diminui até o nome caber no arco (máx. 53 = 5.3% da largura da carta)
+      const tx = sp.querySelector('text'); let n = 53; tx.setAttribute('font-size', n);
+      try { while (tx.getComputedTextLength() > 560 && n > 24) { n -= 1.5; tx.setAttribute('font-size', n); } } catch (e) { /* fora da tela */ }
+    } else if (sp) { let n = 5.3; sp.style.fontSize = ''; nome.style.fontSize = n + 'cqw'; while (sp.scrollWidth > nome.clientWidth && n > 2.4) { n -= 0.15; nome.style.fontSize = n.toFixed(2) + 'cqw'; } }
     const fr = el.querySelector('.c3-frase');
     if (fr) { let f = 2.45; fr.style.fontSize = f + 'cqw'; while (fr.scrollHeight > fr.clientHeight + 1 && f > 1.3) { f -= 0.1; fr.style.fontSize = f.toFixed(2) + 'cqw'; } }
   }
