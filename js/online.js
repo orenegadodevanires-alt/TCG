@@ -772,21 +772,24 @@
   }
 
   // ------------------------------------------------------------------ PvP: SALA
-  // Trava de partida (17/12/2026): partida online não é retomada. Só se joga a partida que começou nesta visita
-  // (o jogo abriu e foi pareado agora). Quem fechou o jogo, recarregou ou saiu no meio volta e encontra a antiga
-  // encerrada como abandono (a desistência é registrada no servidor, igual ao botão Desistir) e começa uma nova.
+  // Trava de partida (17/12/2026): partida online não é retomada depois que o jogador sai. Só se joga a partida que
+  // começou nesta visita (o jogo abriu e foi pareado agora). Quem fechou o jogo, recarregou ou saiu no meio volta e
+  // encontra a antiga encerrada como abandono (desistência registrada no servidor, igual ao botão Desistir).
+  // Exceção: minimizar. O Android costuma fechar o app em segundo plano para liberar memória e ele reabre do zero;
+  // por isso, voltando em até 2 minutos (o mesmo prazo para o oponente reivindicar a vitória) a partida continua.
   const partidasDestaVisita = new Set();
-  const irParaPartida = (id) => { partidasDestaVisita.add(id); location.hash = '#/pvp/partida/' + id; };
-  const abandonarOnline = (id) => chamar('pvp', { acao: 'jogar', partida: id, jogada: { t: 'desistir' } }).catch(() => null);
-  function abandonarAoFechar(id) {   // a página está fechando: pedido que sobrevive ao fechamento
-    try {
-      if (!sessao || !sessao.access_token) return;
-      fetch(CFG.url + '/functions/v1/pvp', {
-        method: 'POST', keepalive: true,
-        headers: { apikey: CFG.chave, Authorization: 'Bearer ' + sessao.access_token, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ acao: 'jogar', partida: id, jogada: { t: 'desistir' } }),
-      }).catch(() => {});
-    } catch (e) { /* sem rede */ }
+  const KEY_VIVA = 'tcg-pvp-partida-viva', PRAZO_VOLTA = 120000;
+  const marcarViva = (id) => gravar(KEY_VIVA, { id, t: Date.now() });
+  const vivaRecente = (id) => { const v = ler(KEY_VIVA, null); return !!(v && (!id || v.id === id) && Date.now() - v.t < PRAZO_VOLTA) && v.id; };
+  const irParaPartida = (id) => { partidasDestaVisita.add(id); marcarViva(id); location.hash = '#/pvp/partida/' + id; };
+  const abandonarOnline = (id) => {
+    try { localStorage.removeItem(KEY_VIVA); } catch (e) { /* */ }
+    return chamar('pvp', { acao: 'jogar', partida: id, jogada: { t: 'desistir' } }).catch(() => null);
+  };
+  // abriu o jogo de novo logo depois de minimizar (o Android fechou o app): volta direto para a partida
+  if (vivaRecente() && (!location.hash || location.hash === '#' || location.hash === '#/' || location.hash === '#/lobby')) {
+    try { sessionStorage.setItem('lb_entrada', '1'); } catch (e) { /* */ }   // não desvia para o Lobby
+    location.hash = '#/pvp';
   }
   const AVISO_ABANDONO = 'Sua partida anterior foi encerrada: você saiu sem terminar e ela contou como derrota (abandono).';
   let filaTimer = null;
@@ -795,6 +798,7 @@
     pararFila();
     const P = await meuPerfil();
     let st = await chamar('pvp', { acao: 'status' });
+    if (st.status === 'partida' && vivaRecente(st.partida)) { irParaPartida(st.partida); return; }   // minimizou e voltou
     if (st.status === 'partida') {   // ficou uma partida aberta (fechou o jogo no meio): conta como abandono
       await abandonarOnline(st.partida);
       aviso(AVISO_ABANDONO, 'erro');
@@ -888,6 +892,7 @@
     if (!window.DueloUI) throw new Error('Mesa de jogo indisponível.');
     const r0 = await chamar('pvp', { acao: 'visao', partida: id });
     // partida que não começou nesta visita (recarregou, fechou e voltou, link salvo): não retoma, conta como abandono
+    if (r0.partida && r0.partida.status === 'ativa' && !partidasDestaVisita.has(id) && vivaRecente(id)) partidasDestaVisita.add(id);   // minimizou e voltou
     if (r0.partida && r0.partida.status === 'ativa' && !partidasDestaVisita.has(id)) {
       await abandonarOnline(id);
       aviso(AVISO_ABANDONO, 'erro');
@@ -915,6 +920,7 @@
     };
     const fimDeJogo = async () => {
       if (mostrouFim) return; mostrouFim = true;
+      try { localStorage.removeItem(KEY_VIVA); } catch (e) { /* */ }
       for (let i = 0; i < 5 && partida.status !== 'fim'; i++) { await new Promise((ok) => setTimeout(ok, 800)); await atualizarPartida(); }
       setTimeout(resultado, 700);
     };
@@ -951,8 +957,14 @@
         await abandonarOnline(id);
         aviso('Você abandonou a partida: ela contou como derrota.', 'erro');
       },
-      abandonarAoFechar: () => { partidasDestaVisita.delete(id); abandonarAoFechar(id); },
+      // fechou a aba / o Android fechou o app: só marca a hora; ao voltar, até 2 min continua, depois conta abandono
+      abandonarAoFechar: () => { if (vivo) marcarViva(id); },
     };
+    // enquanto a mesa está aberta, a marca "partida viva" fica em dia (o Android pode fechar o app sem aviso)
+    const manterViva = () => { if (vivo && !V.fim) marcarViva(id); };
+    manterViva();
+    const vivaTimer = setInterval(() => { if (!vivo) clearInterval(vivaTimer); else manterViva(); }, 5000);
+    document.addEventListener('visibilitychange', manterViva);
     window.DueloUI.remoto(main, V, remoto);
     if (V.fim) fimDeJogo();
     canal = sb.channel('pvp-' + id)

@@ -576,8 +576,36 @@
 
   // ======================================================================= TRAVA DE PARTIDA (sair = abandonar)
   // Duelo contra a IA (neste aparelho): abandonar conta como derrota no placar e a partida some (ao voltar, começa outra).
+  // Minimizar não é abandonar: o Android costuma fechar o app em segundo plano e ele reabre do zero. Ao sair de vista,
+  // a partida fica guardada no aparelho; voltando em até 2 minutos ela continua, depois disso conta como abandono.
+  const KEY_ANDAMENTO = 'databook-tcg-duelo-andamento-v1', PRAZO_VOLTA = 120000;
+  function guardarAndamento() {
+    if (!J || J.remoto || J.tutorial || J.S.fim) return;
+    const { trava, ocupado, iaRodando, alvo, ...resto } = J;   // eslint-disable-line no-unused-vars
+    gravar(KEY_ANDAMENTO, { t: Date.now(), J: resto });
+  }
+  const apagarAndamento = () => { try { localStorage.removeItem(KEY_ANDAMENTO); } catch (e) { /* */ } };
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') guardarAndamento(); });
+  function retomarAndamento() {
+    const a = ler(KEY_ANDAMENTO, null);
+    if (!a || !a.J || !a.J.S) return;
+    apagarAndamento();
+    const meu = Object.assign(a.J, { ocupado: false, iaRodando: false, alvo: null });
+    if (Date.now() - a.t < PRAZO_VOLTA) {
+      J = meu;
+      const h = location.hash;
+      if (!h || h === '#' || h === '#/' || h === '#/lobby') {
+        try { sessionStorage.setItem('lb_entrada', '1'); } catch (e) { /* */ }   // não desvia para o Lobby
+        location.hash = '#/duelo/jogo';
+      }
+    } else {
+      abandonarLocal(meu);   // ficou fora mais de 2 minutos: derrota por abandono
+    }
+  }
+
   function abandonarLocal(meu) {
     if (!meu || meu.remoto || meu.tutorial) return;
+    apagarAndamento();
     if (!meu.S.fim) {
       meu.S.fim = { vencedor: 1 - meu.humano, motivo: 'Você abandonou a partida.', turno: meu.S.turno };
       const ant = J; J = meu;
@@ -587,7 +615,11 @@
   }
   function travaPartida() {
     const T = window.TRAVA_PARTIDA; if (!T) return;
-    if (!J || J.S.fim || J.tutorial) { if (T.ativa && T.ativa.dono === 'duelo') T.limpar(); return; }
+    if (!J || J.S.fim || J.tutorial) {
+      if (J && J.S.fim && !J.remoto) apagarAndamento();
+      if (T.ativa && T.ativa.dono === 'duelo') T.limpar();
+      return;
+    }
     if (!J.trava) {
       const meu = J, r = J.remoto;
       J.trava = r ? {
@@ -597,7 +629,7 @@
       } : {
         dono: 'duelo', rota: /^#\/duelo\/jogo/, titulo: 'Abandonar a partida?',
         texto: 'Se sair agora, você perde esta partida (conta como derrota). Quando voltar, começa uma partida nova.',
-        abandonar: () => abandonarLocal(meu), aoFechar: () => abandonarLocal(meu),
+        abandonar: () => abandonarLocal(meu), aoFechar: () => { if (J === meu) guardarAndamento(); },
       };
     }
     if (T.ativa !== J.trava) T.registrar(J.trava);
@@ -724,4 +756,5 @@
 
   // acrescenta ao DueloUI (sem apagar remoto/atualizar/ativo, usados pela mesa online)
   Object.defineProperties(window.DueloUI = window.DueloUI || {}, Object.getOwnPropertyDescriptors({ novaPartida, get partida() { return J; }, LICOES, iniciarTreino, calcularPontos, cfg: () => cfg, setCfg: (o) => { Object.assign(cfg, o); salvarCfg(); } }));
+  retomarAndamento();   // voltou logo depois de minimizar: continua a partida (ver TRAVA DE PARTIDA)
 })();
