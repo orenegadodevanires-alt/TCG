@@ -683,7 +683,7 @@
   function arenaDe(J) {
     if (!J._arena) {
       const id = J.remoto ? J.remoto.idPartida : (J.S && J.S.seed != null ? 'ia-' + J.S.seed : 'ia-' + Math.random().toString(36).slice(2));
-      J._arena = E() ? E().arena(id, J.remoto && J.remoto.arena) : { id: 'deserto', nome: 'Deserto de Vaníres', img: 'assets/arenas/o_deserto.webp' };
+      J._arena = E() ? E().arena(id, J.remoto && J.remoto.arena) : { id: 'deserto', nome: 'Deserto de Vaníres', img: 'assets/arenas/o_deserto.webp?v=20261217' };
     }
     return J._arena;
   }

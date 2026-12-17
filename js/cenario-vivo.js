@@ -12,20 +12,21 @@
   // ---------- zonas marcadas à mão por cenário (x, y, largura, altura em 0..1 da imagem) ----------
   // agua: ondula; queda: escorre para baixo; pano: balança (bandeiras/estandartes); fumaca: [x, y, tamanho]
   const ZONAS = {
-    deserto: { chao: .85, pano: [[.575, .56, .05, .14]], ceu: .42, fogo: 0 },
-    valfendra_dia: { chao: .8, base: 'muralha', agua: [[0, .92, .22, .08]], fumaca: [[.135, .55, .8], [.49, .62, .7], [.42, .87, .9], [.68, .67, .7], [.84, .86, .9], [.97, .55, .7], [.96, .78, .8]], ceu: .42 },
+    // Pinturas refeitas em 17/12 (Gemini): todas com chão firme no terço de baixo.
+    deserto: { chao: .86, pano: [[.545, .52, .05, .12]], ceu: .4, fogo: 0 },
+    valfendra_dia: { chao: .86, fumaca: [[.12, .25, .7], [.07, .2, .6], [.88, .22, .7], [.57, .26, .6]], ceu: .38 },
     floresta: { chao: .86, ceu: 0 },
-    ruinas: { chao: .85, ceu: .36, fogo: 0 },
-    masmorra: { chao: .64, ceu: 0 },
-    caverna: { chao: .93, agua: [[.1, .6, .9, .2]], ceu: 0 },
-    coliseu: { chao: .85, pano: [[.72, .24, .04, .08]], ceu: .3, fogo: 0 },
-    fortaleza: { chao: .85, pano: [[.665, .1, .05, .08], [.815, .13, .045, .07], [.23, .23, .03, .04]], ceu: .38 },
-    valfendra_noite: { chao: .8, base: 'muralha', agua: [[0, .92, .22, .08]], fumaca: [[.135, .55, .8], [.49, .62, .7], [.42, .87, .9], [.68, .67, .7], [.84, .86, .9], [.97, .55, .7], [.96, .78, .8]], ceu: .42 },
-    catedral: { chao: .92, ceu: .5 },
-    penhascos: { chao: .8, base: 'rocha', queda: [[.362, .46, .06, .5]], pano: [[.47, .09, .04, .07], [.55, .09, .035, .06], [.77, .27, .035, .06]], ceu: .3 },
-    subsolo: { chao: .84, fumaca: [[.735, .42, 1], [.8, .3, .9], [.47, .58, .6], [.665, .58, .6]], ceu: 0 },
-    int_templo: { chao: .88, ceu: 0 },
-    acampamento: { chao: .88, pano: [[.42, .2, .03, .12], [.66, .33, .04, .14]], fumaca: [[.225, .4, 1.1], [.77, .3, .9], [.86, .35, .6], [.2, .13, 1.3]], ceu: .28 },
+    ruinas: { chao: .86, ceu: .3, fogo: 0 },
+    masmorra: { chao: .86, ceu: 0 },
+    caverna: { chao: .94, agua: [[.3, .6, .41, .25]], ceu: 0 },
+    coliseu: { chao: .82, pano: [[.63, .08, .03, .06], [.72, .16, .03, .06]], ceu: .2 },
+    fortaleza: { chao: .93, pano: [[.77, .09, .03, .06], [.9, .11, .03, .06], [.33, .12, .03, .05]], ceu: .35 },
+    valfendra_noite: { chao: .86, fumaca: [[.12, .25, .7], [.07, .2, .6], [.88, .22, .7], [.57, .26, .6]], ceu: .38 },
+    catedral: { chao: .87, ceu: 0 },
+    penhascos: { chao: .93, queda: [[.37, .25, .06, .5], [.885, .4, .05, .35]], pano: [[.45, .03, .03, .05], [.56, .06, .03, .05]], ceu: .3 },
+    subsolo: { chao: .9, fumaca: [[.37, .4, .8], [.78, .38, .9], [.85, .45, .6]], ceu: 0 },
+    int_templo: { chao: .87, ceu: 0 },
+    acampamento: { chao: .93, pano: [[.42, .32, .03, .1], [.68, .38, .03, .1]], fumaca: [[.27, .1, 1.3], [.22, .36, .8], [.77, .27, .7]], ceu: .22 },
   };
 
   const VS = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0.,1.);}';

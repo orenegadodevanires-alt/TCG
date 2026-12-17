@@ -103,7 +103,7 @@
     ['masmorra', 'Masmorra das Correntes'], ['caverna', 'Caverna dos Cristais'], ['coliseu', 'Coliseu'], ['fortaleza', 'Fortaleza'],
     ['valfendra_noite', 'Valfendra à Noite'], ['catedral', 'Catedral'], ['penhascos', 'Penhascos da Cachoeira'], ['subsolo', 'Subsolo'],
     ['int_templo', 'Templo'], ['acampamento', 'Acampamento Militar'],
-  ].map(([id, nome]) => ({ id, nome, img: 'assets/arenas/o_' + id + '.webp' }));
+  ].map(([id, nome]) => ({ id, nome, img: 'assets/arenas/o_' + id + '.webp?v=20261217' }));
   function hash(s) { let h = 2166136261; s = String(s || ''); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
   E.ARENAS = ARENAS;
   E.arena = function (idPartida, escolhida) {
