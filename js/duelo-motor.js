@@ -701,6 +701,34 @@
     return lista;
   }
 
+  // "Usar cartas recomendadas": monta o melhor deck possível só com as cartas da coleção do jogador
+  // (colecao = { carta_id: qtd }). Prioriza o clã em que ele tem mais força, ~14 personagens e as cartas de maior valor.
+  // Devolve { lista, cla, faltam } — faltam > 0 quando a coleção ainda não tem cartas suficientes para um deck.
+  function deckRecomendado(colecao, modoId) {
+    const M = G.modos[modoId] || G.modos.classico;
+    const copias = [];
+    Object.entries(colecao || {}).forEach(([id, qtd]) => {
+      if (!CARTAS[id]) return;
+      const k = Math.min(+qtd || 0, maxCopias(id));
+      for (let i = 0; i < k; i++) copias.push({ id, i, v: valorCarta(id) - i * 0.35 });   // 2ª e 3ª cópia valem um pouco menos
+    });
+    if (copias.length < M.deck_min || !copias.some((c) => g(c.id).tipo === 'unidade')) {
+      return { lista: copias.map((c) => c.id), cla: null, faltam: Math.max(1, M.deck_min - copias.length) };
+    }
+    const forca = {};
+    copias.forEach((c) => { const cla = info(c.id).cla; if (cla && g(c.id).tipo === 'unidade') forca[cla] = (forca[cla] || 0) + c.v; });
+    const cla = Object.entries(forca).sort((a, b) => b[1] - a[1])[0]?.[0] || null;
+    const nota = (c) => c.v + (cla && info(c.id).cla === cla ? 3 : !info(c.id).cla ? 1 : 0);
+    copias.sort((a, b) => nota(b) - nota(a));
+    const alvo = M.deck_min, escolha = [];
+    const unid = copias.filter((c) => g(c.id).tipo === 'unidade'), resto = copias.filter((c) => g(c.id).tipo !== 'unidade');
+    escolha.push(...unid.slice(0, Math.min(14, unid.length)));
+    escolha.push(...resto.slice(0, Math.max(0, alvo - escolha.length)));
+    const sobra = copias.filter((c) => !escolha.includes(c));
+    while (escolha.length < alvo && sobra.length) escolha.push(sobra.shift());
+    return { lista: escolha.map((c) => c.id), cla, faltam: 0 };
+  }
+
   function perfilDeck(lista) {
     const un = lista.filter((id) => g(id) && g(id).tipo === 'unidade');
     const media = (k) => un.length ? un.reduce((a, id) => a + g(id)[k], 0) / un.length : 3;
@@ -772,6 +800,6 @@
   window.DueloMotor = {
     CFG, G, INFO, criarPartida, acoesLegais, aplicar, executar, decidir, decidirReacao, avaliar, clonar,
     P, R, podeAtacar, podeDireto, sagrado, comLanca, podeJogar, custo, imuneA, alvosValidos, precisaAlvo, unidades, acharUnidade, nomeCarta, valorCarta,
-    validarDeck, deckPronto, montarDeckIA, perfilDeck, claPrincipal, maxCopias, jogaveis, gatilhoDe, MAX_MAO, SLOTS,
+    validarDeck, deckPronto, deckRecomendado, montarDeckIA, perfilDeck, claPrincipal, maxCopias, jogaveis, gatilhoDe, MAX_MAO, SLOTS,
   };
 })();

@@ -17,9 +17,9 @@
   const absUrl = (p) => new URL(p, location.href).href;   // url() dentro de variável CSS resolve a partir do .css: usa endereço completo
   const reais = (c) => (c / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
   const MODOS = {
-    free: { nome: 'PvP Free', icone: '🎲', desc: 'Jogue com qualquer carta do jogo (deck pronto ou o seu deck montado). Não conta para o ranking nem para o Hall da Fama.' },
-    rankeado: { nome: 'PvP Rankeado', icone: '🏆', desc: 'Vale ELO, ranking da temporada e recompensas. Só deck pronto ou deck montado com cartas da sua coleção.' },
-    ia: { nome: 'Contra a IA (online)', icone: '🤖', desc: 'Duelo contra a IA jogado no servidor: conta para as missões da campanha. Qualquer deck, sem ELO.' },
+    free: { nome: 'PvP Free', icone: '🎲', desc: 'Cartas recomendadas da sua coleção ou o seu deck montado. Deck pronto só se você tiver o deck. Não conta para o ranking nem para o Hall da Fama.' },
+    rankeado: { nome: 'PvP Rankeado', icone: '🏆', desc: 'Vale ELO, ranking da temporada e recompensas. Só cartas da sua coleção (recomendadas, seu deck ou um deck pronto que você tem).' },
+    ia: { nome: 'Contra a IA (online)', icone: '🤖', desc: 'Duelo contra a IA jogado no servidor: conta para as missões da campanha. Qualquer deck pronto liberado, para conhecer o poder das cartas. Sem ELO.' },
   };
   const NIVEIS_IA = { facil: 'Fácil', normal: 'Normal', expert: 'Expert' };
 
@@ -813,11 +813,31 @@
     let x1 = null; try { x1 = await rpc('meu_desafio'); } catch (e) { /* sem desafio */ }
     const x1ok = !!(x1 && ['aceito', 'pareado', 'jogando'].includes(x1.status));
     if (x1ok) cfg.modo = 'free';
-    const faixaX1 = () => x1ok ? `<section class="painel so-x1">⚔ <b>Desafio X1 contra ${window.SocialX1 ? window.SocialX1.nomeHTML(x1.oponente) : esc(x1.oponente.nome)}</b>: escolha seu deck e clique em <b>Procurar partida</b>. Vocês serão pareados um contra o outro (qualquer deck). Vale pelo <a href="#/rei-do-x1">Ranking Rei do X1</a>, fora do Rankeado.</section>` : '';
+    const faixaX1 = () => x1ok ? `<section class="painel so-x1">⚔ <b>Desafio X1 contra ${window.SocialX1 ? window.SocialX1.nomeHTML(x1.oponente) : esc(x1.oponente.nome)}</b>: escolha seu deck e clique em <b>Procurar partida</b>. Vocês serão pareados um contra o outro (com as cartas recomendadas, o seu deck ou um deck pronto que você tem). Vale pelo <a href="#/rei-do-x1">Ranking Rei do X1</a>, fora do Rankeado.</section>` : '';
+    // 18/12/2026: no PvP Free e Rankeado, deck pronto só se o jogador TEM o deck (todas as cartas na coleção).
+    // Contra a IA continuam todos liberados. "Cartas recomendadas" monta um deck com o que o jogador tem.
+    const temDeck = (id) => { const n = {}; M.deckPronto(id, 'classico').forEach((c) => { n[c] = (n[c] || 0) + 1; }); return Object.entries(n).every(([c, k]) => (colecao[c] || 0) >= k); };
     const desenhar = async () => {
-      if (cfg.modo === 'rankeado' && cfg.origem === 'meu' && !colecao) colecao = await minhaColecao();
-      const deck = cfg.origem === 'meu' ? meuDeck : M.deckPronto(cfg.deckId, 'classico');
-      const erros = M.validarDeck(deck, 'classico');
+      const pvp = cfg.modo !== 'ia';
+      if ((pvp || cfg.origem === 'recomendado') && !colecao) colecao = await minhaColecao();
+      const todosProntos = DB.D.decks.filter((d) => !d.avulsa);
+      const prontos = pvp ? todosProntos.filter((d) => temDeck(d.id)) : todosProntos;
+      if (cfg.origem === 'pronto' && !prontos.some((d) => d.id === cfg.deckId)) {
+        if (prontos.length) cfg.deckId = prontos[0].id; else cfg.origem = 'recomendado';
+      }
+      const rec = cfg.origem === 'recomendado' ? M.deckRecomendado(colecao, 'classico') : null;
+      const deck = cfg.origem === 'meu' ? meuDeck : rec ? rec.lista : M.deckPronto(cfg.deckId, 'classico');
+      const erros = rec && rec.faltam
+        ? [`Sua coleção ainda não tem cartas suficientes para um deck: faltam ${rec.faltam}. Abra boosters na Loja ou use o Presente de Boas-vindas.`]
+        : M.validarDeck(deck, 'classico');
+      const contagem = (lista) => { const n = {}; lista.forEach((id) => { n[id] = (n[id] || 0) + 1; }); return Object.entries(n); };
+      const listaRec = rec && !rec.faltam ? `<details class="dl-rec"><summary>Ver as ${deck.length} cartas recomendadas${rec.cla ? ` (foco no Clã ${esc(((DB.D.clas || []).find((c) => c.id === rec.cla) || { nome: rec.cla }).nome)})` : ''}</summary>
+            <p class="mini">${contagem(deck).map(([id, k]) => `${esc(nome(id))}${k > 1 ? ` ×${k}` : ''}`).join(' · ')}</p>
+            <p><button type="button" class="btn sec" id="copiarRec">Copiar para "Meu deck" e editar</button></p></details>` : '';
+      const botoesDeck = (pvp
+        ? [['recomendado', 'Usar cartas recomendadas'], ['meu', `Meu deck (${meuDeck.length} cartas)`]].concat(prontos.length ? [['pronto', `Meus decks prontos (${prontos.length})`]] : [])
+        : [['pronto', 'Deck pronto'], ['recomendado', 'Cartas recomendadas'], ['meu', `Meu deck (${meuDeck.length} cartas)`]])
+        .map(([k, t]) => `<button type="button" class="btn ${cfg.origem === k ? '' : 'sec'}" data-origem="${k}">${t}</button>`).join('');
       if (cfg.modo === 'rankeado' && cfg.origem === 'meu') {
         const n = {}; deck.forEach((id) => { n[id] = (n[id] || 0) + 1; });
         Object.entries(n).forEach(([id, k]) => { const tem = colecao[id] || 0; if (k > tem) erros.push(`${nome(id)}: o deck usa ${k}, você tem ${tem} na coleção.`); });
@@ -828,11 +848,14 @@
         <section class="painel"><h2>1. Modo</h2><div class="dl-opcoes">${Object.entries(MODOS).map(([k, m]) => `<button type="button" class="dl-opcao" data-modo="${k}" aria-pressed="${cfg.modo === k}"><b>${m.icone} ${m.nome}</b><span>${esc(m.desc)}</span></button>`).join('')}</div></section>
         ${cfg.modo === 'ia' ? `<section class="painel"><h2>Nível da IA</h2><div class="chips">${Object.entries(NIVEIS_IA).map(([k, n]) => `<button type="button" class="btn ${cfg.nivel === k ? '' : 'sec'}" data-nivel="${k}">${n}</button>`).join('')}</div><p class="mini">O oponente usa um deck pronto sorteado. Contam até 10 partidas por dia nas missões; partidas com menos de 6 turnos não contam.</p></section>` : ''}
         <section class="painel"><h2>2. Deck</h2>
-          <div class="chips"><button type="button" class="btn ${cfg.origem === 'pronto' ? '' : 'sec'}" data-origem="pronto">Deck pronto</button><button type="button" class="btn ${cfg.origem === 'meu' ? '' : 'sec'}" data-origem="meu">Meu deck (${meuDeck.length} cartas)</button><a class="btn sec" href="#/duelo/montar">✎ Montar meu deck</a></div>
-          ${cfg.origem === 'pronto' ? `<div class="dl-decks">${DB.D.decks.filter((d) => !d.avulsa).map((d) => `<button type="button" class="dl-deck" data-deck="${d.id}" aria-pressed="${cfg.deckId === d.id}"><img src="${esc((d.caixa && d.caixa.img) || 'assets/caixas/' + d.id + '.webp')}" alt="" loading="lazy"><b>${esc(d.nome)}</b></button>`).join('')}</div>` : ''}
+          <div class="chips">${botoesDeck}<a class="btn sec" href="#/duelo/montar">✎ Montar meu deck</a></div>
+          ${pvp ? '<p class="mini">No PvP você joga com as cartas que tem. Os decks prontos aparecem aqui quando você tiver o deck na coleção; para testar qualquer deck pronto, jogue <b>Contra a IA</b>.</p>' : ''}
+          ${cfg.origem === 'recomendado' ? '<p class="mini">O jogo lê a sua coleção e monta o deck mais forte possível com o clã em que você tem mais cartas. Ótimo para começar.</p>' : ''}
+          ${listaRec}
+          ${cfg.origem === 'pronto' ? `<div class="dl-decks">${prontos.map((d) => `<button type="button" class="dl-deck" data-deck="${d.id}" aria-pressed="${cfg.deckId === d.id}"><img src="${esc((d.caixa && d.caixa.img) || 'assets/caixas/' + d.id + '.webp')}" alt="" loading="lazy"><b>${esc(d.nome)}</b></button>`).join('')}</div>` : ''}
           <p>${deck.length} cartas ${erros.length ? '' : '<span class="chip ok">deck válido</span>'}</p>
           ${erros.length ? `<ul class="dl-erros">${erros.slice(0, 12).map((e) => `<li>${esc(e)}</li>`).join('')}${erros.length > 12 ? `<li>… e mais ${erros.length - 12}.</li>` : ''}</ul>` : ''}
-          ${cfg.modo === 'rankeado' && cfg.origem === 'meu' ? '<p class="mini">No Rankeado, o deck próprio só pode usar cartas da sua coleção (<a href="#/minhas-cartas">Minhas cartas</a>). Os decks prontos estão sempre liberados.</p>' : ''}
+          ${cfg.modo === 'rankeado' && cfg.origem === 'meu' ? '<p class="mini">No Rankeado, o deck próprio só pode usar cartas da sua coleção (<a href="#/minhas-cartas">Minhas cartas</a>). Os decks prontos só aparecem quando você tem o deck.</p>' : ''}
         </section>
         <p><button type="button" class="btn dl-grande" id="procurar" ${erros.length ? 'disabled' : ''}>${cfg.modo === 'ia' ? '🤖 Começar duelo' : '⚔ Procurar partida'}</button></p>`}
         <section class="painel"><h2>Regras do PvP</h2><ul>
@@ -846,12 +869,14 @@
         cfg.modo = b.dataset.modo; gravar(KEY_PVP, cfg); desenhar();
       }));
       $$('[data-origem]', main).forEach((b) => b.addEventListener('click', () => { cfg.origem = b.dataset.origem; gravar(KEY_PVP, cfg); desenhar(); }));
+      const cr = $('#copiarRec', main);
+      cr && cr.addEventListener('click', () => { gravar(KEY_DECK, deck.slice()); aviso('Deck recomendado copiado para "Meu deck". Edite no montador.'); location.hash = '#/duelo/montar'; });
       $$('[data-deck]', main).forEach((b) => b.addEventListener('click', () => { cfg.deckId = b.dataset.deck; gravar(KEY_PVP, cfg); desenhar(); }));
       $$('[data-nivel]', main).forEach((b) => b.addEventListener('click', () => { cfg.nivel = b.dataset.nivel; gravar(KEY_PVP, cfg); desenhar(); }));
       const bp = $('#procurar', main);
       bp && bp.addEventListener('click', async () => {
         bp.disabled = true;
-        const spec = cfg.origem === 'meu' ? { tipo: 'meu', cartas: meuDeck } : { tipo: 'pronto', id: cfg.deckId };
+        const spec = cfg.origem === 'meu' ? { tipo: 'meu', cartas: meuDeck } : cfg.origem === 'recomendado' ? { tipo: 'meu', cartas: deck } : { tipo: 'pronto', id: cfg.deckId };
         try {
           const r = cfg.modo === 'ia'
             ? await chamar('pvp', { acao: 'ia', nivel: cfg.nivel, deck: spec })

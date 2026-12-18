@@ -115,6 +115,7 @@
 
   // ======================================================================= MONTADOR
   U.rota(/^\/duelo\/montar$/, (main) => {
+    meuDeck = ler(KEY_DECK, []);   // relê: o PvP pode ter copiado o deck recomendado para cá
     const f = { q: '', tipo: '', cla: '', rar: '' };
     const ids = M.jogaveis().sort((a, b) => (carta(a).ordem || 0) - (carta(b).ordem || 0));
     const desenhar = () => {
