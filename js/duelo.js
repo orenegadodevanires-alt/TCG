@@ -77,7 +77,8 @@
   });
 
   // ======================================================================= CONFIGURAÇÃO DA PARTIDA
-  U.rota(/^\/duelo\/novo$/, (main) => {
+  U.rota(/^\/duelo\/novo$/, () => { location.replace('#/pvp'); });
+  U.rota(/^\/duelo-antigo\/novo$/, (main) => {
     const desenhar = () => {
       const deck = deckDaConfig();
       const erros = M.validarDeck(deck, cfg.modo);
@@ -132,7 +133,7 @@
       const porTipo = {}; Object.keys(cont).forEach((id) => { const t = G.cartas[id] ? G.cartas[id].tipo : 'x'; (porTipo[t] = porTipo[t] || []).push(id); });
       const Mo = G.modos[cfg.modo];
       main.innerHTML = `
-      <p class="mini"><a href="#/duelo/novo">← Voltar para Iniciar Partida</a></p>
+      <p class="mini"><a href="#/pvp">← Voltar para Jogar online</a></p>
       <h1>Montar deck</h1>
       <p>Modo <b>${esc(Mo.nome)}</b>: ${Mo.deck_min === Mo.deck_max ? 'exatamente ' + Mo.deck_min : Mo.deck_min + ' a ' + Mo.deck_max} cartas · até 3 cópias por carta · cartas UL/Únicas só 1 cópia.</p>
       <div class="dl-montador">
@@ -158,7 +159,7 @@
           <p class="dl-acoes">
             <select id="basePronto"><option value="">Começar de um deck pronto…</option>${DB.D.decks.filter((d) => !d.avulsa).map((d) => `<option value="${d.id}">${esc(d.nome)}</option>`).join('')}</select>
             <button type="button" class="btn sec" id="limpar">Limpar</button>
-            <a class="btn" href="#/duelo/novo" id="usar">Usar este deck</a>
+            <a class="btn" href="#/pvp" id="usar">Usar este deck</a>
           </p>
         </aside>
       </div>`;
@@ -240,7 +241,7 @@
   }
 
   U.rota(/^\/duelo\/jogo$/, (main) => {
-    if (!J) { location.hash = '#/duelo/novo'; return; }
+    if (!J) { location.hash = '#/online'; return; }
     main.innerHTML = '<div class="dl-mesa" id="mesa"></div>';
     document.body.classList.add('dl-jogando');
     render();
@@ -680,7 +681,7 @@
       <table class="tabela"><tbody>${r.linhas.map((l) => `<tr><td>${esc(l[0])}</td><td>${l[1]}</td></tr>`).join('')}<tr><th>Total</th><th>${r.total}</th></tr></tbody></table>
       <p class="mini">Pontuação acumulada: ${placar.pontos} · recorde: ${placar.recorde}</p>
       <details><summary>Deck que a IA montou contra você (${J.deckIA.length} cartas)</summary><ul class="dl-lista">${Object.entries(cont).map(([id, n]) => `<li><span>${n}×</span> ${U.L.carta(id)}</li>`).join('')}</ul></details>
-      <p class="dl-acoes"><button type="button" class="btn" id="denovo">Jogar de novo</button><a class="btn sec" href="#/duelo/novo">Trocar deck ou modo</a><a class="btn sec" href="#/duelo">Arena</a></p></div>`);
+      <p class="dl-acoes"><button type="button" class="btn" id="denovo">Jogar de novo</button><a class="btn sec" href="#/pvp">Jogar online</a><a class="btn sec" href="#/online">Arena Online</a></p></div>`);
     $('#denovo').addEventListener('click', () => { U.fecharModal(); novaPartida(); U.navegar(); });
   }
 
@@ -728,13 +729,13 @@
         { texto: 'Use o ritual <b>Chamado dos Ancestrais Vanires</b> (+1 P e +1 R para todos os seus personagens neste turno).', ok: (S, T) => T.usou('zl-019') },
         { texto: 'Na Batalha, derrube o <b>Okoda (R 5)</b> com o Liam (P 6 agora) e o Zero inimigo (R 4) com o seu Zero (P 5).', ok: (S, T) => !T.temNoCampo('zl-007-okoda-vanires', 1) && !T.temNoCampo('zr-001', 1) },
       ] },
-    { id: 'deck', titulo: 'Montar deck e modos de jogo', icone: '📚', texto: `<p>O deck (Grimório) tem de 30 a 40 cartas no Clássico, com até 3 cópias de cada carta e só 1 cópia das UL/Únicas. Cada modo muda os números:</p><ul>${Object.values(G.modos).map((m) => `<li><b>${esc(m.nome)}</b>: ${esc(m.descricao)}</li>`).join('')}</ul><p>Dica: tenha pelo menos 12 personagens. Sem personagens você não ataca e fica exposto a ataques diretos.</p><p><a class="btn" href="#/duelo/montar">Abrir o montador de deck</a> <a class="btn sec" href="#/duelo/novo">Iniciar Partida</a></p>` },
+    { id: 'deck', titulo: 'Montar deck e modos de jogo', icone: '📚', texto: `<p>O deck (Grimório) tem de 30 a 40 cartas no Clássico, com até 3 cópias de cada carta e só 1 cópia das UL/Únicas. Cada modo muda os números:</p><ul>${Object.values(G.modos).map((m) => `<li><b>${esc(m.nome)}</b>: ${esc(m.descricao)}</li>`).join('')}</ul><p>Dica: tenha pelo menos 12 personagens. Sem personagens você não ataca e fica exposto a ataques diretos.</p><p><a class="btn" href="#/duelo/montar">Abrir o montador de deck</a> <a class="btn sec" href="#/pvp">Jogar online</a></p>` },
   ];
   LICOES.forEach((l, i) => { l.proxima = LICOES[i + 1] ? LICOES[i + 1].id : null; });
 
   U.rota(/^\/duelo\/tutorial$/, (main) => {
     const feitas = ler(KEY_TUT, {});
-    main.innerHTML = `<p class="mini"><a href="#/duelo">← Arena de Duelos</a></p><h1>Tutorial</h1>
+    main.innerHTML = `<p class="mini"><a href="#/online">← Arena Online</a></p><h1>Tutorial</h1>
       <p>Aprenda a jogar uma categoria de carta por vez. Cada lição tem uma explicação curta e um treino guiado na mesa de jogo.</p>
       <div class="dl-licoes">${LICOES.map((l, i) => `<a class="dl-licao ${feitas[l.id] ? 'feita' : ''}" href="#/duelo/tutorial/${l.id}"><span class="dl-licao-ic">${l.icone}</span><b>${i + 1}. ${esc(l.titulo)}</b>${feitas[l.id] ? '<span class="chip ok">✔ concluída</span>' : ''}</a>`).join('')}</div>
       <section class="painel"><h2>Regras adotadas no jogo digital</h2><p>${esc(G.regras.base)}</p><table class="tabela"><tbody>${G.regras.itens.map((r) => `<tr><th>${esc(r[0])}</th><td>${esc(r[1])}<br><span class="mini">${esc(r[2])}</span></td></tr>`).join('')}</tbody></table></section>`;

@@ -5,22 +5,67 @@
   'use strict';
   const GR = {};
 
-  // ------------------------------------------------------------------ mapa (hex pointy-top, 15 colunas × 11 linhas)
-  GR.COLUNAS = 15; GR.LINHAS = 11;
-  GR.regioes = [
-    { id: 'goraka', nome: 'Castelo de Goraka', centro: [10, 1], cor: '#5a1e2a', icone: 'castelo', principal: true, amaldicoada: true },
-    { id: 'valfendra', nome: 'Valfendra — Castelo de Vanires', centro: [7, 5], cor: '#6b5a2a', icone: 'coroa', principal: true, sagrada: true },
-    { id: 'aurelia', nome: 'Catedral de Aurélia', centro: [13, 5], cor: '#7a7048', icone: 'catedral', principal: true, sagrada: true, alias: 'Santuário / Torre Vanberk' },
-    { id: 'minaga', nome: 'Ruínas do Clã Minaga', centro: [3, 9], cor: '#6a3c18', icone: 'ruina', principal: true, amaldicoada: true },
-    { id: 'fozag', nome: 'Castelo Fozag', centro: [1, 5], cor: '#3a1a14', icone: 'castelo', principal: true },
-    { id: 'coliseu', nome: 'Coliseu Boamek', centro: [2, 1], cor: '#5c3a1c', icone: 'coliseu', principal: true },
-    { id: 'caverna', nome: 'Caverna dos Ossos Eternos', centro: [13, 1], cor: '#2a2430', icone: 'caverna', amaldicoada: true },
-    { id: 'onsep', nome: 'Portal Antigo Onsep', centro: [6, 1], cor: '#1f3a2a', icone: 'portal', alias: 'Torre Onsep' },
-    { id: 'aron', nome: 'Catacumbas do Clã Aron', centro: [4, 4], cor: '#4a2614', icone: 'forja', amaldicoada: true },
-    { id: 'koani', nome: 'Floresta Koani', centro: [10, 4], cor: '#1a2e1c', icone: 'floresta' },
-    { id: 'pradarias', nome: 'Pradarias de Sangue', centro: [9, 8], cor: '#4a2020', icone: 'campo' },
-    { id: 'valzaruun', nome: "Val'Zaruun", centro: [7, 10], cor: '#3a1030', icone: 'dragao', isolada: true, raio: 1 },
-  ];
+  // ------------------------------------------------------------------ tabuleiros (hex pointy-top, offset odd-r)
+  // Três mapas, um por destino: Vanires → Val'Zaruun → Reino das Trevas. Nomes do cânone (Enciclopédia,
+  // Lorebook §8 "Mapas e Locais Importantes", Bíblia da Guerra, bestiário). A arte não tem texto: os nomes são do código.
+  // pos = [x, y] em fração da arte (0–1). vazios = mar / céu / abismo: hexágonos sem passagem.
+  GR.tabuleiros = {
+    vanires: {
+      id: 'vanires', nome: 'Reino de Vanires', sub: 'Tabuleiro I', arte: 'assets/guerra/tab-vanires.webp', colunas: 20, linhas: 13, clima: 'brasas',
+      regioes: [
+        { id: 'valfendra', nome: 'Valfendra', sub: 'Capital · Castelo de Vanires', pos: [0.48, 0.50], cor: '#6b5a2a', principal: true, sagrada: true },
+        { id: 'goraka', nome: 'Castelo de Goraka', sub: 'Trono do Sicário', pos: [0.86, 0.12], cor: '#5a1e2a', principal: true, amaldicoada: true },
+        { id: 'trevas', nome: 'Campos de Trevas', sub: 'Terras corrompidas', pos: [0.72, 0.18], cor: '#3a1e3a', amaldicoada: true },
+        { id: 'onsep', nome: 'Floresta Onsep', sub: 'Portal Antigo · Cavernas Rúnicas', pos: [0.49, 0.12], cor: '#1f3a2a' },
+        { id: 'negras', nome: 'Montanhas Negras', sub: 'Território Koani', pos: [0.14, 0.10], cor: '#2a2a30' },
+        { id: 'koani', nome: 'Floresta Koani', sub: 'Mata do Clã Koani', pos: [0.28, 0.27], cor: '#1a2e1c' },
+        { id: 'fozag', nome: 'Castelo Fozag', sub: 'Penhascos do Oeste', pos: [0.10, 0.42], cor: '#3a1a14', principal: true },
+        { id: 'mercado', nome: 'Mercado Negro Koani', sub: 'Vilarejos do rio', pos: [0.27, 0.52], cor: '#3a3020' },
+        { id: 'coliseu', nome: 'Coliseu Boamek', sub: 'Torneio das Elites', pos: [0.65, 0.33], cor: '#5c3a1c', principal: true },
+        { id: 'torre', nome: 'Torre Esquecida', sub: 'dos Vanberk', pos: [0.92, 0.36], cor: '#5a5a48' },
+        { id: 'aurelia', nome: 'Catedral de Aurélia', sub: 'Santuário Vanberk · Planície Divina', pos: [0.80, 0.53], cor: '#7a7048', principal: true, sagrada: true },
+        { id: 'aron', nome: 'Montanhas Forjadas', sub: 'Catacumbas do Clã Aron', pos: [0.14, 0.72], cor: '#4a2614', amaldicoada: true },
+        { id: 'minaga', nome: 'Ruínas dos Minaga', sub: "Entrada de Val'Zaruun", pos: [0.27, 0.84], cor: '#6a3c18', principal: true, amaldicoada: true },
+        { id: 'pradarias', nome: 'Pradarias de Sangue', sub: 'Campo de batalha', pos: [0.53, 0.80], cor: '#4a2020' },
+        { id: 'caverna', nome: 'Caverna dos Ossos Eternos', sub: 'Guardada por Boamek', pos: [0.75, 0.76], cor: '#2a2430', amaldicoada: true },
+        { id: 'drakar', nome: 'Costa Drakar', sub: 'Litoral Boamek', pos: [0.91, 0.84], cor: '#1e3040' },
+        { id: 'valzaruun', nome: "Fenda de Val'Zaruun", sub: 'Só o sangue Minaga abre', pos: [0.36, 0.95], cor: '#3a1030', isolada: true, raio: 1, portal: 'valzaruun' },
+      ],
+      vazios: [[0.0, 0.30], [0.0, 0.52], [0.0, 0.66], [0.99, 0.58], [0.995, 0.72], [0.99, 0.99], [0.83, 0.995]],
+    },
+    valzaruun: {
+      id: 'valzaruun', nome: "Val'Zaruun", sub: 'Tabuleiro II · O Véu do Julgamento Eterno', arte: 'assets/guerra/tab-valzaruun.webp', colunas: 20, linhas: 13, clima: 'estrelas',
+      regioes: [
+        { id: 'entrada', nome: 'Entrada Original', sub: 'Portal dos Minaga', pos: [0.50, 0.88], cor: '#6a5a2a', principal: true, sagrada: true },
+        { id: 'ruinasvz', nome: "Ruínas de Val'Zaruun", sub: 'Fragmento da Lança', pos: [0.50, 0.50], cor: '#6b5a3a', principal: true },
+        { id: 'espelho', nome: 'Espelho Invertido', sub: 'O lago que reflete o céu', pos: [0.25, 0.72], cor: '#1e3a5a', principal: true },
+        { id: 'sussurrantes', nome: 'Montanhas Sussurrantes', sub: 'Cemitério dos dragões', pos: [0.22, 0.27], cor: '#4a4038', principal: true },
+        { id: 'coracao', nome: 'Coração Celeste', sub: 'Núcleo espiritual', pos: [0.50, 0.14], cor: '#7a7048', principal: true, sagrada: true },
+        { id: 'cratera', nome: 'Cratera Final', sub: 'Ninhos de dragão', pos: [0.82, 0.24], cor: '#5a1e10', amaldicoada: true },
+        { id: 'vortice', nome: 'Vórtice Sombrio', sub: 'Fenda do caos', pos: [0.78, 0.72], cor: '#3a1a4a', principal: true, amaldicoada: true },
+      ],
+      vazios: [[0.03, 0.05], [0.33, 0.06], [0.67, 0.06], [0.03, 0.50], [0.97, 0.48], [0.04, 0.97], [0.34, 0.97], [0.64, 0.97], [0.97, 0.97], [0.36, 0.36], [0.64, 0.40]],
+    },
+    inferno: {
+      id: 'inferno', nome: 'Reino das Trevas', sub: 'Tabuleiro III · Onde Nokarion está selado', arte: 'assets/guerra/tab-inferno.webp', colunas: 20, linhas: 13, clima: 'cinzas',
+      regioes: [
+        { id: 'planicies', nome: 'Planícies Negras', sub: 'Fenda de chegada', pos: [0.50, 0.88], cor: '#2a2020', principal: true },
+        { id: 'ecos', nome: 'Estrada dos Ecos', sub: 'Vozes dos condenados', pos: [0.10, 0.52], cor: '#3a3a3a', principal: true },
+        { id: 'pantano', nome: 'Pântano dos Mortos', sub: 'Rituais do Necromante', pos: [0.88, 0.62], cor: '#1e3a1e', principal: true, amaldicoada: true },
+        { id: 'torren', nome: 'Torre do Necromante', sub: 'Chamas espectrais', pos: [0.19, 0.14], cor: '#4a1010', amaldicoada: true },
+        { id: 'eternas', nome: 'Trevas Eternas', sub: 'Fortaleza das correntes', pos: [0.82, 0.16], cor: '#2a1a2a', principal: true, amaldicoada: true },
+        { id: 'camposT', nome: 'Campos de Trevas', sub: 'Almas acorrentadas', pos: [0.50, 0.22], cor: '#3a1a1a', amaldicoada: true },
+        { id: 'lago', nome: 'Lago de Trevas', sub: 'Trevas líquidas', pos: [0.30, 0.66], cor: '#1a1a30', amaldicoada: true },
+        { id: 'abismo', nome: 'Abismo das Almas', sub: 'Descida final', pos: [0.70, 0.44], cor: '#3a0a1a', amaldicoada: true },
+        { id: 'selo', nome: 'Selo do Tempo', sub: 'Prisão de Nokarion', pos: [0.50, 0.50], cor: '#6a5a20', principal: true, amaldicoada: true },
+      ],
+      vazios: [],
+    },
+  };
+  GR.tabuleiroInicial = 'vanires';
+  // compatibilidade: código antigo lê GR.regioes / COLUNAS / LINHAS (o motor troca isto ao mudar de tabuleiro)
+  GR.regioes = GR.tabuleiros.vanires.regioes;
+  GR.COLUNAS = GR.tabuleiros.vanires.colunas; GR.LINHAS = GR.tabuleiros.vanires.linhas;
 
   // ------------------------------------------------------------------ heróis jogáveis (ficha = carta de personagem)
   // classe: interpretação do Sistema de Classes; lado conforme o Manual (§2 Objetivo do Jogo)
@@ -63,10 +108,16 @@
     campeao: { nome: 'Campeão do Coliseu', P: 4, R: 3, pe: 10, efeito: 'Duelo forçado do Coliseu Boamek.', mov: 2, cor: '#6a3a1a' },
     traidor: { nome: 'Traidor da Ordem', P: 5, R: 3, pe: 14, efeito: 'Revelado pelo Mestre (missão secreta).', mov: 3, cor: '#3a1a1a' },
     guarda: { nome: 'Guarda da Ordem', P: 3, R: 3, pe: 9, efeito: 'Guarda real de Valfendra.', mov: 2, cor: '#4a4a5a' },
+    // Val'Zaruun e Reino das Trevas (Lorebook — bestiário e criaturas)
+    carnical: { nome: 'Carniçal Vazio', P: 3, R: 1, efeito: "Demônio menor de Val'Zaruun: ataca em bando.", mov: 3, cor: '#3a2a3a' },
+    espectro: { nome: 'Goraka Specter', P: 3, R: 2, efeito: 'Alma corrompida: movimentação rápida e dano espiritual.', mov: 4, cor: '#2a1a3a' },
+    onirico: { nome: 'Guardião Onírico', P: 4, R: 4, efeito: 'Criatura do Necromante: ilusões e terror.', mov: 2, cor: '#3a2a4a' },
   };
   GR.bosses = {
     necromante: { nome: 'Necromante', P: 6, R: 6, pe: 40, efeito: 'Pode reviver qualquer criatura do cemitério 1 vez por turno.', mov: 2, cor: '#1a3a1a' },
     goraka: { nome: 'Sicário Goraka', P: 7, R: 4, pe: 36, efeito: 'Dano contínuo; ignora a resistência de inimigos com aura ativa.', mov: 3, cor: '#5a0a0a' },
+    ulgor: { nome: 'Ulgor, o Dragão Espectral', P: 7, R: 5, pe: 38, efeito: "Dragão espectral de Val'Zaruun (bestiário, ameaça A).", mov: 3, cor: '#2a3a5a' },
+    abominacao: { nome: 'Abominação das Trevas', P: 8, R: 5, pe: 40, efeito: 'Demônio de elite do Lorde das Trevas: força bruta e trevas ao redor.', mov: 2, cor: '#3a0a0a' },
     mortharyn: { nome: 'Mortharyn (versão de evento)', P: 10, R: 10, pe: 50, efeito: 'Ignora campo, selos e maldições. Cada ataque remove 1 carta do deck adversário.', mov: 2, cor: '#2a0a2a' },
   };
 
@@ -160,6 +211,16 @@
       resumo: 'Após os portais se abrirem, as forças do Clã Fantasma atacam diretamente Valfendra. O reino se divide.',
       objetivo: 'Vencer a guerra dominando 4 das 6 regiões principais do mapa.', secundaria: 'Vitória alternativa: ativar o Selo do Destino com personagem sagrado (herdeiro do Frenesi + carta de Clã ativa por 3 rodadas).',
       mapa: 'Mapa completo. Todos os territórios entram em disputa.', escolheLado: true, inicioPorLado: { reino: 'valfendra', fantasma: 'minaga' }, limite: 20 },
+    // Tabuleiro II e III: tipos de missão citados no Lorebook ("Caçar criaturas corrompidas no Abismo de Val'Zaruun",
+    // "Selar portais do Lord das Trevas"). Roteiro de jogo = regra do jogo digital; criaturas do bestiário canônico.
+    { id: 'c06', n: '06', tabuleiro: 'valzaruun', titulo: "Caçada no Abismo de Val'Zaruun",
+      resumo: "O grupo atravessa a Entrada Original dos Minaga. No Véu do Julgamento Eterno, o Vórtice Sombrio despeja criaturas corrompidas e Ulgor, o Dragão Espectral, ronda a Cratera Final.",
+      objetivo: 'Destruir o Vórtice Sombrio e derrotar Ulgor, o Dragão Espectral.', secundaria: 'Levar um herói às Ruínas de Val\'Zaruun, onde repousa o Fragmento da Lança.',
+      mapa: "Começa na Entrada Original. Envolve as Ruínas, o Espelho Invertido, a Cratera Final e o Vórtice Sombrio.", lado: 'reino', inicio: 'entrada', limite: 16, requer: 'vanires' },
+    { id: 'c07', n: '07', tabuleiro: 'inferno', titulo: 'Os Portais do Lorde das Trevas',
+      resumo: 'No fundo do Reino das Trevas, Nokarion está preso ao Selo do Tempo. Três portais alimentam o selo com trevas: se ficarem abertos, a prisão cede.',
+      objetivo: 'Selar os 3 portais (Torre do Necromante, Trevas Eternas, Pântano dos Mortos) e reunir o grupo no Selo do Tempo.', secundaria: 'Derrotar a Abominação das Trevas que guarda o selo.',
+      mapa: 'Começa nas Planícies Negras. Os anéis descem até o Selo do Tempo, no centro do abismo.', lado: 'reino', inicio: 'planicies', limite: 18, requer: 'valzaruun' },
   ];
 
   GR.estilos = {

@@ -388,8 +388,9 @@
         <ul>${c.itens.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>${c.media ? `<p class="mini">Média: ${esc(c.media)}</p>` : ''}${c.obs ? `<p class="mini">${esc(c.obs)}</p>` : ''}${fonteTag(c.fonte)}
         ${(['exp-onsep', 'exp-linhagem', 'ul', 'fase1'].includes(c.id) || D.decks.some((d) => d.avulsa && d.colecao === c.id)) ? `<p><a href="#/galeria?colecao=${c.id}">ver cartas desta coleção</a></p>` : ''}</div>`).join('')}</div>
       <div class="titulo-sec"><h2>Arenas de batalha (tapetes oficiais)</h2></div>
-      <div class="grade g3">${D.arenas.map((a) => `<a href="${esc(a.img)}" target="_blank" rel="noopener"><img src="${esc(a.img)}" alt="Arena de batalha" loading="lazy" style="border-radius:8px;border:1px solid var(--linha)"></a>`).join('')}</div>
-      <div class="titulo-sec"><h2>Certificado oficial</h2></div><img src="${esc(D.ui.certificado)}" alt="${esc(D.jogo.certificado)}" style="max-width:420px;border-radius:10px"><p class="mini">${esc(D.jogo.certificado)}</p>`;
+      <p class="muted">Mesmo layout da mesa do jogo online: 3 Personagens na frente, 3 Suportes e o Campo atrás, Deck, Cemitério e as trilhas de PE e Energia. Tamanho de playmat padrão (61 × 35 cm).</p>
+      <div class="grade g2">${[['asmerya', 'Asmerya'], ['nokarion', 'Nokarion']].map(([id, nome]) => `<div class="painel"><a href="assets/arenas/tapete-${id}.jpg" target="_blank" rel="noopener"><img src="assets/arenas/tapete-${id}.webp" alt="Tapete oficial ${nome}" loading="lazy" style="width:100%;border-radius:8px;border:1px solid var(--linha)"></a>
+        <p><b>Tapete ${nome}</b> · <a href="assets/arenas/tapete-${id}.jpg" download="tapete-${id}-renegado-de-vanires.jpg">⬇ Baixar em alta (3050 × 1750)</a></p></div>`).join('')}</div>`;
   });
 
   // ======================= COLECIONADOR =======================

@@ -64,18 +64,26 @@
     background:rgba(10,7,4,.6);border:1px solid rgba(201,154,62,.5);border-radius:10px;padding:2px 10px;white-space:nowrap;transition:color .4s,border-color .4s}
   .pl-rot.campo{color:#bff3c8;border-color:rgba(120,220,150,.7)}
   .pl-figs{position:absolute;inset:0;z-index:5}
-  .pl-fig{position:absolute;height:46%;aspect-ratio:3/4;display:flex;align-items:flex-end;justify-content:center;transition:left .4s,right .4s,bottom .4s}
-  .pl-fig.tras{height:39%;filter:brightness(.86)}
-  .pl-fig::before{content:"";position:absolute;bottom:-4%;left:8%;right:8%;height:11%;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.7),rgba(0,0,0,.25) 45%,rgba(0,0,0,0) 72%);animation:plSombra 2.4s ease-in-out infinite}
-  @keyframes plSombra{50%{transform:scaleX(.92);opacity:.85}}
+  .pl-fig{position:absolute;height:calc(46% * var(--alt,1));aspect-ratio:3/4;display:flex;align-items:flex-end;justify-content:center;transition:left .4s,right .4s,bottom .4s}
+  .pl-fig.tras{height:calc(39% * var(--alt,1));filter:brightness(.86)}
+  /* sombra de contato: escura e justa embaixo dos pés (é ela que "cola" o personagem no chão) */
+  .pl-fig::before{content:"";position:absolute;z-index:0;bottom:-3%;left:14%;right:14%;height:8%;border-radius:50%;
+    background:radial-gradient(ellipse,rgba(0,0,0,.88),rgba(0,0,0,.55) 40%,rgba(0,0,0,0) 72%);animation:plSombra 2.4s ease-in-out infinite}
+  .pl-fig::after{content:"";position:absolute;z-index:0;bottom:-6%;left:2%;right:2%;height:14%;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.38),rgba(0,0,0,0) 70%)}
+  @keyframes plSombra{50%{transform:scaleX(.94);opacity:.9}}
   .pl-fig.larga{aspect-ratio:4/3;height:40%}
-  .pl-corpo{position:relative;height:100%;width:100%}
-  .pl-corpo .spr{position:absolute;bottom:0;left:0;right:0;margin:0 auto;height:100%;background-repeat:no-repeat;background-position:0 50%;image-rendering:pixelated}
-  [data-fx=alto] .pl-corpo .spr,[data-fx=ultra] .pl-corpo .spr{filter:drop-shadow(0 0 1px rgba(0,0,0,.95)) drop-shadow(var(--rim,2px) -1px 2px var(--rimc,rgba(255,220,150,.35)))}
+  .pl-fig.larga::before{left:12%;right:12%}
+  .pl-corpo{position:relative;z-index:1;height:100%;width:100%}
+  .pl-corpo .spr{position:absolute;bottom:0;left:0;right:0;margin:0 auto;height:100%;background-repeat:no-repeat;background-position:0 50%;image-rendering:pixelated;transform:translateX(var(--dx,0))}
+  /* sombra projetada: a silhueta do próprio sprite deitada no chão, inclinada para longe da luz */
+  .pl-corpo .spr.sombra{transform-origin:50% 100%;transform:translateX(var(--dx,0)) scaleY(.3) skewX(-52deg);filter:brightness(0) blur(1px)!important;opacity:.62;pointer-events:none}
+  [data-fx=basico] .pl-corpo .spr.sombra{display:none}
+  [data-fx=alto] .pl-corpo .spr:not(.sombra),[data-fx=ultra] .pl-corpo .spr:not(.sombra){filter:drop-shadow(0 0 1px rgba(0,0,0,.95)) drop-shadow(var(--rim,2px) -1px 2px var(--rimc,rgba(255,220,150,.35)))}
   .pl-fig.d{--rim:-2px}
-  .pl-fig.d .spr{transform:scaleX(-1)}
+  .pl-fig.d .spr{transform:scaleX(-1) translateX(var(--dx,0))}
+  .pl-fig.d .spr.sombra{transform:scaleX(-1) translateX(var(--dx,0)) scaleY(.3) skewX(-52deg)}
   .pl-corpo .ret{position:absolute;inset:4% 6% 0;background-size:cover;background-position:center 22%;border-radius:46% 46% 10px 10px/34% 34% 10px 10px;border:2px solid var(--rar,#b9a27a);
-    box-shadow:0 0 12px var(--rar,#b9a27a);animation:plFlutua 3.2s ease-in-out infinite}
+    box-shadow:0 0 12px var(--rar,#b9a27a),0 10px 8px -4px rgba(0,0,0,.7)}
   .pl-corpo .ret.ficha{background-size:70%;background-repeat:no-repeat;background-color:rgba(20,14,8,.85)}
   @keyframes plFlutua{50%{transform:translateY(-3%)}}
   .pl-pe{position:absolute;bottom:6px;z-index:9;width:min(42%,230px);background:linear-gradient(180deg,rgba(18,40,64,.92),rgba(8,18,30,.92));border:1px solid #6fa8d6;border-radius:6px;
@@ -118,9 +126,26 @@
   const COR_RAR = { UL: '#ffd36b', UR: '#e8eef7', SR: '#c08cff', R: '#7cc0ff', U: '#ffd9f2', C: '#b9a27a' };
 
   // corpo do personagem: sprite (TCG_HOLO) > arte.anim > retrato da carta > emblema (fichas)
+  // altura de cada personagem em relação a um adulto (1). Só usa idade/porte que o cânone dá:
+  // Zero criança (cartas da infância), Zero com 17 anos, entidades gigantes; o resto é adulto.
+  const ALT_CARTA = { 'zr-leg01': .64, 'mn-005': .64 };
+  const ALT_PERS = { 'zero-minaga': .94, 'zero-fozag': .94, nokarion: 1.22, goraka: 1.12, 'soraku-draven-boamek': 1.06, 'draven-boamek': 1.06 };
+  function alturaDe(c, hs) {
+    if (!c) return 1;
+    let a = ALT_CARTA[c.id] || ALT_PERS[c.personagem] || 1;
+    // sprites de A Origem já têm alturas diferentes entre si (quadros de 114 a 140 px): respeita essa proporção
+    if (hs && hs.fonte === 'origem' && !ALT_CARTA[c.id]) a *= Math.max(.86, Math.min(1.08, hs.fh / 132));
+    return Math.round(a * 100) / 100;
+  }
   function corpoHTML(c, ficha) {
     const ar = (c && c.arte) || {}, hs = c && window.TCG_HOLO && window.TCG_HOLO[c.id];
-    if (hs) return { larga: hs.fw / hs.fh > 1.1, html: `<div class="spr" data-n="${hs.n}" data-fps="${hs.fps || 6}" style="aspect-ratio:${hs.fw}/${hs.fh};${hs.fw / hs.fh > 1.1 ? 'width:100%;height:auto;' : ''}${hs.filtro ? 'filter:' + esc(hs.filtro) + ' drop-shadow(0 0 1px #000);' : ''}background-image:url('${esc(hs.arquivo)}');background-size:${hs.n * 100}% 100%"></div>` };
+    if (hs) {
+      const larga = hs.fw / hs.fh > 1.1, m = (window.TCG_HOLO_MED || {})[hs.arquivo] || {};
+      // desloca o quadro para os pés ficarem no centro da sombra (cx = centro dos pés na tira)
+      const dx = Math.round((.5 - (m.cx == null ? .5 : m.cx)) * 1000) / 10;
+      const base = `data-n="${hs.n}" data-fps="${hs.fps || 6}" style="--dx:${dx}%;aspect-ratio:${hs.fw}/${hs.fh};${larga ? 'width:100%;height:auto;' : ''}`;
+      return { larga, alt: larga ? 1 : alturaDe(c, hs), html: `<div class="spr sombra" ${base}background-image:url('${esc(hs.arquivo)}');background-size:${hs.n * 100}% 100%"></div><div class="spr" ${base}${hs.filtro ? 'filter:' + esc(hs.filtro) + ' drop-shadow(0 0 1px #000);' : ''}background-image:url('${esc(hs.arquivo)}');background-size:${hs.n * 100}% 100%"></div>` };
+    }
     if (ar.anim && ar.anim.arquivo) return { html: `<div class="spr" data-n="${ar.anim.n}" data-fps="${ar.anim.fps || 10}" style="width:100%;background-image:url('${esc(ar.anim.arquivo)}');background-size:${ar.anim.n * 100}% 100%"></div>` };
     if (!ficha && (ar.cena || ar.full)) return { html: `<div class="ret" style="--rar:${COR_RAR[c.raridade] || '#b9a27a'};background-image:url('${esc(ar.cena || ar.full)}')"></div>` };
     return { html: `<div class="ret ficha" style="background-image:url('assets/ui/emblema.webp')"></div>` };
@@ -374,6 +399,7 @@
     const corpo = corpoHTML(c, ficha), pos = POS[i] || POS[0];
     const el = document.createElement('div');
     el.className = `pl-fig ${lado}${pos.tras ? ' tras' : ''}${corpo.larga ? ' larga' : ''}`;
+    if (corpo.alt && corpo.alt !== 1) el.style.setProperty('--alt', corpo.alt);
     el.style[lado === 'e' ? 'left' : 'right'] = xDe(pos, corpo.larga) + '%'; el.style.bottom = pos.y + '%'; el.style.zIndex = pos.tras ? 1 : 2;
     el.innerHTML = `<div class="pl-corpo">${corpo.html}</div>`;
     P.el.querySelector('.pl-figs').append(el);

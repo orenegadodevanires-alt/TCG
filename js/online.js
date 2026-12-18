@@ -114,7 +114,7 @@
   } catch (e) { /* sem armazenamento */ }
 
   // ------------------------------------------------------------------ utilidades de página
-  const emBreve = (main) => { main.innerHTML = `<section class="painel on-aviso"><h1>Modo online</h1><p>O modo online (conta, coleção, loja, PvP e Hall da Fama) está chegando. Enquanto isso, jogue o <a href="#/duelo">Duelo contra a IA</a> e a <a href="#/guerra">Guerra do Renegado</a>.</p></section>`; };
+  const emBreve = (main) => { main.innerHTML = `<section class="painel on-aviso"><h1>Modo online</h1><p>O modo online (conta, coleção, loja, PvP e Hall da Fama) está chegando. Enquanto isso, faça o <a href="#/duelo/tutorial">Tutorial</a> e jogue a <a href="#/guerra">Guerra do Renegado</a>.</p></section>`; };
   const carregando = (main, txt) => { main.innerHTML = `<p class="on-carregando">${esc(txt || 'Carregando…')}</p>`; };
   const erroPagina = (main, e) => { main.innerHTML = `<section class="painel"><h2>Não foi possível carregar</h2><p>${esc(e.message || String(e))}</p><p><button class="btn" type="button" onclick="location.reload()">Tentar de novo</button></p></section>`; };
   function pagina(fn, opts) {
@@ -142,6 +142,7 @@
   // ------------------------------------------------------------------ HUB
   U.rota(/^\/online$/, async (main) => {
     const cards = [
+      ['#/duelo/tutorial', '🎓', 'Tutorial', 'Primeira vez? Aprenda a jogar passo a passo antes de enfrentar outros jogadores.'],
       ['#/campanha', '📜', 'Campanha e missões', 'A Guerra entre Fozag e Minaga: missões, Mochila do Novato e decks gratuitos.'],
       ['#/pvp', '⚔', 'Jogar online', 'Enfrente outros jogadores (Free ou Rankeado) ou a IA no servidor.'],
       ['#/minhas-cartas', '🂠', 'Minhas cartas', 'Sua coleção oficial, usada no PvP Rankeado.'],
@@ -1052,7 +1053,7 @@
       <section class="painel"><h2>🎁 Presente de Boas-vindas</h2><p>Toda conta nova ganha <b>5 boosters de presente: 4 Booster e 1 Booster Gold</b>. As cartas saem por sorteio, com as mesmas chances da loja, então cada jogador começa com um deck diferente.</p>
         <p class="mini">Presente vinculado à conta: os boosters e as cartas que saem deles não podem ser trocados entre contas.</p></section>
       ${atos.map((a) => `<section class="painel"><h2>${esc(a.nome)}</h2><p>${esc(a.resumo || '')}</p><p class="mini">Deck gratuito: <b>${esc(a.deck_nome)}</b> · ${a.etapas.reduce((n, e) => n + e.cartas.length, 0)} cartas liberadas por missões.</p></section>`).join('')}
-      <p class="mini">Enquanto isso, o <a href="#/duelo">Duelo contra a IA</a> e o <a href="#/">Databook</a> continuam abertos para todos.</p>`;
+      <p class="mini">Enquanto isso, o <a href="#/duelo/tutorial">Tutorial</a> e o <a href="#/">Databook</a> continuam abertos para todos.</p>`;
     if (marcado) contagem($('#cpContagem', main), L.abertura_em, L.agora, () => setTimeout(() => U.navegar(), 1500));
     $('#cpInteresse', main).addEventListener('submit', async (ev) => {
       ev.preventDefault();

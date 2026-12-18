@@ -18,21 +18,47 @@
   const DIRS = [[1, 0], [1, -1], [0, -1], [-1, 0], [-1, 1], [0, 1]];
   function dist(a, b) { return (Math.abs(a[0] - b[0]) + Math.abs(a[0] + a[1] - b[0] - b[1]) + Math.abs(a[1] - b[1])) / 2; }
 
-  // mapa: cada hexágono pertence à região de centro mais próximo; Val'Zaruun é uma ilha (raio 1) só acessível por portal
-  const MAPA = { hex: {}, regiao: {}, centros: {} };
-  (function montar() {
-    GR.regioes.forEach((rg) => { MAPA.regiao[rg.id] = rg; MAPA.centros[rg.id] = offAxial(rg.centro[0], rg.centro[1]); });
-    for (let row = 0; row < GR.LINHAS; row++) for (let col = 0; col < GR.COLUNAS; col++) {
-      const a = offAxial(col, row);
+  // mapa: cada hexágono pertence à região mais próxima (na arte); "vazios" (mar, céu, abismo) não têm hexágono;
+  // regiões isoladas (fendas) só são alcançadas por portal. usarTabuleiro() remonta tudo ao trocar de tabuleiro.
+  const MAPA = { id: null, tab: null, colunas: 0, linhas: 0, hex: {}, regiao: {}, centros: {} };
+  const SQ3 = Math.sqrt(3);
+  // centro do hexágono em "unidades de lado" e em fração da arte
+  function hexXY(col, row) { return [SQ3 * (col + 0.5 + 0.5 * (row & 1)), 1 + 1.5 * row]; }
+  function usarTabuleiro(id) {
+    const T = (GR.tabuleiros && GR.tabuleiros[id]) || (GR.tabuleiros && GR.tabuleiros[GR.tabuleiroInicial]) || { id: 'antigo', colunas: GR.COLUNAS, linhas: GR.LINHAS, regioes: GR.regioes, vazios: [] };
+    if (MAPA.id === T.id) return MAPA;
+    const C = T.colunas, L = T.linhas, W = SQ3 * (C + 0.5), H = 1.5 * L + 0.5;
+    MAPA.id = T.id; MAPA.tab = T; MAPA.colunas = C; MAPA.linhas = L; MAPA.larg = W; MAPA.alt = H;
+    MAPA.hex = {}; MAPA.regiao = {}; MAPA.centros = {};
+    const todos = [];
+    for (let row = 0; row < L; row++) for (let col = 0; col < C; col++) todos.push([col, row]);
+    const px = (p) => [p[0] * W, p[1] * H];
+    const d2 = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2;
+    // centro de cada região = hexágono mais perto do ponto marcado na arte (ou o "centro" antigo em col,row)
+    const sementes = [];
+    T.regioes.forEach((rg) => {
+      MAPA.regiao[rg.id] = rg;
+      let cr = rg.centro;
+      if (rg.pos) { const p = px(rg.pos); cr = todos.reduce((m, c) => (d2(hexXY(c[0], c[1]), p) < d2(hexXY(m[0], m[1]), p) ? c : m)); }
+      MAPA.centros[rg.id] = offAxial(cr[0], cr[1]);
+      sementes.push({ id: rg.id, p: hexXY(cr[0], cr[1]), rg });
+    });
+    (T.vazios || []).forEach((v) => sementes.push({ id: null, p: px(v) }));
+    todos.forEach(([col, row]) => {
+      const a = offAxial(col, row), xy = hexXY(col, row);
       let melhor = null, md = 1e9;
-      GR.regioes.forEach((rg) => {
-        const d = dist(a, MAPA.centros[rg.id]);
-        if (rg.isolada && d > (rg.raio || 1)) return;
-        if (d < md) { md = d; melhor = rg.id; }
-      });
-      MAPA.hex[chave(a[0], a[1])] = { q: a[0], r: a[1], col, row, regiao: melhor, centro: md === 0 };
-    }
-  })();
+      // fendas isoladas ganham os hexágonos do seu raio; o resto vai para a semente mais próxima
+      const iso = T.regioes.find((rg) => rg.isolada && dist(a, MAPA.centros[rg.id]) <= (rg.raio || 1));
+      if (iso) melhor = iso.id;
+      else sementes.forEach((s) => { if (s.rg && s.rg.isolada) return; const d = d2(xy, s.p); if (d < md) { md = d; melhor = s.id; } });
+      if (!melhor) return; // mar / céu / abismo
+      const c = MAPA.centros[melhor];
+      MAPA.hex[chave(a[0], a[1])] = { q: a[0], r: a[1], col, row, regiao: melhor, centro: c[0] === a[0] && c[1] === a[1], x: xy[0] / W, y: xy[1] / H };
+    });
+    GR.regioes = T.regioes; GR.COLUNAS = C; GR.LINHAS = L;
+    return MAPA;
+  }
+  usarTabuleiro(GR.tabuleiroInicial);
   function vizinhos(k) {
     const [q, r] = deChave(k);
     return DIRS.map(([dq, dr]) => chave(q + dq, r + dr)).filter((n) => MAPA.hex[n] && !(MAPA.regiao[MAPA.hex[n].regiao].isolada !== MAPA.regiao[MAPA.hex[k].regiao].isolada));
@@ -46,6 +72,8 @@
   const dado = (S, lados) => 1 + Math.floor(rng(S) * lados);
   function embaralhar(S, a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng(S) * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
   function log(S, txt, tipo) { S.log.push({ r: S.rodada, txt, tipo: tipo || '' }); }
+  // fila de efeitos para a tela animar (movimento, golpe, dano, morte, invocação). Sem S.fx, não faz nada.
+  function fx(S, e) { if (S.fx) S.fx.push(e); }
   const vivos = (S, lado) => S.unidades.filter((u) => !u.morto && (lado == null || u.lado === lado) && !(u.foraAte != null && u.foraAte >= S.rodada));
   const herois = (S) => vivos(S, 'jogador').filter((u) => u.tipo === 'heroi');
   const unidadeEm = (S, k) => S.unidades.find((u) => !u.morto && u.k === k);
@@ -84,7 +112,7 @@
   function heroiInimigo(S, hid) { // herói controlado pelo Mestre (C03/C05)
     const u = heroiUnidade(S, hid); u.lado = 'mestre'; u.tipo = 'campeao'; u.pe = u.peMax = u.pe + 12; u.P += 1; u.R += 1; return u;
   }
-  function colocar(S, u, k, regiao) { const x = livreProximo(S, k, regiao); if (!x) return null; u.k = x; u.entrou = S.rodada; S.unidades.push(u); return u; }
+  function colocar(S, u, k, regiao) { const x = livreProximo(S, k, regiao); if (!x) return null; u.k = x; u.entrou = S.rodada; S.unidades.push(u); fx(S, { t: 'surge', uid: u.uid, k: x }); return u; }
   function surgir(S, tipo, perto, regiao) {
     const u = colocar(S, monstroUnidade(S, tipo), perto, regiao);
     if (u) log(S, `O Mestre invoca ${u.nome}${regiao ? ' em ' + MAPA.regiao[regiao].nome : ''}.`, 'mestre');
@@ -94,7 +122,8 @@
   // ------------------------------------------------------------------ partida
   function criar(cfg) {
     const M = GR.missoes.find((m) => m.id === cfg.missao) || GR.missoes[0];
-    const S = { missao: M.id, lado: cfg.lado || M.lado || 'reino', estilo: cfg.estilo || 'neutro', seed: (cfg.seed >>> 0) || ((Math.random() * 2 ** 32) >>> 0),
+    usarTabuleiro(M.tabuleiro || GR.tabuleiroInicial);
+    const S = { tabuleiro: MAPA.id, missao: M.id, lado: cfg.lado || M.lado || 'reino', estilo: cfg.estilo || 'neutro', seed: (cfg.seed >>> 0) || ((Math.random() * 2 ** 32) >>> 0),
       rodada: 1, fase: 'jogador', fim: null, uid: 1, unidades: [], objetos: [], log: [], flags: {}, objetivos: [], secundarias: [],
       deck: [], mao: [], cemiterio: [], campo: null, suporte: [], armadilhas: [], mestreCemiterio: [], pendente: null, auto: !!cfg.auto, deckId: cfg.deckId };
     // deck do grupo (deck oficial da TCG em versão de duelo)
@@ -177,6 +206,7 @@
     const u = porUid(S, uid); if (!u || S.fim || S.pendente) return false;
     const opc = alcancaveis(S, u); if (!opc.has(k)) return false;
     const de = regiaoDe(u.k);
+    fx(S, { t: 'move', uid: u.uid, de: u.k, para: k });
     u.k = k; u.moveu = true;
     const para = regiaoDe(k);
     // objetos no chão
@@ -203,6 +233,7 @@
     if (alvo.morto || n <= 0) return 0;
     if (alvo.imuneTotalAte >= S.rodada) { log(S, `A Camada de Runas protege ${alvo.nome}.`, 'evento'); return 0; }
     alvo.pe -= n;
+    fx(S, { t: 'dano', uid: alvo.uid, n, pe: alvo.pe, fonte: fonte && fonte.uid, motivo: motivo || '' });
     log(S, `${alvo.nome} sofre ${n} de dano${motivo ? ' (' + motivo + ')' : ''} — ${Math.max(0, alvo.pe)}/${alvo.peMax} PE.`, 'dano');
     if (alvo.pe <= 0) morrer(S, alvo, fonte);
     return n;
@@ -231,6 +262,7 @@
     let n = Math.max(1, pa + d6 - ra);
     let extra = '';
     if (u.classe === 'sicario' && d6 === 6) { n += 3; extra = ' — crítico de Sicário!'; }
+    fx(S, { t: 'ataque', de: u.uid, para: a.uid, d6, critico: !!extra, alcance: dist(deChave(u.k), deChave(a.k)) });
     log(S, `${u.nome} ataca ${a.nome}: 🎲 D6 = ${d6} (P ${pa} + ${d6} − R ${ra})${extra}.`, 'dado');
     dano(S, a, n, u, null);
     if (u.monstro === 'demonio' && !opts?.segundo && !a.morto) atacar(S, uid, alvoUid, { mestre: true, segundo: true });
@@ -241,6 +273,7 @@
 
   function morrer(S, u, fonte) {
     u.morto = true;
+    fx(S, { t: 'morte', uid: u.uid });
     log(S, `${u.nome} caiu.`, 'destruido');
     if (u.lado === 'mestre') {
       S.mestreCemiterio.push(u.monstro || null);
@@ -254,7 +287,10 @@
       if (u.monstro === 'servo' && !u.flags.revivido) { u.morto = false; u.flags.revivido = true; u.pe = Math.ceil(u.peMax / 2); log(S, 'O Servo do Necromante se reergue!', 'mestre'); return; }
       if (u.monstro === 'ladrao') { S.objetos.push({ id: 'contrato', k: u.k }); S.flags.ladraoCaiu = true; objetivo(S, 'ladrao', true); log(S, 'O Contrato de Almas cai no chão. Recolha-o e leve até John Vanberk na Catedral de Aurélia.', 'mestre'); }
       if (u.monstro === 'traidor') { secundaria(S, 'traidor', true); }
-      if (u.monstro === 'portal') { S.flags.portais = (S.flags.portais || 0) + 1; log(S, `Portal fechado (${S.flags.portais}/3).`, 'evento'); }
+      if (u.monstro === 'portal' && u.flags.vortice) { objetivo(S, 'vortice', true); log(S, 'O Vórtice Sombrio se fecha!', 'evento'); }
+      else if (u.monstro === 'portal') { S.flags.portais = (S.flags.portais || 0) + 1; log(S, `${S.missao === 'c07' ? 'Portal selado' : 'Portal fechado'} (${S.flags.portais}/3).`, 'evento'); }
+      if (u.monstro === 'ulgor') objetivo(S, 'ulgor', true);
+      if (u.monstro === 'abominacao') secundaria(S, 'abominacao', true);
     } else {
       const t = S.armadilhas.findIndex((id) => g(id).efeitos.some((e) => e.quando === 'aliado_destruido'));
       if (t >= 0 && vivos(S, 'jogador').length) { const id = S.armadilhas.splice(t, 1)[0]; log(S, `${nomeCarta(id)} é ativada!`, 'reacao'); g(id).efeitos.forEach((e) => aplicarOp(S, e, { heroi: vivos(S, 'jogador')[0], fonte: id, auto: true })); }
@@ -431,7 +467,7 @@
   }
   function alvoAuto(S, u) { // destino mais útil para a IA de teste / resolução automática
     const alvo = vivos(S, 'mestre').sort((a, b) => (a.tipo === 'boss' ? -1 : 0) - (b.tipo === 'boss' ? -1 : 0))[0];
-    return alvo ? regiaoDe(alvo.k) : 'valfendra';
+    return alvo ? regiaoDe(alvo.k) : MAPA.tab.regioes[0].id;
   }
 
   function objetivo(S, id, feito) { const o = S.objetivos.find((x) => x.id === id); if (o) o.feito = feito; }
@@ -441,7 +477,7 @@
       if (s.feito || !s.regiao || regiaoDe(u.k) !== s.regiao) return;
       if (s.reliquia && !u.reliquias.includes(s.reliquia)) return;
       s.feito = true; log(S, `Objetivo secundário cumprido: ${s.txt}`, 'evento');
-      if (s.id === 'escolta' || s.id === 'espionagem') { comprar(S, 2); u.exp++; }
+      if (s.id === 'escolta' || s.id === 'espionagem' || s.bonus) { comprar(S, 2); u.exp++; }
       if (s.id === 'contrato') { S.flags.entregue = true; }
     });
   }
@@ -495,6 +531,22 @@
       S.flags.baseMestre = base; S.controle = {};
       GR.regioes.filter((r) => r.principal).forEach((r) => { S.controle[r.id] = null; });
     },
+    c06(S) {
+      S.objetivos = [{ id: 'vortice', txt: 'Destruir o Vórtice Sombrio.', feito: false }, { id: 'ulgor', txt: 'Derrotar Ulgor, o Dragão Espectral.', feito: false }];
+      S.secundarias = [{ id: 'lanca', txt: "Levar um herói às Ruínas de Val'Zaruun (Fragmento da Lança).", feito: false, regiao: 'ruinasvz', bonus: true }];
+      const v = colocar(S, monstroUnidade(S, 'portal'), centroK('vortice'), 'vortice'); v.nome = 'Vórtice Sombrio'; v.flags.vortice = true;
+      const ul = colocar(S, monstroUnidade(S, 'ulgor'), centroK('cratera'), 'cratera'); ul.flags.dormente = true;
+      surgir(S, 'carnical', centroK('espelho'), 'espelho'); surgir(S, 'carnical', centroK('ruinasvz'), 'ruinasvz'); surgir(S, 'demonio', centroK('vortice'), 'vortice');
+      log(S, 'Na Cratera Final, Ulgor dorme sobre os ninhos. Ele desperta se alguém chegar perto ou se o Vórtice cair.', 'mestre');
+    },
+    c07(S) {
+      S.objetivos = [{ id: 'portais', txt: 'Selar os 3 portais (Torre do Necromante, Trevas Eternas, Pântano dos Mortos).', feito: false }, { id: 'selo', txt: 'Reunir o grupo no Selo do Tempo.', feito: false }];
+      S.secundarias = [{ id: 'abominacao', txt: 'Derrotar a Abominação das Trevas.', feito: false }];
+      ['torren', 'eternas', 'pantano'].forEach((r) => colocar(S, monstroUnidade(S, 'portal'), centroK(r), r));
+      const ab = colocar(S, monstroUnidade(S, 'abominacao'), centroK('selo'), 'selo'); ab.flags.dormente = true;
+      surgir(S, 'espectro', centroK('ecos'), 'ecos'); surgir(S, 'onirico', centroK('abismo'), 'abismo');
+      log(S, 'Nokarion pulsa preso ao Selo do Tempo. A Abominação das Trevas guarda o selo e desperta na 7ª rodada ou quando os 3 portais caírem.', 'mestre');
+    },
   };
 
   // eventos do roteiro no turno do Mestre
@@ -531,6 +583,19 @@
     c05(S) {
       if (S.rodada % 2 === 0) reforcos(S, S.lado === 'fantasma' ? [['guarda', S.flags.baseMestre], ['sentinela', 'aurelia']] : [['sombra', S.flags.baseMestre], ['demonio', 'goraka']]);
     },
+    c06(S) {
+      const v = vivos(S, 'mestre').find((u) => u.flags.vortice);
+      if (v && S.rodada % 2 === 0) surgir(S, rng(S) < 0.6 ? 'carnical' : 'demonio', v.k, 'vortice');
+      const ul = vivos(S, 'mestre').find((u) => u.monstro === 'ulgor');
+      if (ul && ul.flags.dormente && (!v || S.rodada >= 6)) { ul.flags.dormente = false; log(S, 'Ulgor abre as asas e deixa a Cratera Final!', 'mestre'); }
+      if (S.rodada % 3 === 0) reforcos(S, [['carnical', 'sussurrantes']]);
+    },
+    c07(S) {
+      const ps = vivos(S, 'mestre').filter((u) => u.monstro === 'portal'); if (S.rodada % 3 === 0 && ps.length) { const p = ps[S.rodada % ps.length]; surgir(S, rng(S) < 0.6 ? 'espectro' : 'onirico', p.k, regiaoDe(p.k)); }
+      const ab = vivos(S, 'mestre').find((u) => u.monstro === 'abominacao');
+      if (ab && ab.flags.dormente && (S.rodada >= 7 || (S.flags.portais || 0) >= 3)) { ab.flags.dormente = false; log(S, 'A Abominação das Trevas se ergue diante do Selo do Tempo!', 'mestre'); }
+      if (S.estilo === 'criativo' && S.rodada % 3 === 0) surgir(S, 'carnical', centroK('camposT'), 'camposT');
+    },
   };
   function reforcos(S, lista) {
     if (!lista) return;
@@ -544,7 +609,7 @@
     const opc = alcancaveis(S, u, mov);
     let melhor = u.k, md = dist(deChave(u.k), deChave(alvoK));
     opc.forEach((_, k) => { const d = dist(deChave(k), deChave(alvoK)); if (d < md) { md = d; melhor = k; } });
-    if (melhor !== u.k) u.k = melhor;
+    if (melhor !== u.k) { fx(S, { t: 'move', uid: u.uid, de: u.k, para: melhor }); u.k = melhor; }
   }
   function escolherAlvo(S, u) {
     const alvos = vivos(S, 'jogador');
@@ -641,6 +706,12 @@
     }
     if (S.missao === 'c04' && !vivos(S, 'mestre').some((u) => u.monstro === 'necromante')) { objetivo(S, 'necro', true); fim(S, true, 'O Necromante foi vencido.'); }
     if (S.missao === 'c05' && !vivos(S, 'mestre').some((u) => u.tipo === 'campeao')) fim(S, true, 'Os campeões inimigos caíram.');
+    if (S.missao === 'c06' && S.objetivos.every((o) => o.feito)) fim(S, true, "O Vórtice caiu e Ulgor foi vencido. O Véu de Val'Zaruun se acalma.");
+    if (S.missao === 'c07') {
+      if ((S.flags.portais || 0) >= 3) objetivo(S, 'portais', true);
+      const hs = herois(S);
+      if ((S.flags.portais || 0) >= 3 && hs.length && hs.every((u) => regiaoDe(u.k) === 'selo')) { objetivo(S, 'selo', true); fim(S, true, 'Os portais foram selados e o Selo do Tempo voltou a prender Nokarion.'); }
+    }
     return !!S.fim;
   }
 
@@ -653,10 +724,11 @@
       if (S.missao === 'c01' && S.objetos.length) return S.objetos[0].k;
       if (S.missao === 'c01' && u.reliquias.includes('contrato')) return centroK('aurelia');
       if (S.missao === 'c02' && (S.flags.portais || 0) >= 3) return centroK('valfendra');
+      if (S.missao === 'c07' && (S.flags.portais || 0) >= 3) return centroK('selo');
       if (S.missao === 'c03' && S.lado === 'fantasma' && u.heroi === 'zero') return centroK('minaga');
       if (S.missao === 'c05') { const alvoR = Object.keys(S.controle).find((r) => S.controle[r] !== 'jogador'); if (alvoR && !vivos(S, 'mestre').length) return centroK(alvoR); }
       const alvo = vivos(S, 'mestre').filter((m) => m.lado === 'mestre' && !m.flags.dormente).sort((a, b) => dist(deChave(a.k), deChave(u.k)) - dist(deChave(b.k), deChave(u.k)))[0];
-      return alvo ? alvo.k : centroK('valfendra');
+      return alvo ? alvo.k : centroK(MAPA.tab.regioes[0].id);
     };
     for (const u of unidades) {
       if (u.tipo === 'heroi' && !u.agiu) {
@@ -688,7 +760,7 @@
   }
 
   window.GuerraMotor = {
-    MAPA, criar, mover, atacar, jogarCarta, encerrarTurno, resolverPendente, alcancaveis, alvosAtaque, alvosCarta, motivoCarta, custoCarta, podeAgir,
+    MAPA, usarTabuleiro, hexXY, criar, mover, atacar, jogarCarta, encerrarTurno, resolverPendente, alcancaveis, alvosAtaque, alvosCarta, motivoCarta, custoCarta, podeAgir,
     P, R, vivos, herois, porUid, regiaoDe, hexesDaRegiao, deChave, axialOff, dist, nomeCarta, jogadaAuto, executar, precisa, info,
   };
 })();
