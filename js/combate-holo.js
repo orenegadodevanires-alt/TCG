@@ -71,7 +71,7 @@
     background:radial-gradient(ellipse,rgba(0,0,0,.88),rgba(0,0,0,.55) 40%,rgba(0,0,0,0) 72%);animation:plSombra 2.4s ease-in-out infinite}
   .pl-fig::after{content:"";position:absolute;z-index:0;bottom:-6%;left:2%;right:2%;height:14%;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.38),rgba(0,0,0,0) 70%)}
   @keyframes plSombra{50%{transform:scaleX(.94);opacity:.9}}
-  .pl-fig.larga{aspect-ratio:4/3;height:40%}
+  .pl-fig.larga{aspect-ratio:4/3;height:calc(40% * var(--alt,1))}
   .pl-fig.larga::before{left:12%;right:12%}
   .pl-corpo{position:relative;z-index:1;height:100%;width:100%}
   .pl-corpo .spr{position:absolute;bottom:0;left:0;right:0;margin:0 auto;height:100%;background-repeat:no-repeat;background-position:0 50%;image-rendering:pixelated;transform:translateX(var(--dx,0))}
@@ -127,9 +127,10 @@
 
   // corpo do personagem: sprite (TCG_HOLO) > arte.anim > retrato da carta > emblema (fichas)
   // altura de cada personagem em relação a um adulto (1). Só usa idade/porte que o cânone dá:
-  // Zero criança (só a carta de lore), Zero com 17 anos, entidades gigantes; o resto é adulto.
-  const ALT_CARTA = { 'zr-leg01': .64 };
-  const ALT_PERS = { 'zero-minaga': .94, 'zero-fozag': .94, nokarion: 1.22, goraka: 1.12, 'soraku-draven-boamek': 1.06, 'draven-boamek': 1.06 };
+  // Zero criança (só a carta de lore), Zero Fozag com 17 anos, Zero Minaga com 22 (adulto), entidades e dragões gigantes; o resto é adulto.
+  // Dragões (Abyssol; Zero montado no Mortharyn, o dragão-demônio de ossos) ficam bem maiores que as pessoas.
+  const ALT_CARTA = { 'zr-leg01': .64, 'mn-007': 1.5, 'mn-008': 1.5, 'zr-ul03': 1.4 };
+  const ALT_PERS = { 'zero-fozag': .94, nokarion: 1.22, goraka: 1.12, 'soraku-draven-boamek': 1.06, 'draven-boamek': 1.06 };
   function alturaDe(c, hs) {
     if (!c) return 1;
     let a = ALT_CARTA[c.id] || ALT_PERS[c.personagem] || 1;
@@ -144,7 +145,7 @@
       // desloca o quadro para os pés ficarem no centro da sombra (cx = centro dos pés na tira)
       const dx = Math.round((.5 - (m.cx == null ? .5 : m.cx)) * 1000) / 10;
       const base = `data-n="${hs.n}" data-fps="${hs.fps || 6}" style="--dx:${dx}%;aspect-ratio:${hs.fw}/${hs.fh};${larga ? 'width:100%;height:auto;' : ''}`;
-      return { larga, alt: larga ? 1 : alturaDe(c, hs), html: `<div class="spr sombra" ${base}background-image:url('${esc(hs.arquivo)}');background-size:${hs.n * 100}% 100%"></div><div class="spr" ${base}${hs.filtro ? 'filter:' + esc(hs.filtro) + ' drop-shadow(0 0 1px #000);' : ''}background-image:url('${esc(hs.arquivo)}');background-size:${hs.n * 100}% 100%"></div>` };
+      return { larga, alt: alturaDe(c, hs), html: `<div class="spr sombra" ${base}background-image:url('${esc(hs.arquivo)}');background-size:${hs.n * 100}% 100%"></div><div class="spr" ${base}${hs.filtro ? 'filter:' + esc(hs.filtro) + ' drop-shadow(0 0 1px #000);' : ''}background-image:url('${esc(hs.arquivo)}');background-size:${hs.n * 100}% 100%"></div>` };
     }
     if (ar.anim && ar.anim.arquivo) return { html: `<div class="spr" data-n="${ar.anim.n}" data-fps="${ar.anim.fps || 10}" style="width:100%;background-image:url('${esc(ar.anim.arquivo)}');background-size:${ar.anim.n * 100}% 100%"></div>` };
     if (!ficha && (ar.cena || ar.full)) return { html: `<div class="ret" style="--rar:${COR_RAR[c.raridade] || '#b9a27a'};background-image:url('${esc(ar.cena || ar.full)}')"></div>` };
