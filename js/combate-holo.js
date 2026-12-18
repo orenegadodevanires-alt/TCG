@@ -319,7 +319,7 @@
 
   // ---------- o palco ----------
   // posições (em % do palco) dos 3 espaços de personagem de cada lado; o do meio fica um pouco atrás
-  const POS = [{ x: 25, y: 21 }, { x: 13, y: 33, tras: 1 }, { x: 1, y: 19 }];
+  const POS = [{ x: 25, y: 19 }, { x: 13, y: 26, tras: 1 }, { x: 1, y: 17 }];   // trás só um pouco acima: fica no piso, não em cima de bancos/móveis do fundo
   const xDe = (pos, larga) => Math.max(0, pos.x - (larga ? 12 : 0));   // figura larga (dragão) não invade o outro lado
   const P = { el: null, J: null, figs: new Map(), primeira: true, cena: null, campoId: null, zonaAlvo: undefined, mesa: null };
   function monta(J) {
@@ -411,15 +411,25 @@
     const S = J.S, eu = J.humano, vivos = new Set();
     [eu, 1 - eu].forEach((p) => {
       const L = S.j[p], lado = p === eu ? 'e' : 'd';
-      (L.campo || []).forEach((u, i) => {
+      // lugar na cena (só visual): o maior em campo vai para o espaço de trás, os menores na frente,
+      // para ninguém ficar escondido atrás de um dragão ou de uma entidade gigante
+      const ocup = (L.campo || []).map((u, i) => u && { i, a: u.token ? 1 : (alturaDe(DB.carta[u.id], window.TCG_HOLO && window.TCG_HOLO[u.id]) * ((window.TCG_HOLO && window.TCG_HOLO[u.id] && window.TCG_HOLO[u.id].fw / window.TCG_HOLO[u.id].fh > 1.1) ? 1.3 : 1)) }).filter(Boolean);
+      const lugar = {};
+      if (ocup.length >= 2) {
+        const maior = ocup.reduce((m, o) => (o.a > m.a ? o : m), ocup[0]);
+        lugar[maior.i] = 1;
+        const frente = [0, 2]; ocup.filter((o) => o !== maior).forEach((o, n) => { lugar[o.i] = frente[n]; });
+      } else ocup.forEach((o) => { lugar[o.i] = 0; });
+      (L.campo || []).forEach((u, iCampo) => {
         if (!u) return;
+        const i = lugar[iCampo] != null ? lugar[iCampo] : iCampo;
         const k = lado + ':' + u.uid; vivos.add(k);
         let f = P.figs.get(k);
         const c = u.token ? null : DB.carta[u.id], nome = u.token ? u.token.nome : titulo(c);
         if (!f) {
           f = novaFig(c, nome, lado, i, !!u.token); P.figs.set(k, f);
           if (!P.primeira && ligado()) entra(f);
-        } else if (f.i !== i) { const pos = POS[i] || POS[0]; f.el.style[lado === 'e' ? 'left' : 'right'] = xDe(pos, f.el.classList.contains('larga')) + '%'; f.el.style.bottom = pos.y + '%'; f.el.classList.toggle('tras', !!pos.tras); }
+        } else if (f.i !== i) { const pos = POS[i] || POS[0]; f.el.style.zIndex = pos.tras ? 1 : 2; f.el.style[lado === 'e' ? 'left' : 'right'] = xDe(pos, f.el.classList.contains('larga')) + '%'; f.el.style.bottom = pos.y + '%'; f.el.classList.toggle('tras', !!pos.tras); }
         f.i = i; f.sai = false;
       });
       const box = P.el.querySelector('.pl-pe.' + (lado === 'e' ? 'eu' : 'op')), pct = Math.max(0, 100 * L.pe / L.peMax);
