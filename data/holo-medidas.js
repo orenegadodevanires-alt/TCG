@@ -27,8 +27,8 @@ window.TCG_HOLO_MED = {
 },
 "assets/holo/zr-ul03.webp": {
 "pe": 0.0,
-"vis": 0.9868,
-"cx": 0.534
+"vis": 0.9866,
+"cx": 0.5479
 },
 "assets/holo/lo-003.webp": {
 "pe": 0.0,
@@ -89,6 +89,226 @@ window.TCG_HOLO_MED = {
 "pe": 0.0,
 "vis": 0.9868,
 "cx": 0.5286
+},
+"assets/holo/zr-002.webp": {
+"pe": 0.0,
+"vis": 0.9868,
+"cx": 0.5045
+},
+"assets/holo/zr-003.webp": {
+"pe": 0.0,
+"vis": 0.9868,
+"cx": 0.5
+},
+"assets/holo/zr-004-zero-fozag.webp": {
+"pe": 0.0,
+"vis": 0.9868,
+"cx": 0.5253
+},
+"assets/holo/rk-002.webp": {
+"pe": 0.0,
+"vis": 0.9868,
+"cx": 0.5426
+},
+"assets/holo/zl-ex001.webp": {
+"pe": 0.0,
+"vis": 0.9868,
+"cx": 0.4563
+},
+"assets/holo/zl-ex003.webp": {
+"pe": 0.0,
+"vis": 0.9868,
+"cx": 0.4762
+},
+"assets/holo/zb-003.webp": {
+"pe": 0.0,
+"vis": 0.9868,
+"cx": 0.4646
+},
+"assets/holo/bk-002.webp": {
+"pe": 0.0,
+"vis": 0.9868,
+"cx": 0.4545
+},
+"assets/holo/bk-003.webp": {
+"pe": 0.0,
+"vis": 0.9868,
+"cx": 0.5586
+},
+"assets/holo/bk-005.webp": {
+"pe": 0.0,
+"vis": 0.9868,
+"cx": 0.4222
+},
+"assets/holo/ar-002.webp": {
+"pe": 0.0,
+"vis": 0.9868,
+"cx": 0.4368
+},
+"assets/holo/ar-003.webp": {
+"pe": 0.0,
+"vis": 0.9868,
+"cx": 0.3953
+},
+"assets/holo/kk-002.webp": {
+"pe": 0.0,
+"vis": 0.9868,
+"cx": 0.4467
+},
+"assets/holo/kk-003.webp": {
+"pe": 0.0,
+"vis": 0.9737,
+"cx": 0.4359
+},
+"assets/holo/zl-002.webp": {
+"pe": 0.0,
+"vis": 0.9803,
+"cx": 0.5849
+},
+"assets/holo/zl-007-liam-vanires.webp": {
+"pe": 0.0,
+"vis": 0.9868,
+"cx": 0.4531
+},
+"assets/holo/qm-017.webp": {
+"pe": 0.0,
+"vis": 0.9868,
+"cx": 0.4948
+},
+"assets/holo/lo-001.webp": {
+"pe": 0.0,
+"vis": 0.9868,
+"cx": 0.4598
+},
+"assets/holo/lo-002.webp": {
+"pe": 0.0,
+"vis": 0.9868,
+"cx": 0.5282
+},
+"assets/holo/ko-001.webp": {
+"pe": 0.0,
+"vis": 0.9868,
+"cx": 0.4419
+},
+"assets/holo/ko-002.webp": {
+"pe": 0.0,
+"vis": 0.9868,
+"cx": 0.5
+},
+"assets/holo/sk-001.webp": {
+"pe": 0.0,
+"vis": 0.9868,
+"cx": 0.58
+},
+"assets/holo/sk-002.webp": {
+"pe": 0.0,
+"vis": 0.9868,
+"cx": 0.58
+},
+"assets/holo/sk-003.webp": {
+"pe": 0.0,
+"vis": 0.9868,
+"cx": 0.58
+},
+"assets/holo/sk-005.webp": {
+"pe": 0.0,
+"vis": 0.9868,
+"cx": 0.58
+},
+"assets/holo/sk-006.webp": {
+"pe": 0.0,
+"vis": 0.9868,
+"cx": 0.537
+},
+"assets/holo/sk-020.webp": {
+"pe": 0.0,
+"vis": 0.9868,
+"cx": 0.58
+},
+"assets/holo/sk-031.webp": {
+"pe": 0.0,
+"vis": 0.9868,
+"cx": 0.58
+},
+"assets/holo/mn-001.webp": {
+"pe": 0.0,
+"vis": 0.9868,
+"cx": 0.5594
+},
+"assets/holo/qm-001.webp": {
+"pe": 0.0,
+"vis": 0.9868,
+"cx": 0.4711
+},
+"assets/holo/qm-002.webp": {
+"pe": 0.0,
+"vis": 0.9868,
+"cx": 0.4711
+},
+"assets/holo/qm-030.webp": {
+"pe": 0.0,
+"vis": 0.9868,
+"cx": 0.4593
+},
+"assets/holo/ao-002.webp": {
+"pe": 0.0,
+"vis": 0.9868,
+"cx": 0.5349
+},
+"assets/holo/ao-003.webp": {
+"pe": 0.0,
+"vis": 0.9868,
+"cx": 0.5517
+},
+"assets/holo/ao-004-origami.webp": {
+"pe": 0.0,
+"vis": 0.9868,
+"cx": 0.5
+},
+"assets/holo/zl-ex004.webp": {
+"pe": 0.0,
+"vis": 0.9868,
+"cx": 0.5039
+},
+"assets/holo/jv-001.webp": {
+"pe": 0.0,
+"vis": 0.9868,
+"cx": 0.5208
+},
+"assets/holo/jv-003.webp": {
+"pe": 0.0,
+"vis": 0.9868,
+"cx": 0.5348
+},
+"assets/holo/jv-016.webp": {
+"pe": 0.0,
+"vis": 0.9868,
+"cx": 0.5758
+},
+"assets/holo/mn-004.webp": {
+"pe": 0.0,
+"vis": 0.9868,
+"cx": 0.5568
+},
+"assets/holo/qm-003.webp": {
+"pe": 0.0,
+"vis": 0.9868,
+"cx": 0.53
+},
+"assets/holo/ar-005.webp": {
+"pe": 0.0,
+"vis": 0.9868,
+"cx": 0.5867
+},
+"assets/holo/bk-007.webp": {
+"pe": 0.0,
+"vis": 0.9868,
+"cx": 0.5934
+},
+"assets/holo/mn-005.webp": {
+"pe": 0.0,
+"vis": 0.9868,
+"cx": 0.6077
 },
 "assets/holo/bento.webp": {
 "pe": 0.0076,

@@ -7,11 +7,10 @@ window.TCG_HOLO = {
   'exo-001': { arquivo: 'assets/holo/drakar.webp', n: 12, fw: 45, fh: 132, fps: 8, fonte: 'origem' },
   'qm-016': { arquivo: 'assets/holo/ludo.webp', n: 12, fw: 65, fh: 138, fps: 8, fonte: 'origem' },
   'rk-001': { arquivo: 'assets/holo/rokan.webp', n: 12, fw: 46, fh: 136, fps: 8, fonte: 'origem' },
-  'rk-002': { arquivo: 'assets/holo/rokan.webp', n: 12, fw: 46, fh: 136, fps: 8, fonte: 'origem' },
   'bk-004': { arquivo: 'assets/holo/vex.webp', n: 12, fw: 56, fh: 138, fps: 8, fonte: 'origem' },
   // Gemini (personagens UL sem sprite no jogo)
   'zr-ul01': { arquivo: 'assets/holo/zr-ul01.webp', n: 6, fw: 90, fh: 152, fps: 5, fonte: 'gemini' },
-  'zr-ul03': { arquivo: 'assets/holo/zr-ul03.webp', n: 6, fw: 103, fh: 152, fps: 5, fonte: 'gemini' },
+  'zr-ul03': { arquivo: 'assets/holo/zr-ul03.webp', n: 6, fw: 240, fh: 149, fps: 5, fonte: 'gemini' },   // Zero Minaga montado no Mortharyn
   'lo-003': { arquivo: 'assets/holo/lo-003.webp', n: 6, fw: 77, fh: 152, fps: 5, fonte: 'gemini' },
   'ko-003': { arquivo: 'assets/holo/ko-003.webp', n: 6, fw: 96, fh: 152, fps: 5, fonte: 'gemini' },
   'sk-032': { arquivo: 'assets/holo/sk-032.webp', n: 6, fw: 100, fh: 152, fps: 5, fonte: 'gemini' },
@@ -34,6 +33,17 @@ window.TCG_HOLO = {
     zero: { arquivo: 'assets/holo/zero.webp', n: 8, fw: 48, fh: 128, fps: 8, fonte: 'origem' },   // Zero criança (só cartas da infância)
   };
   const usa = (fonte, ids) => ids.forEach((id) => { H[id] = H[id] || Object.assign({}, typeof fonte === 'string' ? H[fonte] || S[fonte] : fonte); });
+  // Gemini, lote 3 (18/12/2026): UM sprite por carta, com a roupa/armas/efeitos daquela arte,
+  // para dar pra saber qual carta é qual quando duas do mesmo personagem estão em campo.
+  // Vem antes dos usa(): carta com sprite próprio não herda o do personagem.
+  [['zr-002', 110], ['zr-003', 105], ['zr-004-zero-fozag', 99], ['rk-002', 47], ['zl-ex001', 103], ['zl-ex003', 84],
+   ['zb-003', 113], ['bk-002', 99], ['bk-003', 111], ['bk-005', 90], ['ar-002', 95], ['ar-003', 86], ['kk-002', 75], ['kk-003', 78],
+   ['zl-002', 106], ['zl-007-liam-vanires', 96], ['qm-017', 97], ['lo-001', 87], ['lo-002', 71], ['ko-001', 86], ['ko-002', 62],
+   ['sk-001', 100], ['sk-002', 100], ['sk-003', 100], ['sk-005', 100], ['sk-006', 108], ['sk-020', 100], ['sk-031', 100],
+   ['mn-001', 101], ['qm-001', 121], ['qm-002', 121], ['qm-030', 86], ['ao-002', 86], ['ao-003', 87], ['ao-004-origami', 71],
+   ['zl-ex004', 127], ['jv-001', 120], ['jv-003', 115], ['jv-016', 66], ['mn-004', 88], ['qm-003', 100], ['ar-005', 98], ['bk-007', 91],
+   ['mn-005', 65],   // "O Garoto Minaga": Zero adolescente, cachecol vermelho, cabelo branco
+  ].forEach(([id, fw]) => { H[id] = { arquivo: 'assets/holo/' + id + '.webp', n: 6, fw, fh: 152, fps: 5, fonte: 'gemini' }; });
   usa('bento', ['jv-011']);
   usa('okoda', ['zl-007-okoda-vanires', 'zl-ex001', 'zl-ex003']);
   usa('blade', ['zb-002', 'zb-003']);
