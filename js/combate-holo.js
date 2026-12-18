@@ -127,8 +127,8 @@
 
   // corpo do personagem: sprite (TCG_HOLO) > arte.anim > retrato da carta > emblema (fichas)
   // altura de cada personagem em relação a um adulto (1). Só usa idade/porte que o cânone dá:
-  // Zero criança (cartas da infância), Zero com 17 anos, entidades gigantes; o resto é adulto.
-  const ALT_CARTA = { 'zr-leg01': .64, 'mn-005': .64 };
+  // Zero criança (só a carta de lore), Zero com 17 anos, entidades gigantes; o resto é adulto.
+  const ALT_CARTA = { 'zr-leg01': .64 };
   const ALT_PERS = { 'zero-minaga': .94, 'zero-fozag': .94, nokarion: 1.22, goraka: 1.12, 'soraku-draven-boamek': 1.06, 'draven-boamek': 1.06 };
   function alturaDe(c, hs) {
     if (!c) return 1;

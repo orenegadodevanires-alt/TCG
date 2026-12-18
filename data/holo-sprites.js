@@ -42,7 +42,7 @@ window.TCG_HOLO = {
   usa('isis', ['bk-008']);
   usa('kael', ['kk-001', 'kk-002', 'kk-003']);
   usa('liam', ['zl-001', 'zl-002', 'zl-007-liam-vanires']);
-  usa('zero', ['zr-leg01', 'mn-005']);
+  usa('zero', ['zr-leg01']);            // só a carta de lore "Zero Fozag Criança" (não entra em duelo)
   usa('qm-016', ['qm-017']);            // Ludo Fozag
   usa('bk-004', ['bk-005']);            // Vex Boamek
   // outras cartas do mesmo personagem reaproveitam o sprite já feito
@@ -64,7 +64,7 @@ window.TCG_HOLO = {
    ['qm-019', 141, 152], ['qm-020', 96, 152], ['qm-021', 108, 152], ['qm-031', 127, 152], ['qm-032', 138, 152],
    ['qm-033', 153, 152], ['qm-045', 144, 152],
   ].forEach((a) => G(a[0], a[1], a[2]));
-  usa('zr-001', ['zr-002', 'zr-003', 'zr-004-zero-fozag']);   // Zero Fozag
+  usa('zr-001', ['zr-002', 'zr-003', 'zr-004-zero-fozag', 'mn-005']);   // Zero Fozag (mn-005 "O Garoto Minaga" = Zero jovem, não criança)   // Zero Fozag
   usa('ao-001', ['ao-002', 'ao-003', 'ao-004-origami']);      // Aryk Onsep
   usa('zl-ex002', ['zl-ex004']);                              // Jade Vanires
   usa('jv-002', ['jv-001', 'jv-003', 'jv-016']);              // John Vanberk
