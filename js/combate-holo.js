@@ -130,7 +130,7 @@
   // Zero criança (só a carta de lore), Zero Fozag com 17 anos, Zero Minaga com 22 (adulto), entidades e dragões gigantes; o resto é adulto.
   // Dragões (Abyssol; Zero montado no Mortharyn, o dragão-demônio de ossos) ficam bem maiores que as pessoas.
   const ALT_CARTA = { 'zr-leg01': .64, 'mn-007': 1.5, 'mn-008': 1.5, 'zr-ul03': 1.4 };
-  const ALT_PERS = { 'zero-fozag': .94, nokarion: 1.22, goraka: 1.12, 'soraku-draven-boamek': 1.06, 'draven-boamek': 1.06 };
+  const ALT_PERS = { 'zero-fozag': .94, nokarion: 1.4, asmerya: 1.4,   /* deuses */ goraka: 1.12, 'soraku-draven-boamek': 1.06, 'draven-boamek': 1.06 };
   function alturaDe(c, hs) {
     if (!c) return 1;
     let a = ALT_CARTA[c.id] || ALT_PERS[c.personagem] || 1;
