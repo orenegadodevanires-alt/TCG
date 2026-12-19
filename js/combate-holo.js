@@ -413,7 +413,9 @@
     const sexo = sorteia(['m', 'f'].filter((s) => Object.values(A.itens).some((i) => i.slot === 'pele' && i.sexo === s)));
     const de = (slot) => Object.keys(A.itens).filter((id) => A.itens[id].slot === slot && A.itens[id].sexo === sexo);
     if (!sexo || !de('pele').length) return null;
-    const p = { sexo, pele: sorteia(de('pele')), cabelo: sorteia(de('cabelo')), roupa: sorteia(de('roupa')) };
+    // vitrine: cabelo e roupa sempre premium (pedido do autor: "sempre usando as skins mais caras", para mostrar a gama da loja)
+    const premium = (slot) => { const l = de(slot).filter((id) => !A.itens[id].gratis); return l.length ? l : de(slot); };
+    const p = { sexo, pele: sorteia(de('pele')), cabelo: sorteia(premium('cabelo')), roupa: sorteia(premium('roupa')) };
     for (const k of ['cabelo', 'roupa']) if (A.itens[p[k]] && A.itens[p[k]].tingivel && Math.random() < .6) p['cor_' + k] = sorteia(CORES_IA);
     return (J._generalIA = A.normalizar(p));   // normalizar mantém as cores das peças escolhidas
   }
