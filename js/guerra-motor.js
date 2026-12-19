@@ -621,12 +621,55 @@
     }
     return alvos.sort((a, b) => dist(deChave(a.k), deChave(u.k)) - dist(deChave(b.k), deChave(u.k)) || a.pe - b.pe)[0];
   }
+  // O turno do Mestre tem 3 partes: abertura (roteiro da missão: invocações e eventos, sempre automática),
+  // ordens às tropas (IA, ou o jogador do Mestre no PvP online) e fechamento (ritual, domínio, fim, nova rodada).
   function turnoMestre(S) {
     if (S.fim) return;
+    abrirTurnoMestre(S);
+    if (S.fim || S.mestreHumano) return;   // PvP: espera as ordens do jogador que comanda o Mestre
+    iaTropas(S);
+    fecharTurnoMestre(S);
+  }
+  function abrirTurnoMestre(S) {
     S.fase = 'mestre';
     log(S, `Turno do Mestre — rodada ${S.rodada}.`, 'mestre');
     ROTEIRO[S.missao](S);
-    if (S.fim) return;
+    if (S.fim || !S.mestreHumano) return;
+    vivos(S, 'mestre').forEach((u) => {
+      u.moveu = false; u.agiu = false;
+      if (u.flags.dormente && vivos(S, 'jogador').some((a) => dist(deChave(a.k), deChave(u.k)) <= 1)) { u.flags.dormente = false; log(S, `${u.nome} desperta! O castelo foi invadido.`, 'mestre'); }
+    });
+  }
+  // ---- ordens do jogador do Mestre (PvP online). Mesmas regras da IA: anda até "mov", ataca quem está no alcance.
+  function podeAgirMestre(S, u) {
+    return !!u && S.fase === 'mestre' && !S.fim && !u.morto && u.lado === 'mestre' && u.tipo !== 'estrutura' && u.monstro !== 'ladrao'
+      && !u.flags.dormente && !(u.atordoadoAte >= S.rodada) && (u.entrou < S.rodada || u.tipo === 'boss');
+  }
+  function alcanceMestre(S, u) { return podeAgirMestre(S, u) && !u.moveu && !u.agiu ? alcancaveis(S, u, u.mov) : new Map(); }
+  function alvosMestre(S, u) { return podeAgirMestre(S, u) && !u.agiu ? vivos(S, 'jogador').filter((a) => dist(deChave(a.k), deChave(u.k)) <= u.alcance) : []; }
+  function moverMestre(S, uid, k) {
+    const u = porUid(S, uid); if (!alcanceMestre(S, u).has(k)) return false;
+    fx(S, { t: 'move', uid: u.uid, de: u.k, para: k }); u.k = k; u.moveu = true;
+    return true;
+  }
+  function atacarMestre(S, uid, alvoUid) {
+    const u = porUid(S, uid), a = porUid(S, alvoUid);
+    if (!u || !a || !alvosMestre(S, u).includes(a)) return false;
+    u.agiu = true; u.moveu = true;
+    atacar(S, u.uid, a.uid, { mestre: true });
+    if (!S.fim && u.monstro === 'goraka' && !u.morto) vivos(S, 'jogador').filter((x) => dist(deChave(x.k), deChave(u.k)) === 1).forEach((x) => dano(S, x, 1, u, 'dano contínuo de Goraka'));
+    limparMortos(S); checarFim(S);
+    return true;
+  }
+  function encerrarTurnoMestre(S) {
+    if (S.fim || S.fase !== 'mestre' || !S.mestreHumano) return false;
+    // Goraka que não atacou ainda queima quem está colado nele (como na IA)
+    vivos(S, 'mestre').filter((u) => u.monstro === 'goraka' && !u.agiu && !u.flags.dormente).forEach((u) => vivos(S, 'jogador').filter((x) => dist(deChave(x.k), deChave(u.k)) === 1).forEach((x) => dano(S, x, 1, u, 'dano contínuo de Goraka')));
+    limparMortos(S);
+    fecharTurnoMestre(S);
+    return true;
+  }
+  function iaTropas(S) {
     const tropas = vivos(S, 'mestre').filter((u) => u.tipo !== 'estrutura' && u.monstro !== 'ladrao');
     for (const u of tropas) {
       if (S.fim || u.morto) continue;
@@ -639,6 +682,9 @@
       if (emAlcance.length) atacar(S, u.uid, (emAlcance.includes(alvo) ? alvo : emAlcance[0]).uid, { mestre: true });
       if (u.monstro === 'goraka') vivos(S, 'jogador').filter((a) => dist(deChave(a.k), deChave(u.k)) === 1).forEach((a) => dano(S, a, 1, u, 'dano contínuo de Goraka'));
     }
+  }
+  function fecharTurnoMestre(S) {
+    if (S.fim) return;
     // ritual do Zero (C03)
     if (S.missao === 'c03' && !S.fim) {
       const z = S.lado === 'fantasma' ? herois(S).find((u) => u.heroi === 'zero') : vivos(S, 'mestre').find((u) => u.flags.zeroRitual);
@@ -759,7 +805,68 @@
     return false;
   }
 
+  // ------------------------------------------------------------------ partida online (cooperativo e PvP)
+  // Os dois aparelhos criam a mesma partida (mesma semente) e aplicam a mesma lista de ações, na ordem do servidor.
+  // Cada ação diz quem a fez (0 = anfitrião, 1 = convidado); ação proibida para esse jogador é ignorada nos dois lados.
+  // cfg.modo: 'coop' (os dois dividem os heróis contra o Mestre IA) | 'pvp' (cfg.herois_de comanda os heróis, o outro o Mestre).
+  function criarOnline(cfg) {
+    const S = criar(cfg);
+    const heroisDe = cfg.herois_de === 1 ? 1 : 0;
+    S.online = { modo: cfg.modo === 'pvp' ? 'pvp' : 'coop', heroisDe, prontos: [] };
+    S.mestreHumano = S.online.modo === 'pvp';
+    const donos = cfg.donos || [0, 1, 0];
+    herois(S).forEach((u, i) => { u.dono = S.online.modo === 'pvp' ? heroisDe : (donos[i] === 1 ? 1 : 0); });
+    return S;
+  }
+  function papel(S, quem) {
+    const o = S.online || {};
+    return { herois: o.modo === 'coop' || quem === o.heroisDe, mestre: o.modo === 'pvp' && quem !== o.heroisDe };
+  }
+  const meuHeroi = (S, u, quem) => !!u && u.lado === 'jogador' && !u.morto && u.dono === quem;
+  function aplicarOnline(S, a, quem) {
+    if (!S || !S.online || !a || S.fim) return false;
+    const p = papel(S, quem), turnoHerois = S.fase === 'jogador';
+    switch (a.t) {
+      case 'mover': { const u = porUid(S, a.uid); return turnoHerois && p.herois && meuHeroi(S, u, quem) && u.entrou < S.rodada ? mover(S, a.uid, a.k) : false; }
+      case 'atacar': { const u = porUid(S, a.uid); return turnoHerois && p.herois && meuHeroi(S, u, quem) ? atacar(S, a.uid, a.alvo) : false; }
+      case 'carta': {
+        const u = porUid(S, a.uid); if (!turnoHerois || !p.herois || !meuHeroi(S, u, quem)) return false;
+        const antes = new Set(S.unidades.map((x) => x.uid));
+        const ok = jogarCarta(S, a.uid, a.carta, a.alvo);
+        if (ok) S.unidades.forEach((x) => { if (!antes.has(x.uid) && x.lado === 'jogador') x.dono = u.dono; });   // aliado invocado é de quem jogou
+        return ok;
+      }
+      case 'pendente': { if (!S.pendente || !p.herois) return false; const u = porUid(S, S.pendente.uid); if (u && !meuHeroi(S, u, quem)) return false; resolverPendente(S, a.escolha || null); return true; }
+      case 'pronto': {   // cooperativo: o turno acaba quando os dois estão prontos
+        if (S.online.modo !== 'coop' || !turnoHerois || S.pendente) return false;
+        if (!S.online.prontos.includes(quem)) S.online.prontos.push(quem);
+        if (S.online.prontos.length < 2) return true;
+        S.online.prontos = [];
+        return encerrarTurno(S);
+      }
+      case 'despronto': { if (S.online.modo !== 'coop') return false; S.online.prontos = S.online.prontos.filter((x) => x !== quem); return true; }
+      case 'fim_turno': return S.online.modo === 'pvp' && p.herois && turnoHerois ? encerrarTurno(S) : false;
+      case 'm_mover': return p.mestre ? moverMestre(S, a.uid, a.k) : false;
+      case 'm_atacar': return p.mestre ? atacarMestre(S, a.uid, a.alvo) : false;
+      case 'm_fim': return p.mestre ? encerrarTurnoMestre(S) : false;
+      case 'desistir': {
+        const heroisPerdem = S.online.modo === 'coop' || p.herois;
+        fim(S, !heroisPerdem, S.online.modo === 'coop' ? 'Um jogador abandonou a missão.' : (p.herois ? 'Quem comandava os heróis desistiu.' : 'Quem comandava o Mestre desistiu.'));
+        S.fim.desistencia = quem;
+        return true;
+      }
+      default: return false;
+    }
+  }
+  // resumo do estado para conferir se os dois aparelhos estão iguais
+  function assinatura(S) {
+    let h = (S.seed >>> 0) ^ (S.rodada * 7919) ^ (S.uid * 104729);
+    S.unidades.forEach((u) => { h = Math.imul(h ^ (u.uid * 31 + (u.morto ? 1 : 0) + (u.pe | 0) * 131), 16777619) >>> 0; h = Math.imul(h ^ String(u.k).length ^ (+String(u.k).replace(',', '') || 0), 2246822519) >>> 0; });
+    return (h >>> 0).toString(36) + '.' + S.mao.length + '.' + S.log.length;
+  }
+
   window.GuerraMotor = {
+    criarOnline, aplicarOnline, papel, assinatura, alcanceMestre, alvosMestre, podeAgirMestre,
     MAPA, usarTabuleiro, hexXY, criar, mover, atacar, jogarCarta, encerrarTurno, resolverPendente, alcancaveis, alvosAtaque, alvosCarta, motivoCarta, custoCarta, podeAgir,
     P, R, vivos, herois, porUid, regiaoDe, hexesDaRegiao, deChave, axialOff, dist, nomeCarta, jogadaAuto, executar, precisa, info,
   };

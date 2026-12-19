@@ -46,6 +46,7 @@
         <p class="gr-capa-prog">Missões concluídas: <b>${feitas}</b> de ${GR.missoes.length}</p>
       </div>
     </section>
+    <section class="gr-online" id="grOnline"></section>
     <h2 class="gr-sec-tit">Os três tabuleiros</h2>
     <div class="gr-tabs">${ORDEM.filter((id) => TABS()[id]).map((id, i) => { const T = TABS()[id]; const ok = liberado(id, prog); const ms = GR.missoes.filter((m) => tabDe(m) === id); return `
       <a class="gr-tab ${ok ? '' : 'trancado'}" href="#/guerra/campanha">
@@ -54,6 +55,7 @@
         <b>${esc(T.nome)}</b><small>${esc(T.sub.replace(/^Tabuleiro [IV]+ ?·? ?/, '') || T.sub)}</small>
         <span class="gr-tab-st">${ok ? `${ms.filter((m) => (prog.missoes[m.id] || {}).vitorias).length}/${ms.length} missões` : '🔒 Vença uma missão do tabuleiro anterior'}</span>
       </a>`; }).join('')}</div>`;
+    if (window.GuerraOnline) window.GuerraOnline.lobby($('#grOnline', main));
   });
 
   // ======================================================================= CAMPANHA
@@ -221,14 +223,23 @@
     if (Math.abs(x2 - x1) < 0.3) return;
     a.el.classList.toggle('vira', x2 < x1);
   }
+  // ---- partida online: quem sou eu nesta mesa (0 = anfitrião, 1 = convidado) e o que posso comandar
+  const OL = () => (S && S.online && window.GuerraOnline && window.GuerraOnline.ativo()) ? window.GuerraOnline : null;
+  const euQuem = () => (OL() ? OL().quem() : 0);
+  const souMestre = () => !!OL() && GM.papel(S, euQuem()).mestre;
+  const souHerois = () => !OL() || GM.papel(S, euQuem()).herois;
+  const meuU = (u) => !!u && u.lado === 'jogador' && (!OL() || u.dono === euQuem());
   function estadoAtor(a, u) {
     if (!u) return;
     const fr = Math.max(0, u.pe / u.peMax);
     const hp = a.el.querySelector('.gr-hp i'); if (hp) { hp.style.width = (fr * 100) + '%'; hp.className = fr > 0.5 ? 'ok' : fr > 0.25 ? 'meio' : 'baixo'; }
     const s = sel != null && GM.porUid(S, sel);
     a.el.classList.toggle('sel', sel === u.uid);
-    a.el.classList.toggle('alvo', !!((modo && modo.alvos.has(u.uid)) || (s && !modo && u.lado === 'mestre' && S.fase === 'jogador' && GM.podeAgir(S, s) && GM.alvosAtaque(S, s).includes(u))));
-    a.el.classList.toggle('pronto', u.lado === 'jogador' && S.fase === 'jogador' && u.entrou < S.rodada && GM.podeAgir(S, u) && (!u.moveu || !u.agiu));
+    const alvoMestre = souMestre() && s && s.lado === 'mestre' && GM.alvosMestre(S, s).includes(u);
+    a.el.classList.toggle('alvo', !!((modo && modo.alvos.has(u.uid)) || alvoMestre || (s && !modo && meuU(s) && u.lado === 'mestre' && S.fase === 'jogador' && GM.podeAgir(S, s) && GM.alvosAtaque(S, s).includes(u))));
+    a.el.classList.toggle('amigo', !!OL() && S.online.modo === 'coop' && u.lado === 'jogador' && u.dono !== euQuem());
+    a.el.classList.toggle('pronto', (meuU(u) && S.fase === 'jogador' && u.entrou < S.rodada && GM.podeAgir(S, u) && (!u.moveu || !u.agiu))
+      || (souMestre() && u.lado === 'mestre' && GM.podeAgirMestre(S, u) && !u.agiu));
     a.el.classList.toggle('dorme', !!u.flags.dormente);
     a.el.classList.toggle('preso', u.atordoadoAte >= S.rodada);
   }
@@ -390,7 +401,10 @@
   // ---- montagem da mesa
   let zoom = 1;
   U.rota(/^\/guerra\/jogo$/, (main) => {
-    if (!S) { location.hash = '#/guerra/campanha'; return; }
+    if (!S || S.online) { location.hash = '#/guerra/campanha'; return; }
+    montarMesa(main);
+  });
+  function montarMesa(main) {
     if (!S.fx) S.fx = [];
     GM.usarTabuleiro(S.tabuleiro || 'vanires');
     atores.clear();
@@ -425,7 +439,7 @@
     render();
     faixa(M ? `Missão ${M.n}` : 'Missão', M ? M.titulo : '', 'abre');
     tocarFx();
-  });
+  }
   function aplicarZoom() {
     const m = $('#grMapa'); if (!m) return;
     m.style.width = (zoom * 100) + '%';
@@ -436,7 +450,9 @@
     const mesa = $('#grMesa'); if (!mesa || !S) return;
     const M = GR.missoes.find((m) => m.id === S.missao);
     const s = sel != null ? GM.porUid(S, sel) : null;
-    const alc = s && s.lado === 'jogador' && S.fase === 'jogador' && !modo && s.entrou < S.rodada ? GM.alcancaveis(S, s) : new Map();
+    const alc = s && meuU(s) && souHerois() && S.fase === 'jogador' && !modo && s.entrou < S.rodada ? GM.alcancaveis(S, s)
+      : s && souMestre() && s.lado === 'mestre' ? GM.alcanceMestre(S, s) : new Map();
+    const ol = OL();
     const MP = GM.MAPA;
     // hexágonos (transparentes; brilham quando dá para andar)
     const hexes = Object.entries(MP.hex).map(([k, h]) => {
@@ -453,11 +469,12 @@
     $('#grTopo').innerHTML = `
       <div class="gr-missao-tit"><small>${esc((MP.tab || {}).nome || '')} · Missão ${M.n}</small><b>${esc(M.titulo)}</b></div>
       <div class="gr-herois-topo">${hs.map((u) => { const fr = u.morto ? 0 : Math.max(0, u.pe / u.peMax); return `
-        <button type="button" class="gr-ht ${u.morto ? 'caido' : ''} ${sel === u.uid ? 'sel' : ''}" data-hsel="${u.uid}" title="${esc(u.nome)}">
+        <button type="button" class="gr-ht ${u.morto ? 'caido' : ''} ${sel === u.uid ? 'sel' : ''} ${ol && S.online.modo === 'coop' && u.dono !== euQuem() ? 'amigo' : ''}" data-hsel="${u.uid}" title="${esc(u.nome)}">
           <span class="gr-ht-img" style="background-image:url(${esc(thumb(u.carta))})"></span>
-          <span class="gr-ht-info"><b>${esc(u.nome.split(' ')[0])}</b><span class="gr-hp2"><i style="width:${fr * 100}%" class="${fr > 0.5 ? 'ok' : fr > 0.25 ? 'meio' : 'baixo'}"></i></span><small>${u.morto ? 'Caído' : `${u.pe}/${u.peMax} PE`}</small></span></button>`; }).join('')}</div>
-      <div class="gr-rodada"><span class="chip">Rodada ${S.rodada}/${M.limite}</span>${S.fase === 'mestre' || animando ? '<span class="chip aviso">Turno do Mestre</span>' : ''}</div>`;
-    const sf = s ? fichaHTML(s) : '<p class="muted">Toque num herói seu no mapa (brilho dourado = ainda pode agir).</p>';
+          <span class="gr-ht-info"><b>${esc(u.nome.split(' ')[0])}</b><span class="gr-hp2"><i style="width:${fr * 100}%" class="${fr > 0.5 ? 'ok' : fr > 0.25 ? 'meio' : 'baixo'}"></i></span><small>${u.morto ? 'Caído' : `${u.pe}/${u.peMax} PE`}</small>${ol && S.online.modo === 'coop' ? `<em class="gr-dono">${u.dono === euQuem() ? 'Seu' : esc(ol.nomeOutro())}</em>` : ''}</span></button>`; }).join('')}</div>
+      <div class="gr-rodada"><span class="chip">Rodada ${S.rodada}/${M.limite}</span>${S.fase === 'mestre' || animando ? `<span class="chip aviso">Turno do Mestre${ol && S.online.modo === 'pvp' ? (souMestre() ? ' (você)' : ` (${esc(ol.nomeOutro())})`) : ''}</span>` : ''}${ol ? ol.chipsTopo() : ''}</div>`;
+    const sf = s ? fichaHTML(s) : (souMestre() ? '<p class="muted">Você comanda o Mestre. No turno do Mestre, toque num monstro (brilho = ainda pode agir), mova e ataque um herói com anel vermelho.</p>'
+      : '<p class="muted">Toque num herói seu no mapa (brilho dourado = ainda pode agir).</p>');
     $('#grLado').innerHTML = `
       <section class="gr-box"><h3>Objetivos</h3><ul class="gr-obj-l">${S.objetivos.map((o) => `<li class="${o.feito ? 'ok' : ''}">${o.feito ? '✔' : '◻'} ${esc(o.txt)}</li>`).join('')}${S.secundarias.map((o) => `<li class="sec ${o.feito ? 'ok' : ''}">${o.feito ? '✔' : '◇'} ${esc(o.txt)}</li>`).join('')}</ul>
         ${S.missao === 'c03' && S.flags.ritual ? `<p class="chip aviso">Ritual do Despertar: ${S.flags.ritual}/3</p>` : ''}${S.flags.selo ? `<p class="chip ouro">Selo do Destino: ${S.flags.selo}/3</p>` : ''}</section>
@@ -465,12 +482,38 @@
       <section class="gr-box"><h3>Mão do grupo <small class="mini">Deck ${S.deck.length}</small></h3>
         <div class="gr-mao">${S.mao.map((c) => `<button type="button" class="gr-carta ${modo && modo.inst === c ? 'sel' : ''}" data-carta="${c.uid}" title="${esc(GM.nomeCarta(c.id))}"><img src="${esc(thumb(c.id))}" alt="${esc(GM.nomeCarta(c.id))}"></button>`).join('') || '<p class="muted">Sem cartas.</p>'}</div>
         <p class="mini">Campo: ${S.campo ? esc(GM.nomeCarta(S.campo)) : '—'} · Suporte: ${S.suporte.map((id) => esc(GM.nomeCarta(id))).join(', ') || '—'} · Armadilhas: ${S.armadilhas.length}</p></section>
-      <div class="gr-cmd">${modo ? '<button type="button" class="btn sec" id="grCancelar">Cancelar carta</button>' : ''}${S.fase === 'jogador' && !S.fim ? `<button type="button" class="btn gr-fim" id="grFim" ${animando ? 'disabled' : ''}>Encerrar turno ⏭</button>` : ''}${animando ? '<button type="button" class="btn sec" id="grRapido">⏩ Acelerar</button>' : ''}${S.fim ? '<button type="button" class="btn" id="grRes">Ver resultado</button>' : ''}<button type="button" class="link" id="grSair">Abandonar</button></div>
+      <div class="gr-cmd">${modo ? '<button type="button" class="btn sec" id="grCancelar">Cancelar carta</button>' : ''}${botaoFim()}${animando ? '<button type="button" class="btn sec" id="grRapido">⏩ Acelerar</button>' : ''}${S.fim ? '<button type="button" class="btn" id="grRes">Ver resultado</button>' : ''}<button type="button" class="link" id="grSair">${ol ? 'Desistir' : 'Abandonar'}</button></div>
       <section class="gr-box gr-log"><h3>Narração do Mestre</h3><ol>${S.log.slice(-40).reverse().map((l) => `<li class="${l.tipo}"><small>R${l.r}</small> ${esc(l.txt)}</li>`).join('')}</ol></section>`;
     ligar(mesa);
     if (!animando) sincronizar(); else atores.forEach((a, uid) => estadoAtor(a, GM.porUid(S, uid)));
     if (S.fim) registrar();
-    if (S.pendente && S.pendente.tipo === 'teleporte' && $('#modal').hidden) pedirTeleporte();
+    if (S.pendente && S.pendente.tipo === 'teleporte' && $('#modal').hidden && (!OL() || (meuU(GM.porUid(S, S.pendente.uid)) && !OL().ocupado()))) pedirTeleporte();
+  }
+  function botaoFim() {
+    if (S.fim) return '';
+    const ol = OL(), dis = animando ? 'disabled' : '';
+    if (!ol) return S.fase === 'jogador' ? `<button type="button" class="btn gr-fim" id="grFim" ${dis}>Encerrar turno ⏭</button>` : '';
+    if (S.online.modo === 'coop') {
+      if (S.fase !== 'jogador') return '';
+      const eu = S.online.prontos.includes(euQuem()), ele = S.online.prontos.includes(1 - euQuem());
+      return eu ? `<button type="button" class="btn sec" id="grFim" ${dis}>✔ Pronto — esperando ${esc(ol.nomeOutro())} (desfazer)</button>`
+        : `<button type="button" class="btn gr-fim" id="grFim" ${dis}>${ele ? `${esc(ol.nomeOutro())} já está pronto · ` : ''}Pronto ⏭</button>`;
+    }
+    if (souHerois() && S.fase === 'jogador') return `<button type="button" class="btn gr-fim" id="grFim" ${dis}>Encerrar turno ⏭</button>`;
+    if (souMestre() && S.fase === 'mestre') return `<button type="button" class="btn gr-fim mestre" id="grFim" ${dis}>Encerrar turno do Mestre ⏭</button>`;
+    return `<span class="chip">Vez de ${esc(ol.nomeOutro())}…</span>`;
+  }
+  // depois que uma ação online foi aplicada: anima, avisa a troca de turno e mostra o fim
+  async function aposOnline(antes) {
+    rapido = false;
+    const virou = antes.fase !== S.fase || antes.rodada !== S.rodada;
+    if (virou && antes.fase === 'jogador' && !S.fim) {
+      faixa('Turno do Mestre', S.online.modo === 'pvp' ? (souMestre() ? 'Sua vez de comandar as trevas' : `${OL() ? OL().nomeOutro() : 'O outro jogador'} comanda as trevas`) : 'As trevas se movem…', 'mestre');
+      render(); await espera(700);
+    }
+    render(); await tocarFx(); render();
+    if (S.fim) { setTimeout(resultado, 700); return; }
+    if (virou && S.fase === 'jogador') faixa(souHerois() ? 'Sua vez' : 'Vez dos heróis', `Rodada ${S.rodada}`, 'jogador');
   }
 
   function fichaHTML(u) {
@@ -499,13 +542,14 @@
     on('#grCancelar', () => { modo = null; render(); });
     on('#grRes', resultado);
     on('#grSair', () => {
+      if (OL()) { OL().desistir(); return; }
       const T = window.TRAVA_PARTIDA;
       if (T && T.ativa === travaGuerra) T.pedirSaida(() => { location.hash = '#/guerra/campanha'; });
       else if (T ? true : confirm('Abandonar a missão?')) { S = null; location.hash = '#/guerra/campanha'; }
     });
     // trava de partida: sair no meio da missão = abandonar (a missão recomeça do zero)
     const T = window.TRAVA_PARTIDA;
-    if (T) { if (S && !S.fim) { if (T.ativa !== travaGuerra) T.registrar(travaGuerra); } else T.limpar(travaGuerra); }
+    if (T && !OL()) { if (S && !S.fim) { if (T.ativa !== travaGuerra) T.registrar(travaGuerra); } else T.limpar(travaGuerra); }
   }
   function centralizar(k) {
     const r = $('#grRolagem'), m = $('#grMapa'); if (!r || !m || zoom <= 1) return;
@@ -514,25 +558,40 @@
   }
 
   function clicarHex(k) {
-    if (!S || S.fase !== 'jogador' || modo || animando) return;
+    if (!S || modo || animando) return;
     const s = sel != null && GM.porUid(S, sel);
-    if (s && s.lado === 'jogador' && GM.alcancaveis(S, s).has(k)) { GM.mover(S, s.uid, k); aposAcao(); return; }
+    if (souMestre() && S.fase === 'mestre' && s && s.lado === 'mestre' && GM.alcanceMestre(S, s).has(k)) { OL().enviar({ t: 'm_mover', uid: s.uid, k }); return; }
+    if (S.fase === 'jogador' && s && meuU(s) && souHerois() && s.entrou < S.rodada && GM.alcancaveis(S, s).has(k)) {
+      if (OL()) { OL().enviar({ t: 'mover', uid: s.uid, k }); return; }
+      GM.mover(S, s.uid, k); aposAcao(); return;
+    }
     const u = S.unidades.find((x) => !x.morto && x.k === k); if (u) clicarUnidade(u.uid);
   }
   function clicarUnidade(uid) {
     if (!S || animando) return;
     const u = GM.porUid(S, uid); if (!u) return;
-    if (modo && modo.alvos.has(uid)) { const m = modo; modo = null; GM.jogarCarta(S, m.heroi, m.inst.uid, uid); aposAcao(); return; }
+    if (modo && modo.alvos.has(uid)) {
+      const m = modo; modo = null;
+      if (OL()) { OL().enviar({ t: 'carta', uid: m.heroi, carta: m.inst.uid, alvo: uid }); render(); return; }
+      GM.jogarCarta(S, m.heroi, m.inst.uid, uid); aposAcao(); return;
+    }
     const s = sel != null && GM.porUid(S, sel);
-    if (s && s.lado === 'jogador' && u.lado === 'mestre' && S.fase === 'jogador' && GM.podeAgir(S, s) && GM.alvosAtaque(S, s).includes(u)) { GM.atacar(S, s.uid, uid); aposAcao(); return; }
+    if (souMestre() && s && s.lado === 'mestre' && GM.alvosMestre(S, s).includes(u)) { OL().enviar({ t: 'm_atacar', uid: s.uid, alvo: uid }); return; }
+    if (s && meuU(s) && souHerois() && u.lado === 'mestre' && S.fase === 'jogador' && GM.podeAgir(S, s) && GM.alvosAtaque(S, s).includes(u)) {
+      if (OL()) { OL().enviar({ t: 'atacar', uid: s.uid, alvo: uid }); return; }
+      GM.atacar(S, s.uid, uid); aposAcao(); return;
+    }
     sel = uid; render();
   }
   function clicarCarta(cuid) {
     if (animando) return;
     const inst = S.mao.find((c) => c.uid === cuid); if (!inst) return;
     const s = sel != null && GM.porUid(S, sel);
-    const heroi = s && s.tipo === 'heroi' && s.lado === 'jogador' ? s : null;
-    const motivo = heroi ? GM.motivoCarta(S, heroi, inst) : 'Selecione primeiro o herói que vai usar a carta.';
+    const heroi = s && s.tipo === 'heroi' && meuU(s) && souHerois() ? s : null;
+    const motivo = heroi ? GM.motivoCarta(S, heroi, inst)
+      : souMestre() ? 'As cartas são do grupo de heróis. Você comanda o Mestre.'
+      : s && s.tipo === 'heroi' && s.lado === 'jogador' && OL() ? `${s.nome} é herói de ${OL().nomeOutro()}. Selecione um herói seu.`
+      : 'Selecione primeiro o herói que vai usar a carta.';
     const g = window.DUELO.cartas[inst.id]; const c = carta(inst.id);
     U.abrirModal(`<div class="modal-caixa dl-modal" role="dialog" aria-modal="true" aria-label="${esc(GM.nomeCarta(inst.id))}"><button class="modal-fechar" type="button" aria-label="Fechar">×</button>
       <div class="dl-modal-grade"><div id="grViva"></div><div><h2>${esc(GM.nomeCarta(inst.id))}</h2>
@@ -546,6 +605,7 @@
       const alvos = GM.alvosCarta(S, heroi, inst);
       if (alvos.length > 1 || (alvos.length === 1 && alvos[0] !== heroi)) { modo = { inst, heroi: heroi.uid, alvos: new Set(alvos.map((x) => x.uid)) }; render(); return; }
       const a = atores.get(heroi.uid); if (a) explosao(a.k, 'carta');
+      if (OL()) { OL().enviar({ t: 'carta', uid: heroi.uid, carta: inst.uid, alvo: alvos[0] ? alvos[0].uid : null }); return; }
       GM.jogarCarta(S, heroi.uid, inst.uid, alvos[0] ? alvos[0].uid : null); aposAcao();
     });
   }
@@ -556,8 +616,16 @@
   function pedirTeleporte() {
     const p = S.pendente;
     U.abrirModal(`<div class="modal-caixa" role="dialog" aria-modal="true" aria-label="Portal"><h2>Portal Antigo</h2><p>Mover-se instantaneamente para outra região por ${p.custo} PE?</p>
-      <div class="dl-opcoes">${p.opcoes.map((r) => `<button type="button" class="dl-opcao" data-reg="${r}"><b>${esc(regiaoNome(r))}</b></button>`).join('')}</div><p><button type="button" class="btn sec" id="grNao">Ficar aqui</button></p></div>`, () => { if (S.pendente) { GM.resolverPendente(S, null); render(); } });
-    $$('[data-reg]').forEach((b) => b.addEventListener('click', () => { GM.resolverPendente(S, b.dataset.reg); U.fecharModal(); aposAcao(); }));
+      <div class="dl-opcoes">${p.opcoes.map((r) => `<button type="button" class="dl-opcao" data-reg="${r}"><b>${esc(regiaoNome(r))}</b></button>`).join('')}</div><p><button type="button" class="btn sec" id="grNao">Ficar aqui</button></p></div>`, () => {
+      if (!S.pendente) return;
+      if (OL()) { if (!pedirTeleporte.enviado) OL().enviar({ t: 'pendente', escolha: null }); pedirTeleporte.enviado = false; return; }
+      GM.resolverPendente(S, null); render();
+    });
+    pedirTeleporte.enviado = false;
+    $$('[data-reg]').forEach((b) => b.addEventListener('click', () => {
+      if (OL()) { pedirTeleporte.enviado = true; OL().enviar({ t: 'pendente', escolha: b.dataset.reg }); U.fecharModal(); return; }
+      GM.resolverPendente(S, b.dataset.reg); U.fecharModal(); aposAcao();
+    }));
     $('#grNao').addEventListener('click', () => U.fecharModal());
   }
   async function aposAcao() {
@@ -567,6 +635,13 @@
   }
 
   async function turnoMestre() {
+    if (OL()) {   // online: o botão manda a ação; o servidor numera e os dois aparelhos aplicam
+      if (animando || S.fim) return;
+      if (S.online.modo === 'coop') OL().enviar({ t: S.online.prontos.includes(euQuem()) ? 'despronto' : 'pronto' });
+      else if (souMestre()) OL().enviar({ t: 'm_fim' });
+      else OL().enviar({ t: 'fim_turno' });
+      return;
+    }
     if (!S || S.fase !== 'jogador' || animando) return;
     sel = null; modo = null; rapido = false;
     GM.encerrarTurno(S);
@@ -582,12 +657,27 @@
   function registrar() { // grava o progresso assim que a missão termina (mesmo sem abrir o resultado)
     if (!S || !S.fim || S._registrado) return;
     S._registrado = true;
+    if (S.online) { if (OL()) OL().fimLocal(); return; }   // online: o resultado vai para o servidor (ranking e Passe)
+    registrarSolo();
     const prog = ler(); const p = prog.missoes[S.missao] = prog.missoes[S.missao] || { vitorias: 0, derrotas: 0 };
     if (S.fim.venceu) { p.vitorias++; if (!p.melhor || S.fim.rodada < p.melhor.rodadas) p.melhor = { rodadas: S.fim.rodada, estilo: S.estilo }; if (S.secundarias.some((x) => x.id === 'rapido' && x.feito)) p.fragmento = true; } else p.derrotas++;
     gravar(prog);
   }
+  // missão solo concluída vale XP no Passe da Temporada do TCG (o servidor limita: até 6 por dia)
+  async function registrarSolo() {
+    const O = window.Online; if (!O || !O.cliente) return;
+    try {
+      const sb = await O.cliente(); if (!sb) return;
+      const { data: ses } = await sb.auth.getSession(); if (!ses || !ses.session) return;
+      const chave = 'g' + S.seed.toString(36) + S.missao + S.fim.rodada + Date.now().toString(36);
+      const { data } = await sb.rpc('guerra_registrar_solo', { p_missao: S.missao, p_venceu: !!S.fim.venceu, p_rodadas: S.fim.rodada, p_chave: chave });
+      if (S) S._xp = data && data.ok && data.xp ? data.xp : 0;
+      const el = $('#grXpSolo'); if (el && S && S._xp) el.innerHTML = `👑 +${S._xp} XP no Passe da Temporada`;
+    } catch (e) { /* sem conexão: a missão continua valendo no aparelho */ }
+  }
   function resultado() {
     if (!S || !S.fim) return;
+    if (S.online && OL()) { registrar(); OL().mostrarResultado(); return; }
     registrar();
     const M = GR.missoes.find((m) => m.id === S.missao);
     const prox = ORDEM[ORDEM.indexOf(tabDe(M)) + 1];
@@ -596,8 +686,14 @@
       <h2>${S.fim.venceu ? '🏆 Vitória' : '☠ Derrota'}</h2><p>${esc(S.fim.motivo)}</p><p>Rodadas: ${S.fim.rodada}</p>
       <ul>${S.objetivos.concat(S.secundarias).map((o) => `<li>${o.feito ? '✔' : '✖'} ${esc(o.txt)}</li>`).join('')}</ul>
       ${abriu ? `<p class="gr-abriu">🗺 Novo destino aberto: <b>${esc(TABS()[prox].nome)}</b></p>` : ''}
+      <p class="gr-xp" id="grXpSolo">${S._xp ? `👑 +${S._xp} XP no Passe da Temporada` : ''}</p>
       <p class="dl-acoes"><a class="btn" href="#/guerra/missao/${S.missao}">Jogar de novo</a><a class="btn sec" href="#/guerra/campanha">Campanha</a></p></div>`);
   }
 
-  window.GuerraUI = { get estado() { return S; }, set estado(v) { S = v; }, render, turnoMestre, setup: () => setup, tocarFx };
+  window.GuerraUI = {
+    get estado() { return S; }, set estado(v) { S = v; }, render, turnoMestre, setup: () => setup, tocarFx,
+    // partida online: o módulo guerra-online.js cria o estado com GM.criarOnline e monta a mesma mesa
+    abrirOnline(main, estado) { S = estado; S.fx = S.fx || []; sel = null; modo = null; rapido = false; atores.clear(); montarMesa(main); },
+    aposOnline, ocupado: () => animando, faixa, limparSel() { sel = null; modo = null; },
+  };
 })();

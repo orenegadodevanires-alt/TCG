@@ -14,7 +14,7 @@
     + '<circle cx="32" cy="34" r="4.5" fill="#e0453a" stroke="#5a3b0c" stroke-width="2"/><circle cx="19" cy="36" r="3" fill="#4fd18b" stroke="#5a3b0c" stroke-width="1.8"/><circle cx="45" cy="36" r="3" fill="#4fd18b" stroke="#5a3b0c" stroke-width="1.8"/></svg>';
   const NOME_JOGO = { tcg: 'TCG — Confronto dos Clãs', origem: 'Origin Survival' };
   const COMO_XP = {
-    tcg: 'Cada partida válida (PvP ou contra a IA online) vale <b>40 XP</b>, mais <b>20 XP</b> se você vencer. Contam até 10 partidas por dia.',
+    tcg: 'Cada partida válida (PvP ou contra a IA online) vale <b>40 XP</b>, mais <b>20 XP</b> se você vencer. Contam até 10 partidas por dia. A <b>Guerra do Renegado</b> também vale XP neste passe: missão solo <b>40 XP</b> (+30 se vencer, até 6 por dia) e partida online com amigo até <b>120 XP</b> (até 8 por dia).',
     origem: 'Jogue conectado à sua Conta Vaníres: o primeiro progresso salvo do dia vale <b>150 XP</b> e cada novo progresso salvo vale <b>25 XP</b> (até 6 por dia).',
   };
   const GRAU = { rara: 'Rara', especial: 'Especial', lendaria: 'Lendária' };

@@ -980,3 +980,34 @@ html.lj-ver-aberto { overflow: hidden; }
   .gr-rolagem { overflow: auto; } .gr-mapa { min-width: 860px; }
 }
 @media (prefers-reduced-motion: reduce) { .gr-ator, .gr-hex.mov, .gr-jogar { animation: none !important; transition: none !important; } }
+/* ---- Guerra online: convites, sala, chat, rank (19/12) */
+.gr-online { margin: 18px 0; padding: 16px 18px; border: 1px solid #5a4020; border-radius: 14px; background: linear-gradient(180deg, rgba(40,24,10,.75), rgba(12,8,4,.85)); }
+.gr-on-topo h2 { margin: 0 0 6px; font-family: var(--fonte-titulo); color: var(--ouro-claro); }
+.gr-on-acoes { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+.gr-on-sala { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; padding: 10px 12px; margin: 8px 0; border-radius: 10px; border: 1px solid #4a3418; background: rgba(0,0,0,.35); }
+.gr-on-sala.convite { border-color: var(--ouro); box-shadow: 0 0 14px rgba(255,200,90,.35); animation: grAnel 1.6s ease-in-out infinite; }
+.gr-on-sala.viva { border-color: #4fa3ff; }
+.gr-on-sala small { color: var(--texto2); }
+.gr-on-hist summary { cursor: pointer; color: var(--texto2); margin-top: 6px; }
+.gr-on-amigos, .gr-on-missoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.gr-on-amigo, .gr-on-missao { display: grid; gap: 2px; text-align: left; padding: 8px 12px; border-radius: 10px; border: 1px solid #4a3418; background: rgba(0,0,0,.4); color: var(--texto); cursor: pointer; }
+.gr-on-amigo small, .gr-on-missao small { color: var(--texto2); font-size: .72rem; }
+.gr-on-amigo[aria-pressed="true"], .gr-on-missao[aria-pressed="true"] { border-color: var(--ouro); box-shadow: 0 0 10px rgba(255,200,90,.45); }
+.gr-on-papel { margin-top: 10px; }
+.gr-dono-sel { display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 20px; background: #2a4a7a; color: #fff; font-style: normal; font-size: .72rem; }
+.gr-dono { font-style: normal; font-size: .66rem; color: #9fd0ff; }
+.gr-ht.amigo .gr-ht-img { border-color: #b07aff; } .gr-ht.amigo .gr-dono { color: #d2b3ff; }
+.gr-ator.amigo .gr-anel { border-color: #b07aff; }
+.gr-fim.mestre { background: linear-gradient(180deg, #6a1a1a, #3a0a0a); border-color: #c0392b; }
+.gr-xp { color: #ffd24a; font-weight: 600; } .gr-xp small { color: var(--texto2); font-weight: 400; }
+.gr-pontos { font-family: var(--fonte-titulo); font-size: 1.15rem; } .gr-pontos.mais { color: #7dff9a; } .gr-pontos.menos { color: #ff7a6a; }
+.gr-chat-bt .so-badge { margin-left: 4px; }
+.gr-chat { position: absolute; right: 10px; bottom: 10px; z-index: 60; width: min(340px, calc(100% - 20px)); max-height: 60%; display: flex; flex-direction: column; border-radius: 12px; border: 1px solid var(--ouro); background: rgba(10,7,4,.94); box-shadow: 0 8px 30px rgba(0,0,0,.6); }
+.gr-chat-topo { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; border-bottom: 1px solid #4a3418; }
+.gr-chat-topo .link { font-size: 1.3rem; line-height: 1; }
+.gr-chat-l { list-style: none; margin: 0; padding: 8px 10px; overflow-y: auto; flex: 1; min-height: 80px; display: grid; gap: 4px; align-content: start; font-size: .86rem; }
+.gr-chat-l li.eu { text-align: right; } .gr-chat-l li.eu b { color: #9fd0ff; }
+.gr-chat-f { display: flex; gap: 6px; padding: 8px 10px; border-top: 1px solid #4a3418; }
+.gr-chat-f input { flex: 1; min-width: 0; padding: 6px 8px; border-radius: 8px; border: 1px solid #5a4020; background: #000; color: var(--texto); }
+.gr-chat-rap { display: flex; flex-wrap: wrap; gap: 4px 10px; padding: 0 10px 8px; font-size: .76rem; }
+.gr-rank td:nth-child(3) { color: var(--ouro-claro); }
