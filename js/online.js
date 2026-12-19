@@ -152,6 +152,7 @@
       ['#/rei-do-x1', '⚔', 'Rei do X1', 'Desafie amigos para um X1 e dispute o ranking Rei do X1 (fora do Rankeado).'],
       ['#/global', '📣', 'Chat Global', 'Fale com todos os jogadores usando Megafones (1 Megafone = 1 💎).'],
       ['#/conta', '👤', 'Minha conta', 'Entrar, criar conta, apelido e estatísticas.'],
+      ['#/perfil', '🧍', 'Meu perfil', 'Foto de perfil, data de nascimento e o seu personagem personalizado.'],
     ];
     main.innerHTML = `
       <section class="dl-heroi" style="background-image:linear-gradient(90deg,rgba(10,7,4,.92),rgba(10,7,4,.55)),url(assets/arenas/arena-1.webp)">
@@ -178,6 +179,7 @@
         ${PE.confirmado ? '<button class="btn dl-grande" type="button" id="peAbrir">🎁 Abrir meu Booster Gold</button>' : ''}</div></section>` : ''}
       <div class="grade dl-grade2">
         <section class="painel"><h2>Perfil</h2>
+          ${window.Avatar ? `<a class="av-mini-perfil" href="#/perfil"><canvas id="contaAvatar" width="120" height="180"></canvas><span><b>🧍 Meu personagem e foto</b><small>Escolha a foto de perfil, a data de nascimento e personalize o seu personagem.</small></span></a>` : ''}
           <form id="fApelido" class="on-form"><label>Apelido (aparece no ranking)<input id="apelido" maxlength="24" required value="${esc(P ? P.apelido : '')}"></label><button class="btn" type="submit">Salvar apelido</button></form>
           <p class="mini">Conta: ${esc(sessao.user.email || '')}</p>
           <p><button class="btn sec" id="sair" type="button">Sair da conta</button></p>
@@ -201,6 +203,8 @@
       if (error) aviso('Não foi possível salvar: ' + error.message, 'erro'); else { await meuPerfil(true); aviso('Apelido salvo.'); }
     });
     $('#sair', main).addEventListener('click', async () => { await sb.auth.signOut(); perfil = null; U.navegar(); });
+    const cvA = $('#contaAvatar', main);
+    if (cvA) window.Avatar.desenhar(cvA, P && P.personagem);
     const pe = $('#peAbrir', main);
     if (pe) pe.addEventListener('click', async () => {
       pe.disabled = true;
@@ -1272,7 +1276,7 @@
       <header class="lb-topo">
         <div class="lb-marca"><img src="assets/ui/emblema.webp" alt="" width="34" height="30"><span><b>Vaníres Lobby</b><small>Universo O Renegado de Vaníres</small></span></div>
         <div class="lb-conta">
-          <span class="lb-avatar" aria-hidden="true">${ini}</span>
+          ${window.Avatar ? `<a class="lb-avatar lb-avatar-foto" href="#/perfil" title="Meu perfil e personagem"><img src="${esc(window.Avatar.fotoSrc(P.avatar) || window.Avatar.fotoSrc('f_zero'))}" alt="Meu perfil"></a>` : `<span class="lb-avatar" aria-hidden="true">${ini}</span>`}
           <span class="lb-quem"><b>${esc(nome)}</b><small title="Identificador da Conta Vaníres">ID ${esc(String(P.id).slice(0, 8).toUpperCase())}</small></span>
           <button type="button" class="lb-diam" id="lbDiam" title="Ver extrato de Diamantes">💎 <b>${P.carteira.saldo}</b></button>
           <span class="lb-premium" title="Passes Premium em preparação">${P.assinaturas && P.assinaturas.length ? '⭐ Premium' : 'Sem passe Premium'}</span>
