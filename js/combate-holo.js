@@ -627,7 +627,7 @@
         if (x.txt === 'O ataque foi anulado.') { c.res = 'anulado'; break; }
         if (/^Ataque bloqueado/.test(x.txt)) { c.res = 'bloqueado'; break; }
         if (x.tipo === 'destruido' && c.alvo && x.txt.startsWith(c.alvo + ' foi destruído')) { c.res = 'destruido'; break; }
-        const d = /sofre (\d+) de dano direto/.exec(x.txt); if (d && !c.alvo) { c.res = 'dano'; c.n = +d[1]; break; }
+        const d = /^(.+?) sofre (\d+) de dano direto/.exec(x.txt); if (d && !c.alvo) { c.res = 'dano'; c.n = +d[2]; c.vitima = d[1]; break; }
       }
       out.push(c);
     }
@@ -765,8 +765,16 @@
   const centro = (el) => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height }; };
 
   async function ataque({ J, c, vez, eu }) {
-    const S = J.S, B = basico(), T = B ? .55 : 1, meu = vez === eu;
-    const ladoAt = meu ? 'e' : 'd', ladoDef = meu ? 'd' : 'e';
+    const S = J.S, B = basico(), T = B ? .55 : 1;
+    // de que lado está quem ataca: a vez guardada na fila pode já ter mudado (a cena toca depois do turno da IA),
+    // então decide pelo que o histórico diz: quem sofreu o dano direto, de que lado está o alvo ou o próprio atacante
+    let ladoAt = null;
+    const nomeJ = (lado) => (S.j[lado === 'e' ? eu : 1 - eu] || {}).nome;
+    if (c.vitima && nomeJ('e') !== nomeJ('d')) { if (c.vitima === nomeJ('e')) ladoAt = 'd'; else if (c.vitima === nomeJ('d')) ladoAt = 'e'; }
+    if (!ladoAt && c.alvo) { const ae = figPorNome(c.alvo, 'e'), ad = figPorNome(c.alvo, 'd'); if (ae && !ad) ladoAt = 'd'; else if (ad && !ae) ladoAt = 'e'; }
+    if (!ladoAt) { const fe = figPorNome(c.at, 'e'), fdd = figPorNome(c.at, 'd'); if (fe && !fdd) ladoAt = 'e'; else if (fdd && !fe) ladoAt = 'd'; }
+    if (!ladoAt) ladoAt = vez === eu ? 'e' : 'd';
+    const ladoDef = ladoAt === 'e' ? 'd' : 'e';
     // atacante: o do palco; se já saiu do campo (morreu no contra-ataque), um temporário
     let fa = figPorNome(c.at, ladoAt), tempA = false;
     if (!fa) { fa = novaFig(acha(c.at, S), c.at, ladoAt, 0); tempA = true; }

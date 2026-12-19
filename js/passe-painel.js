@@ -154,7 +154,8 @@
       if (!r) return `<div class="pp-cel ${trilha} vazia"></div>`;
       const alc = n <= nv, bloq = trilha === 'premium' && !P.premium;
       const vis = r.tipo === 'diamantes' ? '<span class="pp-gema">💎</span>' : `<img src="${esc(img(r.imagem))}" alt="" loading="lazy">`;
-      const sub = r.tipo === 'diamantes' ? '' : r.tipo === 'carta' ? `<em>Carta${raridade(r.ref) ? ' ' + esc(raridade(r.ref)) : ''} · tema da temporada</em>` : r.tipo === 'booster' ? (r.qtd > 1 ? `<em>${r.qtd} pacotes</em>` : '<em>6 cartas</em>') : `<em>${esc(GRAU[r.grau] || '')} · vai para o Depósito</em>`;
+      const RAR = { incomum: 'Incomum', rara: 'Rara', especial: 'Especial', lendaria: 'Lendária' };
+      const sub = r.tipo === 'diamantes' ? '' : r.tipo === 'avatar' ? `<em>Skin${RAR[r.raridade] ? ' ' + RAR[r.raridade] : ''} · vai para o seu Perfil</em>` : r.tipo === 'carta' ? `<em>Carta${raridade(r.ref) ? ' ' + esc(raridade(r.ref)) : ''} · tema da temporada</em>` : r.tipo === 'booster' ? (r.qtd > 1 ? `<em>${r.qtd} pacotes</em>` : '<em>6 cartas</em>') : `<em>${esc(GRAU[r.grau] || '')} · vai para o Depósito</em>`;
       return `<div class="pp-cel ${trilha}${r.resgatado ? ' feito' : pode(r) ? ' pode' : ''}${bloq ? ' bloq' : ''}">${bloq ? '<span class="pp-cad" title="Passe Premium">🔒</span>' : ''}
         ${vis}<small>${esc(r.nome)}</small>${sub}
         ${pode(r) ? `<button type="button" class="pp-btn" data-resgatar="${n}:${trilha}">Resgatar</button>` : !r.resgatado && !alc ? `<em>Nível ${n}</em>` : ''}</div>`;
@@ -185,19 +186,21 @@
   async function resgatar(lista, botao) {
     if (!aberto) return;
     const o = aberto.o; botao.disabled = true;
-    const cartas = []; let prodBooster = null, diam = 0, itens = 0, erro = null;
+    const cartas = []; let prodBooster = null, diam = 0, itens = 0, skins = 0, erro = null;
     for (const r of lista) {
       try {
         const x = await o.rpc('passe_resgatar', { p_jogo: o.jogo, p_nivel: r.nivel, p_trilha: r.trilha });
         if (x && x.cartas) { cartas.push(...x.cartas); prodBooster = x.produto; }
         if (x && x.diamantes) diam += x.diamantes;
         if (x && x.item) itens++;
+        if (x && x.skins) skins++;
       } catch (e) { erro = e.message; break; }
     }
     await carregar();
     const partes = [];
     if (diam) partes.push(`+${diam} 💎`);
     if (cartas.length) partes.push(`${cartas.length} cartas na sua coleção`);
+    if (skins) { partes.push(`${skins} ${skins > 1 ? 'skins novas' : 'skin nova'} no seu Perfil`); window.dispatchEvent(new Event('vanires:avatar')); }
     if (itens) partes.push(`${itens} ${itens > 1 ? 'itens vão' : 'item vai'} para o Depósito do jogo`);
     aviso(erro ? erro : partes.length ? 'Recebido: ' + partes.join(' · ') : 'Recompensa recebida.');
     if (cartas.length && o.aoBooster) o.aoBooster(cartas, prodBooster);
