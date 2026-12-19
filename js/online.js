@@ -172,10 +172,10 @@
     let PE = null; try { const { data } = await sb.rpc('meu_presente_email'); PE = data; } catch (e) { /* sem o presente no servidor */ }
     main.innerHTML = `${cabecalho('Minha conta')}
       ${PE && PE.logado && !PE.resgatado ? `<section class="painel on-presente-email"><span class="on-pe-ico">🎁</span><div>
-        <h2>${PE.confirmado ? 'E-mail confirmado: seu Booster chegou!' : 'Confirme seu e-mail e ganhe 1 Booster'}</h2>
-        <p>${PE.confirmado ? 'Obrigado por confirmar o e-mail da sua conta. Abra agora o seu Booster de presente.' : 'Abra o e-mail que enviamos e clique no link de confirmação. Depois volte aqui para abrir o seu Booster.'}</p>
+        <h2>${PE.confirmado ? 'E-mail confirmado: seu Booster Gold chegou!' : 'Confirme seu e-mail e ganhe 1 Booster Gold'}</h2>
+        <p>${PE.confirmado ? 'Obrigado por confirmar o e-mail da sua conta. Abra agora o seu Booster Gold de presente.' : 'Abra o e-mail que enviamos e clique no link de confirmação. Depois volte aqui para abrir o seu Booster Gold.'}</p>
         <p class="mini">Presente vinculado à conta: o booster e as cartas não podem ser trocados.</p>
-        ${PE.confirmado ? '<button class="btn dl-grande" type="button" id="peAbrir">🎁 Abrir meu Booster</button>' : ''}</div></section>` : ''}
+        ${PE.confirmado ? '<button class="btn dl-grande" type="button" id="peAbrir">🎁 Abrir meu Booster Gold</button>' : ''}</div></section>` : ''}
       <div class="grade dl-grade2">
         <section class="painel"><h2>Perfil</h2>
           <form id="fApelido" class="on-form"><label>Apelido (aparece no ranking)<input id="apelido" maxlength="24" required value="${esc(P ? P.apelido : '')}"></label><button class="btn" type="submit">Salvar apelido</button></form>
@@ -235,7 +235,7 @@
           ${aba === 'criar' ? '<label>Apelido (aparece no ranking)<input id="cApelido" maxlength="24" minlength="3" required autocomplete="nickname"></label>' : ''}
           <label>E-mail<input id="cEmail" type="email" required autocomplete="email"></label>
           ${aba !== 'esqueci' ? campoSenha('cSenha', 'Senha', aba === 'criar' ? 'new-password' : 'current-password') : ''}
-          ${aba === 'criar' ? campoSenha('cSenha2', 'Confirmar senha', 'new-password') + '<p class="mini">Use pelo menos 8 caracteres, com letras e números.</p><p class="on-pe-aviso">🎁 Confirme o seu e-mail e ganhe <b>1 Booster</b> de presente!</p>' : ''}
+          ${aba === 'criar' ? campoSenha('cSenha2', 'Confirmar senha', 'new-password') + '<p class="mini">Use pelo menos 8 caracteres, com letras e números.</p><p class="on-pe-aviso">🎁 Confirme o seu e-mail e ganhe <b>1 Booster Gold</b> de presente!</p>' : ''}
           ${aba === 'criar' ? '<label class="on-check"><input id="cTermos" type="checkbox" required> Li e aceito os <a href="#/termos" target="_blank">Termos de Uso</a> e a <a href="#/privacidade" target="_blank">Política de Privacidade</a>. Menores de 18 anos precisam da autorização do responsável.</label>' : ''}
           <button class="btn dl-grande" type="submit">${{ entrar: 'Entrar', criar: 'Criar conta', esqueci: 'Enviar link para trocar a senha' }[aba]}</button>
           <p class="mini" id="cMsg" role="status"></p>
@@ -263,7 +263,7 @@
             const { data, error } = await sb.auth.signUp({ email, password: $('#cSenha', main).value, options: { data: { apelido }, emailRedirectTo: destino } });
             if (error) throw new Error(/registered|exists/i.test(error.message) ? 'Este e-mail já tem conta. Use "Entrar".' : /password/i.test(error.message) ? 'Senha fraca: use pelo menos 8 caracteres, com letras e números.' : error.message);
             if (data.session) { await meuPerfil(true); location.hash = volta || '#/conta'; U.navegar(); return; }
-            msg.textContent = '✔ Conta criada! Abra o e-mail que enviamos e clique no link para confirmar. 🎁 Confirmando o e-mail você ganha 1 Booster de presente: depois de entrar, abra em Minha conta.';
+            msg.textContent = '✔ Conta criada! Abra o e-mail que enviamos e clique no link para confirmar. 🎁 Confirmando o e-mail você ganha 1 Booster Gold de presente: depois de entrar, abra em Minha conta.';
           } else {
             const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: destino });
             if (error) throw error;
