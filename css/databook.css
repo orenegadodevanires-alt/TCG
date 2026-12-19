@@ -1011,3 +1011,11 @@ html.lj-ver-aberto { overflow: hidden; }
 .gr-chat-f input { flex: 1; min-width: 0; padding: 6px 8px; border-radius: 8px; border: 1px solid #5a4020; background: #000; color: var(--texto); }
 .gr-chat-rap { display: flex; flex-wrap: wrap; gap: 4px 10px; padding: 0 10px 8px; font-size: .76rem; }
 .gr-rank td:nth-child(3) { color: var(--ouro-claro); }
+/* ---- campo de senha com olhinho (19/12) */
+.on-senha { position: relative; display: block; }
+.on-senha input { width: 100%; box-sizing: border-box; padding: 10px 46px 10px 12px; border-radius: 8px; border: 1px solid var(--linha); background: var(--bg2); color: var(--texto); font: inherit; }
+.on-olho { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 38px; height: 34px; border: 0; border-radius: 6px; background: transparent; color: var(--texto2); font-size: 1.1rem; cursor: pointer; line-height: 1; }
+.on-olho:hover, .on-olho:focus-visible { background: rgba(255,255,255,.08); color: var(--texto); }.on-presente-email { display: flex; gap: 16px; align-items: center; border: 1px solid var(--ouro); background: linear-gradient(120deg, rgba(90,60,10,.55), rgba(20,12,4,.85)); box-shadow: 0 0 22px rgba(255,200,90,.25); }
+.on-presente-email h2 { margin: 0 0 4px; color: var(--ouro-claro); }
+.on-pe-ico { font-size: 3rem; flex: none; animation: grAnel 1.6s ease-in-out infinite; }
+.on-pe-aviso { margin: 2px 0; padding: 8px 10px; border-radius: 8px; border: 1px dashed var(--ouro); color: var(--ouro-claro); background: rgba(255,200,90,.07); }

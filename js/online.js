@@ -169,7 +169,13 @@
     if (!sessao) return telaEntrar(main, volta);
     const P = await meuPerfil(true);
     const { data: rk } = await sb.from('ranking').select('posicao').eq('id', sessao.user.id).maybeSingle();
+    let PE = null; try { const { data } = await sb.rpc('meu_presente_email'); PE = data; } catch (e) { /* sem o presente no servidor */ }
     main.innerHTML = `${cabecalho('Minha conta')}
+      ${PE && PE.logado && !PE.resgatado ? `<section class="painel on-presente-email"><span class="on-pe-ico">🎁</span><div>
+        <h2>${PE.confirmado ? 'E-mail confirmado: seu Booster chegou!' : 'Confirme seu e-mail e ganhe 1 Booster'}</h2>
+        <p>${PE.confirmado ? 'Obrigado por confirmar o e-mail da sua conta. Abra agora o seu Booster de presente.' : 'Abra o e-mail que enviamos e clique no link de confirmação. Depois volte aqui para abrir o seu Booster.'}</p>
+        <p class="mini">Presente vinculado à conta: o booster e as cartas não podem ser trocados.</p>
+        ${PE.confirmado ? '<button class="btn dl-grande" type="button" id="peAbrir">🎁 Abrir meu Booster</button>' : ''}</div></section>` : ''}
       <div class="grade dl-grade2">
         <section class="painel"><h2>Perfil</h2>
           <form id="fApelido" class="on-form"><label>Apelido (aparece no ranking)<input id="apelido" maxlength="24" required value="${esc(P ? P.apelido : '')}"></label><button class="btn" type="submit">Salvar apelido</button></form>
@@ -195,8 +201,26 @@
       if (error) aviso('Não foi possível salvar: ' + error.message, 'erro'); else { await meuPerfil(true); aviso('Apelido salvo.'); }
     });
     $('#sair', main).addEventListener('click', async () => { await sb.auth.signOut(); perfil = null; U.navegar(); });
+    const pe = $('#peAbrir', main);
+    if (pe) pe.addEventListener('click', async () => {
+      pe.disabled = true;
+      try { const { data, error } = await sb.rpc('resgatar_presente_email'); if (error) throw error; abrirPresente((data && data.boosters) || []); }
+      catch (e) { aviso(e.message || String(e), 'erro'); pe.disabled = false; }
+    });
   }));
 
+  // campo de senha com o "olhinho" para mostrar/esconder o que foi digitado
+  const campoSenha = (id, rotulo, auto) => `<label>${rotulo}<span class="on-senha"><input id="${id}" type="password" minlength="8" required autocomplete="${auto}">`
+    + `<button type="button" class="on-olho" data-olho="${id}" aria-label="Mostrar senha" title="Mostrar senha" aria-pressed="false">👁</button></span></label>`;
+  function ligarOlhos(raiz) {
+    $$('[data-olho]', raiz).forEach((b) => b.addEventListener('click', () => {
+      const i = $('#' + b.dataset.olho, raiz); const ver = i.type === 'password';
+      i.type = ver ? 'text' : 'password';
+      b.textContent = ver ? '🙈' : '👁'; b.setAttribute('aria-pressed', String(ver));
+      b.title = ver ? 'Esconder senha' : 'Mostrar senha'; b.setAttribute('aria-label', b.title);
+      i.focus();
+    }));
+  }
   function telaEntrar(main, volta) {
     let aba = 'entrar';
     const desenhar = () => {
@@ -210,16 +234,21 @@
         <form id="fConta" class="on-form">
           ${aba === 'criar' ? '<label>Apelido (aparece no ranking)<input id="cApelido" maxlength="24" minlength="3" required autocomplete="nickname"></label>' : ''}
           <label>E-mail<input id="cEmail" type="email" required autocomplete="email"></label>
-          ${aba !== 'esqueci' ? `<label>Senha<input id="cSenha" type="password" minlength="8" required autocomplete="${aba === 'criar' ? 'new-password' : 'current-password'}"></label>` : ''}
+          ${aba !== 'esqueci' ? campoSenha('cSenha', 'Senha', aba === 'criar' ? 'new-password' : 'current-password') : ''}
+          ${aba === 'criar' ? campoSenha('cSenha2', 'Confirmar senha', 'new-password') + '<p class="mini">Use pelo menos 8 caracteres, com letras e números.</p><p class="on-pe-aviso">🎁 Confirme o seu e-mail e ganhe <b>1 Booster</b> de presente!</p>' : ''}
           ${aba === 'criar' ? '<label class="on-check"><input id="cTermos" type="checkbox" required> Li e aceito os <a href="#/termos" target="_blank">Termos de Uso</a> e a <a href="#/privacidade" target="_blank">Política de Privacidade</a>. Menores de 18 anos precisam da autorização do responsável.</label>' : ''}
           <button class="btn dl-grande" type="submit">${{ entrar: 'Entrar', criar: 'Criar conta', esqueci: 'Enviar link para trocar a senha' }[aba]}</button>
           <p class="mini" id="cMsg" role="status"></p>
         </form>
       </section>`;
       $$('[data-aba]', main).forEach((b) => b.addEventListener('click', () => { aba = b.dataset.aba; desenhar(); }));
+      ligarOlhos(main);
       $('#fConta', main).addEventListener('submit', async (e) => {
         e.preventDefault();
         const msg = $('#cMsg', main), bt = $('button[type=submit]', main);
+        if (aba === 'criar' && $('#cSenha', main).value !== $('#cSenha2', main).value) {
+          msg.textContent = '⚠ As senhas não são iguais. Digite a mesma senha nos dois campos.'; $('#cSenha2', main).focus(); return;
+        }
         const email = $('#cEmail', main).value.trim();
         const destino = location.origin + location.pathname + '#/conta';
         bt.disabled = true; msg.textContent = 'Aguarde…';
@@ -234,7 +263,7 @@
             const { data, error } = await sb.auth.signUp({ email, password: $('#cSenha', main).value, options: { data: { apelido }, emailRedirectTo: destino } });
             if (error) throw new Error(/registered|exists/i.test(error.message) ? 'Este e-mail já tem conta. Use "Entrar".' : /password/i.test(error.message) ? 'Senha fraca: use pelo menos 8 caracteres, com letras e números.' : error.message);
             if (data.session) { await meuPerfil(true); location.hash = volta || '#/conta'; U.navegar(); return; }
-            msg.textContent = '✔ Conta criada! Abra o e-mail que enviamos e clique no link para confirmar. Depois é só entrar.';
+            msg.textContent = '✔ Conta criada! Abra o e-mail que enviamos e clique no link para confirmar. 🎁 Confirmando o e-mail você ganha 1 Booster de presente: depois de entrar, abra em Minha conta.';
           } else {
             const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: destino });
             if (error) throw error;
@@ -249,10 +278,12 @@
 
   U.rota(/^\/conta\/nova-senha$/, pagina(async (main) => {
     main.innerHTML = `${cabecalho('Nova senha')}<section class="painel on-login"><form id="fSenha" class="on-form">
-      <label>Nova senha<input id="nSenha" type="password" minlength="8" required autocomplete="new-password"></label>
+      ${campoSenha('nSenha', 'Nova senha', 'new-password')}${campoSenha('nSenha2', 'Confirmar nova senha', 'new-password')}
       <button class="btn" type="submit">Salvar nova senha</button><p class="mini" id="nMsg" role="status"></p></form></section>`;
+    ligarOlhos(main);
     $('#fSenha', main).addEventListener('submit', async (e) => {
       e.preventDefault();
+      if ($('#nSenha', main).value !== $('#nSenha2', main).value) { $('#nMsg', main).textContent = '⚠ As senhas não são iguais.'; return; }
       const { error } = await sb.auth.updateUser({ password: $('#nSenha', main).value });
       $('#nMsg', main).textContent = error ? '⚠ ' + error.message : '✔ Senha alterada.';
       if (!error) setTimeout(() => { location.hash = '#/conta'; }, 1200);
