@@ -90,11 +90,16 @@
   U.rota(/^\/perfil$/, async (main) => {
     if (!O() || !O().CONFIGURADO) { main.innerHTML = '<section class="painel"><p>O modo online ainda não está disponível.</p></section>'; return; }
     main.innerHTML = '<p class="on-carregando">Carregando…</p>';
-    let A;
+    let A, saldo = null;
     try {
       await O().cliente();
       if (!O().sessao()) { location.hash = '#/conta?volta=' + encodeURIComponent('/perfil'); return; }
       A = await rpc('meu_avatar');
+      // preços sempre do servidor (peça sem preço = não está à venda)
+      const sb = await O().cliente();
+      const { data: precos } = await sb.from('avatar_itens').select('id, preco_diamantes').not('preco_diamantes', 'is', null);
+      (precos || []).forEach((r) => { if (IT[r.id]) IT[r.id].preco = r.preco_diamantes; });
+      try { saldo = (await rpc('minha_carteira')).saldo; } catch (e) { saldo = null; }
     } catch (e) {
       main.innerHTML = `<section class="painel"><h2>Não foi possível carregar o perfil</h2><p>${esc(e.message)}</p></section>`; return;
     }
@@ -127,7 +132,11 @@
         <section class="painel av-palco">
           <div class="av-cartao"><img class="av-foto" src="${esc(fotoSrc(foto))}" alt=""><div><b>${esc(A.apelido || '')}</b><small>${A.idade != null ? A.idade + ' anos' : 'Idade não informada'}</small></div></div>
           <canvas id="avGrande" width="416" height="624"></canvas>
-          ${experimentando.length ? `<p class="av-aviso">👀 Você está experimentando ${experimentando.length === 1 ? 'uma peça que ainda não tem' : 'peças que ainda não tem'}. Para salvar, use só peças suas.</p>` : ''}
+          ${experimentando.length ? `<p class="av-aviso">👀 Você está experimentando ${experimentando.length === 1 ? 'uma peça que ainda não tem' : 'peças que ainda não tem'}. Para salvar, use só peças suas.</p>
+            <div class="av-comprar">${experimentando.map((k) => { const i = IT[pers[k]], r = RAR[i.raridade];
+              return i.preco ? `<button type="button" class="btn" data-comprar="${pers[k]}">💎 Comprar ${esc(i.nome)} <small style="color:${r.cor}">${r.nome}</small> · ${i.preco} 💎</button>`
+                : `<p class="mini">${esc(i.nome)}: ${i.origem ? esc(i.origem) : 'ainda não está à venda (vem de eventos, passe ou missões)'}.</p>`; }).join('')}
+              ${saldo != null ? `<p class="mini">Seu saldo: <b>${saldo} 💎</b> · <a href="#/loja/tcg?aba=diamantes">comprar Diamantes</a></p>` : ''}</div>` : ''}
           <p><button class="btn dl-grande" type="button" id="avSalvar"${experimentando.length ? ' disabled' : ''}>💾 Salvar perfil</button></p>
         </section>
         <section class="painel av-editor">
@@ -210,6 +219,17 @@
         try { A = Object.assign(A, await rpc('definir_nascimento', { p_data: v })); aviso('Data de nascimento salva.'); desenharPagina(); }
         catch (er) { aviso(er.message, 'erro'); }
       });
+      $$('[data-comprar]', main).forEach((b) => b.addEventListener('click', async () => {
+        const id = b.dataset.comprar, i = IT[id];
+        if (saldo != null && saldo < i.preco) return aviso('Saldo insuficiente: você tem ' + saldo + ' 💎 e a peça custa ' + i.preco + ' 💎.', 'erro');
+        if (!confirm('Comprar "' + i.nome + '" por ' + i.preco + ' Diamantes? A peça fica sua para sempre.')) return;
+        b.disabled = true;
+        try {
+          const r = await rpc('avatar_comprar', { p_item: id });
+          meus.add(id); if (r && r.saldo != null) saldo = r.saldo;
+          aviso('Peça comprada: ' + i.nome + '! Agora é só salvar o perfil.'); desenharPagina();
+        } catch (er) { aviso(er.message, 'erro'); b.disabled = false; }
+      }));
       const bs = $('#avSalvar', main);
       if (bs) bs.addEventListener('click', async () => {
         bs.disabled = true;
