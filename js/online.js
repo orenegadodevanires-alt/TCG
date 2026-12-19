@@ -999,6 +999,7 @@
     try { const { data } = await sb.from('desafios').select('arena').eq('partida_id', id).maybeSingle(); arenaX1 = (data && data.arena) || null; } catch (e) { /* sem desafio: sorteio */ }
     const remoto = {
       idPartida: id, arena: arenaX1,     // arena: sorteio pelo id (igual nos dois) ou a escolhida no convite X1
+      jogadores: [partida.j0, partida.j1],   // contas dos dois lados (o personagem de cada um aparece no palco)
       enviar: async (a) => { const r = await chamar('pvp', { acao: 'jogar', partida: id, jogada: a }); aplicar(r.visao, r.versao); atualizarPartida(); },
       resultado,
       aviso: (m) => { aviso(m, 'erro'); sincronizar(); },

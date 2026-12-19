@@ -244,5 +244,28 @@
     desenharPagina();
   });
 
-  window.Avatar = { desenhar, normalizar, fotoSrc, CABECA, PADRAO, itens: IT };
+  // ------------------------------------------------------------------ para a cena de batalha
+  // o personagem de quem está logado (guardado; refeito quando o perfil é salvo) e o de outros jogadores
+  let meuCache = null;
+  window.addEventListener('vanires:avatar', () => { meuCache = null; });
+  async function meuPersonagem() {
+    try {
+      if (!O() || !O().CONFIGURADO) return null;
+      await O().cliente();
+      if (!O().sessao()) return null;
+      if (!meuCache) meuCache = rpc('meu_avatar').then((a) => (a && a.logado ? normalizar(a.personagem) : null)).catch(() => { meuCache = null; return null; });
+      return await meuCache;
+    } catch (e) { return null; }
+  }
+  async function personagensDe(ids) {
+    try {
+      ids = (ids || []).filter(Boolean); if (!ids.length || !O() || !O().CONFIGURADO) return {};
+      const r = await rpc('avatares', { p_ids: ids }) || {}, out = {};
+      for (const id of ids) out[id] = normalizar(r[id] && r[id].personagem);
+      return out;
+    } catch (e) { return {}; }
+  }
+  const CORPO = { x: 64, y: 48, w: 288, h: 566 };   // recorte do corpo inteiro (sem a margem vazia da tela)
+
+  window.Avatar = { desenhar, normalizar, fotoSrc, CABECA, CORPO, PADRAO, itens: IT, meuPersonagem, personagensDe };
 })();

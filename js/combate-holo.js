@@ -86,6 +86,32 @@
     box-shadow:0 0 12px var(--rar,#b9a27a),0 10px 8px -4px rgba(0,0,0,.7)}
   .pl-corpo .ret.ficha{background-size:70%;background-repeat:no-repeat;background-color:rgba(20,14,8,.85)}
   @keyframes plFlutua{50%{transform:translateY(-3%)}}
+  /* o personagem (avatar) de cada jogador: em pé no fundo do seu lado; ataques diretos aos PE acertam nele */
+  /* general do exército: coluna própria na ponta de cada lado (as cartas ficam mais para dentro), sobre um estrado dourado, com estandarte e coroa */
+  .pl-av{position:absolute;bottom:21%;height:46%;aspect-ratio:288/566;z-index:3;pointer-events:none}
+  .pl-av.e{left:.6%}.pl-av.d{right:.6%}
+  .pl-av::before{content:"";position:absolute;z-index:0;bottom:-5%;left:-6%;right:-6%;height:11%;border-radius:50%;
+    background:radial-gradient(ellipse,rgba(255,214,120,.55),rgba(160,110,30,.35) 45%,rgba(0,0,0,0) 72%);box-shadow:0 0 14px rgba(255,200,90,.35);border:1px solid rgba(255,214,120,.55)}
+  .pl-av-band{position:absolute;z-index:0;bottom:2%;width:3px;height:92%;background:linear-gradient(#e8c66a,#6b4a1e);border-radius:2px}
+  .pl-av.e .pl-av-band{right:-4%}.pl-av.d .pl-av-band{left:-4%}
+  .pl-av-band::after{content:"";position:absolute;top:2%;width:340%;height:30%;background:var(--band,#2f5fa8);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);
+    box-shadow:inset 0 0 0 1px rgba(255,214,120,.7);animation:plBandeira 2.6s ease-in-out infinite;transform-origin:0 0}
+  .pl-av.e .pl-av-band::after{left:3px}.pl-av.d .pl-av-band::after{right:3px;transform-origin:100% 0}
+  .pl-av.d{--band:#a8312f}
+  @keyframes plBandeira{50%{transform:skewY(4deg) scaleX(.92)}}
+  .pl-av-coroa{position:absolute;z-index:2;top:-9%;left:50%;transform:translateX(-50%);font-size:clamp(10px,1.6vw,15px);color:#ffd36b;text-shadow:0 0 6px rgba(255,200,90,.9),0 1px 0 #000;white-space:nowrap}
+  [data-fx=basico] .pl-av-band::after{animation:none}
+  .pl-av-c{position:relative;height:100%;width:100%;transform-origin:50% 100%;animation:plRespira 3.2s ease-in-out infinite}
+  .pl-av canvas{display:block;width:100%;height:100%;filter:drop-shadow(0 0 1px rgba(0,0,0,.95)) drop-shadow(var(--rim,2px) -1px 2px var(--rimc,rgba(255,220,150,.35)))}
+  .pl-av.d{--rim:-2px}.pl-av.d canvas{transform:scaleX(-1)}
+  @keyframes plRespira{50%{transform:scaleY(1.012) translateY(-.4%)}}
+  /* derrotado: cai de joelhos, apagado, e o estandarte tomba */
+  .pl-av.caido .pl-av-c{animation:none;transform:scaleY(.7) rotate(var(--caiu,10deg));filter:grayscale(.8) brightness(.55);transition:transform .7s cubic-bezier(.5,0,.8,.6),filter .7s}
+  .pl-av.d.caido{--caiu:-10deg}
+  .pl-av.caido .pl-av-coroa{opacity:0;transition:opacity .4s}
+  .pl-av.caido .pl-av-band{transform:rotate(var(--tomba,-35deg));transform-origin:50% 100%;opacity:.6;transition:transform .9s .2s ease-in,opacity .9s}
+  .pl-av.d.caido .pl-av-band{--tomba:35deg}
+  [data-fx=basico] .pl-av-c{animation:none}
   .pl-pe{position:absolute;bottom:6px;z-index:9;width:min(42%,230px);background:linear-gradient(180deg,rgba(18,40,64,.92),rgba(8,18,30,.92));border:1px solid #6fa8d6;border-radius:6px;
     padding:3px 8px 4px;font:600 12px/1.2 Cinzel,Georgia,serif;color:#e8f4ff;box-shadow:0 2px 8px rgba(0,0,0,.6)}
   .pl-pe.eu{left:6px}.pl-pe.op{right:6px;text-align:right}
@@ -320,7 +346,23 @@
   // ---------- o palco ----------
   // posições (em % do palco) dos 3 espaços de personagem de cada lado; o do meio fica um pouco atrás
   const POS = [{ x: 25, y: 19 }, { x: 13, y: 26, tras: 1 }, { x: 1, y: 17 }];   // trás só um pouco acima: fica no piso, não em cima de bancos/móveis do fundo
-  const xDe = (pos, larga) => Math.max(0, pos.x - (larga ? 12 : 0));   // figura larga (dragão) não invade o outro lado
+  // com os generais no palco, as cartas começam depois da coluna deles (P.gen, em %) e se apertam (P.genK) para não passar do meio
+  const xDe = (pos, larga) => { const m = P.gen || 0, k = P.genK || 1; return Math.max(m, m + pos.x * k - (larga ? 12 * k : 0)); };   // figura larga (dragão) não invade o outro lado
+  function mede() {
+    if (!P.el || !P.av || !(P.av.e || P.av.d)) { P.gen = 0; P.genK = 1; return; }
+    const W = P.el.clientWidth || 1, H = P.el.clientHeight || 1;
+    const gen = H * .46 * (288 / 566) / W * 100 + 2.2;      // largura do general + estandarte
+    const fig = H * .46 * .75 / W * 100;                    // largura de uma figura de carta
+    P.gen = gen; P.genK = Math.max(.35, Math.min(1, (49 - gen - fig) / 25));
+  }
+  function reposiciona() {
+    mede();
+    for (const f of P.figs.values()) {
+      const pos = POS[f.i] || POS[0];
+      f.el.style[f.lado === 'e' ? 'left' : 'right'] = xDe(pos, f.el.classList.contains('larga')) + '%';
+    }
+  }
+  window.addEventListener('resize', () => { if (P.el && P.el.isConnected) reposiciona(); });
   const P = { el: null, J: null, figs: new Map(), primeira: true, cena: null, campoId: null, zonaAlvo: undefined, mesa: null };
   function monta(J) {
     if (P.el && P.J === J) return P.el;
@@ -330,13 +372,58 @@
     el.innerHTML = `<div class="pl-bg"></div><div class="pl-chao"></div><canvas class="pl-cv fundo"></canvas><div class="pl-nevoa"></div><div class="pl-raios"></div><div class="pl-luz"></div>
       <div class="pl-vinheta"></div><div class="pl-rot"></div><div class="pl-figs"></div><canvas class="pl-cv frente"></canvas>
       <div class="pl-pe eu"><b></b><span><i></i></span><em></em></div><div class="pl-pe op"><b></b><span><i></i></span><em></em></div>`;
-    Object.assign(P, { el, J, figs: new Map(), primeira: true, cena: null, campoId: null, zonaAlvo: undefined });
+    Object.assign(P, { el, J, figs: new Map(), primeira: true, cena: null, campoId: null, zonaAlvo: undefined, av: {}, gen: 0, genK: 1 });
     fxAtivos.length = 0;
+    poeAvatares(J);
     const a = arenaDe(J);
     aplicaCena({ id: a.id, nome: a.nome, img: a.img, clima: CLIMA[a.id] || {} }, false);
     carregaFx();
     anima_quadros();
     return el;
+  }
+  // personagem de cada jogador no palco: o seu (conta logada) e, no PvP, o do oponente. Contra a IA só o seu.
+  async function poeAvatares(J) {
+    const A = window.Avatar; if (!A || !A.meuPersonagem) return;
+    const eu = J.humano, pers = {};
+    try {
+      const ids = J.remoto && J.remoto.jogadores;
+      if (ids && ids[0] && ids[1]) { const r = await A.personagensDe(ids); pers.e = r[ids[eu]]; pers.d = r[ids[1 - eu]]; }
+      else { pers.e = (await A.meuPersonagem()) || A.normalizar(A.PADRAO.m); pers.d = iaPersonagem(J, A); }   // sem conta: o andarilho padrão
+    } catch (e) { return; }
+    if (P.J !== J || !P.el) return;
+    for (const lado of ['e', 'd']) {
+      if (!pers[lado] || P.av[lado]) continue;
+      const d = document.createElement('div'); d.className = 'pl-av ' + lado;
+      d.innerHTML = '<i class="pl-av-band"></i><div class="pl-av-c"><span class="pl-av-coroa">♛</span><canvas width="288" height="566"></canvas></div>';
+      P.el.querySelector('.pl-figs').append(d);
+      A.desenhar(d.querySelector('canvas'), pers[lado], A.CORPO);
+      P.av[lado] = d;
+      reposiciona();
+      const L = J.S && J.S.j && J.S.j[lado === 'e' ? eu : 1 - eu];
+      if (L && L.pe <= 0) d.classList.add('caido');
+      if (!basico()) anima(d, [{ opacity: 0, transform: 'translateY(4%)' }, { opacity: 1, transform: 'none' }], { duration: 600, easing: 'ease-out' });
+    }
+  }
+  // general da IA: sorteado a cada partida (pedido do autor: "sempre aleatório"), com qualquer peça do catálogo e cores
+  // nas peças tingíveis; guardado na partida para não trocar a cada redesenho
+  const CORES_IA = ['#2b2b2b', '#6b4a2b', '#a8743e', '#d9b46a', '#e9e9e9', '#b8312f', '#e07a2e', '#3f7a3a', '#2f5fa8', '#6a3fa0', '#d64f8f'];
+  function iaPersonagem(J, A) {
+    if (J._generalIA) return J._generalIA;
+    const sorteia = (l) => l[Math.floor(Math.random() * l.length)];
+    const sexo = sorteia(['m', 'f'].filter((s) => Object.values(A.itens).some((i) => i.slot === 'pele' && i.sexo === s)));
+    const de = (slot) => Object.keys(A.itens).filter((id) => A.itens[id].slot === slot && A.itens[id].sexo === sexo);
+    if (!sexo || !de('pele').length) return null;
+    const p = { sexo, pele: sorteia(de('pele')), cabelo: sorteia(de('cabelo')), roupa: sorteia(de('roupa')) };
+    for (const k of ['cabelo', 'roupa']) if (A.itens[p[k]] && A.itens[p[k]].tingivel && Math.random() < .6) p['cor_' + k] = sorteia(CORES_IA);
+    return (J._generalIA = A.normalizar(p));   // normalizar mantém as cores das peças escolhidas
+  }
+  // alvo dos PE de um lado: o personagem do jogador, se houver; senão a barra
+  const alvoPE = (lado) => (P.av && P.av[lado] && P.av[lado].isConnected ? P.av[lado] : P.el.querySelector('.pl-pe.' + (lado === 'e' ? 'eu' : 'op')));
+  // reação do personagem ao levar dano: recua, pisca em vermelho
+  function ferido(el, lado) {
+    const c = el.querySelector('.pl-av-c') || el, s = lado === 'e' ? -1 : 1;
+    return anima(c, [{ transform: 'none', filter: 'none' }, { transform: `translateX(${s * 9}%) rotate(${s * 7}deg)`, filter: 'brightness(1.6) sepia(1) saturate(6) hue-rotate(-40deg)', offset: .2 },
+      { transform: `translateX(${s * 4}%) rotate(${s * 3}deg)`, filter: 'brightness(1.1) sepia(.5) saturate(3) hue-rotate(-40deg)', offset: .55 }, { transform: 'none', filter: 'none' }], { duration: basico() ? 320 : 620, easing: 'ease-out' });
   }
   // troca o cenário (arena ou Campo); com animação = clarão + troca suave
   function aplicaCena(cena, animado) {
@@ -409,6 +496,7 @@
   // espelha o estado: quem está em campo, PE, de quem é a vez e o Campo ativo
   function sincroniza(J) {
     const S = J.S, eu = J.humano, vivos = new Set();
+    reposiciona();
     [eu, 1 - eu].forEach((p) => {
       const L = S.j[p], lado = p === eu ? 'e' : 'd';
       // lugar na cena (só visual): o maior em campo vai para o espaço de trás, os menores na frente,
@@ -437,6 +525,8 @@
       box.querySelector('em').textContent = `${Math.max(0, L.pe)} / ${L.peMax} PE`;
       box.querySelector('i').style.width = pct + '%';
       box.classList.toggle('baixo', pct <= 30); box.classList.toggle('davez', S.vez === p && !S.fim);
+      const av = P.av && P.av[lado];
+      if (av && !(tocando || fila.length)) av.classList.toggle('caido', L.pe <= 0);   // com cena na fila, cai depois do golpe
     });
     // quem saiu do campo: espera a cena do ataque (que mostra a destruição); se não houver cena, some sozinho
     for (const [k, f] of P.figs) if (!vivos.has(k) && !f.sai) { f.sai = true; f.k = k; }
@@ -610,7 +700,7 @@
     const selo = c.tipo === 'armadilha' ? (carta.categoria === 'interrupcao' ? 'INTERRUPÇÃO' : 'ARMADILHA!') : ({ ritual: 'RITUAL', runa: 'RUNA', maldicao: 'MALDIÇÃO', item: 'ITEM', acao: 'AÇÃO' }[carta.categoria] || 'TÉCNICA');
     await cutin(carta, lado, selo, cor);
     if (c.anulada) {
-      const fs = figsDoLado(lado), alvo = fs[0] ? fs[0].el : P.el.querySelector('.pl-pe.' + (lado === 'e' ? 'eu' : 'op'));
+      const fs = figsDoLado(lado), alvo = fs[0] ? fs[0].el : alvoPE(lado);
       const s = document.createElement('div'); s.className = 'pl-escudo'; alvo.append(s); som('sfx/vidro', .7);
       await anima(s, [{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'scale(1.05)' }, { opacity: 0, transform: 'scale(1.3)' }], { duration: 600 });
       s.remove(); return aviso('Anulada!');
@@ -618,7 +708,7 @@
     // alvos: aliados (bênçãos, força) ou o lado inimigo (dano, maldição, armadilha)
     const amigo = eAliado(carta, el), ladoAlvo = amigo ? lado : outro;
     let alvos = figsDoLado(ladoAlvo).map((f) => f.el);
-    if (!alvos.length) alvos = [P.el.querySelector('.pl-pe.' + (ladoAlvo === 'e' ? 'eu' : 'op'))];
+    if (!alvos.length) alvos = [alvoPE(ladoAlvo)];
     if (!amigo) alvos = alvos.slice(0, B ? 1 : 3);
     const src = figsDoLado(lado)[0], s0 = src ? ponto(src.el) : { x: lado === 'e' ? P.el.clientWidth * .18 : P.el.clientWidth * .82, y: P.el.clientHeight * .55 };
     const k = escFx(), glow = R.cor ? null : cor, cores = R.cor || [cor, '#ffffff'];
@@ -674,9 +764,10 @@
     if (!fa) { fa = novaFig(acha(c.at, S), c.at, ladoAt, 0); tempA = true; }
     let fd = null, tempD = false;
     if (c.alvo) { fd = figPorNome(c.alvo, ladoDef); if (!fd) { fd = novaFig(acha(c.alvo, S), c.alvo, ladoDef, 0); tempD = true; } }
-    const alvoEl = fd ? fd.el : P.el.querySelector('.pl-pe.' + (ladoDef === 'e' ? 'eu' : 'op'));
+    const alvoEl = fd ? fd.el : alvoPE(ladoDef), noAvatar = !fd && alvoEl.classList.contains('pl-av');
     const a0 = centro(fa.el), b0 = centro(alvoEl);
-    const dx = (b0.x - a0.x) * (fd ? .78 : .62), dy = (b0.y - a0.y) * (fd ? .78 : .45);
+    const perto = fd || noAvatar;
+    const dx = (b0.x - a0.x) * (perto ? .78 : .62), dy = (b0.y - a0.y) * (perto ? .6 : .45);
     fa.el.style.zIndex = 5;
     som(Math.random() < .5 ? 'sfx/swoosh_1' : 'sfx/swoosh_3', .7);
     await anima(fa.el, [{ transform: 'translate(0,0)' }, { transform: `translate(${dx * -.06}px,0) scale(1.04)`, offset: .25 }, { transform: `translate(${dx}px,${dy}px)` }], { duration: 380 * T, easing: 'cubic-bezier(.5,0,.9,.5)', fill: 'forwards' });
@@ -699,7 +790,14 @@
         anima(d, [{ opacity: 0, transform: 'translate(-50%,-20%)' }, { opacity: 1, transform: 'translate(-50%,-80%)', offset: .25 }, { opacity: 0, transform: 'translate(-50%,-160%)' }], { duration: 1100 * T }).then(() => d.remove());
       }
       if (fd) await anima(fd.el, [{ transform: 'translateX(0)', filter: 'brightness(1)' }, { transform: `translateX(${Math.sign(dx) * 10}px)`, filter: 'brightness(2.6) saturate(0)' }, { transform: 'translateX(0)', filter: 'brightness(1)' }], { duration: 280 * T });
-      else await anima(alvoEl, [{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 300 * T });
+      else if (noAvatar) {
+        const box = P.el.querySelector('.pl-pe.' + (ladoDef === 'e' ? 'eu' : 'op'));
+        anima(box, [{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 300 * T });
+        if (!B) { const p = ponto(alvoEl); soltaFx('void_faisca_b', p.x, p.y, { esc: escFx() * .8, filtro: 'sepia(1) saturate(5) hue-rotate(-30deg)' }); }
+        await ferido(alvoEl, ladoDef);
+        const L = S.j[ladoDef === 'e' ? eu : 1 - eu];
+        if (L && L.pe <= 0) { alvoEl.classList.add('caido'); som('sfx/espada_final', .6); if (E()) E().tremer(P.el, 9); }
+      } else await anima(alvoEl, [{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 300 * T });
     }
     // volta para o lugar
     anima(fa.el, [{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'translate(0,0)' }], { duration: 320 * T, easing: 'ease-out', fill: 'forwards' }).then(() => { fa.el.style.zIndex = ''; });
