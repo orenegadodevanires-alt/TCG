@@ -413,8 +413,14 @@
     const sexo = sorteia(['m', 'f'].filter((s) => Object.values(A.itens).some((i) => i.slot === 'pele' && i.sexo === s)));
     const de = (slot) => Object.keys(A.itens).filter((id) => A.itens[id].slot === slot && A.itens[id].sexo === sexo);
     if (!sexo || !de('pele').length) return null;
-    // vitrine: cabelo e roupa sempre premium (pedido do autor: "sempre usando as skins mais caras", para mostrar a gama da loja)
-    const premium = (slot) => { const l = de(slot).filter((id) => !A.itens[id].gratis); return l.length ? l : de(slot); };
+    // vitrine: cabelo e roupa sempre premium, pela dificuldade (pedido do autor): Fácil = raras, Normal = especiais, Expert = lendárias.
+    // sorteia entre as peças daquela raridade; se o sexo não tiver nenhuma, desce para a raridade abaixo
+    const ESCADA = ['lendaria', 'especial', 'rara', 'incomum'];
+    const topo = { facil: 'rara', normal: 'especial', expert: 'lendaria' }[J.dif] || 'especial';
+    const premium = (slot) => {
+      for (const r of ESCADA.slice(ESCADA.indexOf(topo))) { const l = de(slot).filter((id) => !A.itens[id].gratis && A.itens[id].raridade === r); if (l.length) return l; }
+      const l = de(slot).filter((id) => !A.itens[id].gratis); return l.length ? l : de(slot);
+    };
     const p = { sexo, pele: sorteia(de('pele')), cabelo: sorteia(premium('cabelo')), roupa: sorteia(premium('roupa')) };
     for (const k of ['cabelo', 'roupa']) if (A.itens[p[k]] && A.itens[p[k]].tingivel && Math.random() < .6) p['cor_' + k] = sorteia(CORES_IA);
     return (J._generalIA = A.normalizar(p));   // normalizar mantém as cores das peças escolhidas
