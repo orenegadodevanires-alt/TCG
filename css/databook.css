@@ -1056,3 +1056,11 @@ html.lj-ver-aberto { overflow: hidden; }
 .av-mini-perfil small { display: block; opacity: .75; font-size: .8rem; }
 .lb-avatar-foto { padding: 0; overflow: hidden; }
 .lb-avatar-foto img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+
+/* Loja do TCG: aba de skins do personagem (19/12/2026) */
+.lj-skins { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .8rem; margin: .8rem 0 1.2rem; }
+.lj-skin { background: rgba(0,0,0,.28); border: 1px solid color-mix(in srgb, var(--r) 55%, transparent); border-radius: 12px; padding: .6rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: .25rem; box-shadow: inset 0 -30px 40px -30px color-mix(in srgb, var(--r) 45%, transparent); }
+.lj-skin canvas { width: 100%; max-width: 160px; height: auto; background: radial-gradient(circle at 50% 40%, rgba(255,255,255,.08), transparent 70%); border-radius: 8px; }
+.lj-skin b { font-size: .92rem; line-height: 1.15; }
+.lj-skin small { font-size: .78rem; font-weight: 600; }
+.lj-skin .lj-botoes { margin: .2rem 0 0; }

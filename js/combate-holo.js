@@ -422,6 +422,8 @@
       const l = de(slot).filter((id) => !A.itens[id].gratis); return l.length ? l : de(slot);
     };
     const p = { sexo, pele: sorteia(de('pele')), cabelo: sorteia(premium('cabelo')), roupa: sorteia(premium('roupa')) };
+    // elmo/máscara da mesma raridade em metade das partidas (assim o cabelo premium também aparece)
+    if (de('cabeca').some((id) => !A.itens[id].gratis) && Math.random() < .5) p.cabeca = sorteia(premium('cabeca'));
     for (const k of ['cabelo', 'roupa']) if (A.itens[p[k]] && A.itens[p[k]].tingivel && Math.random() < .6) p['cor_' + k] = sorteia(CORES_IA);
     return (J._generalIA = A.normalizar(p));   // normalizar mantém as cores das peças escolhidas
   }

@@ -14,8 +14,8 @@
   };
   const CORES = ['#2b2b2b', '#6b4a2b', '#a8743e', '#d9b46a', '#f1e3b8', '#e9e9e9', '#b8312f', '#e07a2e', '#3f7a3a', '#2f5fa8', '#6a3fa0', '#d64f8f'];
   const PADRAO = {
-    m: { sexo: 'm', pele: 'm_pele1', cabelo: 'm_c_raspado', roupa: 'm_r_trapos' },
-    f: { sexo: 'f', pele: 'f_pele1', cabelo: 'f_c_solto', roupa: 'f_r_trapos' },
+    m: { sexo: 'm', pele: 'm_pele1', cabelo: 'm_c_raspado', roupa: 'm_r_trapos', cabeca: 'm_e_nenhum' },
+    f: { sexo: 'f', pele: 'f_pele1', cabelo: 'f_c_solto', roupa: 'f_r_trapos', cabeca: 'f_e_nenhum' },
   };
   const temSexo = (s) => CAT.ordem.some((id) => IT[id].sexo === s && IT[id].slot === 'pele');
   const lista = (slot, sexo) => CAT.ordem.filter((id) => IT[id].slot === slot && (!sexo || IT[id].sexo === sexo || IT[id].sexo === 'u'));
@@ -47,14 +47,14 @@
     p = Object.assign({}, p || {});
     if (!temSexo(p.sexo)) p.sexo = 'm';
     const d = PADRAO[p.sexo];
-    for (const k of ['pele', 'cabelo', 'roupa']) if (!p[k] || !IT[p[k]] || IT[p[k]].sexo !== p.sexo) { p[k] = d[k]; delete p['cor_' + k]; }
+    for (const k of ['pele', 'cabelo', 'roupa', 'cabeca']) if (!p[k] || !IT[p[k]] || IT[p[k]].sexo !== p.sexo) { if (IT[d[k]]) p[k] = d[k]; else delete p[k]; delete p['cor_' + k]; }
     return p;
   }
   // desenha o personagem no canvas (qualquer tamanho; mantém a proporção 2:3).
   // corte: {x,y,w,h} em coordenadas da tela 416x624 (ex.: só a cabeça)
   async function desenhar(cv, pers, corte) {
     const p = normalizar(pers);
-    const ids = [p.pele, p.roupa, p.cabelo].filter((id) => IT[id] && IT[id].w);
+    const ids = [p.pele, p.roupa, p.cabelo, p.cabeca].filter((id) => IT[id] && IT[id].w);   // elmo/máscara por cima do cabelo
     const ims = await Promise.all(ids.map(carregar));
     const g = cv.getContext('2d');
     const r = corte || { x: 0, y: 0, w: TW, h: TH };
@@ -125,7 +125,7 @@
 
     function desenharPagina() {
       const sexoF = temSexo('f');
-      const experimentando = ['pele', 'cabelo', 'roupa'].filter((k) => !tem(pers[k]));
+      const experimentando = ['pele', 'cabelo', 'roupa', 'cabeca'].filter((k) => pers[k] && !tem(pers[k]));
       main.innerHTML = `<p class="mini"><a href="#/conta">← Minha conta</a></p>
       <h1>Meu perfil</h1>
       <div class="av-pagina">
@@ -165,6 +165,8 @@
             <div class="av-pecas">${lista('cabelo', pers.sexo).map((id) => peca(id, 'cabelo')).join('')}</div>
             <h3>Roupa</h3>${coresDe('roupa')}
             <div class="av-pecas roupa">${lista('roupa', pers.sexo).map((id) => peca(id, 'roupa')).join('')}</div>
+            ${lista('cabeca', pers.sexo).length > 1 ? `<h3>Cabeça (elmos e máscaras)</h3>
+            <div class="av-pecas">${lista('cabeca', pers.sexo).map((id) => peca(id, 'cabeca')).join('')}</div>` : ''}
             <p class="mini">Peças com 🔒 podem ser experimentadas aqui. Elas chegam pela loja de Diamantes, pelo passe, por missões e eventos.</p>
           `}
         </section>

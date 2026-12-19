@@ -392,8 +392,42 @@
     const botaoDiam = (p, cls) => (p.preco_diamantes ? `<button class="btn sec ${cls || ''}" type="button" data-diam="${esc(p.id)}" title="Pagar com Diamantes">${diam(p.preco_diamantes)}</button>` : '');
     const avulsas = prods.filter((p) => p.tipo === 'carta' && (p.cartas || []).length === 1).map((p) => ({ p, id: p.cartas[0], c: carta(p.cartas[0]) }));
     const RAR = { UL: 'Ultra Lendária', U: 'Única', UR: 'Ultra Rara', SR: 'Super Rara', R: 'Rara', C: 'Comum' };
-    const ABAS = ['boosters', 'decks', 'cartas', 'diamantes'].filter((a) => a === 'cartas' || (a === 'boosters' ? boosters : a === 'decks' ? decks : pacotes).length);
-    const f = { aba: ABAS.includes(query.aba) ? query.aba : ABAS[0], q: query.q || '', rar: query.rar || '', cla: query.cla || '', ord: query.ord || 'preco-desc', n: 60 };
+    // ---- skins do personagem (19/12/2026): peças com preço em Diamantes, compradas pelo servidor (avatar_comprar)
+    const AV = window.Avatar;
+    let skins = [], meusAv = new Set(), persAv = null;
+    if (AV) {
+      const { data: pr } = await sb.from('avatar_itens').select('id, preco_diamantes').not('preco_diamantes', 'is', null);
+      skins = (pr || []).filter((r) => AV.itens[r.id]).map((r) => Object.assign({ id: r.id, preco: r.preco_diamantes }, AV.itens[r.id]));
+      if (sessao) { try { const a = await rpc('meu_avatar'); meusAv = new Set(a.meus || []); persAv = a.personagem ? AV.normalizar(a.personagem) : null; } catch (e) { /* sem perfil */ } }
+    }
+    const RAR_AV = { incomum: ['Incomum', '#4caf50'], rara: ['Rara', '#3d8bfd'], especial: ['Especial', '#b05cff'], lendaria: ['Lendária', '#f0a020'] };
+    const SLOT_AV = { cabelo: '💇 Cabelos', roupa: '👕 Roupas', cabeca: '⛑ Elmos e máscaras' };
+    const ABAS = ['boosters', 'decks', 'cartas', 'skins', 'diamantes'].filter((a) => a === 'cartas' || (a === 'boosters' ? boosters : a === 'decks' ? decks : a === 'skins' ? skins : pacotes).length);
+    const f = { aba: ABAS.includes(query.aba) ? query.aba : ABAS[0], q: query.q || '', rar: query.rar || '', cla: query.cla || '', ord: query.ord || 'preco-desc', n: 60,
+      sx: query.sx || (persAv && persAv.sexo) || 'm', slot: query.slot || '', srar: query.srar || '' };
+    const htmlSkins = () => {
+      const l = skins.filter((s) => s.sexo === f.sx && (!f.slot || s.slot === f.slot) && (!f.srar || s.raridade === f.srar))
+        .sort((a, b) => (Object.keys(SLOT_AV).indexOf(a.slot) - Object.keys(SLOT_AV).indexOf(b.slot)) || (b.preco - a.preco));
+      const chip = (k, v, rot) => `<button type="button" class="btn ${f[k] === v ? '' : 'sec'}" data-fsk="${k}" data-v="${v}">${rot}</button>`;
+      return `<p>Visual do seu personagem: aparece no seu Perfil e como general no palco das partidas. Só aparência, nenhuma vantagem no jogo.
+        ${sessao ? '<a href="#/perfil">Abrir meu Perfil</a> para vestir o que você já tem.' : ''}</p>
+        <div class="chips">${chip('sx', 'm', '♂ Masculino')}${chip('sx', 'f', '♀ Feminino')}</div>
+        <div class="chips">${chip('slot', '', 'Tudo')}${Object.entries(SLOT_AV).filter(([k]) => skins.some((s) => s.slot === k)).map(([k, v]) => chip('slot', k, v)).join('')}</div>
+        <div class="chips">${chip('srar', '', 'Todas as raridades')}${Object.entries(RAR_AV).map(([k, [n]]) => chip('srar', k, n)).join('')}</div>
+        <p class="mini">${l.length} peças. A prévia mostra a peça no ${persAv && persAv.sexo === f.sx ? 'seu personagem' : 'personagem padrão'}.</p>
+        <div class="lj-skins">${l.map((s) => { const [rn, rc] = RAR_AV[s.raridade] || ['', '#999'], dono = meusAv.has(s.id);
+          return `<article class="lj-skin" style="--r:${rc}"><canvas width="160" height="${s.slot === 'roupa' ? 240 : 190}" data-skin="${esc(s.id)}"></canvas>
+            <b>${esc(s.nome)}</b><small style="color:${rc}">${rn}${s.tingivel ? ' · muda de cor' : ''}</small>
+            <p class="lj-botoes">${dono ? '<span class="chip ok">✔ Sua</span>' : `<button class="btn" type="button" data-skin-comprar="${esc(s.id)}">${diam(s.preco)}</button>`}</p></article>`; }).join('') || '<p class="muted">Nenhuma peça com esses filtros.</p>'}</div>`;
+    };
+    const pintarSkins = () => {
+      $$('canvas[data-skin]', main).forEach((cv) => {
+        const s = AV.itens[cv.dataset.skin]; if (!s) return;
+        const base = persAv && persAv.sexo === s.sexo ? Object.assign({}, persAv) : AV.normalizar(AV.PADRAO[s.sexo]);
+        delete base['cor_' + s.slot]; base[s.slot] = cv.dataset.skin;
+        AV.desenhar(cv, base, s.slot === 'roupa' ? null : AV.CABECA);
+      });
+    };
     const col = sessao ? await minhaColecao().catch(() => ({})) : {};
     const filtrar = () => {
       const lista = avulsas.filter(({ c, p }) => {
@@ -406,7 +440,7 @@
       return ord ? lista.sort(ord) : lista;
     };
     const desenhar = () => {
-      U.setQuery({ aba: f.aba, q: f.q, rar: f.rar, cla: f.cla, ord: f.ord === 'preco-desc' ? '' : f.ord });
+      U.setQuery({ aba: f.aba, q: f.q, rar: f.rar, cla: f.cla, ord: f.ord === 'preco-desc' ? '' : f.ord, sx: f.aba === 'skins' ? f.sx : '', slot: f.aba === 'skins' ? f.slot : '', srar: f.aba === 'skins' ? f.srar : '' });
       const lista = f.aba === 'cartas' ? filtrar() : [];
       main.innerHTML = `<p class="mini"><a href="#/loja">← Lojas</a></p><h1>Loja do TCG</h1>
       <p>Boosters e decks: pague com Pix ou com Diamantes. Cartas avulsas: só com os Diamantes da sua Conta Vaníres. As cartas entram na sua conta assim que a compra é confirmada. Decks e cartas avulsas têm conteúdo fixo; os Boosters são sorteados, com as chances informadas antes da compra.</p>
@@ -415,9 +449,10 @@
         ${boosters.length ? `<button type="button" class="btn ${f.aba === 'boosters' ? '' : 'sec'}" data-aba="boosters">✨ Boosters (${boosters.length})</button>` : ''}
         ${decks.length ? `<button type="button" class="btn ${f.aba === 'decks' ? '' : 'sec'}" data-aba="decks">📦 Decks (${decks.length})</button>` : ''}
         <button type="button" class="btn ${f.aba === 'cartas' ? '' : 'sec'}" data-aba="cartas">🂠 Cartas avulsas (${avulsas.length})</button>
+        ${skins.length ? `<button type="button" class="btn ${f.aba === 'skins' ? '' : 'sec'}" data-aba="skins">🧍 Skins (${skins.length})</button>` : ''}
         ${pacotes.length ? `<button type="button" class="btn ${f.aba === 'diamantes' ? '' : 'sec'}" data-aba="diamantes">💎 Diamantes</button>` : ''}
       </div>
-      ${f.aba === 'diamantes' ? `<p>Diamantes comprados com Pix valem nesta loja e na loja do Origin Survival. Quanto maior o pacote, maior o bônus.</p>
+      ${f.aba === 'skins' ? htmlSkins() : f.aba === 'diamantes' ?`<p>Diamantes comprados com Pix valem nesta loja e na loja do Origin Survival. Quanto maior o pacote, maior o bônus.</p>
         <div class="lj-pacotes">${pacotes.map(pacoteCard).join('')}</div>`
       : f.aba === 'boosters' ? `<div class="on-boosters">${boosters.map((p) => `<article class="painel on-booster ${p.id.includes('gold') ? 'gold' : ''}">
         <img src="${esc(p.imagem)}" alt="Pacote ${esc(p.nome)}" loading="lazy">
@@ -448,7 +483,24 @@
         ${pedidos.map((x) => `<tr><td>${new Date(x.criado_em).toLocaleString('pt-BR')}</td><td>${esc((prods.find((p) => p.id === x.produto_id) || {}).nome || x.produto_id)}</td><td>${x.metodo === 'diamantes' ? diam(x.diamantes) : reais(x.valor_centavos)}</td><td>${x.status === 'pago' ? '<span class="chip ok">Pago</span>' : esc(STATUS[x.status] || x.status)}${x.status === 'pago' && (x.cartas_recebidas || []).length ? ` <button class="btn mini-btn" type="button" data-abrir="${esc(x.id)}">${abertos().includes(x.id) ? 'Ver cartas' : '✨ Abrir pacote'}</button>` : ''}</td></tr>`).join('')}</tbody></table></section>` : ''}
       <p class="mini">Compras por menores de 18 anos precisam da autorização do responsável. Direito de arrependimento: veja os <a href="#/termos">Termos de Uso</a>.</p>`;
       $$('[data-aba]', main).forEach((b) => b.addEventListener('click', () => { f.aba = b.dataset.aba; f.n = 60; desenhar(); }));
-      const mudar = (sel, k, foco) => { const el = $(sel, main); el && el.addEventListener('input', () => { f[k] = el.value; f.n = 60; desenhar(); if (foco) { const n = $(sel, main); n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }); };
+      if (f.aba === 'skins') {
+        pintarSkins();
+        $$('[data-fsk]', main).forEach((b) => b.addEventListener('click', () => { f[b.dataset.fsk] = b.dataset.v; desenhar(); }));
+        $$('[data-skin-comprar]', main).forEach((b) => b.addEventListener('click', () => {
+          if (!sessao) { location.hash = '#/conta?volta=' + encodeURIComponent('/loja/tcg?aba=skins'); return; }
+          const s = skins.find((x) => x.id === b.dataset.skinComprar);
+          confirmarDiamantes({ titulo: s.nome + ' · ' + (RAR_AV[s.raridade] || [''])[0], preco: s.preco, saldo,
+            nota: 'A peça vai para o seu Perfil (só aparência). Vista-a em Meu perfil.',
+            fazer: async (_chave, corpo) => {
+              const r = await rpc('avatar_comprar', { p_item: s.id });
+              if (r.saldo != null) saldo = Number(r.saldo);
+              meusAv.add(s.id); window.dispatchEvent(new Event('vanires:avatar'));
+              corpo.innerHTML = `<p class="on-ok">✔ Compra confirmada!</p><p><b>${esc(s.nome)}</b> já é sua. Saldo agora: ${diam(saldo)}.</p><p><a class="btn" href="#/perfil">Vestir no meu Perfil</a></p>`;
+              desenhar();
+            } });
+        }));
+      }
+      const mudar =(sel, k, foco) => { const el = $(sel, main); el && el.addEventListener('input', () => { f[k] = el.value; f.n = 60; desenhar(); if (foco) { const n = $(sel, main); n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }); };
       mudar('#lq', 'q', true); mudar('#lrar', 'rar'); mudar('#lcla', 'cla'); mudar('#lord', 'ord');
       const mais = $('#lmais', main); mais && mais.addEventListener('click', () => { f.n += 60; desenhar(); });
       $$('[data-comprar]', main).forEach((b) => b.addEventListener('click', () => {
