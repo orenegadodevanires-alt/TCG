@@ -1022,9 +1022,11 @@ html.lj-ver-aberto { overflow: hidden; }
 /* ---------- Perfil e personagem (js/avatar.js) ---------- */
 .av-pagina { display: grid; grid-template-columns: minmax(260px, 380px) 1fr; gap: 1rem; align-items: start; }
 @media (max-width: 820px) { .av-pagina { grid-template-columns: 1fr; } }
-.av-palco { text-align: center; position: sticky; top: .5rem; }
+.av-palco { text-align: center; position: sticky; top: .5rem; z-index: 3; }
 .av-palco canvas#avGrande { width: 100%; max-width: 340px; aspect-ratio: 2/3; height: auto;
   background: radial-gradient(ellipse at 50% 92%, rgba(0,0,0,.45) 0 18%, transparent 19%), linear-gradient(#2a2118, #15100b); border-radius: 12px; border: 1px solid rgba(201,162,77,.35); }
+/* celular (uma coluna): o palco rola junto com a página — grudado no topo ele ficava atrás das miniaturas das peças */
+@media (max-width: 820px) { .av-palco { position: relative; top: auto; } .av-palco canvas#avGrande { max-width: 260px; } }
 .av-cartao { display: flex; gap: .6rem; align-items: center; text-align: left; margin-bottom: .6rem; }
 .av-cartao b { display: block; font-size: 1.1rem; } .av-cartao small { opacity: .75; }
 .av-foto { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid #c9a24d; }

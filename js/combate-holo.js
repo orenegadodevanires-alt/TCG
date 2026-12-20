@@ -387,7 +387,9 @@
     const eu = J.humano, pers = {};
     try {
       const ids = J.remoto && J.remoto.jogadores;
-      if (ids && ids[0] && ids[1]) { const r = await A.personagensDe(ids); pers.e = r[ids[eu]]; pers.d = r[ids[1 - eu]]; }
+      // contra a IA online o servidor guarda a mesma conta nos dois lados: o general dela é sorteado, nunca a cópia do jogador
+      const pvp = ids && ids[0] && ids[1] && ids[0] !== ids[1] && !J.remoto.contraIA;
+      if (pvp) { const r = await A.personagensDe(ids); pers.e = r[ids[eu]]; pers.d = r[ids[1 - eu]]; }
       else { pers.e = (await A.meuPersonagem()) || A.normalizar(A.PADRAO.m); pers.d = iaPersonagem(J, A); }   // sem conta: o andarilho padrão
     } catch (e) { return; }
     if (P.J !== J || !P.el) return;
