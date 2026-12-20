@@ -62,10 +62,15 @@
     g.save(); g.clearRect(0, 0, cv.width, cv.height);
     g.translate((cv.width - r.w * s) / 2, (cv.height - r.h * s) / 2); g.scale(s, s); g.translate(-r.x, -r.y);
     g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+    // elmo/chapéu/capuz que cobre o topo da cabeça: o cabelo só aparece abaixo da aba (linha oc)
+    const oc = IT[p.cabeca] && IT[p.cabeca].oc;
     ids.forEach((id, i) => {
       const im = ims[i]; if (!im) return;
       const slot = IT[id].slot, cor = p['cor_' + slot];
+      const corta = oc && slot === 'cabelo';
+      if (corta) { g.save(); g.beginPath(); g.rect(0, oc, TW, TH - oc); g.clip(); }
       g.drawImage(cor && IT[id].tingivel ? tingir(im, cor, slot) : im, IT[id].x, IT[id].y, IT[id].w, IT[id].h);
+      if (corta) g.restore();
     });
     g.restore();
   }
