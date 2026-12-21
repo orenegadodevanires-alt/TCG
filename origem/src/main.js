@@ -61,7 +61,54 @@
     lentos = ms > 12 ? lentos + 1 : Math.max(0, lentos - 2);
     if (lentos > 45 && ts - ultimoRefaz > 15000) { lentos = 0; ultimoRefaz = ts; V.reaceleraFundo(); }
   }
+  // ---------- medidor de desempenho (F3 liga/desliga; ou ?diag=1 no endereço) ----------
+  // Mostra no canto: quadros por segundo de verdade, quanto tempo leva o desenho e a lógica,
+  // quantas travadas (quadro > 50 ms) houve e as partes do desenho que mais pesam.
+  const DG = V.diag = { on: /[?&]diag=1/.test(location.search), gaps: [], draws: [], upds: [], trav: 0, secs: {}, top: [], t0: 0 };
+  const PARTES = [['graficos', 'camada'], ['graficos', 'fundo'], ['graficos', 'frente'], ['fx', 'drawLighting'], ['fx', 'grade'], ['fx', 'frente'], ['fx', 'drawFog'], ['fx', 'drawParts'],
+    ['ciclo', 'ceu'], ['ciclo', 'grade'], ['ciclo', 'ceuNoite'], ['ui', 'draw'], ['ui', 'drawTopo'], ['World', 'drawTiles'], ['sombras', 'desenha'], ['brilho', 'desenha'],
+    ['cenario', 'atmosfera'], ['cenario', 'fundo'], ['climaVisual', 'draw'], ['medo', 'draw'], ['sangue', 'drawChao'], ['vistas', 'depois'], ['scare', 'draw']];
+  let embrulhado = false;
+  function embrulha() {
+    if (embrulhado) return; embrulhado = true;
+    for (const [m, f] of PARTES) {
+      const o = V[m]; if (!o || typeof o[f] !== 'function') continue;
+      const fn = o[f], k = m + '.' + f;
+      o[f] = function () { if (!DG.on) return fn.apply(this, arguments); const a = performance.now(); try { return fn.apply(this, arguments); } finally { DG.secs[k] = (DG.secs[k] || 0) + performance.now() - a; } };
+    }
+  }
+  window.addEventListener('keydown', (e) => { if (e.code === 'F3') { DG.on = !DG.on; e.preventDefault(); } });
+  function diagRegistra(gap, drawMs, updMs, ts) {
+    if (!DG.on) return;
+    embrulha();
+    DG.gaps.push(gap); DG.draws.push(drawMs); DG.upds.push(updMs); if (gap > 50) DG.trav++;
+    if (!DG.t0) DG.t0 = ts;
+    if (ts - DG.t0 > 2000) {         // a cada 2 s fecha um resumo
+      const n = DG.draws.length || 1, med = (a) => a.reduce((s, v) => s + v, 0) / (a.length || 1);
+      const ord = DG.gaps.slice().sort((a, b) => a - b);
+      DG.res = { fps: Math.round(1000 / med(DG.gaps)), pior: Math.round(ord[ord.length - 1] || 0), p95: Math.round(ord[Math.floor(ord.length * 0.95)] || 0),
+        draw: med(DG.draws), dmax: Math.max(...DG.draws), upd: med(DG.upds), trav: DG.trav,
+        top: Object.entries(DG.secs).map(([k, v]) => [k, v / n]).sort((a, b) => b[1] - a[1]).slice(0, 4),
+        nivel: V.graficos ? V.graficos.nivel : '?', ents: (V.game.ents || []).length };
+      DG.gaps = []; DG.draws = []; DG.upds = []; DG.secs = {}; DG.trav = 0; DG.t0 = ts;
+    }
+  }
+  function diagDesenha() {
+    if (!DG.on) return;
+    const r = DG.res; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = 'none'; ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    const lin = r ? [
+      'FPS ' + r.fps + '   pior quadro ' + r.pior + ' ms   (95%: ' + r.p95 + ' ms)',
+      'desenho ' + r.draw.toFixed(1) + ' ms (máx ' + r.dmax.toFixed(0) + ')   lógica ' + r.upd.toFixed(1) + ' ms',
+      'travadas (>50 ms) em 2 s: ' + r.trav + '   gráfico: ' + r.nivel + '   objetos: ' + r.ents,
+      ...r.top.map(([k, v]) => '  ' + k + '  ' + v.toFixed(1) + ' ms'),
+    ] : ['medindo...'];
+    ctx.fillStyle = 'rgba(0,0,0,0.72)'; ctx.fillRect(V.W - 372, V.H - 18 - lin.length * 15, 368, lin.length * 15 + 12);
+    ctx.font = '12px monospace'; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillStyle = '#9fe39f';
+    lin.forEach((s, i) => ctx.fillText(s, V.W - 364, V.H - 12 - lin.length * 15 + i * 15));
+  }
+
   function loop(ts) {
+    const gap = last ? ts - last : 16.7, tu = performance.now();
     if (!last) last = ts;
     acc = Math.min(0.25, acc + (ts - last) / 1000); last = ts;
     if (!V.manual) {
@@ -70,7 +117,9 @@
     const volta = V.manual ? [] : V.interpola(acc / STEP);
     const t0 = performance.now();
     try { V.game.draw(ctx); } finally { V.desinterpola(volta); }
-    if (V.game.scene === 'play') vigia(performance.now() - t0, ts);
+    const t1 = performance.now();
+    if (V.game.scene === 'play') vigia(t1 - t0, ts);
+    diagRegistra(gap, t1 - t0, t0 - tu, ts); diagDesenha();
     if (V.rede) { ctx.setTransform(1, 0, 0, 1, 0, 0); V.rede.update(Math.min(0.1, (ts - (V._redeTs || ts)) / 1000)); V._redeTs = ts; V.rede.draw(ctx); }   // indicador de conexão
     if (V.carregando) { ctx.setTransform(1, 0, 0, 1, 0, 0); V.carregando.draw(ctx); V.carregando.fimDoQuadro(); }   // tela de carregamento por cima de tudo
     requestAnimationFrame(loop);
