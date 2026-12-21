@@ -38,6 +38,29 @@
     return volta;
   };
   V.desinterpola = (volta) => { for (const [o, x, y] of volta) { o.x = x; o.y = y; } };
+
+  // Fundo de volta para a placa de vídeo (lag do navegador, 21/12): quando a aba fica escondida
+  // (trocar de aba, minimizar, celular bloqueado) o Chrome tira da GPU os canvases pré-desenhados do
+  // fundo e eles NÃO voltam: cada faixa do cenário vivo passava a reenviar a pintura inteira, e um
+  // quadro de 14 ms virava 200-300 ms. Copiar a camada para um canvas novo a põe na GPU de novo.
+  function copiaCanvas(c) {
+    if (!c || !c.getContext || !c.width || !c.height) return c;
+    const n = document.createElement('canvas'); n.width = c.width; n.height = c.height;
+    n.getContext('2d').drawImage(c, 0, 0);
+    if (c._estatico) n._estatico = true;
+    return n;
+  }
+  V.reaceleraFundo = function () {
+    const G = V.game; if (!G || !G.bg) return;
+    for (const L of G.bg) if (L.canvas) L.canvas = copiaCanvas(L.canvas);
+  };
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') setTimeout(V.reaceleraFundo, 60); });
+  // vigia: se o desenho ficar lento de repente na mesma sala, refaz as camadas (no máximo a cada 15 s)
+  let lentos = 0, ultimoRefaz = 0;
+  function vigia(ms, ts) {
+    lentos = ms > 12 ? lentos + 1 : Math.max(0, lentos - 2);
+    if (lentos > 45 && ts - ultimoRefaz > 15000) { lentos = 0; ultimoRefaz = ts; V.reaceleraFundo(); }
+  }
   function loop(ts) {
     if (!last) last = ts;
     acc = Math.min(0.25, acc + (ts - last) / 1000); last = ts;
@@ -45,7 +68,9 @@
       while (acc >= STEP) { guarda(); V.game.frame(STEP); if (V.audio.passo) V.audio.passo(STEP); acc -= STEP; }
     } else acc = 0;
     const volta = V.manual ? [] : V.interpola(acc / STEP);
+    const t0 = performance.now();
     try { V.game.draw(ctx); } finally { V.desinterpola(volta); }
+    if (V.game.scene === 'play') vigia(performance.now() - t0, ts);
     if (V.rede) { ctx.setTransform(1, 0, 0, 1, 0, 0); V.rede.update(Math.min(0.1, (ts - (V._redeTs || ts)) / 1000)); V._redeTs = ts; V.rede.draw(ctx); }   // indicador de conexão
     if (V.carregando) { ctx.setTransform(1, 0, 0, 1, 0, 0); V.carregando.draw(ctx); V.carregando.fimDoQuadro(); }   // tela de carregamento por cima de tudo
     requestAnimationFrame(loop);

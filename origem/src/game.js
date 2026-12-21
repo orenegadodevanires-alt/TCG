@@ -587,19 +587,25 @@
   };
 
   G.snapCam = function () { G.camLead = 0; G.updateCam(1, true); };
-  // Câmera: olha mais à frente quanto mais rápido Zero corre, e desce um pouco na queda longa.
-  // O avanço é suavizado, para a tela não dar um tranco quando ele troca de lado.
+  // Câmera com zona livre (pedido 21/12: "o cenário corre demais", dava tontura): Zero anda à vontade
+  // no meio da tela e o cenário só avança quando ele chega perto da borda — aí acompanha exatamente
+  // a velocidade dele (nada de a tela correr na frente nem dar tranco ao virar de lado).
+  const ZONA = 0.18;        // meia largura da zona livre (fração da tela): Zero fica entre 32% e 68%
   G.updateCam = function (dt, snap) {
     const P = G.player, R = G.room;
-    const vel = V.clamp(Math.abs(P.vx) / 215, 0, 1);
-    const alvoFrente = P.face * (34 + vel * 76);
-    G.camLead = snap ? alvoFrente : V.lerp(G.camLead || 0, alvoFrente, 1 - Math.pow(0.02, dt));
     const queda = V.clamp((P.vy - 300) / 600, 0, 1) * 54;        // olha para onde vai cair
     const subida = V.clamp((-P.vy - 260) / 500, 0, 1) * -26;
-    const tx = V.clamp(P.x + P.w / 2 - W / 2 + G.camLead, 0, Math.max(0, R.w * T - W));
+    const px = P.x + P.w / 2, z = W * ZONA, maxX = Math.max(0, R.w * T - W);
+    let tx = snap ? px - W / 2 : G.cam.x;
+    if (px > tx + W / 2 + z) tx = px - W / 2 - z;
+    else if (px < tx + W / 2 - z) tx = px - W / 2 + z;
+    tx = V.clamp(tx, 0, maxX);
     const ty = V.clamp(P.y + P.h / 2 - H / 2 + queda + subida, 0, Math.max(0, R.h * T - H));
-    const k = snap ? 1 : 1 - Math.pow(0.0008, dt);
+    // se a câmera estiver longe (porta, teleporte, fim de cutscene), chega suave; perto, cola na borda da zona
+    const longe = Math.abs(tx - G.cam.x) > 24;
+    const k = snap ? 1 : longe ? 1 - Math.pow(0.002, dt) : 1;
     const ky = snap ? 1 : 1 - Math.pow(0.004, dt);               // vertical um pouco mais lenta
+    G.camLead = 0;
     G.cam.x = V.lerp(G.cam.x, tx, k); G.cam.y = V.lerp(G.cam.y, ty, ky);
     // respiração da câmera: com medo, a tela nunca fica completamente parada
     const medo = (V.medo && V.medo.nivel) || 0;

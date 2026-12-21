@@ -107,7 +107,7 @@
     // calor: o ar treme perto do horizonte (camada distante das salas abertas e quentes)
     if (P.quente && C.calor && !perto && !L.solid) {
       const y0 = H * 0.42, y1 = H * 0.86;
-      ondulada(ctx, L.canvas, ox, (y) => (y < y0 || y > y1) ? 0 : 0.9 * Math.sin((y1 - y) / (y1 - y0) * Math.PI) * Math.sin(t * 3.6 + y * 0.55), 2);
+      ondulada(ctx, L.canvas, ox, (y) => (y < y0 || y > y1) ? 0 : 0.9 * Math.sin((y1 - y) / (y1 - y0) * Math.PI) * Math.sin(t * 3.6 + y * 0.55), 3);   // faixas de 3 px (eram 2): mesmo efeito, 1/3 a menos de desenhos
       return true;
     }
     // água pintada: a faixa do canal / do lago ondula e pisca reflexos
