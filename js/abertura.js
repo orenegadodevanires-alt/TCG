@@ -1,5 +1,6 @@
 /* Abertura Alien Gang Games — a mesma de O Renegado de Vaníres: A Origem (src/abertura.js do jogo).
-   Logo oficial centralizado sobre preto, com o áudio original. A linha do tempo é o próprio relógio do áudio:
+   Logo oficial animado (js/abertura_cena.js) no compasso do áudio original; se a cena não carregar, ou se a pessoa pediu
+   menos movimento no aparelho, fica o logo parado de sempre. A linha do tempo é o próprio relógio do áudio:
    fade in no começo, fade out no trecho final, fim no evento 'ended' (duração real do arquivo, nunca fixa).
    Navegador comum não deixa tocar som sem um gesto: aparece "Toque para começar" e a abertura sai sincronizada.
    No site: uma vez por sessão do navegador; quem já assistiu inteira uma vez pode pular (Esc ou o botão). */
@@ -18,10 +19,13 @@
     try { sessionStorage.setItem('ag_abertura', '1'); } catch (e) { /* */ }
     const el = document.createElement('div');
     el.className = 'ag-abertura'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Abertura Alien Gang Games');
-    el.innerHTML = `<img alt="Alien Gang Games" src="${LOGO}"><p class="ag-gesto" hidden>Toque para começar</p>${viu() ? '<button type="button" class="ag-pular">Pular ⏭</button>' : ''}`;
+    el.innerHTML = `<canvas role="img" aria-label="Alien Gang Games" style="position:absolute;inset:0;width:100%;height:100%"></canvas><p class="ag-gesto" hidden>Toque para começar</p>${viu() ? '<button type="button" class="ag-pular">Pular ⏭</button>' : ''}`;
     document.body.append(el); document.documentElement.classList.add('ag-travado');
-    const img = el.querySelector('img'), gesto = el.querySelector('.ag-gesto');
+    const cv = el.querySelector('canvas'), cx = cv.getContext('2d'), gesto = el.querySelector('.ag-gesto');
     const au = new Audio(); au.preload = 'auto'; au.src = AUDIO; au.volume = 0.9;
+    const cena = window.AGCena, calma = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let img = null, viva = false, relogio = null;
+    function parado() { cv.remove(); img = new Image(); img.alt = 'Alien Gang Games'; img.src = LOGO; el.prepend(img); }
     let dur = null, reserva = null, fim = false, raf = 0;
     au.addEventListener('loadedmetadata', () => { if (isFinite(au.duration) && au.duration > 0) dur = au.duration; });
     au.addEventListener('ended', () => termina(true));
@@ -31,9 +35,14 @@
     function quadro() {
       if (fim) return;
       const d = dur, t = tempo();
+      if (viva) {
+        const e = Math.min(1.5, window.devicePixelRatio || 1), w = Math.round(el.clientWidth * e), h = Math.round(el.clientHeight * e);
+        if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+        const s = relogio(); if (s > 0) cena.desenha(cx, w, h, s, d || RESERVA);
+      }
       let a = 0;
       if (d) { const fi = Math.min(FADE_IN, d / 3), fo = Math.min(FADE_OUT, d / 3); a = t <= 0 ? 0 : t < fi ? t / fi : t > d - fo ? Math.max(0, (d - t) / fo) : 1; }
-      img.style.opacity = a; img.style.transform = `scale(${0.96 + 0.04 * Math.min(1, d ? t / d : 0)})`;
+      if (img) { img.style.opacity = a; img.style.transform = `scale(${0.96 + 0.04 * Math.min(1, d ? t / d : 0)})`; }
       if (reserva != null && t >= d) { termina(true); return; }
       raf = requestAnimationFrame(quadro);
     }
@@ -56,7 +65,9 @@
     }
     el.addEventListener('pointerdown', (e) => { if (e.target.closest('.ag-pular')) { termina(false); return; } if (!gesto.hidden) tenta(); });
     addEventListener('keydown', tecla, true);
-    tenta(); raf = requestAnimationFrame(quadro);
+    // a música só começa com a cena pronta (são 31 KB; no máximo 2,5 s de espera), para nascerem juntas
+    const espera = cena && !calma ? Promise.race([cena.carrega('assets/lobby/'), new Promise((r) => setTimeout(r, 2500, false))]) : Promise.resolve(false);
+    espera.then((ok) => { if (fim) return; viva = !!ok; if (viva) relogio = cena.relogio(tempo); else parado(); tenta(); raf = requestAnimationFrame(quadro); });
   }
   window.Abertura = { abrir };
   if (precisa()) { if (document.body) abrir(); else document.addEventListener('DOMContentLoaded', abrir); }

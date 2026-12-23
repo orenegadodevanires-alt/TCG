@@ -14,7 +14,8 @@
   AB.AUDIO = 'assets/audio/musica/intro_logo.mp3';
   AB.FADE_IN = 1.2;      // segundos no começo do áudio
   AB.FADE_OUT = 1.4;     // segundos no fim do áudio
-  const I = V.input;
+  const I = V.input, CENA = window.AGCena;   // cena animada no compasso do áudio (src/abertura_cena.js); sem ela, fica o logo parado
+  if (CENA) CENA.carrega('assets/menu/');
   let st = null;
   AB.tocou = 0;          // quantas vezes o áudio foi iniciado nesta inicialização (teste)
 
@@ -28,7 +29,9 @@
     const toque = () => { if (st && st.fase === 'gesto') st.toque = true; };
     window.addEventListener('pointerdown', toque); window.addEventListener('keydown', toque); st.solta = () => { window.removeEventListener('pointerdown', toque); window.removeEventListener('keydown', toque); };
     au.addEventListener('error', () => { if (st && st.fase !== 'fim') { st.semAudio = true; } });
-    AB.tenta();
+    // o áudio só começa com a cena pronta (no máximo 2,5 s de espera), para nascerem juntos
+    const este = st, vai = () => { if (st === este && st.fase === 'espera' && !st.comecou) { st.comecou = true; AB.tenta(); } };
+    if (CENA) { st.relogio = CENA.relogio(() => AB.tempo()); CENA.carrega('assets/menu/').then(vai); setTimeout(vai, 2500); } else vai();
   };
   // começa o áudio; se o navegador recusar, espera um toque
   AB.tenta = function () {
@@ -89,6 +92,7 @@
       ctx.fillText(V.toque && V.toque.ativo ? 'Toque para começar' : 'Aperte qualquer tecla para começar', W / 2, H / 2);
       return true;
     }
+    if (CENA && CENA.pronta()) { const t = st.relogio(); if (t > 0) CENA.desenha(ctx, W, H, t, AB.duracao() || 7.8); return true; }
     const a = AB.alfa(), im = st.logo;
     if (a > 0 && im.naturalWidth) {
       const d = AB.duracao() || 1, t = AB.tempo(), lado = Math.min(W, H) * 0.78;
